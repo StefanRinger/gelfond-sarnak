@@ -1,0 +1,48 @@
+\begin{proposition}[A common carrier]\label{e:carrier}\label{e:dimension}
+Suppose that \eqref{eq:main-word-exception} holds for a word output $\pi$.
+Then there is a Borel set $D_\pi\subset\mathbb T$ of Hausdorff dimension at
+most $1-\delta_\pi$ that carries every spectral measure of every observable in
+$L^2(\nu)$, for every invariant probability $\nu$ on $X_\pi$.
+\end{proposition}
+
+\begin{proof}
+Let $f$ be a function of the coordinates in $[0,l)$ with $|f|\le1$, let $\nu$
+be an invariant probability on $X_\pi$, and let $\sigma_f$ be the spectral
+measure of $f$. Square \eqref{eq:main-word-exception}, integrate in the point
+with respect to $\nu$, and divide by $H$. For $t\notin E_H$ this gives
+\[
+ \int_{\mathbb T} H^{-1}
+       \left|\sum_{j=0}^{H-1}\e(j(t+s))\right|^2
+                     d\sigma_f(s)
+                    \le C_{\pi,l}^2H^{-2\epsilon_\pi}.
+\]
+The kernel is at least $4H/\pi^2$ if $s$ has distance at most $1/(2H)$ from
+$-t$.
+
+Partition the circle into $4H$ half-open intervals of length $1/(4H)$. Let
+$D_H$ be the union of those that are contained in $-E_H$. Their number is at
+most $4H|E_H|\le4C_\pi H^{1-\delta_\pi}$. Every other interval contains a point
+$-t$ with $t\notin E_H$, and the lower bound for the kernel holds on the whole
+interval. Its $\sigma_f$-mass is therefore $O_{\pi,l}(H^{-1-2\epsilon_\pi})$,
+and
+\[
+             \sigma_f(\mathbb T\setminus D_H)
+                         \ll_{\pi,l}H^{-2\epsilon_\pi}.
+\]
+For $H=2^j$ these bounds are summable. By the Borel--Cantelli lemma the set
+\[
+                   D_\pi=\limsup_{j\to\infty}D_{2^j}
+\]
+carries $\sigma_f$. For each $s>1-\delta_\pi$ the sum over $j\ge J$ of the
+$s$-th powers of the lengths of the intervals in $D_{2^j}$ tends to zero as
+$J\to\infty$, so $\dim_{\rm H}D_\pi\le1-\delta_\pi$. The set $D_\pi$ depends
+neither on $f$ nor on $\nu$.
+
+The observables in $L^2(\nu)$ whose spectral measure is carried by $D_\pi$ form
+a closed subspace, because $\sigma_f(\mathbb T\setminus D_\pi)^{1/2}$ is the norm
+of the image of $f$ under a spectral projection of the shift, or of its
+invertible extension in the one-sided case. The subspace contains the
+functions of the coordinates in $[0,l)$ for all $l$. On a two-sided system it
+is invariant under the shift. In both cases it is dense, so it is all of
+$L^2(\nu)$.
+\end{proof}

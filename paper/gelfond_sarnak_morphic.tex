@@ -1,0 +1,60 @@
+\documentclass[11pt]{amsart}
+\input{preamble}
+\newcommand{\formalizationlabel}{app:formalization}
+\input{author-note}
+\title[Gelfond's problem and Sarnak's conjecture]{Gelfond's problem for polynomials and\\ Sarnak's conjecture for morphic sequences}
+\date{December 2026}
+\keywords{Digit sums, polynomial sequences, primes, automatic sequences,
+Pisot numeration, morphic sequences, M\"obius orthogonality, substitution spectra}
+\begin{document}
+\begin{abstract}
+We study digit sums along polynomials, the orthogonality of morphic
+sequences to multiplicative functions, and the spectra of primitive
+substitutions. For distinct integer bases $q_1,\ldots,q_r$ and moduli
+$m_i$ coprime to $q_i-1$, we prove with a power saving that the residues
+$s_{q_i}(\lfloor F(n+j)\rfloor)\bmod m_i$ are jointly equidistributed, over
+the integers $n$ and over the primes. Here $F$ is any real polynomial of
+degree at least two with positive leading coefficient, or
+$F(x)=\lambda x^c$ with $\lambda>0$ and nonintegral $c>1$. With a
+one-position version for rational affine $F$, this answers the three
+questions of Gelfond from 1968 for these moduli.
+The same method yields residue laws, local limit theorems and prime number
+theorems for Zeckendorf, multinacci, Ostrowski and Pisot expansions. It also
+proves two conjectures of Drmota and Rivat on automatic sequences along
+polynomials and a conjecture of Adamczewski, Drmota and M\"ullner on their
+densities along $\lfloor n^c\rfloor$.
+We then prove that every morphic sequence is orthogonal to every bounded
+multiplicative function with mean value zero on all arithmetic
+progressions. For the M\"obius and Liouville functions we deduce from
+two-point correlations alone strong M\"obius orthogonality on moving orbits,
+and in particular Sarnak's conjecture for the orbit closure of every morphic
+sequence.
+Finally, every primitive substitution on two letters has purely singular
+spectrum, which answers a question of Solomyak. For these substitutions and
+for irreducible Pisot substitutions we give power-saving moment and
+exponential-sum bounds.
+\end{abstract}
+\maketitle
+
+\tableofcontents
+\input{sections/introduction}
+\input{sections/framework}
+\input{sections/integer}
+\input{sections/pisot}
+\input{sections/morphic}
+\input{sections/spectral}
+\input{sections/outlook}
+\clearpage
+\appendix
+\addtocontents{toc}{\protect\setcounter{tocdepth}{1}}
+\input{appendices/tools}
+\input{appendices/polynomial-twists}
+\input{appendices/shared-cost-tools}
+\input{appendices/integer}
+\input{appendices/pisot}
+\input{appendices/pisot-laws}
+\input{appendices/morphic}
+\input{appendices/spectral}
+\input{appendices/formalization}
+\input{references}
+\end{document}

@@ -1,0 +1,50 @@
+For an invariant probability $\eta$, an invertible
+measure-preserving map $R$, and $F\in L^2(\eta)$,
+let $\sigma_{F,\eta,R}$ be the finite
+positive measure on $\mathbb T$ determined by
+\[
+ \int_{\mathbb T}\e(nt)\,d\sigma_{F,\eta,R}(t)
+       =\int F\circ R^n\,\overline F\,d\eta
+       \qquad(n\in\mathbb Z).
+\]
+For a one-sided system we use its stationary two-sided extension;
+lifted observables have the same forward correlations.
+
+\begin{lemma}[Change of measure and power]\label{d:spectral-transport}
+Let $T$ be invertible, let $\nu$ be a $T$-invariant probability,
+and let $\xi$ be a $T^a$-invariant probability, where $a\ge1$.
+If $\xi\le K\nu$, then, for every $F\in L^2(\nu)$,
+\[
+ \sigma_{F,\xi,T^a}\le K(a\cdot)_*\sigma_{F,\nu,T},
+ \qquad a\cdot:t\mapsto at\pmod1.
+\]
+Consequently absolutely continuous, singular, pure point, and
+singular continuous spectral type are preserved under this
+restriction and under factor pullback. If $\nu$ is ergodic and
+$\xi\ll\nu$, then $\xi\le a\nu$.
+More generally, if $\xi\ll\nu$, $r=d\xi/d\nu$, and
+$F\in L^2(\xi)$ has absolutely continuous $T^a$-spectrum, then
+$F\mathbf1_{r\ge1/m}\in L^2(\nu)$ has absolutely continuous
+$T$-spectrum and tends to $F$ in $L^2(\xi)$.
+\end{lemma}
+\begin{proof}
+For each Laurent polynomial $P$, measure domination gives
+$\|P(T^a)F\|_{L^2(\xi)}^2\le K\|P(T^a)F\|_{L^2(\nu)}^2$.
+Approximate square roots of nonnegative continuous functions
+on the circle by trigonometric polynomials to obtain the
+claimed spectral-measure domination. The finite covering
+$t\mapsto at$ preserves atoms, absence of atoms, absolute
+continuity and singularity; absolute continuity of its image
+also forces absolute continuity of the original measure.
+Factor pullback preserves autocorrelations exactly.
+For ergodic $\nu$, the $T^a$-invariant density $r$ satisfies
+$a^{-1}\sum_{j=0}^{a-1}r\circ T^j=1$ by ergodicity and
+$\int r\,d\nu=1$, hence $r\le a$.
+Finally, $\sqrt r F\in L^2(\nu)$ has exactly the $T^a$-spectral
+measure of $F$ in $\xi$. Multiplication by the bounded
+$T^a$-invariant function $\mathbf1_{r\ge1/m}/\sqrt r$ preserves
+absolute continuity by the same polynomial norm inequality.
+The covering observation then gives the claimed $T$-type;
+monotone convergence gives the $L^2(\xi)$ approximation.
+\end{proof}
+

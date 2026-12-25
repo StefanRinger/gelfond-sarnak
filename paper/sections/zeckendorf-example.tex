@@ -1,0 +1,62 @@
+The Zeckendorf expansion is the rank system (R) for the golden ratio
+$\varphi=(1+\sqrt5)/2$: its legal words are the binary words without two
+adjacent ones, and its place values are the Fibonacci numbers
+$G_i=F_{i+2}$, beginning with $1,2$. By Binet's formula
+$G_i=\operatorname{Tr}(c\varphi^i)$ for all $i\ge0$, with
+$c=\varphi^2/\sqrt5\in\Q(\varphi)_{>0}$, and
+$D_\varphi=|1-1-1|=1$. This is the case $k=2$ of
+Corollary~\ref{c:multinacci}. Write $z(v)$ for the Zeckendorf digit sum.
+
+Since $D_\varphi=1$, Theorem~\ref{master:C}(i) saves a power for every
+frequency $\theta\notin\Z$, and Fourier inversion gives
+\[
+           \#\{n\le X:z(P(n))\equiv a\pmod m\}
+                         =X/m+O_m(X^{1-c_m})
+\]
+for every integer-valued $P$ of degree $s\ge1$ with positive leading
+coefficient. With $P(n)=n^2$ this answers \cite[Problem 3]{DMS}. The
+same holds at primes, and for fixed residue words along $P(n+j)$ when
+$s\ge2$.
+
+The local law has an explicit finite model. State $0$ permits the next
+digit to be zero or one; state $1$ forces a zero. These are the two cap
+states $1$ and $\varphi^{-1}$, and the rule $c'/(\varphi c)$ of
+Section~\ref{main:pisot-local-laws} gives the transition probabilities in
+Table~\ref{tab:zeckendorf-chain}. The script
+\texttt{zeckendorf\_chain.py} computes its entries and constants.
+
+\input{tables/zeckendorf_chain}
+
+The stationary probability of the reward-one edge is
+$\pi_0\varphi^{-2}=1/(\varphi^2+1)$. Mark that edge by $e^z$ and take
+the simple eigenvalue $\lambda(z)$ through one. The quadratic equation in
+the table gives
+\[
+ (2-\varphi^{-1})\lambda'(0)=\varphi^{-2},\qquad
+ (2-\varphi^{-1})\lambda''(0)
+       =\varphi^{-2}-2\lambda'(0)^2.
+\]
+Thus $(\log\lambda)'(0)=\mu_z$ and $(\log\lambda)''(0)=v_z>0$ are the
+mean and variance per digit. Finite word ends change only the projection
+factor and bounded terminal terms, not these two coefficients.
+
+For a fixed integer-valued polynomial $P$ of degree $s\ge1$ with positive
+leading coefficient, the local law \eqref{eq:main-pisot-llt} for (R) has
+no resonance factor, since $D_\varphi=1$. At integer and at prime inputs
+it says
+\[
+ \Pr_X(z(P(n))=k)
+   =\frac{\exp(-(k-\mu_zL)^2/(2v_zL))}{\sqrt{2\pi v_zL}}
+          +O((\log L)^{12}/L),\qquad L=s\log_\varphi X.
+\]
+Choose $X=\lfloor\varphi^{k/(s\mu_z)}\rfloor$ for an integer target
+$k\to\infty$. Then $\mu_zL=k+o(1)$, the main term is of order $L^{-1/2}$,
+and the relative error tends to zero. So for every sufficiently large $k$
+there are an integer $n\le X$ and a prime $p\le X$ with
+$z(P(n))=z(P(p))=k$.
+
+The expansion of an integer in powers of $\varphi$ is a different
+system, the case $a=1$ of (Q). For example $2$ has one Zeckendorf digit,
+but $2=\varphi+\varphi^{-2}$ has two digits. Its local law
+\eqref{eq:main-bergman-llt} below needs a model that also reads the
+negative digits.

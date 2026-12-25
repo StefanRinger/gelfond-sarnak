@@ -1,0 +1,3517 @@
+\section{Local limit laws in Pisot and Fibonacci numeration}
+\label{cllt:appendix}
+
+This appendix proves the local limit laws stated in
+Sections~\ref{main:pisot-local-laws} and~\ref{main:pisot-block-mixed},
+in the following order.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Pisot bases and ranks, Theorem~\ref{cllt:pllt} and
+Corollary~\ref{cllt:multinacci} (Sections~\ref{cllt:pisot-rank-laws}
+to~\ref{cllt:pisot-inner} and the common local inversion).
+\item Ostrowski expansions, Theorem~\ref{cllt:o-llt}
+(Section~\ref{cllt:ostrowski-laws}).
+\item Zeckendorf block scores, Theorem~\ref{cllt:blockresult}
+(Sections~\ref{cllt:block-statement} to~\ref{cllt:block-markov} and
+the completion after them), after the Fibonacci facts of
+Section~\ref{cllt:fibonacci-geometry}.
+\item Zeckendorf and base-$q$ digit sums jointly,
+Theorems~\ref{cllt:jointLLT} and~\ref{cllt:jointlarge} and
+Corollary~\ref{cllt:jointwords} (Sections~\ref{cllt:mixed-results}
+to~\ref{cllt:mixed-inversion}).
+\item The complete golden-ratio expansion, Theorem~\ref{cllt:bg}
+(Sections~\ref{cllt:bergman-statement} to~\ref{cllt:bgcentral}).
+\end{enumerate}
+Every proof has the same three parts, given by the tools of
+Section~\ref{a:local-tools}. A large-frequency bound comes from
+Appendix~\ref{app:pisot}: Theorems~\ref{c:pisot-character},
+\ref{c:rank-character}, \ref{c:ostrowski-character}
+and~\ref{c:quadratic-character}, or the Ostrowski transfer
+(Proposition~\ref{c:ostrowski-sampling}, Lemma~\ref{c:upper-tree},
+Theorem~\ref{c:ostrowski-local}) combined with a cube bound proved here.
+A finite Markov model gives the mean, the variance and the moments
+(Lemma~\ref{a:markov-moments}), and moments of the digits of a central
+range of the input are compared with it
+(Lemma~\ref{a:central-comparison}); the resonance tables of
+Propositions~\ref{c:pisot-resonance} and~\ref{c:rank-resonance} enter
+here. Lemma~\ref{a:lattice-inversion} then gives the point
+probabilities.
+
+All errors below are absolute errors in point probabilities, uniformly
+in the target integer. The integer and prime samples are normalized by
+$\lfloor X\rfloor$ and $\pi(X)$. At the boundedly many initially negative
+inputs every digit and score has the value zero; omitting these inputs
+instead changes the normalized sums by $O(\log(2X)/X)$. None of the
+local limit laws uses Dirichlet GRH; it enters only in an optional
+replacement in Theorem~\ref{cllt:pllt}. In the local laws the shift
+satisfies $0\le b\le C_0X^s$, whereas the character bounds of
+Appendix~\ref{app:pisot} allow arbitrary shifts.
+
+\newcommand{\clT}{\mathbb T}
+\newcommand{\clR}{\mathbb R}
+\newcommand{\clZ}{\mathbb Z}
+\newcommand{\clN}{\mathbb N}
+\newcommand{\clE}{\mathbb E}
+\newcommand{\clind}{\mathbf1}
+\newcommand{\clCc}{\mathcal C}
+\newcommand{\clp}{\varphi}
+\newcommand{\cle}{\mathrm e}
+\newcommand{\cldd}{\mathrm d}
+\newcommand{\cldist}{\operatorname{dist}}
+\newcommand{\clval}{\operatorname{val}}
+\newcommand{\clcH}{\mathcal H}
+\newcommand{\clOO}{\mathcal O}
+\newcommand{\clTr}{\operatorname{Tr}}
+\newcommand{\clpsig}{\sigma_+}
+\newcommand{\clev}{\operatorname{ev}}
+\newcommand{\clz}{z_+}
+\newcommand{\clcI}{\mathcal I}
+\newcommand{\clzg}{z_G}
+\newcommand{\clcw}{\mathfrak w}
+\newcommand{\clcB}{\mathcal B}
+\newcommand{\clDz}{D_{\rm z}}
+\newcommand{\clDq}{D_{\rm q}}
+\newcommand{\clWw}{\mathcal W}
+\newcommand{\clcW}{\mathcal W}
+\newcommand{\clLz}{L_{\rm z}}
+\newcommand{\clLq}{L_{\rm q}}
+\newcommand{\clmz}{\mu_{\rm z}}
+\newcommand{\clmq}{\mu_{\rm q}}
+\newcommand{\clvz}{v_{\rm z}}
+\newcommand{\clvq}{v_{\rm q}}
+\newcommand{\clRng}{\mathcal O}
+\newcommand{\clsq}{\sqrt5}
+\newcommand{\clbS}{S_\varphi}
+\newcommand{\clang}[1]{\left\|#1\right\|_{\mathbb T}}
+\newcommand{\clabs}[1]{\left|#1\right|}
+\newcommand{\clnorm}[1]{\left\|#1\right\|_{\mathbb T}}
+\newcommand{\clfloor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\clceil}[1]{\left\lceil#1\right\rceil}
+
+\subsection{Pisot and rank laws with their exact resonance factor}
+\label{cllt:pisot-rank-laws}
+Let $\beta>1$ be a nonintegral Pisot number with minimal polynomial $f$,
+$d=\deg f$ and $D=|f(1)|$. Let $z_+(v)$ count the digits at nonnegative
+powers in the greedy $\beta$-expansion of $v$; its fractional part may
+be infinite. Alternatively, let $z_G(v)$ be the sum of
+rank digits and a fixed integral terminal table in the system of
+Section~\ref{c:ranks}, under the exact eventual trace hypothesis
+\eqref{c:rank-trace}. This permits arbitrary fixed positive terminal
+multiplicities. Let $P$ be integer valued with degree $s\ge1$ and positive
+leading coefficient, and fix $C_0>0$.
+
+\begin{theorem}[Pisot and rank local laws]\label{cllt:pllt}\label{cllt:gllt}
+For either $z=z_+$ or $z=z_G$, uniformly for integer
+$0\le b\le C_0X^s$ and $k\in\mathbb Z$, on either sample,
+\begin{equation}\label{cllt:plltformula}
+ \begin{aligned}
+ &\Pr_X(z(P(n)+b)=k)\\
+ &\quad=D\Pr_X(z(P(n)+b)\equiv k\pmod D)
+ \frac{\exp(-(k-\mu_+L)^2/(2\sigma_+^2L))}
+      {\sqrt{2\pi\sigma_+^2L}}\\
+ &\qquad\quad+O\!\left(\frac{(\log L)^{12}}{L}\right),
+ \qquad L=s\log_\beta X.
+ \end{aligned}
+\end{equation}
+The constants $\mu_+>0$ and $\sigma_+^2>0$ are the same in both
+systems and are given by \eqref{cllt:pvariance} below. The residue
+probability may be replaced by its finite common-torus formula in
+Proposition~\ref{c:pisot-resonance} or Proposition~\ref{c:rank-resonance},
+within the displayed error. The limiting value may also be used; on the
+prime sample this quantitative replacement uses Dirichlet GRH.
+For each fixed $b$, every sufficiently large integer in a class of
+positive limiting prime probability occurs as $z(P(p)+b)$ at a prime $p$.
+\end{theorem}
+
+The Fourier estimates used away from the resonances are
+Theorems~\ref{c:pisot-character} and~\ref{c:rank-character}. The
+resonance factor in \eqref{cllt:plltformula} is the exact residue
+probability of the input, not that of a model with independent digits.
+
+\begin{corollary}[Multinacci ranks, including Tribonacci]\label{cllt:multinacci}
+Let $r\ge2$, let $\beta$ be the positive root of
+$f_r(t)=t^r-t^{r-1}-\cdots-t-1$, and let $z_G$ be the standard
+digit sum in the increasing rank enumeration of binary words with no
+$r$ consecutive ones. For every fixed modulus $m$, every residue has
+probability $1/m+O_m(X^{-c_m})$ at $P(n)+b$, on the integer and prime
+samples. Consequently the resonance multiplier in
+\eqref{cllt:plltformula} is one, within its displayed error. For each fixed
+$b\ge0$, every sufficiently large integer occurs as $z_G(P(p)+b)$
+at a prime $p$. In particular this gives the point-probability and
+prime-attainment assertions for Tribonacci in \cite[Problem 8]{DMS}.
+\end{corollary}
+\begin{proof}
+Corollary~\ref{c:multinacci} proves the Pisot property, irreducibility,
+the unit norm and the exact trace identity for these legal-word ranks.
+Here $D=r-1$, while $G_0=1$ and $G_1=2$ give $H_0=1$ in
+Proposition~\ref{c:rank-resonance}. The unit hypothesis makes its
+modulus condition automatic, so \eqref{c:rank-congruence} proves the
+asserted uniform one-input residues. Substitute the case $m=D$ in
+\eqref{cllt:plltformula}; for $D=1$ the factor is one.
+For a target $k$ choose $X=\beta^{k/(s\mu_+)}$.
+The positive Gaussian main term is of order $k^{-1/2}$, whereas
+the error is $O((\log k)^{12}/k)$, so the prime count is positive for
+all sufficiently large $k$. Joint laws of several digit words still
+need the common-torus residual law.
+\end{proof}
+
+\subsection{The word model and its variance}\label{cllt:pmarkov}
+Let $h=\lceil L\rceil$, $U$ uniform on the real
+interval $[0,\beta^h)$, and $a_*=\lfloor\beta\rfloor$.
+The first $h$ digits from the high end down to zero
+are generated by the cap chain of Lemma~\ref{c:cap-reset}, starting at 1. On the finite set of reachable caps, an edge from
+$c$ with digit $j$, $0\le j<\beta c$, goes to
+$c'=\min(1,\beta c-j)$ with probability
+\[
+                         p(c,j)=c'/(\beta c).
+\]
+This is the exact ratio of interval lengths.
+The chain is primitive. Indeed $g_0$ zeros from any
+state return to 1, and there is a zero loop at 1,
+so one can pad the path via 1 to any target state
+to obtain a common length. Let $M$ be the stochastic
+matrix and $\pi$ its stationary probability. Set
+\[
+ a(c)=\sum_j p(c,j)j,\qquad
+ \mu_+=\sum_c\pi_c a(c),\qquad
+ (1-M)b=a-\mu_+\mathbf1,\quad \pi b=0 ,
+\]
+\begin{equation}\label{cllt:pvariance}
+       \clpsig^2=\sum_c\pi_c\sum_j p(c,j)
+                (j-\mu_++b(c')-b(c))^2 .
+\end{equation}
+All states have positive stationary mass. The system
+for the auxiliary column $b$ has a unique solution
+by primitivity and $\pi(a-\mu_+\mathbf1)=0$.
+Since a digit one is possible at state 1, $\mu_+>0$.
+If $\clpsig^2=0$, every edge increment in \eqref{cllt:pvariance}
+vanishes; the zero loop at 1 then gives $\mu_+=0$, a contradiction.
+
+Apply Lemma~\ref{a:markov-moments} to this cap graph,
+with edge reward $j$, initial state $1$, and $n=h$.
+Its Poisson equation and variance are exactly those above.
+For the Perron eigenvalue $\lambda(z)$ of
+$M(z)_{cc'}=\sum_{j:c\to c'}p(c,j)\exp(zj)$, put
+$F(z)=\log\lambda(z)$. The lemma gives
+\begin{equation}\label{cllt:pmgf}
+ \clE\exp(z\clz(U))=\exp(hF(z))(1+O(|z|)),\qquad
+ F(z)=\mu_+z+\tfrac12\clpsig^2 z^2+O(|z|^3).
+\end{equation}
+The decaying term in \eqref{a:markov-mgf} is absorbed in the
+analytic factor $1+O(|z|)$, uniformly in $h$, because the other
+eigenvalues have modulus strictly below $|\lambda(z)|$ on a smaller
+disc. The same lemma supplies all even moments, uniformly in the
+initial cap; this uniformity will be used for inner segments.
+
+\subsection{Comparison on a growing number of inner digits}\label{cllt:pisot-inner}
+Use the single polynomial input $v=P(n)+b$ of
+Theorem~\ref{cllt:pllt} and the same real interval model $U$ for both
+systems. Write $a_i(v)=e_i(v)$ and $c=1$ for the greedy digits,
+and $a_i(v)=d_i(v)$ with the positive trace coefficient $c$ of
+\eqref{c:rank-trace} for the rank digits. The full score is denoted
+by $z(v)$ in either case; a fixed rank terminal table is included.
+Write
+\[
+  t=\log L,\qquad u=\lceil t^5\rceil,\qquad
+  w=\lceil t^9\rceil,\qquad J=2\lceil t^2\rceil,
+  \qquad \clcI=[w,h-w)\cap\clZ .
+\]
+Apply Proposition~\ref{c:pisot-resonance}, respectively
+Proposition~\ref{c:rank-resonance}, together with
+Lemmas~\ref{c:ray-tori} and~\ref{c:table-modes}, at auxiliary parameter
+$u$: $H=\beta^u$, $R=(A_3+1)u$, and class modulus
+$T_1=B C_{\beta,c}D N_\beta^R=H^{O(1)}$, where $B=s!$.
+The common coordinate is
+\begin{equation}\label{cllt:inner-tori}
+ t(n)=(\boldsymbol\alpha n^l/T_1)_{1\le l\le s}\pmod1,
+ \qquad \boldsymbol\alpha=(\beta,\ldots,\beta^{d-1}),
+ \qquad d_1=s(d-1).
+\end{equation}
+Its smoothed tables have frequencies at most $H^{C'}$ for a fixed
+$C'$, total coefficient mass at most
+$T_1(2H^{C'}+1)^{d_1}$, and mean absolute error $O(H^{-c_{\rm sm}})$ for some fixed $c_{\rm sm}>0$.
+The unweighted marker error times $O(\log X)$ is absorbed in this
+bound, since $u\gg\log\log X$.
+Put $\chi(v)=\cle(lz(v)/D)$, $0\le l<D$.
+We show that for every $0\le j\le J$ and
+$i_1,\ldots,i_j\in\clcI$ with repetitions allowed,
+\begin{equation}\label{cllt:pselected}
+ \clE_X\left(\chi(v)\prod_{\nu\le j}a_{i_\nu}(v)\right)
+ =
+ \clE_X\chi(v)\ \clE\prod_{\nu\le j}e_{i_\nu}(U)
+           +O(\exp(-c_{11} t^5)).
+\end{equation}
+The estimate is uniform over all such choices.
+The selected-digit method has a precedent in
+\cite[Theorem 3 and Lemma 8]{SteinerParry}; here the number of digits
+grows with $L$, and the resonant mean is kept.
+
+\paragraph{The rank displacement.}\label{cllt:rank-comparison}
+For greedy digits Lemma~\ref{c:window-reading} gives the required
+grid at height $\ell_i=i+2u$, with denominator $\lceil H^{10}\rceil$.
+For ranks put $Y(v)=\sum_i d_i(v)\beta^i$.
+The word of $Y(v)$ is greedy, and
+\eqref{c:rank-displacement} gives $|Y(v)-v/c|\le C$.
+Consequently
+\[
+ \operatorname{dist}\bigl(p_{\ell_i}(Y(v)),p_{\ell_i}(v/c)\bigr)
+       \ll\beta^{-w-2u}=o(H^{-10}) .
+\]
+The proof of Lemma~\ref{c:window-reading} permits any fixed multiple
+of $H^{-10}$ in the displacement, using the same cutting strips of
+width $H^{-7}$. Thus its reading at $p_{\ell_i}(v/c)$ equals $d_i(v)$
+outside the exceptional grid cells of Haar mass $O(H^{-c_0})$.
+This is the only change in the inner reading. The rank resonance
+table already includes the exact terminal cap and copy by
+Lemma~\ref{c:rank-reading}; no uniform terminal multiplicity is assumed.
+At the model input use the unshifted point $p_{\ell_i}(U)$ in both cases.
+
+\paragraph{Nonzero modes.}
+We now use these grids for every $a_i(v)$, with readouts bounded
+by $a_*=\lfloor\beta\rfloor$. To distinguish a height from a digit
+write $\ell_i=i+2u$.
+Consider frequencies $|k_\nu|\le K_0'=\lceil H^{100(d+1)}\rceil$
+on these individual tori. A product of such modes gives
+the ordinary frequency
+\[
+       \lambda=-\sum_{\nu\le j}
+                    \xi(k_\nu)\beta^{-\ell_{i_\nu}} .
+\]
+Whenever $\lambda\ne0$ one has
+\begin{equation}\label{cllt:pinner}
+ \beta^{-h+w-2u}(J K_0')^{1-d}\ll_\beta|\lambda|
+       \ll_\beta J K_0'\beta^{-w}.
+\end{equation}
+For the lower bound multiply $\lambda$ by
+$\beta^{\ell_{\max}}$, where $\ell_{\max}$ is the largest
+of the indicated heights. A fixed integer multiple
+is in $\clOO$ by \eqref{c:trace-dual}. All conjugates
+are $O_\beta(J K_0')$ since only nonnegative powers
+of the contracting conjugates now occur. The nonzero
+norm and $\ell_{\max}<h-w+2u$ give the bound, including
+when $\beta$ is a non-unit. In particular
+\[
+       |\clE\cle(\lambda U)|
+                    \ll (\beta^h|\lambda|)^{-1}
+                    \ll \exp(-c_{12}w)
+                       \qquad(\lambda\ne0)
+\]
+for large $L$.
+
+Uniformly for $\lambda\ne0$, for any additional Fourier
+mode $k\cdot t(n)$ in \eqref{cllt:inner-tori} with $|k|\le H^{C'}$
+(including zero), and with or without any class
+$n\equiv v_0\bmod T_1$, we have
+\begin{equation}\label{cllt:pinnerphase}
+ \left|\clE_X \clind_{n\equiv v_0\bmod T_1}
+           \cle(\lambda v/c+k\cdot t(n))\right|
+                  \ll\exp(-c_{13}w).
+\end{equation}
+Expand the class into rational linear phases of total
+absolute coefficient one. With $A_0=\operatorname{lc}(P)$, the leading
+coefficient at degree $s$ is
+\[
+     A_0\lambda/c+\frac{k_s\cdot\boldsymbol\alpha}{T_1}
+                       +\clind_{s=1}\frac{q}{T_1}.
+\]
+Take $R'=\beta^{w/(1000d(s+1))}$ and
+$Y\ge X/(2R')$. If $k_s\ne0$, the latter two terms
+together have distance to any rational of denominator
+$\le R'$ at least
+\[
+            \gg\big(T_1 (R')^d H^{(d-1)C'}\big)^{-1}
+\]
+by the algebraic norm: a nonzero integral combination of $1,\beta,\ldots,\beta^{d-1}$ has the product of its conjugate absolute values at least one, up to the fixed cleared denominator.
+This dominates both $|A_0\lambda/c|$ and $R'Y^{-s}$ since
+$\log H=O(t^5)=o(w)$. If $k_s=0$, two distinct rationals
+have distance at least $1/(T_1 R')$, which again suffices.
+At the identical rational we need
+$Y^s|A_0\lambda/c|>R'$, and this follows from
+\eqref{cllt:pinner}, since
+\[
+ Y^s|\lambda/c|\gg
+      (2R')^{-s}\beta^{w-2u}(JK_0')^{1-d}
+                      \gg \beta^{w/2}.
+\]
+Thus the leading coefficient is nonzero. Lemma~\ref{a:classical-prime-minor-leading} for $s\ge2$ and Lemma~\ref{a:linear-minor} for $s=1$ apply with $1\le R'\le Y^{1/4}$ on
+these dyadic intervals for the two required weights.
+After summing lengths, the smaller segment costs
+$O(\log(2X)/R')$ in normalized expectations. All fixed
+powers of $\log(2X)$ are absorbed into the exponential
+saving. This proves \eqref{cllt:pinnerphase}, with no condition on
+the lower coefficients of $P$ or on $b$.
+
+\paragraph{Grids and products.}
+For each single digit, every nonzero frequency gives $\lambda\ne0$
+by \eqref{c:trace-dual}. Equations \eqref{cllt:pinner} and
+\eqref{cllt:pinnerphase} bound its nonconstant marginal modes on
+both samples and on $U$ by $\exp(-c_{14}w)$.
+Apply \eqref{cllt:readout-error} after division by $a_*$, with
+$K=K_0'=\lceil H^{100(d+1)}\rceil$, dimension $d$ and
+$B=O(H^{10})$, the total number of grid hyperplanes.
+Apply it also to the failed-cell indicator, of Haar mass
+$O(H^{-c_0})$. Since
+$H^{10}K^{-1/8}=O(H^{-c})$ and $K^d\exp(-c_{14}w)=O(H^{-c})$,
+the mean absolute digit replacement error is $O(H^{-c_{16}})$
+in all three measures, including the rank displacement above.
+
+Approximate $\chi(v)$ separately by its resonant readout and smoothing
+at parameter $u$ in the corresponding resonance proposition and Lemma~\ref{c:table-modes}, with
+$O(H^{-c_{17}})$ mean absolute error on each sample.
+Here $u\gg(\log\log X)^2$ and $H=X^{o(1)}$, so the marker and smoothing estimates apply within their stated ranges.
+
+All approximations preserve the modulus bounds, so
+accumulated replacement errors in products of $j\le J$
+digits and the resonance are
+$O((J+1)(1+a_*)^J H^{-c_{18}})$ for some $c_{18}>0$.
+Expand the smoothed digit product in modes first.
+When $\lambda=0$ its contribution on the sample
+factors exactly as its constant value times the
+sample mean of the smoothed resonance. It has the
+same digit value on $U$, including all exact frequency
+relations. For $\lambda\ne0$ expand the smoothed
+resonance too and apply \eqref{cllt:pinnerphase} on the
+sample and the integral estimate on $U$. The total
+absolute coefficient sum including residues is at most
+\[
+   T_1(2H^{C'}+1)^{d_1}
+                  \big((2K_0'+1)^d a_*\big)^J
+                     \le\exp(O_{\beta,c,s}(t^7)).
+\]
+This is absorbed by the saving in $w$. Reversing the
+approximations proves \eqref{cllt:pselected}.
+
+\subsection{The common local inversion}
+Set
+\[
+ Y_1(v)=\sum_{i\in\clcI}a_i(v)-\mu_+L,\qquad
+ Y_2(U)=\sum_{i\in\clcI}e_i(U)-\mu_+L .
+\]
+The greedy input has zero digits above $h+O_{P,C_0}(1)$.
+The rank input has the same length bound because its positive
+eventual trace weights satisfy $G_i\asymp\beta^i$; its terminal
+table is fixed and bounded. Hence in both cases
+\[
+ z(v)=Y_1(v)+\mu_+L+O(w),\qquad
+ \clz(U)=Y_2(U)+\mu_+L+O(w).
+\]
+Expanding a centered power of order $j\le J$ in
+\eqref{cllt:pselected} costs coefficient mass at most
+$(h+\mu_+L)^j=\exp(O(t^3))$. Therefore
+\begin{equation}\label{cllt:pmom}
+ \clE_X(\chi(v)Y_1(v)^j)
+  =\clE_X\chi(v)\ \clE Y_2(U)^j+O(\exp(-c_{19}t^5)).
+\end{equation}
+The following data check the common central comparison.
+The inner model is a segment of the cap chain of length $L+O(w)$,
+with its own initial row. Lemma~\ref{a:markov-moments}, including
+the change of center by $O(w)$, gives
+$\clE|Y_2|^{2r}\le4(CL)^r r!$ for $r=\lceil C_1\log L\rceil$;
+here $w=o(\sqrt L)$ and $C_1$ is any fixed constant.
+In Lemma~\ref{a:central-comparison} use
+\[
+ (X,Y,\chi,a)=(Y_1,Y_2,\cle(lz(v)/D),\clE_X\chi),\quad
+ \Delta_0=0,\quad \Delta_j=O(\exp(-c_{19}t^5)).
+\]
+The unweighted even comparison is \eqref{cllt:pmom} with $l=0$;
+$2r\le J$ for large $L$. Thus the first error regime of that lemma
+applies, with $M=10$ and
+$T=A_2\sqrt{t/L}$. Restore the omitted digits at cost $O(w|x|)$
+and use \eqref{cllt:pmgf}. Since $h=L+O(1)$,
+$L|x|^3\le A_2^2t|x|=O(w|x|)$ for $|x|\le T$, giving
+\begin{align*}
+ \clE_X\cle((l/D+x)z(v))
+ ={}&\clE_X\chi(v)\,\cle(\mu_+Lx)
+                    \exp(-2\pi^2\clpsig^2Lx^2)\\
+    &+O(w|x|).
+\end{align*}
+Throughout, $\chi(v)$ is the character of the full score, including the
+terminal contribution for ranks.
+
+For Lemma~\ref{a:lattice-inversion} take dimension one,
+lattice $D=|f(1)|$, center $m=\mu_+L$, variance
+$\Sigma=\clpsig^2L$, boundary parameter $w=\lceil t^9\rceil$,
+and $\delta=0$, $M=10$. Finite Fourier expansion of
+$\mathbf1_{z(v)\equiv k\ (D)}$ in the preceding formula gives its
+central hypothesis with the exact mass
+$\rho_{[k]}=\Pr_X(z(v)\equiv k\pmod D)$.
+For both samples the corresponding one-input character theorem,
+\ref{c:pisot-character} or \ref{c:rank-character}, gives the full-torus
+bound $O(L^7\exp(-cL\|Dx\|^2))$, since
+$L=s\log_\beta X$. This checks the off-center hypothesis after
+residue selection by the final observation in Section~\ref{a:local-tools}.
+Choose $A_2$ as the lemma requires. Its error is
+$O(wT^2+L^{-10})=O(t^{10}/L)$, which is within
+\eqref{cllt:plltformula}. Its main-term multiplier is exactly
+$D\rho_{[k]}$.
+Propositions~\ref{c:pisot-resonance} and~\ref{c:rank-resonance}
+give the respective finite or limiting replacements; on primes the
+quantitative limiting-value replacement uses Dirichlet GRH.
+For positive limiting prime probability at fixed $b$, take
+$X=\beta^{k/(s\mu_+)}$. The main term is $\gg k^{-1/2}$ and the
+error is $o(k^{-1/2})$, proving prime attainment.
+This completes Theorem~\ref{cllt:pllt} in both of its cases.
+
+\paragraph{Small frequencies.}
+Take $l=0$ in the central formula above, with $A_2$ large. For
+$T\le|x|\le1/(2D)$ the full-torus bound and the Gaussian are both
+$O(L^{-1})=O(|x|L^{-1/2})$. Hence, on either sample and uniformly for
+$|x|\le1/(2D)$ and $0\le b\le C_0X^s$,
+\[
+ \clE_X\cle(xz(P(n)+b))
+ =\cle(\mu_+Lx)\exp(-2\pi^2\clpsig^2Lx^2)+O\big(|x|(\log L)^9\big).
+\]
+This is the analogue of \cite[(1.8)]{DMS}, in particular for the
+multinacci ranks of Corollary~\ref{cllt:multinacci}.
+
+\subsection{Ostrowski local laws and the preperiod correction}
+\label{cllt:ostrowski-laws}
+Let $\alpha=[0;a_1,a_2,\ldots]$ satisfy $1\le a_j\le A_*$.
+Write $(p_{-1},p_0)=(1,0)$, $(q_{-1},q_0)=(0,1)$, with the
+usual recurrence $u_{j+1}=a_{j+1}u_j+u_{j-1}$. In the canonical
+expansion $v=\sum_{j\ge0}d_j(v)q_j$, one has $d_0<a_1$,
+$0\le d_j\le a_{j+1}$ and $d_j=a_{j+1}$ forces $d_{j-1}=0$.
+Put $z(v)=\sum_jd_j(v)$. Let $d$ be the gcd of the partial quotient
+values occurring infinitely often, and assume
+\begin{equation}\label{cllt:o-density}
+ \gcd\{a:\ a\text{ occurs with positive lower density}\}=d.
+\end{equation}
+Choose $j_0$ beyond the last value not divisible by $d$, and let
+$r_*,s_*\pmod d$ solve $r_*q_j+s_*p_j\equiv1$ for
+$j=j_0,j_0+1$. The recursion propagates this equality to all $j\ge j_0$.
+Using the circle prefix digits of Lemma~\ref{c:ostrowski-detection}, put
+\[
+ C(x)=\sum_{j<j_0}(1-r_*q_j-s_*p_j)d_j(x),\qquad
+ G_c(x)=r_*c+s_*\lfloor d\{x\}+\alpha\rfloor+C(dx)\pmod d.
+\]
+Proposition~\ref{c:ostrowski-resonance} proves the exact identity
+\begin{equation}\label{cllt:o-identity}
+ z(v)\equiv G_v(\alpha v/d)\pmod d.
+\end{equation}
+Each $G_c$ is a finite arc function, depending only on $c\pmod d$.
+When $(s_*,d)=1$ it is Haar-uniform modulo $d$, since
+$G_c(x+1/d)=G_c(x)+s_*$. Purely periodic continued fractions with
+all partial quotients divisible by $d$ allow $j_0=0$ and
+$r_*=s_*=1$. A preperiod can change this conclusion: for
+$[0;1,2,2,\ldots]$ every $q_j$ is odd, so $z(v)\equiv v\pmod2$.
+
+We recall the quantitative coordinates needed in the proof. Set
+$e_j=q_j\alpha-p_j=(-1)^jt_j$, $b_h=(e_{h-1},e_h)$,
+$l_h=(q_{h-1},q_h)$ and $P_h(v)=b_hv\pmod1=L_h(\alpha v)$ for
+integral $v$, where $L_hx=l_hx\pmod1$. The detection cells in
+Lemma~\ref{c:ostrowski-detection} have a uniformly bounded number of
+bounded edges; their radius-$u$ boundary neighborhoods have area $O(u)$.
+Moreover $q_{j+2}\ge2q_j$, $q_{j+1}\le(A_*+1)q_j$ and
+\begin{equation}\label{cllt:o-bad}
+ \|l\alpha\|\ge\frac{1}{4(A_*+1)|l|}\quad(l\in\mathbb Z\setminus\{0\}).
+\end{equation}
+Indeed take the first $q_j\ge2|l|$. Then $q_j\le2(A_*+1)|l|$,
+$l p_j-uq_j\ne0$ for every integer $u$, and
+$q_j|l\alpha-u|\ge1-|l|t_j>1/2$.
+The only integral relation between the two coordinates of $b_h$ is
+trivial; for the circle row $l_h$, the shortest nonzero integral
+relation is a multiple of $(q_h,-q_{h-1})$. These facts explain the
+injectivity at the truncated Fourier frequencies used below.
+Put $B=s!$ and $A_0=\operatorname{lc}(P)$.
+
+\paragraph{The exact local formula.}\label{cllt:o-limit}
+Assume \eqref{cllt:o-density}. Fix $C_0>0$, take $X$ large and
+any integer $0\le b\le C_0X^s$. Write $V=P(n)+b$, and sample
+$n$ uniformly up to $X$ among the positive integers or among
+the primes, using the zero completion at negative inputs. Let $L$ be the first
+index with $q_L\ge X^s$. Thus $q_L\asymp X^s$, $L\asymp\log X$.
+Take $U$ uniform on $[q_L]$ and set
+$M_L=\clE z(U)$, $V_L=\operatorname{Var}(z(U))$.
+Define a probability measure on $\clZ/d\clZ$ by
+\[
+ \rho_X(k)=\sum_{c\in[Bd]}\Pr(n\equiv c\bmod Bd)
+       \Pr_x(G_{P(c)+b}(x)=k\bmod d),\qquad x\text{ Haar on }\clT.
+\]
+Let $\widehat\rho_X(j)=\sum_{k\in[d]}\rho_X(k)\cle(jk/d)$.
+
+\begin{theorem}\label{cllt:o-llt}
+We have $M_L,V_L\asymp L$ and, uniformly for integers $k$,
+\begin{equation}\label{cllt:o-gauss}
+ \Pr(z(V)=k)=
+ \frac{d\rho_X(k)}{\sqrt{2\pi V_L}}
+       \exp\left(-\frac{(k-M_L)^2}{2V_L}\right)
+   + O\left(\frac{(\log L)^9}{L}\right).
+\end{equation}
+The constants are uniform in the allowed shifts $b$. More precisely,
+with $\phi_X(t)=\clE\cle(tz(V))$ one has uniformly for real $t$
+\begin{equation}\label{cllt:o-phibound}
+ |\phi_X(t)|\ll L^7 X^{-c\|dt\|^2},
+\end{equation}
+and for $j\in[d]$, $|t|\le1/(2d)$,
+\begin{align}
+ \phi_X(j/d+t)
+  &=\widehat\rho_X(j)\cle(M_Lt)\exp(-2\pi^2 V_L t^2)\notag\\*
+  &\quad+O\big(|t|(\log L)^8+
+             \clind_{j\ne0}\exp(-c'(\log L)^2)\big).
+                                            \label{cllt:o-small}
+\end{align}
+For $(s_*,d)=1$ we have $d\rho_X(k)=1$. In this case for
+every fixed $b\ge0$ and all sufficiently large integers $k$
+there is a prime $p$ with $z(P(p)+b)=k$.
+\end{theorem}
+
+\begin{lemma}[Uniform word moments]\label{cllt:o-mgf}
+On a complex disc about zero of fixed radius, for $L\ge2$,
+\[
+ \log\clE\exp(tz(U))=M_L t+V_L t^2/2+O(L|t|^3).
+\]
+The branch vanishes at zero. Both coefficients $M_L,V_L$ are
+of order $L$ for large $L$ and their successive differences are
+bounded.
+\end{lemma}
+\begin{proof}
+Write $S_a(t)=\sum_{j=0}^{a-1}\exp(jt)$ and
+$A_l(t)=\sum_{0\le v<q_l}\exp(t z(v))$. Enumeration by the high
+digit gives $A_0(t)=1$, $A_1(t)=S_{a_1}(t)$, and
+\[
+ A_l(t)=S_{a_l}(t)A_{l-1}(t)+\exp(a_l t)A_{l-2}(t)\quad(l\ge2).
+\]
+Here $A_0(t)$ is unrelated to the leading coefficient of $P$.
+The ratios $r_l=A_l/A_{l-1}$ at zero lie in $[1,A_*+1]$.
+For $l\ge2$ they lie in
+$[1+1/(A_*+1),A_*+1]$. On a sufficiently small fixed disc
+all $r_l$ are analytic and uniformly close to their value at zero.
+Indeed choose $0<\delta<1/(4(A_*+1))$ and $\tau>0$ so small
+that the maps
+$F_a(t,r)=S_a(t)+\exp(a t)/r$, $1\le a\le A_*$, have Lipschitz
+constant $\lambda<1$ in $r$ for $|t|\le\tau$ and
+$\Re r\ge1+1/(A_*+1)-\delta$. Use
+$\exp(A_*\tau)/(1+1/(A_*+1)-\delta)^2$ for that constant.
+Decrease $\tau$ further so their changes in $t$ from zero
+on the real interval of $r_l(0)$, $l\ge2$, are
+$\le(1-\lambda)\delta$, and both $r_1,r_2$ have change
+$\le\delta$ with no poles. These initial choices involve finitely
+many possible first digits. Induction using $r_l=F_{a_l}(t,r_{l-1})$
+proves the assertion.
+
+Thus $\log(A_L(t)/q_L)=\sum_{l=1}^L\log(r_l(t)/r_l(0))$
+is a sum of analytic terms uniformly bounded on a fixed disc.
+Cauchy's estimates on a smaller disc prove the expansion and
+bounded differences, since the first two derivatives of the
+logarithm of a moment generating function at zero are the mean
+and variance. For lower bounds condition a uniform legal word of
+length $L$ on all digits except the centers $2,5,8,\ldots$
+at most $L-2$. Given the other digits the centers are independent
+and uniform on their allowed sets because no digit constraint
+joins two centers. If both neighbors are zero the center has
+all values from $0$ to $a_{j+1}$, giving conditional mean
+at least $1/2$ and variance at least $1/4$. Both neighbors
+are zero with probability at least $(A_*+1)^{-3}$ because one
+may replace the entire triple by zeros without violating any
+rule, with at most $(A_*+1)^3$ preimages. Nonnegativity for the
+mean and the law of total variance now give the lower bounds.
+\end{proof}
+
+\paragraph{Period constants.}
+For an eventually periodic tail of period $p$ define the product
+$M(t)$, in chronological order with the earliest factor on the
+right, of the $p$ matrices
+\[
+ \begin{pmatrix} S_{a_l}(t)&\exp(a_l t)\\1&0\end{pmatrix}
+\]
+over any full period starting at $l\ge2$ in that tail.
+Let $\lambda(t)$ be the root of its characteristic polynomial
+which is largest and positive at zero. For $p\ge2$ the product
+at zero is positive, and for $p=1$ its square is positive.
+In either case the two eigenvalues are distinct, the other of
+strictly smaller modulus, by the quadratic formula and the
+positive off-diagonal entries and trace. Both are analytic near
+zero. For $L$ increasing by whole periods the vector
+$(A_L(t),A_{L-1}(t))$ is a fixed remainder product times a
+power of $M(t)$ times a fixed initial vector. At zero the
+dominant projection has a positive first coordinate after the
+remainder, since both left and right dominant eigenvectors can
+be taken strictly positive and the initial vector is positive.
+Diagonalizing analytically on a small disc gives
+$\log A_L(t)=(L/p)\log\lambda(t)+O(1)$ there, with bounded
+analytic remainder. Indeed factor out the dominant power and
+bound the other by a fixed geometric ratio, treating the
+finitely many remainders separately. As $\log q_L=s\log X+O(1)$,
+\begin{equation}\label{cllt:o-linear}
+ M_L=(\log\lambda)'(0)\frac{s\log X}{\log\lambda(0)}+O(1),
+ \qquad
+ V_L=(\log\lambda)''(0)\frac{s\log X}{\log\lambda(0)}+O(1).
+\end{equation}
+In particular these constants are positive by Lemma~\ref{cllt:o-mgf}.
+Either linear expression may replace its coefficient in
+\eqref{cllt:o-gauss}. Indeed the Gaussian density has derivatives
+$O(1/L)$ and $O(L^{-3/2})$ in the location and variance,
+respectively, uniformly in $k$ by boundedness of Gaussian times
+fixed powers. The change in \eqref{cllt:o-small} is $O(|t|)$ by
+the same parameter differentiation of the characteristic function.
+
+\paragraph{Selected positions.}
+Put
+\[
+ w=\lceil(\log L)^8\rceil,\quad D=2\lceil(\log L)^2\rceil,
+ \quad K=\lceil\exp((\log L)^4)\rceil,
+ \qquad \mathcal I=[w,L-w)\cap\clZ .
+\]
+For $0\le r\le D$, $i_1,\ldots,i_r\in\mathcal I$ with repetitions
+allowed, and $j\in[d]$, we claim
+\begin{equation}\label{cllt:o-compare}
+ \clE\left[\cle(j z(V)/d)\prod_{l=1}^r d_{i_l}(V)\right]
+ =\widehat\rho_X(j)\clE\prod_{l=1}^r d_{i_l}(U)
+       +O(\exp(-c_2(\log L)^4)).
+\end{equation}
+The digit at $i$ is an exact bounded readout of $P_{i+1}$ using Lemma~\ref{c:ostrowski-detection} on $[i,i+1)$, with uniform boundary neighborhood
+area $O(u)$ at radius $u$. For $V$ use \eqref{cllt:o-identity} at
+each residue $n\equiv c\bmod Bd$ and hence a fixed arc function
+$\cle(jG_{P(c)+b}(x)/d)$ at $x=\alpha V/d$.
+The number of its endpoints is uniformly bounded since only
+$f\bmod d$ matters for $G_f$.
+
+Consider first the digit frequencies, taking $|k_l|\le K$ in
+$\clZ^2$. Put
+\[
+ \lambda=\sum_{l=1}^r k_l\cdot b_{i_l+1}=m\alpha-u,
+ \quad m=\sum_{l=1}^r k_l\cdot l_{i_l+1}\in\clZ,\quad u\in\clZ .
+\]
+Here $|m|\ll DKq_L 2^{-w/2}$ by growth of the denominators, and
+$|\lambda|\ll DK 2^{-w/2}=o(1)$ by decay of $t_i$.
+If $\lambda\ne0$ then $m\ne0$, and \eqref{cllt:o-bad} yields
+\begin{equation}\label{cllt:o-gap}
+ |\lambda|\gg 2^{w/2}/(DKq_L).
+\end{equation}
+In particular $|\clE\cle(\lambda U)|\ll DK2^{-w/2}$ by the geometric sum.
+For one nonzero individual frequency $k_l$ the scalar
+$k_l\cdot b_{i_l+1}$ is nonzero by irrationality and coprimality because
+$q_{i_l+1}\gg 2^{w/2}>K$.
+
+Let $|k|\le K$ be an integer frequency at $\alpha V/d$.
+If $(k,\lambda)\ne(0,0)$ we have, for every $a\in[Bd]$,
+\begin{equation}\label{cllt:o-momphase}
+ \left|\clE\cle\left((\lambda+k\alpha/d)V+a n/(Bd)\right)\right|
+       \ll\exp(-c_3w).
+\end{equation}
+To verify this put $R=2^{w/(100s)}$ and consider dyadic intervals
+$[Y,2Y)$ with $Y\ge X/R$. The omitted indices have probability
+$O(R^{-1}\log(2X))$ by $\pi(X)\gg X/\log(2X)$
+(Lemma~\ref{a:glob-prime-bounds}) and the bounded number of
+negative inputs. Let $\eta$ denote the coefficient of degree $s$
+in the phase. For $1\le v\le R$,
+\[
+ Bd\|v\eta\|\ge
+    \|vB A_0(d\lambda+k\alpha)\|.
+\]
+If $k\ne0$, the term involving $k$ has distance
+$\gg (RK)^{-1}$ by \eqref{cllt:o-bad}, and the perturbation
+$O(RDK2^{-w/2})$ is negligible. If $k=0$ the right side equals
+$vB A_0 d|\lambda|$ since the latter tends uniformly to zero.
+It is $\gg v2^{w/2}/(DK X^s)$ by \eqref{cllt:o-gap}. In both
+cases $\|v\eta\|>vR Y^{-s}$ for large $X$. This also handles
+the rational linear term when $s=1$ and shows that $\eta\ne0$.
+Lemma~\ref{a:classical-prime-minor-leading} for $s\ge2$, or Lemma~\ref{a:linear-minor} for $s=1$, applies since
+$R\le Y^{1/4}$. Summing dyads and absorbing the powers of
+$\log(2X)$ and normalization for the prime sample proves
+\eqref{cllt:o-momphase}.
+
+Normalize the digits by $A_*$. Apply Lemma~\ref{a:readout-smoothing}
+to the two-dimensional digit readouts and the one-dimensional arc
+readout, with cutoff $K$, $B=O(1)$ and marginal error
+$e=\exp(-c_3w)$ from \eqref{cllt:o-momphase} and the preceding
+model bound. Telescoping and restoring normalization cost
+\[
+ O\big(A_*^D(D+1)(K^{-1/8}+K^2\exp(-c_3w))\big).
+\]
+All errors are bounded before residue restriction.
+
+There are at most $(3K)^{2D+1}$ terms per residue after smoothing,
+of modulus at most $A_*^D$. On the $V$ side use the finite Fourier
+expansion of the residue indicator and apply
+\eqref{cllt:o-momphase} unless $k=0,\lambda=0$. For these exact
+zeros the indicator contributes its probability and the
+arc coefficient its Haar integral. The sum over $c$ therefore
+contributes $\widehat\rho_X(j)$. The digit terms with
+$\lambda=0$ coincide exactly with those on the $U$ side, including
+all nontrivial cancellations. All other $U$ terms use the geometric
+bound. Finally $D\log K=O((\log L)^6)=o(w)$ and
+$D\log A_*=o(\log K)$. These estimates prove \eqref{cllt:o-compare}.
+
+\paragraph{Completion of the local law.}
+Put $Y(v)=\sum_{i\in\mathcal I}d_i(v)-M_L$.
+Both samples have digits zero from $L+O_{P,C_0}(1)$ on, so this
+drops $O(w)$ from the full sum. For $r=\lceil C_1\log L\rceil$,
+Lemma~\ref{cllt:o-mgf} at both real parameters
+$\pm\sqrt{2r/L}$ and
+$x^{2r}\le(2r)!\exp(ux)u^{-2r}$ give
+$\clE|z(U)-M_L|^{2r}\le4(CL)^r r!$ after increasing $C$.
+The same holds for $Y(U)$ because $w=o(\sqrt L)$.
+For $0\le l\le D$ the coefficient mass of $Y^l$ is at most
+$(CL)^D$. Thus \eqref{cllt:o-compare} gives
+\[
+ \clE\left[\cle(jz(V)/d)Y(V)^l\right]
+    =\widehat\rho_X(j)\clE Y(U)^l+O(\exp(-c_4(\log L)^4)).
+\]
+Use Lemma~\ref{a:central-comparison} with
+\[
+ (X,Y,\chi,a)=(Y(V),Y(U),\cle(jz(V)/d),\widehat\rho_X(j)),
+ \quad \Delta_l=O(\exp(-c_4(\log L)^4)).
+\]
+Its unweighted even comparison is the same formula at $j=0$;
+$2r\le D$ for large $L$. At order zero the error is zero when
+$j=0$, and otherwise has the displayed bound. The first error
+regime therefore applies, for any fixed central width
+$A\sqrt{\log L/L}$ and $M=6$. Restore the dropped digits in
+$\cle(tz)$ while keeping the full resonance character unchanged:
+\[
+ \phi_X(j/d+t)=\widehat\rho_X(j)\clE\cle(tz(U))+
+       O_A(|t|w+\clind_{j\ne0}\exp(-c_5(\log L)^2)).
+\]
+Apply Lemma~\ref{cllt:o-mgf} at $2\pi i t$, with exponent error
+$O(L|t|^3)=O_A(|t|\log L)=o(1)$. This gives
+\eqref{cllt:o-small} on the small arcs.
+
+By Theorem~\ref{c:ostrowski-character} at one position, zero twist, full interval
+and progression and the chosen sample weight, we have
+\eqref{cllt:o-phibound} using the prime lower bound again.
+Choose $A$ so large that for
+$A\sqrt{\log L/L}\le |t|\le1/(2d)$ both the bound
+$L^7 X^{-c d^2 t^2}$ and the Gaussian
+$\exp(-2\pi^2 V_L t^2)$ are $O(L^{-5})$.
+Such a choice follows from $V_L,\log X\gg L$ and extends
+\eqref{cllt:o-small} as stated.
+Apply Lemma~\ref{a:lattice-inversion} with dimension one,
+lattice $d$, center $M_L$, variance $V_L\asymp L$,
+$w=\lceil(\log L)^8\rceil$, $\delta=\exp(-c'(\log L)^2)$,
+and $M=5$. The full-torus bound \eqref{cllt:o-phibound} supplies
+the off-center hypothesis. Fourier expansion of the fixed residue
+indicator in \eqref{cllt:o-small} gives the central hypothesis.
+At $t=0$ it also says that the residue mass differs from
+$\rho_X(k)$ by $O(\delta)$; replacing that mass in the central
+formula or the Gaussian main term has the same allowed error.
+The inversion error is $O(w\log L/L)$, proving
+\eqref{cllt:o-gauss} with its full preperiod factor.
+
+When $(s_*,d)=1$, uniformity of $G_c$ gives $d\rho_X(k)=1$.
+For each large integer $k$ take the first $L$ with $M_L\ge k$,
+which exists and satisfies $M_L=k+O(1)$ by the word lemma.
+Set $X=q_L^{1/s}$, so the cutoff index is exactly $L$ for
+large $k$. For fixed $b$ the main term is positive of order
+$L^{-1/2}$ and dominates the error. This proves
+Theorem~\ref{cllt:o-llt}. \hfill$\square$
+
+\paragraph{Comparison with Problem 5.}\label{cllt:problem-five}
+For a purely periodic example with gcd one take
+$\alpha=[0;\overline{2,3}]$. More generally let the continued
+fraction be eventually periodic with $d=1$. Take $P(n)=n,b=0$.
+The large-prime existence assertion, local law with error
+$O_\varepsilon((\log X)^{-1+\varepsilon})$ in probability and
+all fixed residue laws have now been proved.
+The first bound of the exponential-sum assertion follows from
+Theorem~\ref{c:ostrowski-character}, interpolating its right side with $O(X)$
+by the geometric mean to get $O(X^{1-c\|t\|^2/2}\log^3(2X))$.
+For the small arc take $j=0$ in \eqref{cllt:o-small} and use
+\eqref{cllt:o-linear}. The error $O(|t|(\log L)^8)$ is
+$O_\nu(|t|(\log X)^\nu)$ for every $\nu>0$, in particular on
+the range of (1.8) of \cite{DMS}. Thus all four analogues hold
+on this class. For pure periods with $d>1$ the local law and
+the residue assertion still hold at one position. Our uniform
+large-arc estimate there has $\|dt\|$ in the exponent.
+
+
+\subsection{Fibonacci cells, localized changes, and finite block averaging}
+\label{cllt:fibonacci-geometry}
+This section collects the facts about Fibonacci circle digits used for
+block scores and for the mixed laws, with the endpoint conventions needed
+when an offset measure has atoms.
+Put $\varphi=(1+\sqrt5)/2$, $\psi=-\varphi^{-1}$,
+$F_0=0,F_1=1,F_{h+2}=F_{h+1}+F_h$, and
+\[
+ p_h(v)=(\varphi^{-h}v,\varphi^{-h-1}v)\pmod1,\qquad
+ L_h(x)=((-1)^{h+1}F_hx,(-1)^hF_{h+1}x)\pmod1.
+\]
+For integral $v$, $p_h(v)=L_h(\varphi v)$.
+
+\begin{lemma}[Exact Fibonacci geometry]\label{cllt:fibonacci-cells}
+Let $h\ge2$. The legal word in $[2,h)$ of integer value $u$ is read by the circle arc
+\begin{equation}\label{cllt:fibonacci-arcs}
+ u\varphi+(-1)^h(-\varphi^{1-h},\varphi^{-h})
+ \quad\hbox{or}\quad
+ u\varphi+(-1)^h(-\varphi^{-1-h},\varphi^{-h}),
+\end{equation}
+according as its last digit is zero or one; for $h=2$ the word is empty
+and its last digit is the digit zero at index one. After multiplication
+by $(-1)^h$ each arc is an open interval $(\ell,r)$ with $\ell<r$; we add
+its left endpoint, so the arc is $[\ell,r)$ and the reading is right
+continuous. These half-open partitions refine.
+For a word $w$ in $[a,h)$, $2\le a<h$, let
+$M=\sum_{j=a}^{h-1}w_jF_j$, $R=F_{a-w_a}$, and let
+$b=-\varphi$ or $-\varphi^{-1}$ according as $w_{h-1}=0$ or $1$.
+Its cell for $p_h(v)$ is the projection of
+\begin{equation}\label{cllt:fibonacci-polygon}
+ M\le F_{h+1}x+F_hy<M+R,\qquad b\le y-x/\varphi<1.
+\end{equation}
+There are $O(\varphi^{h-a})$ cells, each with a bounded number of bounded
+edges. The reading on $L_h(x)$ agrees with the circle reading in cell
+interiors, including at a circle endpoint if the point is in the interior.
+Under Haar measure the digits, starting with digit zero at index one,
+form the Markov chain
+\begin{equation}\label{cllt:fibonacci-chain}
+ P_{00}=\varphi^{-1},\quad P_{01}=\varphi^{-2},\quad P_{10}=1.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Legal words in $[2,h)$ enumerate $[F_h]$ by induction: those with a
+high one form $F_{h-1}+[F_{h-2}]$. The possible remaining circle tail
+is $-\sum_{i\ge h}\psi^i\delta_i$. Its extrema are the two geometric
+series obtained by choosing alternate places, with the first place
+forbidden when the last prefix digit is one. This gives
+\eqref{cllt:fibonacci-arcs}. Subdividing by the next digit gives abutting
+arcs; their diameters tend to zero. A finite tail is an interior point,
+and right continuity gives the stated half-open convention.
+
+For the polygons put $d_h=(\varphi^{-h},\varphi^{-h-1})$ and
+$e_h=(F_h,-F_{h+1})$. Their lifts are
+$[M,M+R)d_h+(-1,-b]\varphi^{-h}e_h$, since
+$F_{h+1}+F_h/\varphi=\varphi^h$. At $a=2$ the first-coordinate strips
+have unit width. The integer lattice maps onto the integers in that
+coordinate, and its kernel is generated by the primitive vector $e_h$.
+Also $d_h\equiv(-1)^{h+1}\varphi e_h\pmod{\mathbb Z^2}$.
+Reducing each strip to the circle along $e_h$ gives exactly the preceding
+arcs. For larger $a$, the consecutive prefix values
+$M,\ldots,M+R-1$ have the same high word, proving the formula and the
+tiling. Each lift lies in a fixed bounded square, and each edge has
+bounded length. Agreement on the integral points follows directly;
+density of $\varphi\mathbb Z\pmod1$ and right continuity give the
+circle assertion in interiors. Finally the ratios of the child-arc
+lengths to their parent lengths are exactly \eqref{cllt:fibonacci-chain}.
+\end{proof}
+
+\begin{lemma}[Localization]\label{cllt:fibonacci-localization}
+For $u=a+b\varphi\in\mathbb Z[\varphi]$ define
+\begin{equation}\label{cllt:fibonacci-B}
+ B_k(u)=aF_k+bF_{k+1}
+       =\frac{\varphi^ku-\psi^ku'}{\sqrt5},\qquad
+ \varphi B_k(u)\equiv-\psi^ku'\pmod1.
+\end{equation}
+For large $k$, translation of a Haar circle point by $\varphi B_k(u)$
+changes no digit outside $[k-R,k+R)$ except on a set of measure
+\begin{equation}\label{cllt:fibonacci-shift}
+ 100(1+|u|+|u'|)\varphi^{-R}.
+\end{equation}
+Off this set the integer value of the word on $[k-R,k+R)$ increases by
+exactly $B_k(u)$. For any fixed legal separator $0z$, the probability
+of no occurrence in an interval of $m$ digits is at most
+\begin{equation}\label{cllt:fibonacci-marker}
+ E_z(m)=(1-\varphi^{-2(|z|+1)})^{\lfloor m/(|z|+1)\rfloor}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The identities \eqref{cllt:fibonacci-B} follow from the Fibonacci
+recurrence and Binet's formula, also for fixed negative powers of
+$\varphi$ when $k$ is large. Crossing a prefix endpoint below $k-R$
+has probability at most $F_{k-R}\|\varphi B_k(u)\|$.
+For the high digits use first $x=\varphi n$. Every high continuation
+from index $k+R$ occupies a consecutive run of at least $F_{k+R-1}$
+integers, so the upper density of changes under $n\mapsto n+B_k(u)$
+is at most $|B_k(u)|/F_{k+R-1}$ in either direction. Irrational-rotation
+averaging proves this for each finite range of high digits under Haar;
+increasing union gives the full high tail. Binet's formula bounds the
+sum by \eqref{cllt:fibonacci-shift}. On exterior agreement the middle
+integer word values differ by exactly $B_k(u)$: subtracting the
+convergent circle expansions gives equality of the corresponding
+multiples of $\varphi$ modulo one, and irrationality identifies the
+integer coefficients. Finally, each disjoint trial for $0z$ has
+conditional probability at least $\varphi^{-2(|z|+1)}$ under
+\eqref{cllt:fibonacci-chain}; multiplying the failure bounds proves
+\eqref{cllt:fibonacci-marker}.
+\end{proof}
+
+\begin{lemma}[Finite expansions]\label{cllt:fibonacci-colors}
+Every nonnegative $x\in\mathbb Z[\varphi]$ has exactly one finite
+expansion $x=\sum_{i\in\mathbb Z}w_i\varphi^i$ with binary digits and no
+two adjacent ones. It is the greedy expansion of $x$.
+\end{lemma}
+\begin{proof}
+Existence is the case $a=1$, $\sigma=-1$ of
+Lemma~\ref{c:quadratic-finiteness}, whose legality rule for this case
+says that a one is followed by a zero; see also
+\cite{FrougnySolomyak1992}. A finite word without adjacent ones is
+greedy, since its part below any place $i$ is strictly less than
+$\varphi^i$. Hence two such expansions of $x$ coincide.
+\end{proof}
+
+\paragraph{Admissible changes.}
+For a legal word $w$ on an index interval $[a,b)$, $2\le a<b$, write
+$\clval_F(w)=\sum_{a\le i<b}w_iF_i$. The word $w$ \emph{admits the change
+by} an integer $n$ if some legal word $w'$ on $[a,b)$ has the same first
+and last digits as $w$ and $\clval_F(w')=\clval_F(w)+n$. Then $w'$ is
+unique, by uniqueness of Zeckendorf representations. If the circle digits
+of $x$ on $[a,b)$ form $w$, then
+\begin{equation}\label{cllt:fibonacci-move}
+ \text{the circle digits of $x+\varphi n$ are those of $w'$ on $[a,b)$
+ and those of $x$ elsewhere.}
+\end{equation}
+Indeed, for $h\ge b$ let $N$ be the value of the digits of $x$ on
+$[2,h)$. Replacing $w$ by $w'$ gives a legal word of value $N+n$, because
+the two end digits are unchanged, and its digit at $h-1$ is that of $N$.
+By \eqref{cllt:fibonacci-arcs} its arc is the arc of $N$ translated by
+$n\varphi$, with the same half-open convention. Hence it contains
+$x+\varphi n$. Letting $h$ grow proves \eqref{cllt:fibonacci-move}.
+
+\begin{lemma}[Block classes and successful centers]
+\label{cllt:fibonacci-block-averaging}
+Let $x=(x_0,\ldots,x_d)\in\clT^{d+1}$ have Haar law, and write
+$x+\varphi a=(x_0+\varphi a_0,\ldots,x_d+\varphi a_d)$ for
+$a\in\mathbb Z^{d+1}$. Let $K$ be a finite set of centers $k$ with blocks
+$[k-B,k+B)\subset[2,W)$ and mutual distances at least $2B+1$. Let $\eta$
+be a measure of mass at most $M_0$ on offset data
+$c=(c_1,\ldots,c_{r-1})\in\clT^{r-1}$, with $\eta(c_j\in I)\le
+C_1(|I|+Q^{-3})$ for every arc $I$ and $j\ge1$, where $Q=\varphi^W$.
+A \emph{system of block classes} assigns to each $k\in K$, datum $c$ and
+point $x$ a finite set $\mathcal K_k(x)=\mathcal K_{k,c}(x)\subset\mathbb
+Z^{d+1}$ containing $0$, measurable and $\mathbb Z^{d+1}$-periodic in $x$,
+such that for $a\in\mathcal K_k(x)$
+\[
+ \mathcal K_k(x+\varphi a)=\mathcal K_k(x)-a,\qquad
+ \mathcal K_{k'}(x+\varphi a)=\mathcal K_{k'}(x)\quad(k'\ne k).
+\]
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every bounded measurable $\mathbb Z^{d+1}$-periodic $G$,
+\[
+ \int G\,dx=\int\prod_{k\in K}|\mathcal K_k(x)|^{-1}
+ \sum_{(a_k)}G\Big(x+\varphi\sum_{k\in K}a_k\Big)\,dx,
+\]
+the sum being over all choices $a_k\in\mathcal K_k(x)$.
+\item Let $G_c$ be such functions, measurable in $(c,x)$ and bounded by
+one, with
+$G_c(x+\varphi\sum_ka_k)=E_c(x)\prod_k\beta_{k,c}(x,a_k)$ whenever
+$a_k\in\mathcal K_k(x)$, where $|E_c|,|\beta_{k,c}|\le1$. For each $k$
+and $j\ge1$ let a set of \emph{good} words on $[k-B,k+B)$ be given, whose
+complement has Haar probability at most $1/(10^4r)$, and let
+$f_{k,0},\ldots,f_{k,d}$ be legal words on $[k-B,k+B)$. Suppose that
+whenever every $c_j$, $j\ge1$, has a good word at $k$ and every $x_i$ has
+the word $f_{k,i}$ on $[k-B,k+B)$, the class average of
+$\beta_{k,c}(x,\cdot)$ over $\mathcal K_k(x)$ has modulus at most
+$1-\gamma$. Then
+\begin{equation}\label{cllt:fibonacci-centers}
+ \int\Big|\int G_c\,dx\Big|\,d\eta(c)
+ \le K_0\big(e^{-\kappa_1|K|}+e^{-\kappa_2\gamma|K|}\big),
+\end{equation}
+where $\kappa_1,\kappa_2>0$ depend only on $d$, $r$, $B$, and $K_0$
+depends also on $M_0$ and $C_1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (i) take first one center $k$. Fix a finite set $s\subset\mathbb
+Z^{d+1}$ and $a\in s$. Translation by $\varphi a$ maps
+$\{\mathcal K_k=s\}$ onto $\{\mathcal K_k=s-a\}$, with inverse the
+translation by $-\varphi a$, and preserves Haar measure. The map
+$(s,a)\mapsto(s-a,-a)$ is a bijection of the pairs with $a\in s$, and
+$|s-a|=|s|$. Hence
+\[
+ \int\frac1{|\mathcal K_k(x)|}\sum_{a\in\mathcal K_k(x)}G(x+\varphi a)\,dx
+ =\sum_{s}\sum_{a\in s}\frac1{|s|}\int_{\{\mathcal K_k=s-a\}}G
+ =\int G.
+\]
+The second property of the classes lets us apply this successively at
+all centers, which proves (i).
+
+For (ii), every arc of length-$W$ circle words has length at least
+$Q^{-1}$, so for each $j\ge1$ the $\eta$-mass of $c_j$ in a union of such
+arcs is at most $2C_1$ times its Haar probability. Under the Haar digit
+chain the state at any index $i\ge2$ has probability at least
+$\varphi^{-3}$, so a word on a later block has conditional probability at
+most $\varphi^3<5$ times its probability. Let $V_j$ count the centers at
+which $c_j$ has a word that is not good. By successive conditioning
+$\clE_{\rm Haar}e^{V_j}\le e^{|K|/(100r)}$, hence
+$\Pr_{\rm Haar}(V_j>|K|/(2r))\le e^{-|K|/(3r)}$. Outside offset mass
+$2C_1re^{-|K|/(3r)}$ at least $|K|/2$ centers are therefore good for all
+offsets. For such $c$ write $K_c$ for the good centers. By (i) and the
+factorization,
+\[
+ \Big|\int G_c\,dx\Big|
+ \le\int\prod_{k\in K_c}\Big|\frac1{|\mathcal K_k(x)|}
+ \sum_{a\in\mathcal K_k(x)}\beta_{k,c}(x,a)\Big|\,dx .
+\]
+A prescribed legal word on a block, separated from the lower digits by at
+least one digit, has conditional probability at least
+$\varphi^{-(4B+1)}$ given those digits: the separating digit can be zero
+with probability at least $\varphi^{-1}$, and every transition probability
+in \eqref{cllt:fibonacci-chain} that occurs in a legal word is at least
+$\varphi^{-2}$. For the $d+1$ independent inputs the words $f_{k,i}$
+therefore occur with conditional probability at least
+$\rho=\varphi^{-(4B+1)(d+1)}$. Conditioning on the digits below each block,
+from the highest center down, bounds the last integral by
+$(1-\rho\gamma)^{|K|/2}$. This proves \eqref{cllt:fibonacci-centers} with
+$\kappa_1=1/(3r)$, $\kappa_2=\rho/2$ and $K_0=\max(2C_1r,M_0)$.
+\end{proof}
+
+\paragraph{Compatibility with the arithmetic transfer.}
+\label{cllt:fibonacci-interface}
+At $\alpha=1/\varphi=[0;1,1,\ldots]$, the Ostrowski denominators are
+$q_j=F_{j+1}$ and $e_j=(-1)^j\varphi^{-j-1}$. The pair
+$(e_{h-1}v,e_hv)$ differs from $p_h(v)$ only by signs of its
+coordinates, and the digits are related by $d_j=\delta_{j+1}$ with
+$d_0=0$. Thus the polygon grid errors and four arithmetic tests of
+Proposition~\ref{c:ostrowski-sampling} apply to these coordinates,
+after this index shift and these reflections.
+For the equal-length Fibonacci cuts used below, the two
+integer coordinates are $F_{rW},F_{rW+1}\asymp Q^r$, where
+$Q=\varphi^W$. The proof of Lemma~\ref{c:ostrowski-directions}
+uses this comparison rather than the exact first-crossing choice of
+$h_r$: for $2\le r<100$ the coordinates are $O(Q^{100})$,
+and for $r\ge100$ their scale is at least a fixed multiple of
+$Q^{100}$. Its grid comparison, quadratic-norm spacing and
+large-height separation therefore apply to these cuts with the same
+powers of $Q$. In every invocation we use its full frequency list:
+$Q^{-3000}$ through $Q^{600}$ in the first two families and through
+$Q^{30}$ in the third family, which starts at height $100W$.
+The generic upper elimination in Lemma~\ref{c:upper-tree} uses the
+integral level maps
+$\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)^{h'-h}$
+for $p_h$. Its lower selection requires only the stated individual
+arc laws, the slope tests, the $O(Q)$ number of jumps in a first-window
+readout, and a cube bound for the factor kept to the end. For block
+scores this cube bound is Lemma~\ref{cllt:blockcube}.
+
+
+\subsection{Zeckendorf block scores and the span condition}\label{cllt:block-statement}
+Put $\clp=(1+\sqrt5)/2$, $F_0=0$, $F_1=1$,
+$F_{i+2}=F_{i+1}+F_i$.
+Write $y=\sum_{i\ge2}\delta_i(y)F_i$ in its legal representation
+(no adjacent ones) for $y\ge0$, and $\ell(y)$ for the largest
+occupied index, $\ell(0)=1$. Fix $m\ge1$ and a function
+$F$ on legal binary words of length $m$ with integer values.
+Set $\beta=F(0^m)$ and define
+\begin{equation}\label{cllt:blockdef}
+ f(y)=\sum_{i=2}^{\ell(y)-m+1}
+       F(\delta_i(y),\ldots,\delta_{i+m-1}(y)).
+\end{equation}
+An empty sum is zero. For each finite legal word $w$ put it
+between infinite zero strings and write $S(w)$ for the
+sum of $F-\beta$ on all length-$m$ subwords. Only finitely
+many terms can be nonzero. Our hypothesis is
+\begin{equation}\label{cllt:blockspan}
+              \gcd\{S(w):w\text{ finite and legal}\}=1 .
+\end{equation}
+It is sufficient for the lattice formula without a congruence factor.
+For example, $F$ counting $101$ satisfies it because the word
+$101$ itself has isolated score one. For $F$ counting ones
+it is automatic. For twice the number of ones it fails,
+as does uniform distribution modulo two.
+
+For an effective test take the graph of length-$m$ words,
+with directed edges corresponding to legal one-place shifts,
+and score $F-\beta$ on the initial vertex of an edge.
+The graph is strongly connected by inserting zeros. Complete
+walks from $0^m$ back to $0^m$ have exactly the possible
+isolated scores, by reading their letters and by putting at
+least $m$ zeros on both sides of a word. Thus one may take
+the gcd of weights of simple directed cycles. Indeed every
+closed walk splits into simple cycles, and each cycle weight
+is the difference of two return-walk weights, by adjoining
+fixed paths to and from its base point.
+
+The digit transition probabilities are
+\[
+                 P_{00}=\clp^{-1},\quad P_{01}=\clp^{-2},\quad
+                 P_{10}=1,\quad P_{11}=0 .
+\]
+Let $M$ be the transition matrix on length-$m$ words in
+the preceding graph, where the probability of appending
+the new digit is determined by the last old digit. Its stationary
+distribution $\pi$ is unique, and $\mu=\pi F$.
+With $h-Mh=F-\mu$, $\pi h=0$, set
+\begin{equation}\label{cllt:blockvariance}
+       v=\sum_{i,j}\pi_i M_{ij}\big(h(j)-(Mh)(i)\big)^2 .
+\end{equation}
+We establish existence and $v>0$ below.
+For a fixed integer-valued polynomial $P$ of degree $s\ge1$
+with positive leading coefficient put $L=s\log_\clp X$.
+The letter $P$ without indices will now denote that polynomial.
+At boundedly many negative inputs set $f(P(n))=0$.
+
+\begin{theorem}[Block scores]\label{cllt:blockresult}
+Assume \eqref{cllt:blockspan}. Take $n$ over primes up to $X$
+or over all positive integers up to $X$, with sample size
+$B(X)=\pi(X)$ or $\lfloor X\rfloor$, respectively.
+The following assertions hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For some $c>0$ and all real $\theta$,
+\[
+  \left|\sum_n\cle(\theta f(P(n)))\right|
+      \ll X\log^4(2X)\exp(-c\|\theta\|^2\log X).
+\]
+For any fixed $0<\nu<1/6$ and $0<\eta<\nu/2$ one also has,
+uniformly on $|\theta|\le L^{\eta-1/2}$,
+\[
+ B(X)^{-1}\sum_n\cle(\theta f(P(n)))=
+ \cle(\theta\mu L)
+ \left(\exp(-2\pi^2 v\theta^2 L)
+      (1+O(\theta^2+L|\theta|^3))+O(|\theta|L^\nu)\right).
+\]
+\item For each fixed $q\ge2$ and every $a\bmod q$ the count
+with $f(P(n))\equiv a\bmod q$ equals
+$B(X)/q+O_q(X^{1-c_q})$ for some $c_q>0$.
+\item Uniformly for all integers $k$,
+\[
+ \frac{\#\{n:f(P(n))=k\}}{B(X)}
+   =\frac{\exp(-(k-\mu L)^2/(2vL))}{\sqrt{2\pi vL}}
+             +O\left(\frac{(\log L)^6}{L}\right).
+\]
+\item If $\mu>0$, in particular for nonnegative scores under
+\eqref{cllt:blockspan}, every sufficiently large integer is a
+value $f(P(p))$ for a prime $p$.
+\end{enumerate}
+\end{theorem}
+For $P(n)=n$ the four assertions answer
+\cite[Problem 9]{DMS} under the stated hypothesis.
+The one-digit case $F(0)=0,F(1)=1$ for this input is already
+\cite[Theorems 1.1--1.4]{DMS}. The proof below uses the span condition
+only in Lemma~\ref{cllt:blockcube} and for $v>0$, and it treats the
+unpadded high end of the word directly.
+The integer-valued hypothesis includes polynomials with
+rational coefficients taking integer values on the positive
+integers.
+
+\subsection{A frequency-uniform local interchange}\label{cllt:blockinter}
+For a finite word $w$ write $F_\circ(w)$ for the sum of $F$ over the
+complete length-$m$ windows in $w$. We first prove a cube bound for the
+circle digits on $[2,W)$, with $Q=\clp^W$. Let $d\ge2$ be the cube
+dimension, and let the offsets $c_0=0,c_1,\ldots,c_{r-1}$ have a law of
+mass at most $M_0$ under which each $c_j$, $j>0$, has mass at most
+$C_1(|I|+Q^{-3})$ on every arc $I$. On the circle put
+\[
+ H_j(x)=\cle(\theta_j F_\circ(w(x))) b_j(w(x)),\qquad
+             w(x)=(\delta_i(x))_{2\le i<W},
+\]
+where $b_j$ are bounded by one and depend only on the first
+and last $m$ letters. Real $\theta_j$ are arbitrary. Write
+$B_c(x)=\prod_j H_j(x+c_j)$ and
+\[
+ \mathcal A(c)=\int_{\clT^{d-1}}\left|\int_{\clT}
+  \prod_{\omega\in\{0,1\}^{d-1}}
+        \clCc^{|\omega|} B_c(x+\omega\cdot z)\,\cldd x\right|\cldd z,
+\]
+where $\clT=\clR/\clZ$ has probability Haar measure and $\clCc$ is
+complex conjugation.
+
+\begin{lemma}\label{cllt:blockcube}
+Assume \eqref{cllt:blockspan}. There is $\kappa>0$, depending only on $m$,
+$F$, $d$ and $r$, such that $\clE\mathcal A(c)\ll Q^{-\kappa\|\theta_0\|^2}$.
+The implied constant depends also on $M_0$ and $C_1$, but not on the
+frequencies or on the functions $b_j$.
+\end{lemma}
+
+\begin{proof}
+There are five steps: a reduction to $d=2$, one application of
+Cauchy--Schwarz, the construction of integer defects from
+\eqref{cllt:blockspan}, block averaging with
+Lemma~\ref{cllt:fibonacci-block-averaging} for one defect, and B\'ezout's
+identity for finitely many defects.
+
+\paragraph{Reduction to $d=2$.}
+Let $d>2$, and write $z=(z_1,y)$ with $y\in\clT^{d-2}$ and
+$\omega=(\omega_1,\xi)$. Then
+\[
+ \prod_{\omega}\clCc^{|\omega|}B_c(x+\omega\cdot z)
+ =B'(x)\,\clCc B'(x+z_1),\qquad
+ B'(x)=\prod_{j<r}\prod_{\xi\in\{0,1\}^{d-2}}
+       \clCc^{|\xi|}H_j(x+c_j+\xi\cdot y).
+\]
+Here $\clCc^{|\xi|}H_j$ has frequency $(-1)^{|\xi|}\theta_j$ and end
+function $\clCc^{|\xi|}b_j$. Thus $\mathcal A(c)$ is the integral over $y$
+of the same quantity for $d=2$, with the $r2^{d-2}$ streams $(j,\xi)$ and
+offsets $c_j+\xi\cdot y$. The stream $(0,0)$ has offset $0$ and frequency
+$\theta_0$. Under the product of the offset measure with Haar measure in
+$y$, the offsets with $\xi\ne0$ are Haar distributed, and those with
+$\xi=0$ keep their arc bounds. It therefore suffices to treat $d=2$ for
+every $r$.
+
+\paragraph{Squaring.}
+For $d=2$ we have $\mathcal A(c)=\int_{\clT}|I_c(z)|\,dz$ with
+$I_c(z)=\int_{\clT}B_c(x)\,\clCc B_c(x+z)\,dx$, and
+\[
+ \int_{\clT}|I_c(z)|^2\,dz=\int_{\clT^3}G_c(u)\,du,\qquad
+ G_c(u)=B_c(u_1)\,\clCc B_c(u_1+u_0)\,\clCc B_c(u_2)\,B_c(u_2+u_0).
+\]
+By Cauchy--Schwarz in $z$ and then for the offset measure,
+$\clE\mathcal A(c)\le(M_0\,\clE\int G_c)^{1/2}$. For every integer $\Delta$ constructed in the next step we show
+$\clE\int G_c\ll\exp(-\lambda\|\theta_0\Delta\|^2W)$ with some
+$\lambda=\lambda(\Delta)>0$.
+
+\paragraph{Integer defects.}
+For $x\in\clZ[\clp]$, $x\ge0$, let $w(x)$ be its finite expansion from
+Lemma~\ref{cllt:fibonacci-colors}, a legal word indexed by $\clZ$, and put
+$R(x)=S(w(x+1))-S(w(x))$; the isolated score $S$ of
+Section~\ref{cllt:block-statement} is invariant under shifts of the index.
+We claim that for every integer $D\ne\pm1$ there are $x_1,x_2\ge0$ in
+$\clZ[\clp]$ with $R(x_1)\not\equiv R(x_2)\pmod D$. Let $s_1$ be the
+isolated score of a single one. Then $R(0)=s_1$, and $R(\clp^{-1})=0$
+because $\clp^{-1}+1=\clp$. If $D\nmid s_1$ this proves the claim.
+Otherwise choose by \eqref{cllt:blockspan} a finite legal word whose
+score is not divisible by $D$ and insert its ones one at a time into the
+empty word. Some insertion of a one at a place $i$ into a word $v$
+changes the score by an amount not divisible by $D$. Shift $v$ so that
+$i=0$ and let $x_1$ be its value. Then $w(x_1+1)$ is $v$ with a one
+added at $0$, so $R(x_1)$ is that change, whereas $R(0)=s_1\equiv0$.
+
+Next, for every $L_0$ there are $L\ge L_0$ and $y\in\clZ[\clp]$, $y\ge0$,
+with $R(y+\clp^{-L})\not\equiv R(y)\pmod D$. Indeed let $x_1<x_2$ and
+$u=x_2-x_1$. Since $u\clp^{L+1}=B_{L+1}(u)\clp+B_L(u)$ and both
+coefficients tend to $+\infty$ by \eqref{cllt:fibonacci-B}, for large $L$
+one can walk from $x_1$ to $x_2$ by steps $\clp^{-L}$ and $\clp^{-L-1}$.
+The residue of $R$ changes at some step, which gives $y$ with $L$ or
+$L+1$ in place of $L$.
+
+For such $y$ and $L$ put
+\[
+ e_0=w(y),\quad e_1=w(y+\clp^{-L}),\quad e_2=w(y+1),\quad
+ e_3=w(y+\clp^{-L}+1),
+\]
+\[
+ \Delta=\big(S(e_3)-S(e_1)\big)-\big(S(e_2)-S(e_0)\big)
+       =R(y+\clp^{-L})-R(y)\not\equiv0\pmod D .
+\]
+Taking first $D=0$, and then each prime dividing the resulting nonzero
+$\Delta$, gives finitely many such defects with greatest common divisor
+one. Each may be taken at any depth $L\ge L_0$.
+
+\paragraph{One defect.}
+Choose $U'$ large in terms of $r$, put $U=U'+m+1$, and take a defect
+$\Delta$ at a depth $L$ that is large in terms of $U$. Let all four
+words be supported in $[-E,E)$ with $E>L$, put $E_1=E+m+2$, and take $B$
+large in terms of $E_1$ and $U$; the three choices are made precise
+below. For a word $e$ on $\clZ$ let $e^{(k)}$ be the word with digit
+$e(i-k)$ at index $i$. Since $B_k(\clp^t)=F_{k+t}$, its value is
+$\clval_F(e^{(k)})=B_k(\clval(e))$ with $\clval(e)=\sum_ie(i)\clp^i$, so
+\begin{equation}\label{cllt:blockpatterns}
+ \begin{gathered}
+ \clval_F(e_1^{(k)})=\clval_F(e_0^{(k)})+F_{k-L},\\
+ \clval_F(e_2^{(k)})=\clval_F(e_0^{(k)})+F_k,\qquad
+ \clval_F(e_3^{(k)})=\clval_F(e_1^{(k)})+F_k .
+ \end{gathered}
+\end{equation}
+Use the centers $k=k_0+j(2B+1)$, $j\ge0$, with $k_0=B+m+2$ and $k+B+m\le
+W$; there are at least $W/(2B+1)-2$ of them. Write $u=(u_0,u_1,u_2)$ and
+$\varepsilon=(0,0,1)$. At a center $k$ the vertices that move are
+$u_2+c_s$ and $u_2+u_0+c_s$, $s<r$, where $c_0=0$.
+
+Let $\mathrm{Fw}_k$ be the set of $u$ such that the digits of $u_2$ and of
+$u_2+u_0$ on $[k-E_1,k+E_1)$ are those of $e_0^{(k)}$ and $e_1^{(k)}$, and
+such that for every $s\ne0$ the two vertices $u_2+c_s$ and $u_2+u_0+c_s$
+have the same digits on $[k-U,k+U)$ and their common word on
+$[k-U',k+U')$ admits the change by $F_k$. Let $\mathrm{Bw}_k$ be defined
+in the same way with $e_2^{(k)},e_3^{(k)}$ and the change by $-F_k$. The
+two sets are disjoint because $e_0\ne e_2$. Put
+$\mathcal K_k(u)=\{0,F_k\varepsilon\}$ on $\mathrm{Fw}_k$,
+$\mathcal K_k(u)=\{0,-F_k\varepsilon\}$ on $\mathrm{Bw}_k$, and
+$\mathcal K_k(u)=\{0\}$ elsewhere.
+
+These are block classes. By \eqref{cllt:blockpatterns}, and since the
+placed words vanish near the ends of $[k-E_1,k+E_1)$, the words
+$e_0^{(k)}$ and $e_1^{(k)}$ admit the change by $F_k$ there, with results
+$e_2^{(k)}$ and $e_3^{(k)}$. By \eqref{cllt:fibonacci-move}, translating
+$u_2$ by $\clp F_k$ maps $\mathrm{Fw}_k$ into $\mathrm{Bw}_k$: it makes
+these two changes at the reference vertices and the same change of the
+common word at every external stream, after which that word admits the
+change by $-F_k$. Translation by $-\clp F_k$ maps $\mathrm{Bw}_k$ into
+$\mathrm{Fw}_k$ in the same way. This gives $\mathcal K_k(u+\clp
+a)=\mathcal K_k(u)-a$. A move at $k$ changes digits only inside
+$[k-B,k+B)$, because $E_1$ and $U'$ are smaller than $B$, whereas
+$\mathcal K_{k'}$ depends only on digits inside $[k'-B,k'+B)$; this gives
+the second condition.
+
+A move at $k$ changes digits only in $[k-E_1,k+E_1)$. These windows are
+at mutual distance more than $2m$ and at distance more than $m$ from the
+ends of $[2,W)$. A joint move therefore leaves all end functions
+unchanged, and it changes $F_\circ$ by the sum of the changes at the
+single centers.
+Hence $G_c(u+\clp\sum_ka_k)=G_c(u)\prod_k\beta_k(u,a_k)$ with
+$\beta_k(u,a)=\prod_s\cle(\theta_s(\sigma_{s,1}-\sigma_{s,0}))$, where
+$\sigma_{s,0}$ and $\sigma_{s,1}$ are the changes of $F_\circ$ at
+$u_2+c_s$ and at $u_2+u_0+c_s$ under the move $a$ at $k$. On
+$\mathrm{Fw}_k$ with $a=F_k\varepsilon$ we have $\sigma_{s,0}=\sigma_{s,1}$
+for $s\ne0$, since every length-$m$ window meeting $[k-U',k+U')$ lies in
+$[k-U,k+U)$, where the two words agree. For $s=0$ every window meeting
+the supports of the placed words lies in $[k-E_1,k+E_1)$, so
+$\sigma_{0,0}=S(e_2)-S(e_0)$ and $\sigma_{0,1}=S(e_3)-S(e_1)$. The class
+average is therefore $\frac12(1+\cle(\theta_0\Delta))$, of modulus
+$|\cos\pi\theta_0\Delta|\le1-4\|\theta_0\Delta\|^2$.
+
+\paragraph{Good offsets and forcing.}
+By \eqref{cllt:fibonacci-arcs}, every point of the arc of an integer $N$
+at a level $h$ differs from $\clp N$ by at most $\clp^{1-h}$, and the
+arc contains every $\clp N+\tau$ with $|\tau|<\clp^{-1-h}$ when
+$0\le N<F_h$. Put $M=\clval_F(e_0^{(k)})$. For $T\ge1$ and $\delta>0$ call
+$y\in\clT$ \emph{$(T,\delta)$-regular} at $k$ if the value $n$ of its
+digits on $[2,k-U)$ satisfies $T\le n<F_{k-U-1}-T$, if $y$ has distance
+at least $\delta$ from the ends of its arc at level $h=k+U$, and if its
+word on $[k-U',k+U')$ admits the change by $F_k$. Let $y$ be
+$(T,\delta)$-regular, $g$ an integer with $|g|<T$, and $|\tau|<\delta$.
+The digit of $y$ at $k-U-1$ is zero, and $n+g$ is the value of a legal
+word on $[2,k-U-1)$. If $N$ is the value of the digits of $y$ on $[2,h)$,
+then $N+g$ is the value of the word of $y$ with only its digits below
+$k-U-1$ changed, and its arc is the arc of $N$ translated by $g\clp$.
+Hence $y+\clp g+\tau$ has the digits of $y$ on $[k-U,k+U)$, and it is
+$(T-|g|,\delta-|\tau|)$-regular.
+
+Let $T_k=F_{k-L}+2F_{k-B}$ and $\delta_k=3\clp^{1-k-B}$. Call a word on
+$[k-B,k+B)$ good if every point with this word, translated by $\clp M$,
+is $(T_k,\delta_k)$-regular. Two points with the same word differ by
+$\clp g+\tau$ with $|g|<F_{k-B}$ and $|\tau|<\clp^{2-k-B}$, since their
+arcs at level $k+B$ have the same last digit. A word is therefore good if
+one of its points $x$ makes $x+\clp M$ regular with the enlarged
+parameters $T_k+F_{k-B}$ and $\delta_k+\clp^{2-k-B}$. We bound the Haar
+probability that a point $y$ is not regular with these parameters. Every
+value $n$ has probability at most $\clp^{2-k+U}$, so the first condition
+fails with probability $O(\clp^{U-L})$. There are $F_h$ arcs at level
+$h$, so the second fails with probability $O(\clp^{U-B})$. By
+\eqref{cllt:fibonacci-shift} with $u=1$ and $R=U'-1$, and the statement
+following it, the third fails with probability at most $300\clp^{1-U'}$.
+With $U'$, then $L$, then $B$ large, a word fails to be good with Haar
+probability at most $1/(10^4r)$.
+
+Prescribe the words $e_0^{(k)}$ for $u_2$, a single one at $k-L$ for
+$u_0$, and zeros for $u_1$ on $[k-B,k+B)$. Then $u_2=\clp(M+g_2)+\tau_2$
+and $u_0=\clp(F_{k-L}+g_0)+\tau_0$ with $0\le g_2,g_0<F_{k-B}$ and
+$|\tau_2|,|\tau_0|\le\clp^{1-k-B}$. By \eqref{cllt:blockpatterns},
+$u_2+u_0=\clp N+\tau$ with $N=\clval_F(e_1^{(k)})+g_2+g_0$ and
+$|\tau|\le2\clp^{1-k-B}$. Since $g_2+g_0<F_{k-B+2}$, the word of $N$ is
+$e_1^{(k)}$ together with a word on $[2,k-B+2)$. For $B\ge E_1+4$ the
+point $\clp N+\tau$ lies in the arc of $N$ at level $k+E_1$, so $u_2+u_0$
+has the digits of $e_1^{(k)}$ on $[k-E_1,k+E_1)$. If moreover every
+offset has a good word, then $u_2+c_s$ and $u_2+u_0+c_s$ differ from the
+regular point $c_s+\clp M$ by $\clp g+\tau$ with $|g|<T_k$ and
+$|\tau|<\delta_k$, so they share its word on $[k-U,k+U)$. Thus
+$u\in\mathrm{Fw}_k$, and the class average has modulus at most
+$1-\gamma$ with $\gamma=4\|\theta_0\Delta\|^2$.
+
+Lemma~\ref{cllt:fibonacci-block-averaging}, with three inputs and $r$
+streams, now gives
+\[
+ \clE\int G_c\ll e^{-\kappa_1W/(2B+1)}
+                +e^{-4\kappa_2\|\theta_0\Delta\|^2W/(2B+1)}
+ \ll\exp(-\lambda\|\theta_0\Delta\|^2W),
+\]
+because $\|\theta_0\Delta\|\le1/2$.
+
+\paragraph{B\'ezout.}
+Let $\Delta_1,\ldots,\Delta_n$ be the defects with greatest common divisor
+one, and $\sum_ia_i\Delta_i=1$. Then
+$\|\theta_0\|\le A\max_i\|\theta_0\Delta_i\|$ with $A=\sum_i|a_i|$. Using
+for each $\theta_0$ the defect that attains the maximum, the squaring
+step gives $\clE\mathcal A(c)\ll\exp(-\lambda\|\theta_0\|^2W/(2A^2))$ with
+the smallest $\lambda$. Since $Q=\clp^W$, this is the lemma.
+\end{proof}
+
+
+\subsection{Transfer with the unpadded end of the word}\label{cllt:block-transfer}
+We apply Section~\ref{cllt:fibonacci-interface}, with Lemma~\ref{cllt:blockcube} as the cube bound. Use one position $S=\{0\}$ and the parameters of Proposition~\ref{c:ostrowski-sampling} for both groups $g=1,2$. In particular $X$ in this section
+is a dyadic left endpoint,
+\[
+ \begin{gathered}
+ K=10^8(s+1)^6 4^s,\quad \tau=1/(100(s+1)),\quad
+ \zeta_1=\tau K^{-12},\quad b=\zeta_1/(10^4(s+1)),\\
+ \zeta_2=b\zeta_1,\quad \delta=b/10,\quad
+ N=Y^{\zeta_g},\quad \upsilon=1/(10^6(s+1)2^s),\quad
+ L_*=100(s+2)/(b\zeta_2).
+ \end{gathered}
+\]
+Take the sufficiently small exponent $\epsilon$ of Lemma~\ref{c:upper-tree} for these parameters, also
+$\epsilon<\min(10^{-9},\min(\delta,b\zeta_2/100)/(10^8 2^s))$.
+Write $W=\lfloor\epsilon\log_\clp N\rfloor$, $Q=\clp^W$,
+$H=\lceil\log_Q N\rceil$, $J_0=\lfloor\log_Q X^{s-\delta}\rfloor$.
+Here the letter $m$ for the score length is unrelated to
+the total number of local windows. Type I has $m_1\le X^{2b}$
+and $Y=X/m_1$. Type II has $m_i\in[M,2M)$,
+$M,Y>X^b/2$ and $X/4<MY<2X$. In both cases $Y\ge X^{b/2}$.
+All model arguments $P(m_i y)$ on the enlarged range in Proposition~\ref{c:ostrowski-sampling}
+are $\asymp_P X^s$ and thus have highest occupied index at
+least $J_0 W+2m$ for large $X$.
+
+Divide each digit word into $[2,W)$, the subsequent
+length-$W$ pieces through $J_0 W$ and the high word from that
+index to the last one. This last word is not padded.
+Every score in \eqref{cllt:blockdef} lies inside one piece
+or straddles precisely one cut, as all pieces have length
+at least $m$. Prescribe the first and last $m$ letters
+of each piece and expand in their indicators. The number
+of prescriptions is bounded independently of $X$ since
+$J_0\ll_s 1/(b\zeta_2\epsilon)$ with the parameters fixed.
+Each summand is a product of internal phase factors times
+endpoint indicators and a constant phase from the crossing
+blocks. Use this in the correlation of
+$\cle(\theta f(P(m_i y)))$ with signs $(-1)^{i-1}$.
+
+The replacement by square-grid words at heights
+$H<r\le J_0$ is made before translation. The count in
+Proposition~\ref{c:ostrowski-sampling} bounds its error proportion by $O(Q^{-4})$
+in Type I and $O(Q^{-3})$ averaged over the Type II pairs.
+This is a word error, hence controls every internal score
+and endpoint indicator. Even after replacement the expression
+defines a bounded function by using the concatenated
+length and assigning arbitrary values on illegal crossing
+patterns, or by treating each prescription separately.
+Apply the positive translation identity in Proposition~\ref{c:ostrowski-sampling} to each such bounded product. The prefix
+exclusion there includes all changes of the last
+word on shifts of absolute size $\le Y^{3\tau}$, so the
+high-word phase and its endpoint tests are constant in
+the two local variables, including when $\beta\ne0$.
+The original data measure and the exceptional-set costs
+are unchanged.
+
+More explicitly, the four tests of Theorem~\ref{c:ostrowski-local} are verified as
+follows. The data in Proposition~\ref{c:ostrowski-sampling} are $y,u$ with mass
+$\mathcal W(y,u)/(Y\lfloor Y^{2\tau}\rfloor)$ on the
+retained set, total mass at most two. Use
+\[
+ P_{i,0}(z)=P(m_i(y+z)),\qquad C_i=\operatorname{lc}(P)m_i^s,
+ \qquad v_i=s C_i\clp\, y^{s-1}u,\quad d_{\rm step}=u .
+\]
+The twist is zero, or one of the linear twists in Proposition~\ref{c:ostrowski-sampling}.
+\begin{enumerate}[label=(\roman*)]
+\item The root test in Proposition~\ref{c:ostrowski-sampling} applies to
+$C_i\clp^{-h}(k+k'/\clp)+l\clp C_g$, at all
+$|k|,|k'|\le N^\upsilon$, $1\le|l|\le N^\upsilon$,
+including the unused upper heights. This is precisely
+the leading coefficient of our unchanged models and gives
+distance $\ge N^{-1/2}$ after the stated exclusions.
+\item The affine test in that proposition applies with $j=0$, shift zero.
+Its monomials other than the leading derivative use the
+constrained rows of orders $l-r$ or $s-r$. It gives
+$\|\clp(P_{i,0}(z+ut)-P_{i,0}(z))-v_i t\|\le N^{-4}$
+for all $|z|\le2N^2$, $|t|\le3\lceil Q^{10000}\rceil$.
+\item Its full slope tests give the three
+lower bounds $Q^{-3000}$ outside mass $O(Q^{-600})$.
+The one- and two-group frequencies in the first two tests
+are nonzero through $Q^{600}$. For the third, the pair
+$k,k'$ has positive maximum at most $Q^{30}$,
+$|l|\le Q^{30}$ and $h\ge100W$. The quadratic norm gives
+$|k+k'\varphi|\gg Q^{-30}$; hence Binet's formula gives
+$|kF_h+k'F_{h+1}|\gg Q^{70}$, excluding cancellation by
+$l$. All multipliers belong to the reserved rows in \eqref{c:reserved-row-law}
+and the discrepancy proof there uses no readout values.
+\item The original position set is a singleton, so the last
+test has no instances.
+\end{enumerate}
+At heights $2\le r\le H$ the internal phases and indicator
+functions are exact functions of the digits of the circle
+variable $\clp P_{i,0}$ by \eqref{cllt:fibonacci-arcs}. The upper readouts are
+functions on the squares of denominator $\lceil Q^5\rceil$
+as required and are one above $J_0$. At the first window
+of group $g$ we have the function in
+Lemma~\ref{cllt:blockcube} with signed frequency $\pm\theta$.
+In the proof of Theorem~\ref{c:ostrowski-local}, keep the retained
+factor through the upper elimination and lower pairings. Only its
+modulus bound and $O(Q)$ endpoints are used until the final cube.
+Every other bounded complex value $z$ is the average of
+$\exp(i\arg z+i\arccos|z|)$ and
+$\exp(i\arg z-i\arccos|z|)$, with any argument when $z=0$;
+thus the phase-only eliminations apply by linearity and the triangle
+inequality. The lower selection and last active draw in that theorem,
+with Lemma~\ref{cllt:blockcube} at the final step, give
+a local bound $O(Q^{-\kappa\|\theta\|^2})$ with fixed
+$\kappa>0$: use the constant from Lemma~\ref{cllt:blockcube}
+for each of the finitely many direction counts and take
+the minimum after the finitely many Cauchy--Schwarz roots in Theorem~\ref{c:ostrowski-local}.
+
+The propagation through Proposition~\ref{a:weight-transfer} is uniform in $\theta$. Take
+$\rho=\min(1,7\upsilon,\epsilon\kappa\|\theta\|^2,\epsilon)$
+with the smaller $\kappa$ for the two group counts.
+For $f_*(n)=\cle(\theta f(P(n)))$ the Type I interval sum
+is $O(YN^{-\rho})$; the sum over Type II pairs of the
+maximum interval correlation modulus is $O(M^2 Y N^{-\rho})$.
+The boundary and translation errors are absorbed since
+$\rho\le\epsilon$, and the pair exclusions since
+$\rho\le7\upsilon$. Both implied constants are independent
+of $\theta$; $Q\ge N^\epsilon/\clp$ costs a bounded factor.
+Consequently Lemma~\ref{a:l2-bilinear} and Proposition~\ref{a:weight-transfer} apply in either orientation
+with $U_{\rm ar}=X^b$, $E=X^{-b\zeta_2\rho/8}$.
+The pair estimate supplies the required $E^2$ because
+$N\ge X^{b\zeta_2/2}$, and the Type I multiplier extends
+to $U_{\rm ar}^2$. On each dyadic interval the result is
+\[
+ \ll X\log^6(2X)\exp(-c_0\|\theta\|^2\log X)
+\]
+for a fixed $c_0>0$, also for weight $1$. Take $c_0\le1$
+for a uniform sum over dyadic intervals, including a
+bounded initial piece. The geometric mean of this bound
+and the trivial $O(X)$ yields the first estimate in
+Theorem~\ref{cllt:blockresult}(i), even with $\log^3$.
+Part (ii) follows by finite Fourier inversion, using
+$\|a/q\|\ge1/q$ for the nonzero modes and absorbing the
+fixed logarithm by reducing the exponent.
+
+\subsection{A few middle digits at a time}\label{cllt:blockmodes}
+We return to $X$ as the upper endpoint. Put
+\[
+ L=s\log_\clp X,\qquad w=\lceil(\log L)^5\rceil,\qquad
+ J=\{i\in\clZ:w\le i\le L-w\}.
+\]
+Use $\clE_X$ for the uniform probability on the specified
+integer or prime sample. Let $\clE_0$ refer to the circle
+digit chain with initial digit at index $1$ set to zero,
+the law of Haar circle digits by \eqref{cllt:fibonacci-chain}. All positions
+in $J$ are at least 2 for large $X$. Lemmas~\ref{cllt:blockselected}
+and~\ref{cllt:blockcentral} below hold for every table $F$; condition
+\eqref{cllt:blockspan} is used only for $v>0$ and in
+Lemma~\ref{cllt:blockcube}.
+
+\begin{lemma}[Quadratic polynomial modes]
+\label{cllt:blockmodeslemma}\label{cllt:quadratic-modes}
+Fix an integer $D_0\ge1$ and let $\log\log X=o(w)$, $w=o(\log X)$.
+For $\omega=(a+b\clp)/D_0$, uniformly in integers $a,b$ with
+$1\le|b|\le X^s\clp^{-w/2}$, both samples satisfy
+\[
+             |\clE_X\cle(\omega P(n))|\ll\exp(-c w)
+\]
+for a fixed $c=c(P,D_0)>0$.
+The case $D_0=1$, $a=0$, $b=u$ gives the modes $u\clp$.
+\end{lemma}
+\begin{proof}
+Write $\operatorname{lc}(P)=a_0/b_0>0$ in fixed positive integers.
+For $\zeta=a_0\omega/b_0-u/v$, $v\ge1$, $u\in\clZ$,
+the element $D_0b_0v\zeta\in\clZ[\clp]$ is nonzero because its
+coefficient on $\clp$ is $a_0bv\ne0$.
+If $|\zeta|\le1$, its other embedding satisfies
+\[
+ |\zeta'|
+ =|\zeta+a_0b(\psi-\clp)/(D_0b_0)|
+ \ll_{P,D_0}|b|,\qquad \psi=-\clp^{-1}.
+\]
+The nonzero integer norm gives
+$|\zeta|\gg_{P,D_0}(|b|v^2)^{-1}$; this also holds trivially
+when $|\zeta|>1$, uniformly in $a$.
+
+Set $R=\clp^{w/16}$ and take dyadic $Y\ge X\clp^{-w/(16s)}$.
+For every $v\le R$ the resulting rational distance is
+\[
+ \gg X^{-s}\clp^{3w/8}>R Y^{-s},
+       \qquad RY^{-s}\le X^{-s}\clp^{w/8}.
+\]
+Also $R\le Y^{1/4}$ eventually. Apply
+Lemma~\ref{a:classical-prime-minor-leading} for $s\ge2$ or
+Lemma~\ref{a:linear-minor} for $s=1$, to $\omega P$.
+Sum the dyads and divide by $B(X)\gg X/\log X$.
+The omitted range costs
+$O(\log(2X)\clp^{-w/(16s)})$.
+All logarithmic losses are absorbed since $\log\log X=o(w)$.
+The finite zero completion costs $O_P(B(X)^{-1})$ and is also absorbed.
+\end{proof}
+
+\begin{lemma}[Joint comparison for selected blocks]\label{cllt:blockselected}
+Let $i_1,\ldots,i_t\in J$ with $1\le t\le(\log L)^2$,
+allowing repetitions and overlaps. The probability that the
+digits of $P(n)$ at each $[i_j,i_j+m)$ equal a prescribed
+binary word differs from the probability in the chain
+$\clE_0$ by $O(\exp(-c(\log L)^3))$. Any digits may be
+assigned at the finitely many negative inputs.
+\end{lemma}
+
+\begin{proof}
+Changing boundedly many inputs costs $O(1/B(X))$. If one of the words
+is not legal, the chain probability vanishes, and so does the sample
+probability apart from the negative inputs. We may therefore assume that
+all words are legal.
+Use the two-dimensional cell \eqref{cllt:fibonacci-polygon}, with $a=i_j$,
+$h=i_j+m$; each digit condition is the membership of
+$p_h(P(n))=L_h(\clp P(n))$ in this cell. Under $\clE_0$ replace
+$\clp P(n)$ by a common Haar variable $x$ and use $L_h(x)$.
+The equality on cell interiors and the treatment of boundary
+points are justified by Lemma~\ref{cllt:fibonacci-cells}. The boundary estimates
+below allow any convention in either model, including an
+exact word assigned along the line to a point on an edge.
+
+Take $D_1=\lfloor\exp(\kappa(\log L)^3)\rfloor$, where
+$0<\kappa\le\min(1,c/10)$ and $c$ is the exponent in
+Lemma~\ref{cllt:blockmodeslemma}. In a product of
+trigonometric polynomials, one per cell, with frequencies
+of both coordinates bounded by $D_1$, the resulting
+arithmetic phase is $\cle(u\clp P(n))$ with
+\[
+        u=\sum_{j=1}^t(-1)^{h_j+1}
+                         (a_j F_{h_j}-b_j F_{h_j+1}),
+ \qquad h_j=i_j+m,\quad |a_j|,|b_j|\le D_1.
+\]
+This uses integrality of $P(n)$ and the exact map $L_h$.
+Here $|u|\ll_m tD_1 X^s\clp^{-w}\le X^s\clp^{-w/2}$.
+In the chain the corresponding phase is $\cle(ux)$.
+When $u=0$ the two means are exactly equal. Every other
+mode has chain mean zero and is covered by
+Lemma~\ref{cllt:blockmodeslemma} with $D_0=1$, $a=0$ and $b=u$. This
+covers relations between nearby heights; the selected blocks need not be
+independent.
+
+At one height no nonzero row through $D_1$ is a relation:
+coprimality makes its least possible size at least $F_h>D_1$.
+The sample marginal error is therefore $e=\exp(-cw)$, and the
+Haar-circle model has zero such modes. The cell edges have
+uniformly bounded total length. Apply Lemma~\ref{a:readout-smoothing} with
+$d=2$, $B=O_m(1)$ and $K=D_1$; it permits arbitrary boundary
+conventions in both readings. Replacing $t$ cell indicators costs
+$O_m(tD_1^{-1/8}+tD_1^2\exp(-cw))$.
+Each smoothed factor has absolute coefficient mass at most
+$(2D_1+1)^2$. The exact zero modes already identified agree,
+and the others cost
+$O((2D_1+1)^{2t}\exp(-cw))$.
+Since $2t\log(2D_1+1)\le cw/2$ and
+$tD_1^{-1/8}\ll\exp(-c'(\log L)^3)$, these errors have the
+required size.
+\end{proof}
+
+\subsection{The Markov model and the central arc}\label{cllt:block-markov}
+A path of $m$ zeros followed by any given legal $m$-word has
+positive transition probability from every state; hence $M^{2m}$
+is positive. Lemma~\ref{a:markov-moments} applies with
+edge reward $F(i)$ on $i\to j$. Its Poisson solution is the $h$
+in \eqref{cllt:blockvariance}, and its edge increment is
+$F(i)-\mu+h(j)-h(i)=h(j)-(Mh)(i)$.
+
+For a chain of successive $m$-words $Y_i$ define
+$g=F-\mu$ and $Z_t^*=\sum_{i=1}^t g(Y_i)$.
+Then
+\begin{equation}\label{cllt:blockmart}
+ Z_t^*=h(Y_1)-h(Y_{t+1})
+              +\sum_{i=1}^t (h(Y_{i+1})-(Mh)(Y_i)).
+\end{equation}
+These last summands are bounded martingale differences.
+If $v=0$, each is identically zero on every permitted
+transition since $\pi_i>0$. Then $F(i)-\mu=h(i)-h(j)$
+on every edge, and the zero loop gives $\mu=\beta$.
+All cycle weights of $F-\beta$ vanish, contradicting
+\eqref{cllt:blockspan}. Hence $v>0$.
+
+The two estimates from that lemma, uniformly in the initial law,
+are, for a constant $C_h\ge1$,
+\begin{equation}\label{cllt:blockmom}
+            \clE|Z_t^*|^{2r}\le 4(C_h t)^r r!
+                        \qquad(t,r\ge1).
+\end{equation}
+and, for $|\theta|$ small,
+\begin{equation}\label{cllt:blockcf}
+ \clE \cle(\theta Z_t^*)
+  =(1+O(|\theta|))\exp(-2\pi^2v t\theta^2+O(t|\theta|^3))
+                                      +O(|\theta|\lambda^t)
+\end{equation}
+for some $\lambda<1$. In particular the variance is exactly
+$\sum_{i,j}\pi_iM_{ij}(h(j)-(Mh)(i))^2
+=\pi(h^2-(Mh)^2)$ as in \eqref{cllt:blockvariance}.
+
+\begin{lemma}\label{cllt:blockcentral}
+For any fixed $A_0>0$, uniformly for
+$|\theta|\le T_0=A_0\sqrt{\log L/L}$,
+\[
+ \clE_X\cle(\theta f(P(n)))=
+ \cle(\theta\mu L)\exp(-2\pi^2v L\theta^2)
+                                  +O_{A_0}(|\theta|w).
+\]
+\end{lemma}
+\begin{proof}
+Write $t=|J|=L-2w+O(1)$ and
+$Z=\sum_{i\in J}(F((\delta_j(P(n)))_{i\le j<i+m})-\mu)$,
+using zero extension where necessary. For
+$n\ge X\clp^{-w/(2s)}$ the polynomial is positive and its
+highest occupied index lies between $L-w/2-O_P(1)$ and
+$L+O_P(1)$ by $P(n)\asymp_P n^s$ and the Fibonacci
+growth bounds. Thus $f(P(n))=Z+\mu t+O_F(w)$ with a
+constant also allowing $P$. For smaller $n$ the difference
+is $O_{F,P}(L)$ and their mass is
+$O(L\clp^{-w/(2s)})$. Therefore replacing the score by
+$Z+\mu t$ costs $O(|\theta|w)$ in the characteristic
+function. This accounts in particular for a nonzero
+$\beta$ at omitted upper zeros.
+
+By expanding powers into at most $t^j$ terms and summing
+over the finitely many possible word values at each place,
+Lemma~\ref{cllt:blockselected} gives
+\[
+ |\clE_X Z^j-\clE_0 (Z_t^*)^j|
+  \ll (C_F L)^j\exp(-c(\log L)^3)
+                   \qquad(1\le j\le(\log L)^2).
+\]
+Here the model starts at the first index of $J$ with its circle law;
+the overlapping words need not be independent.
+
+Apply Lemma~\ref{a:central-comparison} with
+$(X,Y,\chi,a)=(Z,Z_t^*,1,1)$, $\Delta_0=0$,
+$\Delta_j\ll(C_FL)^j\exp(-c(\log L)^3)$, model moment
+\eqref{cllt:blockmom}, and $M=6$. The even comparison is included
+in the preceding estimate, and $2\lceil C_1\log L\rceil\le
+(\log L)^2$ for every fixed $C_1$ and large $L$.
+Its first error regime therefore gives a characteristic-function
+difference $O(|\theta|L^{-6})$ throughout the required central arc.
+
+Now apply \eqref{cllt:blockcf}. In this range $t|\theta|^3=o(1)$
+and $L|\theta|^3\ll|\theta|\log L$. Replacing $t$ by $L$
+in the mean and variance terms costs
+$O((|\theta|+\theta^2)w)$. Restoring the omitted terms proves
+the lemma.
+\end{proof}
+
+\subsection{Completion of the four assertions}
+The first part of (i) and $B(X)\gg X/\log X$ give
+\[
+ |\clE_X\cle(\theta f(P(n)))|
+       \ll L^5\exp(-c'\|\theta\|^2 L)
+\]
+for some $c'>0$. Take $A_0$ so large that
+$c'A_0^2>10$ and $2\pi^2 v A_0^2>10$.
+On $T_0\le|\theta|\le1/2$ the right side and the
+Gaussian model are $O(L^{-4})$. Since
+$w\ll_\nu L^\nu$ and $L^{-4}\ll|\theta|L^\nu$ when
+$|\theta|\ge T_0$, the second estimate in (i) follows
+from Lemma~\ref{cllt:blockcentral} with the optional
+multiplicative error set to zero.
+
+For (iii), apply Lemma~\ref{a:lattice-inversion} with
+dimension and lattice both one, $m=\mu L$, $\Sigma=vL$,
+$w=\lceil(\log L)^5\rceil$, $\delta=0$, $M=4$.
+The preceding full-torus bound and Lemma~\ref{cllt:blockcentral}
+are its two hypotheses; $v>0$ was proved above.
+The error is $O(wT_0^2+L^{-4})=O((\log L)^6/L)$,
+uniformly in $k$, proving (iii). For (iv) take
+$X=\clp^{k/(s\mu)}$ so that $k=\mu L$. The main term is
+positive of order $L^{-1/2}$, whereas the error is
+$o(L^{-1/2})$. If all scores are nonnegative then $\mu>0$
+by full support of $\pi$ and \eqref{cllt:blockspan}.
+This concludes the proof. \hfill$\square$
+
+\subsection{Mixed Zeckendorf and ordinary-base laws}\label{cllt:mixed-results}
+Fix a polynomial $P$ of degree $s\ge1$ with positive leading
+coefficient $A$ and integer values at positive integers. Then
+$B_0P\in\clZ[x]$ for $B_0=s!$ by interpolation using forward
+differences, and $P$ takes integer values at all integers.
+Write $\clp=(1+\sqrt5)/2$ and $z(y)$ for the sum of the binary
+digits of $y$ at Fibonacci places $F_i$, $i\ge2$, with
+$F_1=F_2=1$ and no adjacent ones. Write $s_q(y)$ for the
+ordinary digit sum in integral base $q\ge2$. Complete the boundedly
+many initially negative inputs by giving both digit sums the value zero.
+In joint word tests, the boundedly many indices with a negative required
+argument may instead be omitted, at the same negligible error.
+
+For the sample of all positive integers or of all primes
+up to $X$, let $B(X)=\lfloor X\rfloor$ or $\pi(X)$,
+respectively. Use probability with this denominator and let
+\[
+ \begin{gathered} L=s\log X,\quad \clLz=L/\log\clp,\quad \clLq=L/\log q,\quad
+ d_q=q-1,\\
+ R_b(X)=\frac{\#\{n\text{ in sample}:P(n)\equiv b\bmod d_q\}}{B(X)} .\end{gathered}
+\]
+All inputs are included in $R_b(X)$. For $q=2$ it is identically one.
+For general $q$ the limiting value is the proportion of
+residues $n\bmod B_0 d_q$ with the indicated property, among
+all residues or among reduced residues, by periodicity and
+the prime number theorem in fixed progressions. Define
+\[
+ \begin{gathered}\clmz=\frac1{\clp^2+1},\qquad \clvz=\frac{\clp^3}{(\clp^2+1)^3},
+ \qquad \clmq=\frac{q-1}2,\qquad \clvq=\frac{q^2-1}{12},
+ \\ G(k;m,V)=\frac{e^{-(k-m)^2/(2V)}}{\sqrt{2\pi V}} .\end{gathered}
+\]
+
+\begin{theorem}[Joint local limit]\label{cllt:jointLLT}
+In either sample, for every $\eta>0$, uniformly in integers $a,b$,
+\[
+\begin{split}
+ &\Pr(z(P(n))=a,\ s_q(P(n))=b)\\
+ &\quad=d_q R_b(X)\,
+   G(a;\clmz\clLz,\clvz\clLz)\,G(b;\clmq\clLq,\clvq\clLq)
+   + O_{\eta,P,q}(L^{-3/2+\eta}).
+\end{split}
+\]
+\end{theorem}
+The weak joint central limit for polynomial sequences with
+integral coefficients, including prime samples, follows from
+Drmota--Steiner \cite[Theorem 4(ii)]{DrmotaSteiner}. The point probabilities
+are the subject of \cite[Problem 4]{DMS} for $P(n)=n$.
+The congruence factor $d_qR_b(X)$ comes from the congruence $s_q(y)\equiv y\bmod d_q$ at every nonnegative input; the bounded
+completion exception is absorbed by the error. For $P(n)=n$ and integer starts
+it is $1+O_q(1/X)$, and at prime starts it tends to
+$d_q/\varphi_{\rm E}(d_q)$ when $\gcd(b,d_q)=1$ and to zero otherwise,
+where $\varphi_{\rm E}$ denotes Euler's totient.
+
+Write $[a]=\{0,\ldots,a-1\}$ for an integer $a>0$.
+Let
+$\clcH=\{1,\Lambda,\clind_{\rm prime},\mu,\lambda_{\rm L}\}$
+be the five weights treated by Proposition~\ref{a:weight-transfer}, with $\lambda_{\rm L}$ denoting Liouville's function.
+Let $q_1,\ldots,q_r$ be fixed distinct ordinary bases.
+For fixed finite nonempty sets $S_{\rm z},S_1,\ldots,S_r$
+of nonnegative integers consider
+\[
+ f(n)=\cle\left(D(n)+\sum_{j\in S_{\rm z}}\theta_j z(P(n+j))
+        +\sum_{a=1}^r\sum_{j\in S_a}
+                               \alpha_{aj}s_{q_a}(P(n+j))\right)
+\]
+with arbitrary real frequencies and real polynomial $D$ of bounded
+degree. Set $f=0$ at an omitted input and put
+$\clDz=\max_j\|\theta_j\|$,
+$\clDq=\max_{a,j}\|(q_a-1)\alpha_{aj}\|$.
+
+\begin{theorem}[Mixed character bounds]\label{cllt:jointlarge}
+Allow $s\ge2$, or $s=1$ with $|S_{\rm z}|=1$.
+There is $c>0$ such that uniformly in the frequencies, coefficients
+of $D$, interval $I\subset[1,X]$, arithmetic progression $\mathcal P$
+and $h\in\clcH$,
+\begin{equation}\label{cllt:jointbound}
+ \left|\sum_{n\in I\cap\mathcal P}h(n)f(n)\right|
+      \ll X\log^6(2X)\exp(-c\clDz^2\log X).
+\end{equation}
+If $r=1$ and $S_{\rm z}=S_1=\{0\}$, one can replace $\clDz$
+by $\max(\clDz,\clDq)$.
+\end{theorem}
+
+\begin{corollary}[Joint words]\label{cllt:jointwords}
+Let $s\ge2$ and choose fixed moduli $m_{\rm z},m_a\ge2$ with
+$\gcd(m_a,q_a-1)=1$. At integer or prime starts impose one
+arbitrary residue of $z(P(n+j))\bmod m_{\rm z}$ for each $j\in S_{\rm z}$
+and of $s_{q_a}(P(n+j))\bmod m_a$ for each $a,j\in S_a$.
+The count is
+\[
+ B(X)m_{\rm z}^{-|S_{\rm z}|}\prod_{a=1}^r m_a^{-|S_a|}
+                      +O(X^{1-c'})
+\]
+for some $c'>0$. This also holds for $s=1$ and
+$r=1$, $S_{\rm z}=S_1=\{0\}$.
+\end{corollary}
+\begin{proof}
+Use finite Fourier inversion. Every term with $\clDz>0$ is covered
+by Theorem~\ref{cllt:jointlarge} with a fixed positive minimum for
+$\clDz$. When $\clDz=0$ but an ordinary frequency is nontrivial,
+$\clDq>0$ by the coprimality assumption. Use the second assertion
+in the one-position case. For $s\ge2$ in general use Theorem~\ref{b:digital-estimate},
+on the fixed polynomial $P$ with positive leading coefficient,
+the given distinct bases, fixed position sets, zero twist,
+the full interval and progression and the specified weight. The
+floor in that theorem equals the polynomial at the required inputs.
+The omitted indices are bounded in number. The zero term gives
+the displayed main term and one can decrease the power to absorb
+the logarithms.
+\end{proof}
+
+The proof of Theorem~\ref{cllt:jointlarge} combines Lemma~\ref{c:upper-tree} with the integer-base lower selection. We give the mixed construction in full, including the different initial step on the ordinary-base side.
+Theorem~\ref{cllt:jointLLT} will use it only with $r=1$ and one
+position in each system.
+
+
+\subsection{Two choices for the translation}\label{cllt:mixed-translation}
+In case Z we prove the estimate with $\clDz$, using arbitrary fixed
+ordinary bases and positions as in the theorem. In case Q we take
+just $q=q_1$ and $S_{\rm z}=S_1=\{0\}$ and prove the estimate with
+$\clDq$. Work first with $X$ the left endpoint of a dyadic interval.
+Choose
+\[
+\begin{gathered}
+ K=10^8(s+r+1)^6 4^s,\qquad \tau=1/(100(s+1)),\qquad
+ \zeta_1=\tau K^{-12},\\ b=\zeta_1/(10^4(s+1)),\quad
+ \zeta_2=b\zeta_1,\quad\delta=b/10,\\
+ \upsilon=1/(10^6(s+1)2^s),\qquad
+ L_*=100(s+r+2)/(b\zeta_2),\qquad
+ \chi=\min(\delta,b\zeta_2/100)/(10^4\,2^s).
+\end{gathered}
+\]
+These enlarge the constants in Proposition~\ref{c:ostrowski-sampling}; its proof requires only the indicated lower bounds on $K,L_*$.
+In Type I take $g=1$, $1\le m_1\le X^{2b}$ and $Y=X/m_1$.
+In Type II take $g=2$, $M\le m_i<2M$, $M,Y>X^b/2$,
+$X/4<MY<2X$. In both cases put
+\[
+ N=Y^{\zeta_g},\quad U=\lfloor Y^{2\tau}\rfloor,\quad
+ Z=\lfloor N^2\rfloor,\quad
+ R_{ij}(y)=P(m_i y+j),\qquad C_i=A m_i^s .
+\]
+Thus $M$ in Type II and $U,Y^\tau$ in both cases are at least
+$N^{K^{11}}$ and in Type I $m_1^s\le N^{1/1000}$.
+We estimate interval sums in $y\in[Y,2Y)$ of
+$\prod_{i=1}^g\clCc^{i-1} f(m_i y)$ where $\clCc$ denotes conjugation.
+
+Choose $\epsilon>0$ fixed subject to the finite upper tree
+of Section~\ref{cllt:jointtree} below and
+\[
+ \epsilon\le\min(10^{-10},\upsilon/10^6,\chi/10^5).
+\]
+Let $Q$ be $\clp^{\lfloor\epsilon\log_\clp N\rfloor}$ in case Z and
+$q^{\lfloor\epsilon\log_q N\rfloor}$ in case Q. Put $Q_{\rm z}=\clp^W$,
+$Q_a=q_a^{W_a}$ with $W,W_a$ the respective floors of
+$\log_\clp Q,\log_{q_a}Q$. Use the exact exponent of $Q$ on the
+active side. Write $T_*^{\rm time}=\lceil Q^{10000}\rceil$.
+All block lengths here tend to infinity. In the Zeckendorf system
+the first window is $[2,W)$, followed by $[(u-1)W,uW)$
+for $u\ge2$. In the ordinary bases use windows
+$[(u-1)W_a,uW_a)$ for $u\ge1$, starting at digit zero.
+A window's endpoint scale is respectively $Q_{\rm z}^u$ or
+$Q_a^u$. Lower windows in each system run through index $H$
+defined separately for that system. All windows thereafter up to
+$\lceil L_*\log_{Q_{\rm z}}N\rceil$ or
+$\lceil L_*\log_{Q_a}N\rceil$ are upper windows.
+
+\paragraph{Case Z.}
+Take $H_{\rm z}=\lceil\log_Q N\rceil$ and
+$H_a=\lceil\log_{Q_a} N\rceil$. Put
+\[
+  D_0=\prod_a Q_a^{H_a},\quad R_0=1,\quad \xi=\clp .
+\]
+The reference is $(g,j_*)$ in the first Zeckendorf window
+with $\|\theta_{j_*}\|=\clDz$. All other lower Zeckendorf
+windows use the exact reading \eqref{cllt:fibonacci-polygon}.
+
+\paragraph{Case Q.}
+Take $H_{\rm z}=\lceil (s+3)\log_{Q_{\rm z}}N\rceil$.
+For $Q=q^{W_1}$ let $[a]^+=Q^{\lceil a\log_Q N\rceil}$,
+$R=[1/4]^+$ and $R_1=[3/4]^+$. Use
+\[
+ \begin{array}{c|cc}
+       &s=1&s\ge2\\ \hline
+ R_0 & 1&R_1\\
+ D_0 & 1&R_0^s[1/5]^+/R
+ \end{array}
+ \qquad
+ M_b=D_0 R_1,\qquad T_*=D_0 R,\qquad
+ \xi=1/T_* .
+\]
+The reference is group $g$ at $h_*=\log_Q T_*$,
+and $H_1=\log_Q M_b$. In particular $R_0\le N^{0.76}$.
+For $s\ge2$, $R_1\mid D_0$ since
+$s\lceil(3/4)\log_Q N\rceil+\lceil(1/5)\log_Q N\rceil
+-\lceil(1/4)\log_Q N\rceil\ge\lceil(3/4)\log_Q N\rceil$.
+The reference is separated from the lowest upper window by
+$M_b/T_*=R_1/R\ge N^{0.49}$. On the logarithmic scale
+$\log_N$ the lower endpoint in the upper tree is $s+3$ for
+Zeckendorf, $3/4$ for ordinary digits in degree one and
+$3s/4+7/10$ for ordinary digits in higher degrees, with rounding
+by at most $s+5$ windows. In case Z all lower endpoints are one
+on that scale.
+
+\paragraph{Replacements before translation.}
+For the ordinary systems all inputs on $[Y/2,3Y]$ lie between
+zero and $X^{s+1}$ for large $X$. Thus the windows cover every
+nonzero digit, since $N^{L_*}>X^{s+2}$.
+The exact readout at endpoint $Q_a^u$ is
+$\cle(\alpha_{aj}s_{q_a}(\lfloor Q_a\{v/Q_a^u\}\rfloor))$
+for input $v$, with the group conjugation.
+For Zeckendorf stop at $J_0=\lfloor\log_{Q_{\rm z}}X^{s-\delta}\rfloor$
+and set higher readouts equal to one, retaining the high part
+starting at $J_0W$ as a separate factor. Here
+$H_{\rm z}<J_0< L_*\log_{Q_{\rm z}}N$. On all upper windows
+through $J_0$, replace the word by one on a square grid of
+denominator $\lceil Q^5\rceil$ on
+\[
+        p_h(v)=(v\clp^{-h},v\clp^{-h-1})\pmod1,\qquad h=uW .
+\]
+The word error bounds in Proposition~\ref{c:ostrowski-sampling} apply.
+Indeed $N\le\clp^h\le X^{s-\delta}$, the number of polygon
+edges is $O(Q_{\rm z})=O(Q)$, and the scale bounds used there
+are $N\ge X^{b\zeta_2/2}$ and $m_1^s\le N^{1/1000}$ in Type I.
+The edge squares have area $O(Q^{-4})$ and their count
+$O(Q^6)$ times the rectangular discrepancy $O(X^{-2\chi})$
+is $O(Q^{-4})$. The cost is $O(Q^{-4})$ in Type I and
+$O(Q^{-3})$ averaged over the multiplier pairs in Type II
+by the multiplier-counting argument in that proposition, with $\epsilon$ as here.
+The high-prefix argument in that proposition also removes $y$ where the high part
+can change on shifts of size at most $Y^{3\tau}$, at cost
+$O(X^\delta Q Y^{3\tau-1})=O(N^{-2})$ per multiplier tuple.
+We use this last removal after inserting the translation weight.
+
+In case Q only, combine all Zeckendorf lower windows of each
+group into one function of the circle coordinate $\clp v$ by \eqref{cllt:fibonacci-arcs}.
+Put $A_*=10(s+5)$. Replace this function by its convolution
+with the normalized interval of radius $N^{-A_*}$.
+The result has modulus at most one and Lipschitz constant
+$\le 2N^{A_*}$. It differs only near
+$O(\clp^{H_{\rm z}W})=O(N^{s+4})$ endpoints.
+For the original $y$ we claim arc discrepancy $O(N^{-2A_*})$
+for $\clp R_{i0}(y)$, after the exceptional multiplier exclusions
+in Proposition~\ref{c:ostrowski-sampling}. Indeed at nonzero frequencies through
+$N^{5A_*}$ and after at most $s-1$ differences of sizes
+$\le N^{K^3}$, the leading coefficient is a nonzero integer
+multiple of $\clp/B_0$ in Type I, with multiplier
+$\le N^{K^4}$, or the same times $m_i^s$ in Type II,
+with multiplier apart from $m_i^s$ also $\le N^{K^4}$.
+Include the factorial in this count. The lower bounds from
+bad approximability and the multiplier condition in Proposition~\ref{c:ostrowski-sampling} are at least
+$N^{-K^6}$, giving Fourier means $O(N^{-20A_*})$ by the estimate~\eqref{a:weyl}, or a geometric sum, followed by
+the Fej\'er estimate~\eqref{a:fejer}. Hence this replacement costs $O(N^{-2})$.
+Its advantage is a uniform error estimate on every later
+adaptive choice of the inner variables.
+
+\paragraph{The mixed weight and its mean}
+Use the rows in \eqref{c:row-independence}
+\[
+ \clcB_1=\{(\clp/B_0)y^v:0\le v<s\},\qquad
+ \clcB_2=\{(\clp/B_0)m_i^l y^v:i=1,2,\ 1\le l\le s,\ 0\le v<l\}.
+\]
+For a row $R'$ its order $j_{R'}$ is $s-v$ in Type I and $l-v$
+in Type II. In case Z reserve rows of degree $s-1$ and constrain
+all others. In case Q constrain \emph{all} rows.
+Take $d=B_0D_0u$ for $1\le u\le U$ and define
+\[
+ \begin{gathered}\rho_{R'}=N^{-100(s+5)j_{R'}},\qquad K_\rho(t)=(1-\|t\|/\rho)_+,\\
+ \clWw(y,u)=\prod_{R'\ {\rm constrained}}\prod_{k=1}^{j_{R'}}
+  \rho_{R'}^{-1}K_{\rho_{R'}}(R'(y)d^k).\end{gathered}
+\]
+Use $\clWw_2$ for doubled radii. Both weights are at most $N^K$,
+since at most $2(s+1)^3$ coordinates occur.
+Use \eqref{c:row-independence}, namely distance at least $N^{-K^4}$
+for every nonzero integral combination of all rows of maximum
+coefficient at most $N^{K^2}$. Proposition~\ref{c:ostrowski-sampling} gives exceptions
+$O(YN^{-10K})$ in $y$ outside $O(N^{-7\upsilon})$ of Type II
+pairs, including condition (M) and the offset estimates there.
+Its proof uses lower bounds for $K$ only, respected by our choice.
+
+At every good $y$, write $R_i^*$ for any reserved rows and let
+$\beta$ be rational with denominator dividing $M_b$ in case Q,
+or zero in case Z. For $|a_i|\le N^{4+2r}$ integral, we have
+\begin{equation}\label{cllt:jointweight}
+ \clE_u\clWw(y,u)\cle\left(u(\beta+\sum_i a_iR_i^*(y))\right)
+    =\clind_{\beta\in\clZ,\ a=0}+O(N^{-20K}).
+\end{equation}
+The same holds for $\clWw_2$. To verify it, expand all tents
+through frequencies $\lfloor N^{100K}\rfloor$; the tent coefficients have absolute sum bounded by the reciprocal radius.
+Their absolute Fourier sums multiply to at most $N^K$,
+and the omitted tail costs $O_s(N^{K+100s(s+5)-100K})$.
+At the highest nonempty degree $k$ in $u$ containing row terms,
+the nonzero integer vector has coefficients bounded by
+$2N^{100K}(B_0D_0)^s+2N^{4+2r}$.
+Here $D_0\le N^{2r+s+2}$.
+For $k\ge2$, after multiplying by $k!$ and up to $s-1$
+differences of size at most $N^{1000K2^s}$, condition (R)
+still applies since the maximum is $\le N^{K^2}$.
+For $k=1$ we may first multiply by $M_b\le N^{s+2}$ in case Q,
+so the leading distance is at least $N^{-K^4-s-2}$.
+If only $\beta$ occurs and it is nonintegral the distance is
+at least $1/M_b$. The estimate~\eqref{a:weyl}, or the geometric sum
+bounds each nonconstant mean by $O(N^{-200K})$ because
+$U\ge N^{K^{11}}$. This proves \eqref{cllt:jointweight}.
+
+
+\paragraph{Translation.}
+Take $x\in[Z]$, $t\in[T_*^{\rm time}]$ uniformly and set $w=x+dt$.
+We have $|w|\le Y^{3\tau}$. On the support of either
+$\clWw(y,u)$ or $\clWw(y+w,u)$, every constrained coordinate satisfies
+\[
+ \|(R'(y+w)-R'(y))d^k\|\ll_s N^{-10}\rho_{R'} .
+\]
+In fact the divided derivative of positive order $l$ is zero
+or a binomial multiple of a constrained row of order $j_{R'}+l$.
+Expansion of $w^l$ gives $x^{l-i}t^i$ times $d^{k+i}$,
+$k+i\le j_{R'}+l$. The terms thus cost
+$O_s(N^{2l-100(s+5)l}\rho_{R'})$. The reverse estimate uses
+$-w$. Consequently the change of the product weight is
+$O_s(N^{-10}\clWw_2(y,u))$ by telescoping the product of the tent factors,
+since all unnormalized doubled tents at $y$ are at least $1/3$
+when one original product is nonzero.
+For a bounded function $G_1$ of modulus at most one on the
+enlarged range and interval $J\subset[Y,2Y)$ this yields
+\begin{equation}\label{cllt:jointtrans}
+ \frac1Y\sum_{y\in J}G_1(y)=
+ \frac1Y\sum_{\substack{y\in J\\{\rm(R)}}}
+ \clE_u\clWw(y,u)\clE_{x,t}G_1(y+x+dt)+O(N^{-2}).
+\end{equation}
+Insert the weight by \eqref{cllt:jointweight} and translate the
+entire weighted product at cost $O(N^K Y^{3\tau-1})$ for the
+endpoints. Change the weight back by the doubled mean and bound
+the exceptional $y$ by $O(N^{-9K})$, using the row exceptions and the bound $\clWw\le N^K$.
+We apply this to the product after the stated replacements.
+Delete the high-prefix exceptional $y$ of the preceding section,
+at cost $O(N^{-2})$ by \eqref{cllt:jointweight}. Henceforth data
+are these retained $y,u$ with mass $\clWw(y,u)/(YU)$, of total
+mass at most two.
+
+\subsection{Verification of the mixed tests}\label{cllt:mixed-tests}
+At a data point the model is $P_{ij}(z)=R_{ij}(y+z)$ with
+leading coefficient $C_i$, and the twist is
+$\sum_i(-1)^{i-1}D(m_i(y+z))$ at $z=x+dt$.
+Use the same models in the different digit systems.
+The tests below serve the combined construction of
+Section~\ref{cllt:jointtree}. All frequency indices are integral.
+
+\paragraph{Root tests at all upper windows}
+Let $\lambda_i$ denote either $k/Q_a^h$ at an upper ordinary
+window of index $h$, or $\clp^{-h}(k+k'/\clp)$ at a Zeckendorf
+upper endpoint $h=uW$. Require
+\begin{equation}\label{cllt:jointroot}
+ \|R_0^s(C_i\lambda_i+l\xi C_g)\|\ge N^{-1/2}
+ \quad(|k|,|k'|\le N^\upsilon,\quad 1\le|l|\le N^\upsilon).
+\end{equation}
+This includes degree one. In case Z, $R_0=1$, $\xi=\clp$,
+$|\lambda_i|\le2N^{-1+\upsilon}$, so the last argument of
+Proposition~\ref{c:ostrowski-sampling} applies. In Type I the first
+term has size $O(N^{-0.94})$ and the second has distance
+$\gg N^{-0.06}$ by the quadratic norm bound and
+$m_1^s\le N^{1/1000}$. In Type II fix $m_1$ and vary $m_2$.
+At frequencies through $N^{20\upsilon}$ and differences of
+size at most $N^{1/(100s)}$, the resulting multiplier of
+the leading coefficient $A(l\clp+\clind_{i=g}\lambda_i)$
+has modulus at most $N^{0.02}$, including $s!$. The unperturbed
+distance is $\gg N^{-0.07}$ and the perturbation is
+$O(N^{-0.93})$. The estimate~\eqref{a:weyl}, or a geometric sum gives
+means $O(N^{-100\upsilon})$.
+
+In case Q,
+\[
+ R_0^s/T_*=
+ \begin{cases}1/R&s=1,\\1/[1/5]^+&s\ge2,\end{cases}
+ \qquad
+          R_0^s|\lambda_i|\ll N^{-0.65}.
+\]
+Indeed the ordinary scale is at least $M_b$ and
+$M_b/T_*=R_1/R\ge N^{0.49}$, while the other system has
+$\clp^h\ge N^{s+3}$. Thus in Type I the expression has
+absolute value between $N^{-0.27}$ and $N^{-0.18}$ for large
+$N$. In Type II the leading coefficient in $m_g$ is now
+$A R_0^s(l/T_*+\clind_{i=g}\lambda_i)$. Its absolute value
+after the same nonzero multipliers is between $N^{-0.27}$
+and $N^{-0.16}$. The Fourier means obey the same estimate.
+In each case the arc discrepancy in $m_g$ is $O(N^{-10\upsilon})$
+by the Fej\'er estimate~\eqref{a:fejer}. The forbidden arc has length $2N^{-1/2}$.
+The number of tests is $O(N^{3\upsilon})$ because the number
+of windows is bounded independently of $X$. The pair exclusions
+thus cost $O(N^{-7\upsilon})$ in total.
+
+\paragraph{Affine relations and inactive lower windows}
+The following are required for integral $|z|\le2N^2$,
+$|t|\le3T_*^{\rm time}$. Expand $B_0P(t+j)$ into powers of $t$
+and then expand $\clp(P_{ij}(z+dt)-P_{ij}(z))$.
+Apart from fixed integer factors the terms are
+\[
+      (\clp/B_0)m_i^l y^v z^{l-v-k}d^k t^k,
+          \qquad 1\le k\le l-v,\quad 0\le v<l\le s.
+\]
+A constrained row makes this term of norm
+$\ll N^{1/1000+2(l-v)-100(s+5)(l-v)}$, since Type I
+requires the extra multiplier $m_1^l$.
+In case Z the reserved terms give $v_i t$ with
+$v_i=s C_i\clp y^{s-1}d$. Thus the affine test of Theorem~\ref{c:ostrowski-local} holds with
+error $\le N^{-4}$ for every label. At each ordinary base
+$q_a$ all lower windows are independent of $t$, since
+$Q_a^{H_a}$ divides $D_0$ and
+$B_0(P_{ij}(z+dt)-P_{ij}(z))$ is an integer multiple of $d$.
+In case Q there are no reserved terms, hence
+\[
+   \|\clp(P_{i0}(z+dt)-P_{i0}(z))\|\le N^{-2A_*}.
+\]
+By the prior smoothing, replacing a lower Zeckendorf factor
+by its value at $t=0$ costs $O(N^{-A_*})$ uniformly even for
+adaptive $z$. This gives a factor of modulus at most one
+constant in $t$.
+
+In case Q the ordinary lower input satisfies the exact relation
+\begin{equation}\label{cllt:jointlow}
+ P_{i0}(z+dt)\equiv P_{i0}(z)+\Omega_i(x)t \pmod{M_b},
+ \qquad
+ \Omega_i(x)=dP_{i0}'(x),\qquad z\equiv x\bmod R_0 .
+\end{equation}
+For $s=1$ this is an equality. Otherwise all terms of order
+at least two in $dt$ are multiples of $D_0^2$, since
+$B_0P_{i0}\in\clZ[x]$. This suffices as $M_b\mid D_0^2$.
+The change from $z$ to $x$ in the derivative costs a multiple
+of $D_0R_0=M_b$. Thus the affine test of Theorem~\ref{b:local-window} at base $q$ has residual
+polynomial zero on the full real interval, with common modulus
+$M_b$ divisible by all lower scales.
+
+\paragraph{Slope and original-offset tests in case Z}
+For $i\ne g$ impose $\|k v_i+l v_g\|\ge Q^{-3000}$ at
+$1\le|k|,|l|\le Q^{600}$. For all groups impose
+$\|k v_i\|\ge Q^{-3000}$ at $1\le |k|\le Q^{600}$ and
+\[
+   \|(kF_h+k'F_{h+1})v_i+l v_g\|\ge Q^{-3000}
+\]
+when $h=uW$, $100\le u\le H_{\rm z}$,
+$0<\max(|k|,|k'|)\le Q^{30}$, $|l|\le Q^{30}$.
+These are the full slope tests of Theorem~\ref{c:ostrowski-local}
+under Section~\ref{cllt:fibonacci-interface}. Each expression is
+$u_{\rm step}\sum_i a_i R_i^*(y)$, where $u_{\rm step}$ denotes
+$u$ in $d=B_0D_0u$. The vector is nonzero. In the last test,
+\[
+ |kF_h+k'F_{h+1}|
+   \ge F_h |k+k'\varphi|-|k'|\varphi^{-h}
+   \gg Q^{70},
+\]
+because $|k+k'\varphi|\gg Q^{-30}$ by the quadratic norm.
+Thus addition of $|l|\le Q^{30}$ cannot cancel it, even for $i=g$.
+After multiplying a test by any frequency through $Q^{6000}$,
+the reserve-row coefficients are bounded by
+\[
+ C D_0 N^{1/1000}(NQ)Q^{6600}<N^{4+2r}
+\]
+for large $N$. Here $F_{H_{\rm z}W+1}\ll NQ$,
+$D_0\le(NQ)^r$, and the extra $N^{1/1000}$ is needed only
+in Type I; $\epsilon\le10^{-10}$ is more than sufficient.
+Use \eqref{cllt:jointweight} at every retained $y$, normalizing
+by its mean $1+O(N^{-20K})$. Fej\'er approximation through
+$Q^{6000}$ gives discrepancy
+$O(Q^{-3000}+Q^{6000}N^{-20K})$ for each tested scalar.
+There are at most $O(Q^{2400})$ tests, with forbidden arcs
+of length $2Q^{-3000}$. Their total mass is
+\[
+ O(Q^{-600}+Q^{8400}N^{-20K})=O(Q^{-600}).
+\]
+The final equality uses the same fixed $\epsilon$ and $K$.
+
+For $j\ne j_*$ in $S_{\rm z}$ the required mass on an arc
+$I$ of the original offset
+$\clp(P_{gj}(x)-P_{g j_*}(x))$ is $O(|I|+Q^{-3})$.
+Indeed for fixed $x$ use \eqref{cllt:jointweight} with zero
+frequencies, bound the restricted count by twice the
+unrestricted one in $y$, and translate $y$ by $x$ at cost
+$O(N^2/Y)$. Proposition~\ref{c:ostrowski-sampling} gives discrepancy $O(N^{-5})$
+for the difference of positions, using $s\ge2$ in this
+instance. Average over $x$. In degree one there is no
+such test by the hypothesis on $S_{\rm z}$.
+
+
+\paragraph{Slope and original-offset tests in case Q}
+Write $T'=Q^h$, $1\le h\le H_1$,
+$v_{i,h}=\Omega_i(x)/T'$ and $v_0=\Omega_g(x)/T_*$.
+The tests of Lemma~\ref{b:sp-lowerdraw} on the lower ordinary windows are
+\begin{align*}
+ \|k v_{i,h}\|&\ge Q^{-40}
+    &&(i=g,\ |h-h_*|\le8,\ 1\le |k|\le Q^{30}),\\
+ \|k v_{i,h}+l v_0\|&\ge Q^{-50}
+    &&(\text{all other pairs }(i,h),\ 1\le |k|,|l|\le Q^8).
+\end{align*}
+The reference is the only retained original position,
+so the original-offset test has no instances.
+We prove the exclusions on average over the Type II multiplier
+box and uniformly per Type I multiplier. In taking the average
+we can use the whole $y$ interval by positivity.
+
+Here is a congruence estimate. If some coefficient of a
+rational polynomial of degree at most $s$ has reduced
+denominator $\ge N^\lambda$, then on an interval of length
+$\ge N^2$, $0<\lambda\le1$, its proportion of integral values
+is $O_s(N^{-\lambda/(2s(s+1))})$.
+Indeed $s+1$ such values at distinct integers in an interval
+of length $\lfloor N^{\lambda/(2s(s+1))}\rfloor$ would, by
+Vandermonde interpolation, force every denominator to divide
+a positive integer at most $N^{\lambda/4}$.
+Partition into intervals of that length and a remainder.
+For a polynomial in two variables of degree at most $s$ in
+each, apply this first to a coefficient in the second variable
+viewed as a polynomial in the first. If that polynomial has
+a coefficient of denominator $\ge N^\lambda$, the proportion
+of first variables where its value has denominator
+$\le N^{\lambda/(20s(s+1))}$ is
+$O_s(N^{-\lambda/(10s(s+1))})$.
+Indeed multiply by each possible positive integer denominator,
+leaving a coefficient of denominator at least $N^{\lambda/2}$,
+then use the preceding bound and the union bound.
+For every other first variable apply the univariate bound
+in the second variable. For $\lambda=1/20$ we obtain
+$O_s(N^{-1/(10^4(s+1)^4)})$ in both dimensions.
+We impose $\epsilon<1/(10^8(s+1)^4)$ additionally.
+
+Write $l=0$ for the first test and take an extra nonzero
+multiplier $a$ with $|a|\le Q^{120}$. The multiplied phase is
+$u\beta$ with $y'=y+x$ and
+\[
+ \beta=a B_0\left(
+       k\frac{D_0}{T'}m_iP'(m_i y')
+       +\frac{l}{R} m_g P'(m_g y')\right).
+\]
+The denominator divides $R_1$ and hence $M_b$.
+In Type II fix $m_1,x$ and vary $(m_g,y')$, in Type I
+fix $m_1,x$ and vary $y'$.
+For $i\ne g$ the coefficient of $m_g^s(y')^{s-1}$ is
+$a s B_0 A l/R$, nonzero and of modulus $\le N^{-1/20}$.
+Thus it has denominator $\ge N^{1/20}$.
+For $i=g$ the corresponding coefficient is
+\[
+ a s B_0 A c_m(k D_0/T'+l/R),
+ \qquad c_m=
+ \begin{cases}
+ m_1^s&g=1,\\
+ 1&g=2 .
+ \end{cases}
+\]
+For $g=1$ this is the coefficient of $(y')^{s-1}$.
+If $T'/D_0\ge N^{1/10}$ it is again nonzero and of modulus
+$\le N^{-1/20}$. In the second test $|h-h_*|\ge9$ prevents
+$k T_*/T'=-l$ at the stated frequencies.
+If $T'/D_0<N^{1/10}$, then $l\ne0$, because in the first
+test $T'/D_0\ge R/Q^8$. Multiply the polynomial by
+$\max(1,T'/D_0)$, an integer killing the $k$ contribution
+modulo one in this coefficient. The remaining contribution
+is nonzero of absolute value $\le N^{-1/20}$.
+The multiplied coefficient has denominator $\ge N^{1/20}$,
+and so does the original. These upper bounds use
+$m_1^s\le N^{1/1000}$ in Type I.
+
+By the congruence estimate, since $Y$ and each varied $M$
+are at least $N^{K^{11}}$, the exceptional proportion with
+$\beta\in\clZ$ for some test and multiplier is
+$O_s(Q^{151}N^{-1/(10^4(s+1)^4)})=O(Q^{-100})$.
+On all other tuples \eqref{cllt:jointweight} for normalized
+weights gives discrepancy $O(Q^{-60}+Q^{120}N^{-20K})$
+in the testing phase as $u$ varies. Summing over
+$O(Q^{30})$ tests and using \eqref{cllt:jointweight}
+also on the exceptions gives total failure mass
+$O(Q^{-10})$ on average. Thus one can discard $O(Q^{-2})$
+of the Type II pairs so that every remaining tuple of
+multipliers has failure mass $O(Q^{-1})$ over data and $x$.
+
+\subsection{Combined upper elimination and transfer}\label{cllt:jointtree}
+Use upper coordinates
+\[
+ \mathcal P_{\rm z,h}(v)=(v\clp^{-h},v\clp^{-h-1})\bmod1
+ \quad(h=uW),\qquad
+ \mathcal P_{a,h}(v)=(v/Q_a^h,0)\bmod1 .
+\]
+\paragraph{Application of the common upper-window lemma.}
+The following checks apply Lemma~\ref{c:upper-tree}
+under the original positive data measure of \eqref{cllt:jointtrans}.
+They include the different root step on the ordinary-base side.
+\label{cllt:upper-parameter-table}
+\begin{longtable}{@{}p{.24\textwidth}p{.72\textwidth}@{}}
+\toprule
+Hypothesis & Data and verification \\
+\midrule
+Coordinates & Dimension $2$, target $\alpha_*(v)=\xi v$.
+Within a band the exact real transition is the Fibonacci matrix
+$\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)^{h'-h}$
+or $Q_a^{h'-h}{\rm Id}$. Row sums are at most twice the endpoint
+scale ratio. \\
+Bands and grids & Rounding costs at most $s+6$ windows per endpoint:
+$\|A\|\le2Q^{2(s+6)}N^{\gamma/20}$, so $C_0=2(s+6)$.
+Grid denominators are $\lceil Q^5\rceil$ or $Q_a\in(Q/q_a,Q]$;
+the latter reading is constant in coordinate two. Thus
+$c_qQ\le R\le2Q^{10}$ with fixed $c_q>0$. \\
+Position and height sets & Use the union of the position sets,
+with factor $1$ at absent positions, and total height bound
+$g(r+1)(L_*+s+10)$. Lower endpoints are those fixed in cases Z/Q. \\
+Polynomial and time data & Leading coefficient $C_i=Am_i^s$
+within group $i$, step $d$ and bounded-mass positive measure from
+\eqref{cllt:jointtrans}, original fixed twist degree, and
+$T=\lceil Q^{10000}\rceil$. \\
+Root congruence & Case Z: $R_0=1$. Case Q: $R_0=1$ for $s=1$,
+otherwise $R_0=R_1\le N^{0.76}$.
+The root tests are precisely \eqref{cllt:jointroot}.
+The lemma therefore uses return rows $R_0^sC_i$ and root-child
+steps $R_0l$, with its unchanged later recursion. \\
+Small parameter and costs & Choose $\epsilon$ after that finite
+recursion, below its bounds and those of
+Section~\ref{cllt:mixed-translation}. Its root insertion bound is
+$O(N^{-.24+2\gamma_o/(1000s^2)})=O(Q^{-5})$;
+the least grid denominator gives stability cost $O(Q^{-1})$. \\
+Enlarged arguments & They are $P_{ij}(z_\sigma+dt)$ with
+$|z_\sigma|\le2N^2$, $z_\sigma\equiv x\pmod{R_0}$.
+Section~\ref{cllt:mixed-tests} proves every lower test on this
+whole rectangle. The congruence makes inactive lower factors
+constant in $t$ in case Q; \eqref{cllt:jointlow} removes them
+inside the absolute mean at cost $O(N^{-A_*})$. \\
+\bottomrule
+\end{longtable}
+The lemma removes the upper factors and twist at cost $O(Q^{-c})$
+followed by a fixed positive root. Let $J_*$ be its fixed bound
+for the remaining copies and lower factors. Neither later parameters
+nor the data measure are changed by sampled values or slope tests.
+
+\paragraph{Offsets and lower averages.}
+In case Z retain the first Zeckendorf window in group $g$
+at every position and copy. In case Q retain the ordinary
+height $h_*$ in group $g$ at its sole position and every copy.
+The reference is the zero copy at $j_*$, with $j_*=0$ in case Q.
+Its offsets are
+$\xi(P_{gj}(z_\sigma)-P_{g j_*}(z_0))\bmod1$.
+For every $\sigma\ne0$, Lemma~\ref{c:upper-tree} supplies
+character means $O(Q^{-20})$ through $Q^6$ under the original
+last-draw marginal. Replacing the same-position zero copy by the
+chosen reference adds a term independent of that untouched draw,
+with all other variables fixed as in the lemma's proof.
+Thus the character bound is unchanged. Fej\'er approximation gives mass
+$O(|I|+Q^{-3})$ on any arc $I$.
+For $\sigma=0$ at another active position, the original-offset
+test in Section~\ref{cllt:mixed-tests} passes through the common
+substitution with error $O(Q^{-5})$ on arbitrary events.
+There are no such positions in case Q.
+These are upper bounds for the original measure, so restricting to
+good slopes preserves them without conditioning any draw.
+
+For case Z apply the lower selection in Theorem~\ref{c:ostrowski-local}, using Lemma~\ref{cllt:blockcube} with $m=1$ for the final digit-sum cube, to the remaining $t$ average. The affine errors are $\le N^{-4}$, all three
+slope bounds hold off mass $O(Q^{-1})$, and the preceding
+paragraph verifies each individual offset bound. When
+$J\ge1$ lower factors are discarded and $r'$ retained,
+the integral of the $2^J$ power of this modulus is
+$O(Q^{-c_1\clDz^2})$ with
+$c_1=\min(1/10,\kappa(J+1,r')/(2J+1))$, where $\kappa(J+1,r')$ is the
+constant $\kappa$ of Lemma~\ref{cllt:blockcube} for $d=J+1$ and $r'$ streams. In case Q use the integer-base lower selection proved with Lemma~\ref{b:sp-lowerdraw}. The conditions for Lemma~\ref{b:sp-lowerdraw} hold
+with $A=50$, length $Q^{100}$ and $T_*^{\rm time}\ge Q^{300}$.
+The nearby discarded heights differ by one to eight and
+their slopes are related by the corresponding power of $Q$.
+All other pairs satisfy the mixed test. For
+$\sigma'=Q^{-\xi'}$, $0\le\xi'\le1/10$, the differences
+move the discarded coordinates by at most $\sigma'/Q$.
+Equation \eqref{cllt:jointlow} and Lemma~\ref{a:grid-stability},
+with $B=Q^{100}$, $L=T_*^{\rm time}$, zero residual, allow
+their removal in $J$ directions at cost $O(\sigma')$.
+The retained base point has discrepancy $O(Q^{-15})$.
+After replacing it by Haar measure at cost $O(Q^{-14})$,
+independently smoothing the increments on $[0,\sigma'/Q)$
+costs $O(\sigma')$ and produces densities $O(1/\sigma')$
+by the lower-draw arc bound. Lemma~\ref{b:lem-randomoffsets}
+applies on the circle with $a=J+1$, $r'$ offsets
+including the reference, signed digit weights and the
+individual offset bounds already proved. Thus the integral
+of the $2^J$ power is
+\[
+ \ll Q^{-1}+\sigma'+(\sigma')^{-J}Q^{-c_2\clDq^2},
+\]
+with $c_2>0$ since the carry defect is at least $4\clDq^2$.
+Take $\xi'=\min(1/10,c_2\clDq^2/(J+1))$.
+In both cases $1\le J,r'\le J_*$. Jensen with
+the bounded data mass, the preceding roots and the finite
+minimum over counts give the local bound
+$O(Q^{-\kappa_0 D_*^2})$ where $D_*=\clDz$ or $\clDq$
+respectively, with fixed $\kappa_0>0$ uniform in all frequencies.
+
+\paragraph{Arithmetic transfer.}
+Use the smaller $\kappa_0$ over $g=1,2$ and put
+$\rho=\min(1,\epsilon,7\upsilon,\epsilon\kappa_0 D_*^2)$.
+By \eqref{cllt:jointtrans} and the bounds above the interval
+Type I sum is $O(YN^{-\rho})$ and the sum over Type II
+pairs of the maximum interval correlation modulus is
+$O(M^2YN^{-\rho})$. Indeed each exceptional cost above
+including square-grid errors is bounded by these scales
+after averaging over pairs, and $Q\gg N^\epsilon$.
+Lemma~\ref{a:l2-bilinear} and Proposition~\ref{a:weight-transfer}
+apply in either orientation with $U_{\rm ar}=X^b$ and
+$E=X^{-b\zeta_2\rho/8}$. The pair bound gives $E^2$
+since $N\ge X^{b\zeta_2/2}$, Type I goes to $U_{\rm ar}^2$,
+and $X^{-1/4}\le E\le1$. Hence the dyadic bound is
+$O(X\log^6(2X)\exp(-cD_*^2\log X))$ for fixed $c>0$.
+One may take $c\le1$ since $D_*\le1/2$. This permits
+uniform geometric summation to the full interval, with a
+bounded initial piece. Expand the progression by finite
+Fourier inversion, with absolute coefficient sum one,
+using the arbitrary twist with degree bound enlarged to at
+least one. In the single-position case take the stronger
+of the two estimates. This proves Theorem~\ref{cllt:jointlarge}.
+\hfill$\square$
+
+
+\subsection{Central frequencies and a sparse sum estimate}\label{cllt:jointcentral}
+In this section $L$ is a large real parameter. In the application
+$L=s\log X$, where $X$ is the upper bound for the full sample.
+Fix $0<\eta<1/4$, and put $\delta_0=\eta/3$, $w=L^{\delta_0}$ and
+$D_1=\lfloor\exp((\log L)^3)\rfloor$.
+The Zeckendorf digit $\delta_{h-1}$ of weight $F_{h-1}$ has
+height $H=h\log\clp$, and the ordinary digit of weight $q^{j-1}$ has
+height $H=j\log q$. We keep heights in $[w,L-w]$.
+The frequencies of one retained digit after smoothing are
+\begin{equation}\label{cllt:jointmodes}
+  \lambda=\clp^{-h}(a+b/\clp)
+       \quad\text{or}\quad \lambda=q^{-j}c ,
+ \qquad
+ 0<\max(|a|,|b|)\le D_1,\quad 1\le |c|\le D_1 .
+\end{equation}
+Only the corresponding indices in each case are required.
+At each height attach arbitrary nonnegative weights to its
+modes, of total mass at most $(\log L)^{10}$. Throughout
+this section $t$ is the number of modes, with
+$1\le t\le C_0\log L$ for \emph{any fixed} $C_0>0$.
+Repeated heights and modes are allowed. The weight of a list
+is the product of the individual weights.
+
+\begin{lemma}[Near cancellation]\label{cllt:sparse}
+For ordered lists of $t$ modes let $S$ be their sum.
+The total weight of all lists with
+\[
+                  0<|S|<\exp(-L+w/2)
+\]
+is at most
+\[
+      L^{t/2}\exp\left(-c\frac{(\log L)^2}{\log\log L}\right)
+\]
+for some $c>0$ depending on $\eta$ and $q$, for all $L$ larger than a
+bound depending on $\eta$, $q$ and $C_0$.
+\end{lemma}
+
+\begin{proof}
+Reorder each list by nondecreasing heights $H_1,\ldots,H_t$,
+paying a factor at most $t!$. Put $D=D_1$. By the quadratic
+norm bound, for large $X$ every mode satisfies
+\begin{equation}\label{cllt:jointheight}
+        D^{-2}e^{-H_i}\le|\lambda_i|\le D^2e^{-H_i}.
+\end{equation}
+
+\paragraph{A bound for a nonzero partial sum.}
+Let $\kappa\ge1$ be the fixed exponent in the lower bound for linear
+forms in logarithms recalled below. For a contiguous segment of width
+$B'=H_{\max}-H_{\min}$, its sum $V$, if nonzero, satisfies
+\begin{equation}\label{cllt:jointbaker}
+ |V|\ge e^{-H_{\min}}
+          \exp\big(-C(B'+\log D)(\log L)^\kappa\big).
+\end{equation}
+Indeed write
+\[
+ V=\clp^{-h_0}A'+q^{-j_0}B'',\qquad
+       A'\in\clZ[\clp],\quad B''\in\clZ ,
+\]
+using the largest index of each type present, omitting a
+missing type. Since $\clp^{-1}=\clp-1$, each summand in $A'$
+has coefficients on $1,\clp$ bounded by $O(De^{B'})$,
+by the Fibonacci formula for powers of $\clp$.
+The same bound holds for the integer terms of $B''$.
+Hence the two embeddings of $A'$ and the absolute value
+of $B''$ are bounded by $M=C_q tD e^{B'}$.
+If nonzero their absolute values are at least $M^{-1}$
+by the norm. This proves the bound for a single nonzero
+term or equal signs. With both terms nonzero and of opposite
+signs put
+\[
+ \Lambda=-h_0\log\clp+j_0\log q+\log|A'/B''| ,
+\]
+which is nonzero since $V\ne0$. The numbers $\clp$, $q$ and $|A'/B''|$
+are positive elements of $\mathbb Q(\clp)$, the first two fixed, and the
+coefficients are $O_q(L)$. The logarithmic height of $|A'/B''|$ is
+$O(\log M)$: its conjugates are between $M^{-2}$ and $M^2$ in modulus,
+and a defining quadratic integral polynomial has leading coefficient
+$(B'')^2$, by taking the norm of $B''x\mp A'$; if it is rational, use
+the reduced fraction. We need only a lower bound
+\[
+ |\Lambda|\ge\exp\big(-C_q(\log M)(\log L)^\kappa\big)
+\]
+with a fixed $\kappa\ge1$. Matveev's theorem
+\cite[Corollary 2.3, p.~1219]{Matveev}, applied in the real field
+$\mathbb Q(\clp)$ with the third height parameter largest, gives it with
+$\kappa=1$. It requires only $\Lambda\ne0$, so dependence among the three
+logarithms is allowed. A bound of this shape with a larger fixed
+$\kappa$, in the line of Cijsouw and Waldschmidt
+\cite{CijsouwWaldschmidt}, is proved in the formalization
+(Appendix~\ref{app:formalization}). Since $|e^\Lambda-1|\ge
+\min(|\Lambda|,1)/2$, the same lower bound holds for the product
+$\clp^{-h_0}q^{j_0}|A'/B''|$ minus one. Multiplying by $q^{-j_0}|B''|$
+proves \eqref{cllt:jointbaker}, because $\log M\ll B'+\log D$ for
+$t\le C_0\log L$.
+
+\paragraph{A compulsory cluster.}
+In a list under consideration take the longest prefix of
+sum zero, possibly empty, and let $i$ be the first index of
+the remaining suffix. All of its initial partial sums
+are nonzero. Put
+\[
+              t_0=\left\lfloor
+               \frac{\delta_0\log L}{100(\kappa+1)\log\log L}
+                          \right\rfloor .
+\]
+We show that the suffix has at least $t_0$ terms and that
+its first $t_0$ heights lie in
+$[H_i,H_i+L^{\delta_0/4}]$.
+Write $B_n=H_{i+n-1}-H_i$, so $B_1=0$.
+By \eqref{cllt:jointbaker} the sum through these $n$ terms
+has modulus at least
+$e^{-H_i-C(B_n+\log D)(\log L)^\kappa}$. As long as
+$C(B_n+\log D)(\log L)^\kappa\le w/4$, this exceeds
+$2\exp(-L+w/2)$ since $H_i\le L-w$.
+There is a next term, and the remaining sum has absolute
+value at least half of that lower bound. By
+\eqref{cllt:jointheight} it is at most $tD^2e^{-H_i-B_{n+1}}$.
+Consequently
+\[
+           B_{n+1}+\log D\le C'(\log L)^\kappa(B_n+\log D).
+\]
+Inductively $B_n+\log D\le(C'(\log L)^\kappa)^{n-1}\log D$ up
+to $n=t_0$. Indeed $(C'(\log L)^\kappa)^{t_0}\le L^{\delta_0/100}$ for
+large $L$ by the choice of $t_0$, so even the latter bound at $t_0$ times
+$2C(\log L)^\kappa$ is $\le L^{\delta_0/4}<w/4$. This proves the claim.
+
+\paragraph{Cost of the remaining heights.}
+For a sorted sequence of $a$ further terms, with any fixed
+initial real residual $R$, suppose the final residual has
+modulus $\le\exp(-L+w/2)$. We claim a uniform upper bound
+\begin{equation}\label{cllt:jointcount}
+                (C(\log L)^{15})^a L^{\lfloor a/2\rfloor}
+\end{equation}
+on its total weight, also if the final residual must equal zero.
+Start with the next height $H$. If
+$D^{-3}e^{-H}\le|R|\le D^3e^{-H}$, there are at most
+$O_q(\log D)$ possible heights since the interval has length
+$6\log D$ and we use two fixed arithmetic grids. Each costs
+at most $(\log L)^{10}$ in modes. Proceed with the updated
+residual. If $|R|>D^3e^{-H}$, no completion is possible by
+\eqref{cllt:jointheight}, $tD^2<D^3/2$ and $H\le L-w$.
+Otherwise $|R|<D^{-3}e^{-H}$. The next term leaves
+modulus at least $\tfrac12D^{-2}e^{-H}$, larger than twice
+the terminal tolerance. Hence at least one more term is
+required, with height at most $H+\log(4tD^4)$ by the same
+tail bound. In this case use $O_q(L)$ choices for the
+first height and $O_q(\log D)$ for its mandatory successor,
+and continue with the next residual. The recursion costs
+at most $C(\log L)^{13}$ for a single step or
+$CL(\log L)^{23}$ for two. Induction starting at $a=0$
+gives \eqref{cllt:jointcount} after increasing $C$.
+
+For each choice of $i$ use \eqref{cllt:jointcount} on the
+prefix of length $i-1$ and on the tail after the compulsory
+cluster, in the latter case with its incoming residual.
+For the $t_0$ cluster positions the total number of height
+choices is at most $C^{t_0}L^{1+(\delta_0/4)(t_0-1)}$.
+Each costs at most $(\log L)^{10}$ in modes.
+Including the sorting factor the resulting bound is
+\[
+ t\,t!\,(C(\log L)^{15})^t\,
+       L^{(t-t_0)/2+1+(\delta_0/4)(t_0-1)} .
+\]
+If $t<t_0$ the set is empty. Otherwise the exponent of $L$
+is at most $t/2-t_0/3$ for sufficiently large $L$. The logarithm
+of the prefactor is $O_{C_0}((\log L)\log\log L)$, and
+$t_0\log L\gg_\kappa(\log L)^2/\log\log L$. This proves the lemma.
+\end{proof}
+
+\subsection{Comparison of mixed moments}
+For any prescribed $b\bmod d_q$ denote the event
+$P(n)\equiv b\bmod d_q$ by $E_b$. Write $\clE_X$ for the
+sample average with denominator $B(X)$. Assign zero digits
+at the boundedly many negative inputs. The central moment and
+characteristic-function comparison uses this completed sample throughout;
+negative inputs are omitted only at the final lattice inversion, at cost
+$O(1/B(X))$. The comparison
+model has Zeckendorf digits from one common Haar circle variable
+as in \eqref{cllt:fibonacci-chain}, and independent ordinary digits, each uniform on $[q]$,
+also independent of that circle. Write $\clE_0$ for its expectation.
+
+\begin{lemma}[Arithmetic modes]\label{cllt:jointminor}
+If $e^{-L+w/2}\le|\alpha|\le e^{-w/2}$ then
+\[
+       |\clE_X\clind_{E_b}\cle(\alpha P(n))|\ll\exp(-c w).
+\]
+This also holds with the indicator omitted.
+\end{lemma}
+\begin{proof}
+The indicator is periodic of fixed period $B_0d_q$ and
+has a finite expansion in phases $\cle(\gamma n)$ at rational
+$\gamma$ of denominator dividing this period. On a dyadic
+interval of left endpoint $Y\ge X\exp(-w/(16s))$ use
+$R=\exp(w/16)$. The leading coefficient of
+$\alpha P(n)+\gamma n$ equals $A\alpha$ for $s\ge2$
+and $A\alpha+\gamma$ for $s=1$. It differs from the
+fixed rational $0$ or $\gamma$ by $|A\alpha|$, which is
+$>R Y^{-s}$ and $<1/(2 B_0d_q R)$ for large $X$.
+All other rationals of denominator at most $R$ are at
+distance at least $1/(2B_0d_q R)$ from the coefficient.
+Thus the hypotheses of Lemma~\ref{a:classical-prime-minor-leading} hold for $s\ge2$.
+For degree one, apply Lemma~\ref{a:linear-minor} with scale $Y$,
+parameter $R$ and slope $A\alpha+\gamma$. The exclusion just proved
+includes every denominator at most $R$, and the constant term of the
+phase has modulus one. Its error is
+$O(Y\log^8(2Y)R^{-1/32})$ for both required weights.
+The omitted initial range has length $O(Xe^{-w/(16s)})$.
+Divide by $B(X)\gg X/\log X$ and absorb fixed powers of
+$\log X$ by reducing $c>0$.
+\end{proof}
+
+
+\paragraph{Smoothed digits and absolute Fourier sums.}
+For a retained Zeckendorf digit let $f_h$ be the indicator of
+the cell \eqref{cllt:fibonacci-polygon} for digit one on $\clT^2$ at endpoint $h$
+using $a=h-1$. For an ordinary digit take $g(x)=\lfloor q\{x\}\rfloor$
+on $\clT$. Their integrals are
+\[
+       m_h=F_{h-2}\clp^{1-h}=\clmz+O(\clp^{-2h}),
+       \qquad \int g=\clmq .
+\]
+Indeed the lift in \eqref{cllt:fibonacci-polygon} is a parallelogram of side vectors
+$F_{h-2}(\clp^{-h},\clp^{-h-1})$ and
+$\clp^{1-h}(F_h,-F_{h+1})$, with determinant of modulus
+$F_{h-2}\clp^{1-h}$ by the two-direction identity in the proof of Lemma~\ref{cllt:fibonacci-cells}.
+Its projection has multiplicity one almost everywhere by
+the tiling there. Binet's formula gives the estimate.
+
+Subtract these means from the respective functions and
+convolve with the product Fej\'er kernel of order $D_1$,
+one coordinate in the ordinary case. The smoothed functions
+are bounded by $q$ and have zero constant term.
+The ordinary Fourier coefficients have absolute sum
+$O_q(1+\log D_1)$ by integrating the step function on
+each interval. For the other cell, denote the side vectors
+by $u,v$. The coefficient at $\ell\in\clZ^2$ is bounded by
+\[
+              \frac{C}{(1+|\ell\cdot u|)(1+|\ell\cdot v|)}
+\]
+by integrating on the lifted parallelogram in its two
+parameters. Convolution multiplies coefficients by factors
+of modulus at most one. The vectors have bounded length
+and determinant bounded away from zero for all retained $h$.
+Thus the image of the integer lattice under
+$\ell\mapsto(\ell\cdot u,\ell\cdot v)$ has $O(1)$ points per
+unit square, since the inverse map has bounded norm.
+Summing over $\|\ell\|_\infty\le D_1$ gives absolute sum
+$O((1+\log D_1)^2)$. Both bounds fit the mass assumption
+of Lemma~\ref{cllt:sparse} for large $X$.
+
+Evaluate the arithmetic digits at $p_h(P(n))$ or
+$P(n)/q^j\bmod1$. The model uses $L_h(x)$ of
+Lemma~\ref{cllt:fibonacci-cells} for Haar $x$, and $V/q^j\bmod1$
+for an independent uniform integer $V\in[q^{j_{\max}}]$,
+where $j_{\max}$ is the highest retained ordinary index.
+This gives exactly the independent ordinary digits with these indices.
+
+For one arithmetic height, every nonzero mode through $D_1$ lies
+in the range of Lemma~\ref{cllt:jointminor} by
+\eqref{cllt:jointheight}; its marginal error is $e=\exp(-cw)$.
+The model modes are zero: $q^j>D_1$ on the ordinary side,
+and coprimality with $F_h>D_1$ on the circle side.
+Put $\Delta=D_1^{-1/8}$. Normalize the centered readouts by $q$ and apply Lemma~\ref{a:readout-smoothing}
+with dimension $1$ or $2$, $B=O_q(1)$ and $K=D_1$.
+It gives mean absolute replacement error
+$O_q(D_1^{-1/8})=O_q(\Delta)$, including boundary points and
+also after a sample indicator by positivity.
+Negative inputs cost $O_q(1/B(X))$ and are absorbed.
+The sharper coefficient masses established above are retained
+for the sparse-sum estimate.
+
+\paragraph{Combined modes.}
+For a product of smoothed digits let $S_{\rm z}$ and $S_{\rm q}$
+temporarily denote the sums of the respective modes, and
+$S=S_{\rm z}+S_{\rm q}$. The arithmetic phase is
+$\cle(S P(n))$. In the model the mean factors. On the circle
+it is the integral of $\cle(u x)$ where
+\[
+     u=\sum_{\text{Zeckendorf modes}}
+                     (-1)^{h+1}(a F_h-b F_{h+1})\in\clZ,
+             \qquad S_{\rm z}\equiv u\clp\bmod1 .
+\]
+On the ordinary side it is the mean of $\cle(S_{\rm q} V)$,
+zero unless $S_{\rm q}\in\clZ$.
+For $t\le C_0\log L$, the two sums have modulus at most
+$tD_1^2e^{-w}<1/4$ by \eqref{cllt:jointheight}.
+Therefore the model mean is one exactly when
+$S_{\rm z}=S_{\rm q}=0$ and zero otherwise. In fact
+$S_{\rm z}\in\clZ[\clp]$ and $S_{\rm q}\in\mathbb Q$.
+Their sum can vanish only when both vanish since
+$\clZ[\clp]\cap\mathbb Q=\clZ$. Hence the model mean equals
+$\clind_{S=0}$. This includes all relations among nearby
+digits of the same system.
+
+\begin{lemma}[Growing mixed moments]\label{cllt:jointmom}
+Let $a_1,a_2\in[-1,1]$ and put
+\[
+ Z=a_1\sum_{w\le h\log\clp\le L-w}(\delta_{h-1}-\clmz)
+       +a_2\sum_{w\le j\log q\le L-w}(d_{j-1}-\clmq),
+\]
+with $d_{j-1}$ the ordinary digit, in either model.
+For any fixed $C_0>0$ and $1\le t\le C_0\log L$,
+\[
+ \left|\clE_X\clind_{E_b}(Z/\sqrt L)^t
+        -R_b(X)\clE_0(Z/\sqrt L)^t\right|
+    \ll\exp\left(-c\frac{(\log L)^2}{\log\log L}\right).
+\]
+\end{lemma}
+\begin{proof}
+Replacing $\clmz$ by $m_h$ and using smoothed digits costs
+at most $(C_q\sqrt L)^t t(\Delta+O(e^{-2w}))$
+in the normalized moment, by expansion into at most
+$(C_qL)^t$ tuples and telescoping in each.
+For the smoothed products the zero modes agree exactly
+when the model is multiplied by $R_b(X)$. The modes with
+$|S|\ge e^{-L+w/2}$ satisfy $|S|\le e^{-w/2}$, hence
+their total normalized contribution is
+$O((C_q\sqrt L(\log L)^{10})^t e^{-c'w})$
+by Lemma~\ref{cllt:jointminor} and the absolute sums.
+For all other nonzero modes bound the arithmetic mean by
+one and use Lemma~\ref{cllt:sparse}, with the absolute
+Fourier weights multiplied by $|a_1|$ or $|a_2|$.
+This last bound dominates the preceding errors for
+large $L$ and proves the lemma.
+\end{proof}
+
+\subsection{Mixed local inversion}\label{cllt:mixed-inversion}
+Let $\theta,\alpha$ be real and let
+$T_0=C_*\sqrt{\log L/L}$ with $C_*>0$ fixed for now.
+We first show, uniformly for $|\theta|,|\alpha|\le T_0$,
+\begin{align}
+ &\clE_X\clind_{E_b}\cle(\theta z(P(n))+\alpha s_q(P(n)))\nonumber\\
+ &\quad=R_b(X)\cle(\theta\clmz\clLz+\alpha\clmq\clLq)
+       \exp\big(-2\pi^2(\clvz\clLz\theta^2+\clvq\clLq\alpha^2)\big)
+                 +O_{C_*}(T_0 w+L^{-5}).\label{cllt:jointgauss}
+\end{align}
+Put $u_*=\max(|\theta|,|\alpha|)$.
+For $n\ge X e^{-w/(2s)}$ the two top indices have logarithmic
+heights between $L-w/2-O_{P,q}(1)$ and $L+O_{P,q}(1)$
+by $P(n)\asymp_P n^s$, the Fibonacci bounds and the
+ordinary positional expansion. Therefore replacing both
+sums by the retained digits costs $O_{P,q}(u_*w)$ in
+the characteristic function. Smaller $n$ and any omitted
+negative inputs have mass $O(L e^{-w/(2s)})$. Missing
+the deterministic means at the removed positions likewise
+costs $O(u_* w)$ since the two retained counts are
+$\clLz+O(w)$ and $\clLq+O(w)$.
+
+For $u_*>0$ take
+$a_1=\theta/u_*$ and $a_2=\alpha/u_*$ in
+Lemma~\ref{cllt:jointmom}. In the model
+\[
+           \clE_0|Z|^{2r}\le 8(C L)^r r!
+                              \qquad(r\ge1)
+\]
+for fixed $C$. Indeed the Haar digits form the chain \eqref{cllt:fibonacci-chain}, which is the block model with $m=1$, $F(0)=0,F(1)=1$ and arbitrary
+initial distribution at the start of the retained interval.
+Use \eqref{cllt:blockmom} for this centered sum and the same bounded
+martingale estimate for the independent ordinary digits.
+Combine by $|x+y|^{2r}\le 2^{2r-1}(|x|^{2r}+|y|^{2r})$,
+absorbing the length constants in $C$.
+Apply the directional version of
+Lemma~\ref{a:central-comparison} with the arithmetic and model
+variables $Z$, selector $\chi=\clind_{E_b}$, and $a=R_b(X)$.
+The zeroth comparison is exact. Lemma~\ref{cllt:jointmom} supplies
+its second error regime, after multiplying its normalized $j$th
+moment error by $L^{j/2}$. Summing that lemma over the fixed
+$d_q$ residue classes supplies the required \emph{unweighted}
+even comparison: these classes partition the sample and
+$\sum_bR_b(X)=1$. The preceding model bound fits
+$4(C'L)^r r!$ after increasing $C'$. Choose the fixed
+$C_1$ required for $M=6$, then use the moment lemma with
+$C_0=3C_1$. All hypotheses are uniform in $|a_1|,|a_2|\le1$.
+We obtain an error $O(u_*L^{-6})$ for the central characteristic
+function. At $u_*=0$ equality is exact.
+
+The stationary Markov mean and variance of Section~\ref{cllt:block-markov}
+here are $\clmz,\clvz$. The transition matrix is
+$\left(\begin{smallmatrix}\clp^{-1}&\clp^{-2}\\1&0\end{smallmatrix}\right)$,
+with probability $\clmz$ on state one. In its Poisson
+equation the difference $h(1)-h(0)$ equals $1-\clmz$ by
+the second row. Thus its variance expression is
+$(1-\clmz)^3\clp^{-3}=\clvz$. The ordinary uniform mean and variance
+are $\clmq,\clvq$ by summation. Use \eqref{cllt:blockcf} for the first
+centered model sum, and for the second the product of
+independent characteristic functions
+$1-2\pi^2\clvq\alpha^2+O_q(|\alpha|^3)$.
+Their product equals the centered Gaussian factor in
+\eqref{cllt:jointgauss} up to
+$O(u_*+Lu_*^3+w u_*^2)=O(u_* w)$.
+This uses $LT_0^3=o(1)$ and restores the lengths $\clLz,\clLq$.
+The means and omitted ranges give \eqref{cllt:jointgauss}, in fact
+with central error $O(u_*w+L^{-5})$.
+
+Use Lemma~\ref{a:lattice-inversion} with the following
+fully specified data:
+\[
+ \begin{gathered}
+ d=2,\quad \text{moduli }(1,d_q),\quad
+ m=(\clmz\clLz,\clmq\clLq),\\
+ \Sigma=\operatorname{diag}(\clvz\clLz,\clvq\clLq),\qquad
+ w=L^{\eta/3},\quad 0<\eta<1/4,\quad
+ \delta=L^{-5},\quad M=6.
+ \end{gathered}
+\]
+The eigenvalues of $\Sigma$ are fixed positive multiples of $L$.
+Apply the lemma to the subprobability sample obtained by omitting
+negative inputs; their total mass is $O(1/B(X))$ and can be restored
+at every point within the asserted error. On that sample
+$s_q(P(n))\equiv P(n)\pmod{d_q}$, so its selected mass is
+$R_b(X)+O(1/B(X))$. The strengthened central estimate just proved
+checks the local hypothesis with this mass. On the fixed
+progressions making up $E_b$, Theorem~\ref{cllt:jointlarge} gives
+\[
+ O_{P,q}\big(L^7\exp(-c'L\max(\|\theta\|^2,
+                                      \|d_q\alpha\|^2))\big).
+\]
+This is the off-center hypothesis on the fundamental rectangle;
+all class probabilities remain in the original sample normalization.
+Choose $C_*$ as the inversion lemma requires. Its error is
+$O(wT_0^3+L^{-5}T_0^2+L^{-6})
+=O_\eta(L^{-3/2+\eta})$, because
+$L^{\eta/3}(\log L)^{3/2}=O_\eta(L^\eta)$.
+The determinant and quadratic form of the displayed diagonal
+matrix give the two Gaussian factors in Theorem~\ref{cllt:jointLLT},
+with multiplier $d_qR_b(X)$, uniformly in both target integers.
+\hfill$\square$
+
+\subsection{The complete golden-ratio digit sum}\label{cllt:bergman-statement}
+Write $\clp=(1+\sqrt5)/2$ and $\psi=-1/\clp$. By
+Lemma~\ref{cllt:fibonacci-colors} every $n\in\clZ_{\ge0}$ has a unique
+finite expansion
+\[
+ n=d_0+\sum_{i\ge1}(p_i\clp^i+r_i\clp^{-i})
+\]
+with binary digits and no two adjacent ones. This is the complete
+golden-ratio expansion, introduced by Bergman \cite{Bergman1957}. Let
+$\clbS(n)$ be its number of ones, with $\clbS(0)=0$; it is the score $S$
+of Lemma~\ref{c:quadratic-reflection} for $\beta=\clp$. This is the
+example in \cite[Chapter 9, Problem 6]{DMS}. It differs from the
+Zeckendorf sum already at $2=\clp+\clp^{-2}=F_3$.
+
+\begin{theorem}\label{cllt:bg}
+Fix an integer-valued polynomial $P$ of positive degree $s$
+and positive leading coefficient, and put $\clbS(v)=0$ at the finitely
+many negative arguments. With $L_0=s\log_\clp X$, let $B_X$ be the sample
+size $\lfloor X\rfloor$ or $\pi(X)$, and sum over positive integers
+or primes $n\le X$, respectively. There are constants $\mu_*>0$,
+$v_*>0$ independent of $P$, defined in Section~\ref{cllt:bgmodel},
+with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Uniformly in $\theta\in\clR$,
+\[
+ \left|\sum_n \cle(\theta\clbS(P(n)))\right|
+ \ll_P X\log^6(2X)\exp(-c_P \clnorm{\theta}^2\log X)
+\]
+for some $c_P>0$. Uniformly for
+$|\theta|\le L_0^{-1/2+\eta}$ with $0<2\eta<\nu<1/6$,
+the normalized sum is
+\[
+ \cle(\theta\mu_* L_0)\left(
+ \exp(-2\pi^2 v_* L_0\theta^2)
+       (1+O(\theta^2+L_0|\theta|^3))+O(|\theta|L_0^\nu)\right).
+\]
+\item For every fixed $m\ge2$ the count in every residue class
+modulo $m$ is $B_X/m+O_{P,m}(X^{1-c_{P,m}})$ with $c_{P,m}>0$.
+\item Uniformly in integer $j$, the proportion with $\clbS(P(n))=j$
+equals
+\[
+ \frac{\exp(-(j-\mu_* L_0)^2/(2v_*L_0))}{\sqrt{2\pi v_*L_0}}
+               +O_P\left(\frac{(\log L_0)^8}{L_0}\right).
+\]
+\item Every sufficiently large integer occurs as $\clbS(P(p))$
+at a prime $p$.
+\end{enumerate}
+For integer-valued polynomial times nonnegative on the positive
+integers, the sequence $\clbS\bmod m$ satisfies both conclusions of
+Theorem~\ref{c:finite-state-orbit}: using Dirichlet GRH, the power
+bounds for M\"obius and Liouville on fixed cylinders, uniformly over
+intervals, progressions and real polynomial twists of fixed degree; and
+the untwisted qualitative orthogonality of continuous observables to
+every bounded multiplicative function with mean zero on every fixed
+progression. Both hold uniformly
+over all points of the one-sided and the two-sided orbit closures, and
+for every finite-state reading of the two finite halves of the
+expansion with high zero padding suppressed.
+\end{theorem}
+
+Dekking \cite{DekkingPhi} proves that the parity sequence of $\clbS$ is
+morphic. Shallit \cite[Sections 2--3]{ShallitPhi} constructs an
+automaton for the relation between the two halves of the expansion and
+obtains a finite automaton for the parity. The first bound in (i) and
+assertion (ii) are the case $\beta=\clp$ of
+Theorem~\ref{c:quadratic-character}; see
+Section~\ref{cllt:bgtransfer}. For the local law and for the
+finite-state readings we use a transducer from the Zeckendorf digits of
+$n$ to the complete expansion, constructed in
+Section~\ref{cllt:bgtrans}; its words are read from high to low index.
+
+\subsection{A transducer with two carries}\label{cllt:bgtrans}
+
+Use $F_{-1}=1$, $F_0=0$, $F_1=1$, $F_{i+2}=F_{i+1}+F_i$,
+$\clRng=\clZ[\clp]$, and primes on elements of $\clRng$ for conjugation.
+We use the uniqueness in Lemma~\ref{cllt:fibonacci-colors} and the strict
+tail bound in its proof.
+
+Take the input $n=\sum_{i\ge2} z_i F_i$ with no adjacent ones.
+Set $z_1=0$. Read triples $(z_i,p_i,r_i)$ at indices
+$H,H-1,\ldots,1$, $H$ even, and finish with the central digit
+$d_0$. An extra bounded number of high zeros on the input suffices.
+In fact for a highest input one at $j$ we have $n<F_{j+1}\le\clp^j$.
+The largest nonnegative exponent is at most $j$. If $R\ge1$
+is the largest occupied negative index in absolute value, then
+\[
+ n=d_0+\sum_{i\ge1}p_i\psi^i+
+                   \sum_{i\ge1}r_i(-\clp)^i .
+\]
+The final sum in absolute value is at least
+$\clp^R-\sum_{t\ge0}\clp^{R-3-2t}
+=(1-\clp^{-2})\clp^R$, since the opposite parity term at $R-1$
+is absent. Thus $R\le j+6$ using $1+\sum|\psi|^i=1+\clp$.
+Zero is handled by the empty expansion.
+
+The states are $(t,i_0,j_0,k_0,a,b,c,d)$ with $t$ the parity of
+the next position, the previous triple and
+$X=a+b\clp$, $Y=c+d\clp$. All start at zero. Disallow consecutive
+ones on each track. With $e=(-1)^t r$ at the current triple
+$(z,p,r)$ replace
+\[
+ (X,Y)\mapsto(\clp X+\clsq\,p-z,\ \clp Y+\clsq\,e-z)
+\]
+and update the previous triple and parity. At the end require
+$t=i_0=0$ and a digit $d_0$ compatible with $j_0,k_0$ for which
+\begin{equation}\label{cllt:terminal}
+                       \clp X-(\clp Y)'+\clsq\,d_0=0 .
+\end{equation}
+Indeed the left side is $\clsq$ times the difference of the two
+represented numbers by Binet's formula. The digit is unique if
+it exists. The edge cost is $p+r$ and the terminal cost is $d_0$.
+
+Here are finite bounds on all accepting paths. Conjugates throughout
+have absolute value at most $(1+\clsq)\clp^2<9$. At the end
+$\clp X=-\clsq(d_0+\sum r_i\clp^{-i})-\sum z_i\psi^i$,
+and the conjugate expression for the represented integer
+gives $\clp Y=-\clsq(d_0+\sum p_i\psi^i)-\sum z_i\psi^i$.
+Both terminal absolute values of $X,Y$ are below five.
+Solving the updates backward shows both have absolute value
+below $5+(1+\clsq)\clp<11$ at all preceding cuts.
+Consequently for each pair $(a,b)$ and $(c,d)$ retain only
+\[
+ |a|\le22,\quad |b|\le10,\qquad
+ |20a+32b|\le240,\qquad |20a-12b|\le200 .
+\]
+These follow from $|b|\le20/\clsq$ and
+$|\clp-1.6|,|\psi+0.6|<0.02$. Use the same bounds for $(c,d)$.
+Trim to states reachable from zero and admitting a path to
+a terminal state. Any two fixed states have at most one path
+with a given input word. Otherwise reach the first state from
+zero and extend the last to acceptance. This would give two
+distinct finite legal representations of the same integer.
+In particular a fixed entry of a word matrix, weighted by
+$\cle(\theta)$ to the path cost, has modulus at most one.
+
+Any finite-state test on the pair of padded halves may now be
+included in the graph, by storing its states or transition maps,
+including the effects of deleting initial zeros separately.
+This handles for instance a reading of the positive half followed
+by the central digit and the negative half in reverse order,
+by storing a transition map on the latter half. Project to the
+input by taking subsets of possible states and append $z_1=0$
+at the end. At the start use six or seven extra high zeros to
+achieve even length, running both possible machines in parallel
+and selecting by the eventual input length. A valid unpadded
+input then has exactly one output. With a counter modulo $m$
+this proves the automaticity used in Theorem~\ref{cllt:bg}.
+Theorem~\ref{c:finite-state-orbit} applies to the resulting finite Zeckendorf machine and the stated $P$, with no primitivity assumption.
+To include the two-sided language system, fix a cylinder with coordinate
+support $[-a,b]$ and a finite sample with $0\le P(n)\le M$.
+The finite block of a two-sided point on $[-a,M+b]$ occurs in the
+original one-sided sequence. Its occurrence realizes the entire sample
+exactly as a forward cylinder of width $a+b+1$ on a one-sided shift.
+The uniform bound for that forward cylinder therefore gives the same
+bound for this sample at the two-sided point. The shift may depend on
+the point and the sample because the bound is uniform over all shifts.
+Uniform approximation by cylinders then gives the stated qualitative
+conclusion for continuous observables on either compact system.
+
+
+\subsection{A synchronizing word modulo five}\label{cllt:bgmark}
+
+Define the ring map $\clev:\clRng\to\mathbb F_5$ by $\clp\mapsto3$.
+It sends $\clsq$ to zero. The sheet at a cut is $\clev X$ in the
+state there. Reading $z$ sends $s$ to $3s-z$ independently of
+the other tracks. A \emph{marked cut} before an even index $k$
+requires $z_{k+4}\cdots z_k=01000$. The digit $z_k$ has not yet
+been read.
+
+\begin{lemma}\label{cllt:bgsync}
+The state at a marked cut on any path is uniquely determined by
+its sheet. Between two such cuts every legal input segment
+compatible with the two marks has a unique path between marked
+states, given the initial sheet. The final sheet is the result of
+the above recurrence.
+\end{lemma}
+\begin{proof}
+We include the small enumeration and a reproducible definition of
+all its entries. Start the set $R$ with the zero state and repeatedly
+adjoin all successors passing the bounds in Section~\ref{cllt:bgtrans}
+until unchanged. Start $D$ with the elements of $R$ passing
+\eqref{cllt:terminal}, and repeatedly adjoin all their predecessors
+in $R$ until unchanged. This gives $|R|=4053$, $|D|=46$ with $69$
+edges inside $D$. Number $D$ lexicographically from zero. Starting
+with all even states, take forward images under the corresponding
+input digits, then restrict to those allowing a zero edge:
+\[
+\begin{array}{cc}
+\text{input already read}&\text{indices}\\\hline
+\emptyset&0,\ldots,19\\
+0&20,\ldots,34\\
+01&12,\ldots,19\\
+010&22,24,25,26,28,30,31,33,34\\
+0100&0,1,3,5,6,9\\
+0100\ \text{and zero possible}&1,9,0,3,5\quad
+                      (\text{in order of sheets }0,\ldots,4).
+\end{array}
+\]
+In coordinates the successor of $(a,b,c,d)$ is
+$(b-p-z,a+b+2p,d-e-z,c+d+2e)$, and the terminal equalities are
+$b-c-2d-d_0=a+b+c+d+2d_0=0$, so the table uses only integer operations.
+The script \texttt{golden\_ratio\_transducer.py} performs these closures
+and checks every displayed entry. Its output, with all 46 state tuples,
+69 labeled edges, terminal digits and marked-word tables, is in
+\texttt{golden\_ratio\_transducer.json}.
+
+For existence, embed the segment and its two marks in a whole
+legal input by choosing zeros below and enough high zeros above,
+moving both cuts by an even number of places if necessary.
+An optional isolated one at one of four consecutive positions
+strictly above and separated from the marks permits any given
+initial sheet since $3$ generates $\mathbb F_5^\times$.
+Take at least seven more high zeros and an even top index.
+There is an accepting path by Section~\ref{cllt:bgtrans}.
+The two states are determined by the table, and uniqueness
+follows by the fixed-endpoint property.
+\end{proof}
+
+\subsection{Large frequencies and residue classes}\label{cllt:bgtransfer}
+The golden ratio is the quadratic unit of Section~\ref{c:quadratic-units}
+with $a=1$ and $\sigma=-1$, so $D=1$ and $D_S=1$, and $\clbS$ is the
+score $S$ there. Theorem~\ref{c:quadratic-character} with $F=S$ therefore
+gives, for every fixed finite set $J$ of distinct nonnegative positions,
+a singleton when $s=1$, every $b'\ge0$, every interval $I\subset[1,X]$
+and $h\in\{1,\mu,\lambda_{\rm L},\Lambda,\mathbf1_{\rm prime}\}$,
+\begin{equation}\label{cllt:bgdyad}
+ \left|\sum_{n\in I}h(n)\cle\left(\sum_{j\in J}
+              \theta_j\clbS(P(n+j)+b')\right)\right|
+ \ll X\log^6(2X)\exp(-c\log X\max_j\clnorm{\theta_j}^2).
+\end{equation}
+The boundedly many negative arguments change these sums by $O(1)$. For
+$J=\{0\}$ and $b'=0$ this is the first bound in
+Theorem~\ref{cllt:bg}(i). Finite Fourier inversion modulo $m$, with
+$\clnorm{l/m}\ge1/m$ for $l\not\equiv0$, gives (ii). For $s\ge2$ it also
+gives joint uniform distribution of the values $\clbS(P(n+j))$, $j\in J$,
+modulo any fixed integer.
+
+\subsection{A stationary model with a residue coordinate}\label{cllt:bgmodel}
+We write $L=L_0$ for the remainder of the proof, with $X$
+again the upper endpoint. A position now means an input index
+$i$ with cost $p_i+r_i$. Group indices in pairs $(i,i-1)$,
+$i$ even, in descending order.
+
+\paragraph{A primitive finite graph.}
+On the even states $S=\{0,\ldots,19\}\setminus\{2\}$ of
+Section~\ref{cllt:bgmark} form the matrix $T(t)$ with one term
+$t^{p+r+\tilde p+\tilde r}$ for each path of length two with
+the given endpoints. Tildes denote the second edge. Direct
+integer polynomial calculation gives $46$ such edges counting
+multiplicities, $T(1)^5$ strictly positive, and
+\[
+\begin{split}
+ \det(xI-T(t))&=x^8(x^2-t^2)^4\,f(x,t),\\
+ f(x,t)&=x^3-(1+t)^2x^2+2(t^3+t)x-t^4.
+\end{split}
+\]
+In addition to the state recursion, the following gives a
+short way to reproduce this identity. For every even $u\in S$
+and every two successive triples allowed by the recursion
+with intermediate state in $D$ and last state $v\in S$,
+increment $T_{uv}$ by the indicated monomial. Starting at
+$c_0=1$, compute $j c_j=-\sum_{i=1}^j
+c_{j-i}\operatorname{tr}(T^i)$ for $1\le j\le19$,
+so the determinant is $\sum c_j x^{19-j}$.
+\paragraph{Exact finite certificate.}\label{cllt:bergman-certificate}
+The following table specifies every nonzero entry of $T(t)$; all omitted
+entries are zero. The middle column gives the seven coordinates after
+parity, which is zero. In the last column $v:w$ denotes the entry
+$T_{uv}=w$. The table and the integer recurrence above suffice to
+reproduce the determinant.
+\[
+\begin{array}{r|rrrrrrr|l}
+u&i_0&j_0&k_0&a&b&c&d& v:T_{uv}\\\hline
+0&0&0&0&0&-1&0&-1&3:t^2,\ 13:t^2\\
+1&0&0&0&0&0&0&0&0:1,\ 1:1,\ 11:t^2,\ 12:1\\
+3&0&0&0&1&-1&1&-1&0:1,\ 4:t^2,\ 10:t^2,\ 11:t^2,\ 19:t^2\\
+4&0&0&0&2&-1&2&-1&3:1,\ 14:1\\
+5&0&0&1&-1&0&2&-1&3:t,\ 9:t,\ 14:t\\
+6&0&0&1&-1&1&2&0&8:t\\
+7&0&0&1&0&-1&3&-2&3:t,\ 13:t\\
+8&0&0&1&0&0&3&-1&7:t,\ 8:t,\ 11:t,\ 17:t\\
+9&0&1&0&-2&1&1&0&5:t,\ 9:t,\ 15:t,\ 18:t\\
+10&0&1&0&-1&0&2&-1&9:t\\
+11&0&1&0&-1&1&2&0&8:t\\
+12&1&0&0&-1&0&-1&0&9:t^2,\ 14:t^2\\
+13&1&0&0&0&-1&0&-1&3:t^2,\ 13:t^2\\
+14&1&0&0&0&0&0&0&1:1,\ 12:1\\
+15&1&0&1&-2&0&1&-1&0:t\\
+16&1&0&1&-2&1&1&0&5:t,\ 15:t,\ 18:t\\
+17&1&0&1&-1&0&2&-1&9:t,\ 14:t\\
+18&1&1&0&-3&2&0&1&6:t,\ 16:t\\
+19&1&1&0&-2&1&1&0&5:t,\ 15:t,\ 18:t\\
+\end{array}
+\]
+All entries of $T(1)^5$ are positive and their minimum is one.
+The excluded even state 2 has pair transition only to itself, of weight
+$t^2$; it cannot occur between two complete marks. The full trimmed graph
+has 46 states and 69 edges, whereas the displayed primitive pair graph
+has 19 vertices and 46 edges. The script
+\texttt{golden\_ratio\_transducer.py} checks the two finite closures, the
+marker table, the positive fifth power, the characteristic-polynomial
+identity and the derivatives below in exact integer and algebraic
+arithmetic.
+
+
+
+At $t=1$ the cubic factors as $(x-1)(x^2-3x+1)$.
+Let $\lambda=\clp^2$ be the Perron eigenvalue. For the
+analytic root $\lambda(z)$ through $\lambda$ of
+$f(x,\exp z)=0$, define
+\[
+ \mu_*=\tfrac12(\log\lambda)'(0)=1-\tfrac{\clsq}5,\qquad
+ v_*=\tfrac12(\log\lambda)''(0)=\tfrac12-\tfrac{7\clsq}{50}.
+\]
+Here the derivatives refer to the analytic root.
+These formulas follow by first taking $u=-f_t/f_x$
+and then $v=-(f_{tt}+f_t+2uf_{xt}+u^2f_{xx})/f_x$
+at $(\clp^2,1)$ and substituting
+$u/(2\lambda)$, $(v/\lambda-u^2/\lambda^2)/2$.
+In particular both are positive.
+
+For a positive right Perron vector $b$ of $T(1)$ choose
+each edge $u\to v$ of the pair graph with probability
+$b_v/(\lambda b_u)$ and take the stationary chain.
+Perron--Frobenius applies by positivity of the fifth power.
+The probability of any specified path of $j$ pairs is
+$O(\clp^{-2j})$ by telescoping.
+Apply Lemma~\ref{a:markov-moments} directly to the vertex
+chain with its pair-edge costs. Parallel edges keep their own costs.
+The weighted matrix is similar to $T(\exp z)/\lambda$, so the
+mean and variance in that lemma are the computed derivatives
+$2\mu_*$ and $2v_*$ per pair. Its two estimates for the centered
+sum $Z_m^*$ over $m$ pairs are
+\begin{align}
+ \clE|Z_m^*|^{2r}&\le 4(Cm)^r r!,\label{cllt:bgmom}\\
+ \clE\cle(\theta Z_m^*)&=(1+O(|\theta|))
+      \exp(-4\pi^2 v_* m\theta^2+O(m|\theta|^3))
+                         +O(|\theta|\xi^m)\label{cllt:bgcf}
+\end{align}
+for $r\ge1$, sufficiently small $|\theta|$ and some
+$\xi<1$. No cycle gcd condition is needed for these two estimates.
+
+\paragraph{Projection of the chain.}
+We claim that the digit and sheet process of this stationary
+chain has the following law. Use the stationary binary chain
+in descending order with
+\[
+        P_{00}=1/\clp,\quad P_{01}=1/\clp^2,\quad
+        P_{10}=1,\quad P_{11}=0
+\]
+and a uniform initial sheet independent of all digits, updated
+by $s\mapsto3s-z$. In particular the sheet is uniform
+conditional on any full finite input word, at any cut in it.
+
+To prove the claim consider cylinders specifying the preceding
+digit, sheet at a pair boundary and a legal word of $2j$ digits.
+The proposed probability of any compatible cylinder is
+$\gg\clp^{-2j}$. Indeed the transition probabilities telescope
+using the positive right vector $(\clp,1)$ of the golden
+adjacency matrix and eigenvalue $\clp$. Compatibility includes
+the sheet recurrence. The projected path law is bounded by
+a constant times this probability, since each initial and
+terminal state permits at most one path with this word.
+This domination extends by disjoint union to every finite event.
+The proposed chain on (preceding digit, sheet) is stationary
+and mixing under shifts by two. For example a long even word
+with leading zeros, prescribed last digit and an optional
+isolated one in four consecutive interior positions realizes
+every terminal sheet from every initial one. Thus some power
+of the pair transition matrix has positive entries, and the
+primitive finite-chain spectral estimate used in
+Lemma~\ref{a:markov-moments} gives exponential mixing.
+For any fixed cylinder the average of its indicator over the
+first $J$ shifts by pairs has variance $O(1/J)$ in the
+proposed law, by summing the resulting geometric covariance
+bound after the fixed overlap range. Domination gives the
+same mean-square bound about the proposed mean for the
+projected law. Its invariance under pair shifts makes its
+expectation equal to the probability of the original cylinder.
+Let $J\to\infty$ to prove the claim. This argument uses only the
+displayed primitive subgraph; accepted paths may leave it near their
+ends.
+
+\paragraph{The lifted detection rule.}
+Use $p_h$ and \eqref{cllt:fibonacci-polygon} at $\widetilde x_h=p_h(n/5)$.
+Multiply by five and represent the result by the unique
+point $(x,y)$ of the polygon of the given word in $[a,h)$.
+If $\widetilde x_h$ is represented in $[0,1)^2$, put
+$(u,v)=5\widetilde x_h-(x,y)$, an integer pair.
+Then the sheet before reading index $h-1$ is
+\begin{equation}\label{cllt:bgsheet}
+                         -(v+3u)\pmod5 .
+\end{equation}
+For integer $n\ge0$, subtract from the unreduced
+$(n\clp^{-h},n\clp^{-h-1})$ the lattice vector
+\[
+               \sum_{i\ge h}z_i(F_{i-h},F_{i-h-1}).
+\]
+The first form $F_{h+1}x+F_h y$ becomes the lower prefix
+$\sum_{i<h} z_i F_i$ by Fibonacci addition. The second form
+$y-x/\clp$ equals $-\sum_{i\ge h}z_i\psi^{i-h}$.
+Its value belongs to the required interval in \eqref{cllt:fibonacci-polygon} by
+geometric summation, since $z_{h-1}=1$ forces $z_h=0$.
+The two vertical extremes cannot be attained by a finite tail.
+The integer vector thus agrees with $(u,v)$ modulo five,
+also for the half-open convention on the first form.
+Since $F_{i-h-1}+\clp F_{i-h}=\clp^{i-h}$, evaluating
+the high word gives exactly \eqref{cllt:bgsheet}.
+We use $h$ below the even padded top so the previous sheet
+has arisen from the initial zero. All rules just
+given for $n$ concern Zeckendorf digits of the input.
+
+Draw $\widetilde x_{h_0}$ by Haar measure on $\clT^2$ at the
+largest height needed. At every lower height use
+$\widetilde x_h=A^{h_0-h}\widetilde x_{h_0}$ with
+$A=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$,
+as holds exactly for the integer points. At the top, conditional
+on the base polygon point, $(u,v)$ modulo five is uniform on
+the $25$ lifts. Thus \eqref{cllt:bgsheet} is uniform independent
+of the lower digits. The full prefix cells at $a=2$ have
+area $(1-b)\clp^{-h_0}$ with $b=-\clp$ or $-\clp^{-1}$ as
+in \eqref{cllt:fibonacci-polygon}, exactly the arc lengths of \eqref{cllt:fibonacci-arcs}. Hence the digits from $2$ upward follow \eqref{cllt:fibonacci-chain}
+starting at a zero at $1$.
+
+For consistency one step lower, the new polygon representative
+is $A(x,y)-z_{h-1}(0,1)$, off null boundaries. Its first
+form is the old one minus $z_{h-1}F_{h-1}$ and so has
+the required integer part and unchanged fractional part.
+Its second form becomes $\psi(y-x/\clp)-z_{h-1}$. When
+$z_{h-1}=0$ it is in $(-\clp^{-1},1)$, allowed for either
+new highest digit. When $z_{h-1}=1$ it is in $(-\clp,0)$,
+and $z_{h-2}=0$. The new residue vector is
+$A(u,v)+z_{h-1}(0,1)$ modulo five. Thus the new sheet is
+$3s-z_{h-1}$, as required. This also proves joint consistency
+for the Haar model, without a density assertion for the integer
+points in the two-dimensional torus.
+
+On any index interval starting at $a$ in low-to-high order,
+the law of its digits differs from that of the stationary
+chain by $O(\xi_1^a)$ in total variation for some $\xi_1<1$,
+uniformly in interval length. Indeed the two starting laws
+mix geometrically and may then use the same transitions.
+The stationary binary chain is reversible by the single
+detailed-balance equation on $0,1$. Conditional uniformity
+of the sheet and its invertible updates therefore identify
+the joint stationary law just used with the projection proved
+above, including all cuts in that interval.
+
+
+\subsection{Comparison on the central arc}\label{cllt:bgcentral}
+Write $\clE_X$ for sample average. Put
+\[
+ w=\lceil(\log L)^7\rceil,\qquad R=\lceil(\log L)^3\rceil,\qquad
+ D=\lceil\exp((\log L)^4)\rceil .
+\]
+Use all consecutive pairs $(i,i-1)$ with both indices between
+$w$ and $L-w$, denoting their number by $m$. Thus
+$2m=L-2w+O(1)$. Each cost is read on the padded
+accepting path for the sample. For negative inputs take the
+zero input when reading costs.
+
+\begin{lemma}\label{cllt:bgcompare}
+Let $Z$ be the sum of these $m$ pair costs centered by
+$2\mu_*m$. For integers $1\le j\le(\log L)^2$,
+\[
+        |\clE_X Z^j-\clE(Z_m^*)^j|
+        \ll (C L)^j\exp(-c(\log L)^3)
+\]
+for constants $c,C>0$ independent of $j,X$.
+\end{lemma}
+\begin{proof}
+For a pair with first index $i$ use the word
+$[i-R,i+R)$ at height $h=i+R$ and the sheet at the top
+of this word. When complete aligned marks occur strictly
+above and below the pair, the sheet at the upper cut is
+obtained by recurrence and the whole intervening path by
+Lemma~\ref{cllt:bgsync}. Thus the cost is a function of this
+lifted cell. Set this cost to zero in case of failure.
+The failure indicator is also a function of the cell.
+The same rule recovers the cost on every successful stationary
+path. The Haar probability of failure is $O(\exp(-c_1R))$. Indeed,
+on each side of the pair leave six digits free and split the rest of
+the window into disjoint blocks of six digits starting at even indices.
+As in the proof of \eqref{cllt:fibonacci-marker}, each block carries a
+mark in its five lowest digits with conditional probability at least
+$\clp^{-5}$ given the digits below it: the word $01000$ needs one
+transition from zero to one, of probability $\clp^{-2}$, and at most
+three from zero to zero, each of probability $\clp^{-1}$, in
+\eqref{cllt:fibonacci-chain}. The same bound holds for the stationary
+chain of Section~\ref{cllt:bgmodel}, given the digits above the block.
+
+We compare products of up to $j$ such functions, normalized to
+modulus at most one, including repeated or overlapping
+windows. A function at height $h$ has possible discontinuities
+on $O(\clp^{2R})$ line segments of bounded length on $\clT^2$.
+This follows from \eqref{cllt:fibonacci-polygon} on scaling the cells by $1/5$ and
+taking $25$ copies. Its values at the input points use the
+half-open rule, also at boundary points.
+
+Here is the mode estimate for comparison with the lifted
+Haar law. For frequency pairs $k_\nu=(k_{\nu,1},k_{\nu,2})$
+of norm at most $D$ at the chosen heights $h_\nu$, put
+\[
+ \alpha=\sum_\nu(k_{\nu,1}\clp^{-h_\nu}
+                  +k_{\nu,2}\clp^{-h_\nu-1})/5
+        =(a+b\clp)/5 .
+\]
+Here $a,b\in\clZ$, $|\alpha|\ll jD\clp^{-w+R}$, and for large $X$
+\begin{equation}\label{cllt:bgmodes-range}
+           |b|\ll jD\clp^{L-w+R+2}\le X^s\clp^{-w/2}.
+\end{equation}
+If $\alpha=0$, the corresponding frequency at the greatest
+height $h_0$, namely $\sum_\nu(A^{h_0-h_\nu})^T k_\nu$,
+is zero, and conversely. Indeed its scalar product with
+$(\clp^{-h_0},\clp^{-h_0-1})$ is $5\alpha$, and the two
+coordinates are rationally independent. Thus the constant
+modes coincide exactly. If $\alpha\ne0$ then $b\ne0$ by
+the small upper bound on $|\alpha|$.
+Apply Lemma~\ref{cllt:quadratic-modes} with $D_0=5$:
+\eqref{cllt:bgmodes-range} is its coefficient bound, and
+$w=\lceil(\log L)^7\rceil$ satisfies both scale conditions.
+For every nonzero mode it gives
+\begin{equation}\label{cllt:bgmodes}
+                  |\clE_X\cle(\alpha P(n))|\ll\exp(-c_2w).
+\end{equation}
+The zero modes identified above have the same value in both models.
+
+Apply Lemma~\ref{a:readout-smoothing} with $d=2$, $K=D$,
+$B=O(\clp^{2R})$ and $e=\exp(-c_2w)$ from
+\eqref{cllt:bgmodes}; the Haar marginal has $e=0$.
+The normalized cell functions and their failure indicators use
+the same segment boundaries. Hence the mean absolute smoothing
+error per factor is
+\[
+ O(\clp^{2R}D^{-1/8}+D^2\exp(-c_2w))
+                  =O(\exp(-c_4(\log L)^4)),
+\]
+with exact boundary hits included. Comparing the failure indicator's
+mean with Haar gives sample failure $O(\exp(-c_3R))$.
+For $j$ factors, telescoping costs $j$ times this error.
+Their total absolute coefficient mass is at most $(2D+1)^{2j}$.
+The exact zero modes above agree; all others are bounded by
+\eqref{cllt:bgmodes}, giving Fourier error $O(\exp(-c_5w))$
+since $j\log D=O((\log L)^6)$.
+
+For the Haar product one may now
+replace the joint digit and sheet law by the stationary
+projected law at cost $O(\xi_1^{w-R-2})$, by
+Section~\ref{cllt:bgmodel}, even when the selected windows
+are far apart.
+
+Restoring the costs on failed windows on either side
+costs $O(j\exp(-c_6 R))$ for normalized products by a
+union bound. We have thus compared all products of the
+centered pair costs divided by a fixed bound for their
+absolute values. Expanding the powers over at most $m^j$
+choices and allowing a smaller $c$ proves the lemma.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{cllt:bg}]
+The total cost $\clbS(P(n))$ differs from $Z+2m\mu_*$ by $O_P(w)$
+uniformly. This uses only zero padding above a common even
+top $L+O_P(1)$ and that all omitted edge costs are at most
+two, with one terminal digit. Let
+$T_0=A_0\sqrt{\log L/L}$ for a large fixed $A_0$.
+Apply Lemma~\ref{a:central-comparison} with
+$(X,Y,\chi,a)=(Z,Z_m^*,1,1)$, $\Delta_0=0$,
+$\Delta_j\ll(CL)^j\exp(-c(\log L)^3)$ from
+Lemma~\ref{cllt:bgcompare}, and the even model bound
+\eqref{cllt:bgmom}. The same comparison includes the unweighted
+even moment. Its first error regime applies with $M=6$, since
+$2\lceil C_1\log L\rceil\le(\log L)^2$ for every fixed $C_1$
+and large $L$, and $m\asymp L$. Consequently
+\[
+ \clE_X\cle(\theta Z)=\clE\cle(\theta Z_m^*)+O(|\theta|L^{-6})
+                           \qquad (|\theta|\le T_0).
+\]
+By \eqref{cllt:bgcf}, $L|\theta|^3\ll|\theta|\log L$ and
+$|L-2m|\ll w$, so
+\[
+ \clE_X\cle(\theta\clbS(P(n)))=
+   \cle(\theta\mu_*L)\exp(-2\pi^2 v_* L\theta^2)
+                     +O_{A_0}(|\theta|w)\quad (|\theta|\le T_0).
+\]
+After normalization the large-frequency bound is
+$O(L^7\exp(-c'L\clnorm{\theta}^2))$. Choose $A_0$ with
+$\min(c',2\pi^2v_*)A_0^2>13$. On $T_0\le|\theta|\le1/2$
+the normalized bound and Gaussian are $O(L^{-5})$.
+This gives the small-frequency assertion since
+$w\ll_\nu L^\nu$ and the optional multiplicative error can
+be taken zero.
+For the local law use Lemma~\ref{a:lattice-inversion}
+with dimension and lattice one, $m=\mu_*L$, $\Sigma=v_*L$,
+$w=\lceil(\log L)^7\rceil$, $\delta=0$, $M=5$.
+Its two analytic hypotheses are the central and full-torus
+bounds just displayed, and $v_*>0$ follows from the exact
+finite model in Section~\ref{cllt:bgmodel}.
+The error is $O(wT_0^2+L^{-5})=O((\log L)^8/L)$,
+uniformly in the target $j$; its main term is the stated density.
+Finally at $X=\clp^{j/(s\mu_*)}$ the main term for primes
+is a positive constant times $L^{-1/2}$, larger than the
+error for large $j$. The orbit conclusions were proved in
+Section~\ref{cllt:bgtrans}.
+\end{proof}

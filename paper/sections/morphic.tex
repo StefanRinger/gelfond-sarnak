@@ -1,0 +1,371 @@
+\section{Every morphic word at linear times}\label{sec:morphic}
+
+Let $\sigma_0$ be a substitution on a finite alphabet that is prolongable at
+a letter $a_*$, and let $\pi_0$ map its letters to words over a finite subset
+of $\mathbb C$. If $|\pi_0\sigma_0^j(a_*)|\to\infty$, the words
+$\pi_0\sigma_0^j(a_*)$ are prefixes of one infinite \emph{morphic word}
+$w=\pi_0(\sigma_0^\infty(a_*))$. Both maps may erase letters, and neither has
+to be primitive or of constant length. We write $X_w$ for the one-sided orbit
+closure of $w$ under the left shift $T$, or for the two-sided subshift of the
+sequences all of whose finite words occur in $w$; all results hold for both.
+A bounded multiplicative function $u$ is aperiodic if
+\begin{equation}\label{eq:main-aperiodicity}
+  \sum_{\substack{n\le N\\n\equiv a\pmod q}}u(n)=o(N)
+  \qquad(q\ge1,\ a\in\mathbb Z\text{ fixed}).
+\end{equation}
+
+\begin{maintheorem}[Morphic orbit orthogonality]\label{master:D}\label{d:main}
+Let $w$ be any morphic word, let $D\ge1$ be fixed, and let
+$F\in C(X_w)$ be fixed.  Every fixed bounded multiplicative function
+$u$ satisfying \eqref{eq:main-aperiodicity} obeys
+\begin{equation}\label{eq:main-morphic}
+ \sup_{x\in X_w}\sup_{I\subseteq[1,N]}
+ \left|\sum_{n\in I}u(n)F(T^{Dn}x)\right|=o(N).
+\end{equation}
+The intervals have integer endpoints and the error scale is $N$.
+The conclusion holds on every continuous shift-commuting factor.
+It is uniform under an additional nonnegative shift of the orbit;
+on the two-sided system any integer shift is allowed.
+
+For $u=\mu$ or $u=\Liou$, a stronger conclusion holds.  For every
+sequence of partitions $\mathcal I_N$ of $[1,N]$ into $o(N)$ intervals,
+\begin{equation}\label{eq:main-morphic-block}
+ \sum_{I=[a_I,b_I]\in\mathcal I_N}\sup_{x\in X_w}
+ \left|\sum_{n\in I}u(n)F(T^{D(n-a_I)}x)\right|=o(N).
+\end{equation}
+The point can be chosen separately on each interval.
+\end{maintheorem}
+
+The proof does not use Dirichlet GRH, and it gives no rate. The second part
+is the case $b_N=u$ of Theorem~\ref{d:block} below, by
+Corollary~\ref{d:mobius}. With the coordinate observable,
+Theorem~\ref{master:D} gives $\sum_{n\le N}\mu(n)w(n)=o(N)$ for either
+indexing of the word. This is Problem~7 of \cite[Chapter~9]{DMS}. For $D=1$
+the block conclusion contains the strong MOMO property of $(X_w,T)$ relative
+to $\mu$ and $\Liou$ \cite[Definition~6]{aklr2018}: there the blocks are
+$[b_k,b_{k+1})$ for one increasing sequence with $b_{k+1}-b_k\to\infty$, and
+the sums run up to $b_K$, so the blocks partition $[1,b_K)$, up to the term
+$n=0$, into $o(b_K)$ intervals. With a single block one obtains Sarnak's
+conjecture for $(X_w,T)$. Its coordinate case at $w$ is the Sarnak conjecture
+for morphic sequences, a problem raised in \cite[\S5]{dlmr2024}. For $\mu$ and
+$\Liou$ these statements also follow from the announced proof of Chowla's
+conjecture in \cite{Vojdanovski}; see \S\ref{intro:prior}. The proof below
+does not use it. Polynomial times $P(n)$ in place of $Dn$ are
+not covered; the results of Sections~\ref{sec:integer} and~\ref{sec:pisot} use
+the digital structure of the words treated there.
+
+\paragraph{Subshifts of substitutions.}
+Let $\theta$ be a substitution on letters $a_1,\dots,a_r$, not necessarily
+primitive or of constant length, and let $X_\theta$ be the two-sided subshift
+of the sequences all of whose finite words occur in words $\theta^t(a_i)$ with
+$t\ge0$, as in \cite[\S4.4]{aklr2018}. Identify the letters with distinct
+complex numbers, extend $\theta$ by a new letter $*$ with
+$\theta(*)=*a_1\cdots a_r$, and erase $*$ afterward. This gives the morphic
+word
+$w=\theta^0(a_1\cdots a_r)\,\theta^1(a_1\cdots a_r)\,\theta^2(a_1\cdots a_r)\cdots$,
+unless these images are eventually empty, in which case $X_\theta$ is empty.
+Every $\theta^t(a_i)$ occurs in $w$, so $X_\theta$ is a closed invariant subset
+of the two-sided system $X_w$. Extending $f\in C(X_\theta)$ to $X_w$ by
+Tietze's theorem, we obtain both conclusions of Theorem~\ref{master:D} on
+$X_\theta$.
+
+For the systems of \cite[Definition~5.4]{fkl2018}, the two-sided subshift of
+the words of a fixed point $w$ of a substitution $\sigma$, the theorem applies
+whenever $w=\lim_n\sigma^n(w_0)$ is obtained by iteration at its first letter
+$w_0$, in particular for every primitive substitution. It does not apply when
+the words $\sigma^n(w_0)$ stay bounded, and then \cite[Question~8]{fkl2018}
+can have a negative answer: the identity substitution fixes every sequence,
+and the full shift is not M\"obius disjoint.
+
+\subsection{Weights that depend on the length}
+
+The second part of Theorem~\ref{master:D} holds for multiplicative weights
+that may change with $N$, provided their correlations at fixed lags vanish.
+
+\begin{theorem}[Sublinear numbers of changes of point]\label{d:block}
+Let $b_N$ be multiplicative functions with
+$\sup_{N,n}|b_N(n)|\le C<\infty$. Suppose that, for every fixed
+integer $h\ge1$,
+\begin{equation}\label{d:two-point}
+ \sum_{n=1}^N b_N(n+h)\overline{b_N(n)}=o(N).
+\end{equation}
+Let $D\ge1$ and $F\in C(X_w)$ be fixed. For every sequence of partitions
+$\mathcal I_N$ of $[1,N]$ into $J_N=o(N)$ intervals,
+\begin{equation}\label{d:block-eq}
+ \sum_{I=[a_I,b_I]\in\mathcal I_N}\sup_{x\in X_w}
+ \left|\sum_{n\in I}b_N(n)F(T^{D(n-a_I)}x)\right|=o(N).
+\end{equation}
+The conclusion also holds on continuous factors. It implies
+\eqref{eq:main-morphic} with $b_N$ in place of $u$, uniformly in the point,
+the shift and the interval.
+\end{theorem}
+
+\begin{corollary}[M\"obius and Liouville]\label{d:mobius}
+Theorem~\ref{d:block} applies to $b_N=\mu$ and to $b_N=\Liou$. In particular
+every complex-valued morphic sequence $m$ satisfies
+$\sum_{n\le N}\mu(n)m(n)=o(N)$.
+\end{corollary}
+
+\begin{proof}
+The fully active case of \cite[Theorem~E.1]{Ringer1}, with every prime active,
+$\vartheta=1/2$, $W=1$ and shifts $h$ and $0$, gives \eqref{d:two-point} at
+each fixed $h$ for both functions, with a rate. Its proof uses only Part~I of
+\cite{OAI}. The same conclusion follows from
+\cite[Theorem~1.2, Proposition~18.4, Lemma~18.5 and \S18.3]{OAI}; since
+$\mu(p)=\Liou(p)=-1$ for every prime $p$, the two functions have the same
+pretentious distance to every $\chi(n)n^{\mathrm it}$. See also
+\cite[Corollary~9]{Hughes}. For the last assertion take $D=1$, the coordinate
+observable and a single interval. For a word indexed from one start at $w$,
+and for a word indexed from zero start at $Tw$.
+\end{proof}
+
+\begin{corollary}[Moving windows]\label{d:moving-windows}
+Under the hypotheses of Theorem~\ref{d:block},
+\begin{equation}\label{eq:main-moving-window}
+ \lim_{H\to\infty}\limsup_{N\to\infty}
+ \frac1N\sum_{n=1}^N\sup_x
+       \left|\frac1H\sum_{j=0}^{H-1}b_N(n+j)F(T^{Dj}x)\right|=0.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+If not, choose $H\to\infty$ and then $N\ge H^2$ along a sequence violating
+\eqref{eq:main-moving-window}. Discarding the last $H$ starts costs
+$O(C\|F\|_\infty H/N)$. Group the other starts modulo $H$. The normalized
+total is the average over the $H$ classes of the sums of the block suprema in
+each class, divided by $N$. A class with the largest sum consists of disjoint
+windows and at most two end gaps. Together they partition $[1,N]$ into
+$O(N/H+1)=o(N)$ intervals, contrary to Theorem~\ref{d:block}.
+\end{proof}
+
+\subsection{Uniquely ergodic models}
+
+El~Abdalaoui, Ku\l{}aga-Przymus, Lema\'nczyk and de~la~Rue ask whether
+M\"obius disjointness of one uniquely ergodic model of an ergodic system
+implies it for all its uniquely ergodic models
+\cite[Question~3]{aklr2018}. A topological system is a continuous map of a
+compact metric space. A uniquely ergodic model of an ergodic
+measure-preserving system $(Z,\mathcal D,\kappa,R)$ is a uniquely ergodic
+topological system that is measure-theoretically isomorphic to
+$(Z,\mathcal D,\kappa,R)$ with its invariant measure. Fix a bounded
+arithmetic function $u$ on the positive integers, put $u(0)=0$, and consider
+the following properties.
+\begin{itemize}
+\item[P1] Some topological system $(Y,S)$ has the strong MOMO property
+relative to $u$ and carries an invariant probability measure $\nu$ with
+$(Y,\mathcal B(Y),\nu,S)\cong(Z,\mathcal D,\kappa,R)$.
+\item[P2] Let $(X',T')$ be any topological system and $x'\in X'$.
+Let $\rho_1,\ldots,\rho_t$ be a finite list of $T'$-invariant
+probability measures, each making $(X',T')$
+measure-theoretically isomorphic to $(Z,\mathcal D,\kappa,R)$.
+If every weak limit point of
+$N^{-1}\sum_{0\le n<N}\delta_{T'^nx'}$ lies in their convex hull,
+then $N^{-1}\sum_{0\le n<N}f(T'^nx')u(n)\to0$ for every $f\in C(X')$.
+\item[P3] Every uniquely ergodic model of $(Z,\mathcal D,\kappa,R)$ has
+the strong MOMO property relative to $u$.
+\end{itemize}
+By the Main Theorem of \cite[p.~5]{aklr2018}, applied to
+$u/\max(1,\|u\|_\infty)$, P1 implies P2 and P2 implies P3; the three
+properties do not change under this scaling.
+
+\begin{corollary}[Uniquely ergodic models]\label{cor:momo-models}
+Let $X$ be either the two-sided subshift of a morphic word, or the
+two-sided subshift $X_\theta$ of an arbitrary substitution $\theta$ as
+described after Theorem~\ref{master:D}, with the shift $S$. Let $\nu$ be
+an ergodic $S$-invariant Borel probability measure on $X$. Let $u=\mu$ or
+$u=\Liou$, or more generally let $u$ be a bounded multiplicative function
+with $\sum_{n\le N}u(n+h)\overline{u(n)}=o(N)$ for every fixed $h\ge1$.
+Then $(X,\mathcal B(X),\nu,S)$ has the properties P1, P2 and P3 relative
+to $u$. In particular every uniquely ergodic model $(Y,T_Y)$ of
+$(X,\mathcal B(X),\nu,S)$ satisfies
+\[
+ \sup_{y\in Y}\Bigl|\frac1N\sum_{n<N}g(T_Y^ny)u(n)\Bigr|\longrightarrow0
+ \qquad(g\in C(Y)).
+\]
+\end{corollary}
+
+\begin{proof}
+\emph{Strong MOMO.} We show that $(X,S)$ has the strong MOMO property relative
+to $u$ \cite[Definition~6]{aklr2018}. Let $0=b_0<b_1<b_2<\cdots$ with
+$b_{k+1}-b_k\to\infty$, let $x_k\in X$, and let $f\in C(X)$. For
+$N\ge b_1$ let $K(N)$ be the largest $K$ with
+$b_K\le N+1$, and partition $[1,N]$ into the nonempty intervals among
+$[1,b_1-1]$, $[b_k,b_{k+1}-1]$ for $1\le k<K(N)$, and $[b_{K(N)},N]$;
+for $N<b_1$ take the single interval $[1,N]$. Since the gaps tend to
+infinity, $b_K/K\to\infty$, hence $K(N)+1=o(N)$. Apply
+Theorem~\ref{d:block} with $b_N=u$ for all $N$, $D=1$ and $F=f$; its
+hypothesis holds for $\mu$ and $\Liou$ by Corollary~\ref{d:mobius}. In the
+morphic case this gives
+\[
+ \sum_{I}\sup_{x\in X}\Bigl|\sum_{n\in I}u(n)f(S^{n-a_I}x)\Bigr|=o(N),
+\]
+where $a_I$ is the left endpoint of $I$. For $N=b_K-1$ the interval
+$[b_k,b_{k+1}-1]$, $1\le k<K$, contributes at least
+$|\sum_{b_k\le n<b_{k+1}}f(S^{n-b_k}x_k)u(n)|$, and the block $k=0$ of
+\cite[(4)]{aklr2018}, which also contains the term $n=0$, is at most
+$b_1\|f\|_\infty\sup_{n\ge0}|u(n)|$, independently of $K$. Dividing by
+$b_K$ gives \cite[(4)]{aklr2018}. For $X_\theta$, use the morphic word $w$
+constructed after Theorem~\ref{master:D}, extend $f$ continuously to $X_w$,
+and restrict the suprema to $X_\theta$.
+
+\emph{The three properties.} P1 holds for
+$(Z,\mathcal D,\kappa,R)=(X,\mathcal B(X),\nu,S)$
+with $(Y,S)=(X,S)$, the measure $\nu$ and the identity isomorphism, and P2
+and P3 follow. Now let $(Y,T_Y)$ be a uniquely ergodic model of
+$(X,\mathcal B(X),\nu,S)$, and suppose that for some $g\in C(Y)$ and
+$\varepsilon>0$ there are arbitrarily large $N$ and points $y\in Y$ with
+\[
+ \left|\sum_{0\le n<N}g(T_Y^ny)u(n)\right|\ge\varepsilon N .
+\]
+Set $N_0=0$ and choose such pairs $(N_j,y_j)$ for $j\ge1$ with
+$N_j$ strictly increasing and $N_{j-1}/N_j\to0$. On the block
+$[N_{j-1},N_j)$ start the orbit at
+$T_Y^{N_{j-1}}y_j$. The corresponding block sum in
+\cite[Definition~6]{aklr2018} has modulus at least
+\[
+ \varepsilon N_j-\|g\|_\infty\|u\|_\infty N_{j-1}
+ \ge \tfrac12\varepsilon N_j
+\]
+for all large $j$. The gaps tend to infinity, so the last block alone
+contradicts P3 at the endpoint $N_j$.
+\end{proof}
+
+This gives a positive answer to \cite[Question~3]{aklr2018} for the ergodic
+systems above. For primitive substitutions of constant length,
+Lema\'nczyk and M\"ullner proved the strong MOMO property for bounded
+aperiodic multiplicative functions that satisfy their short-interval
+condition~(4), and deduced P3
+\cite[Lemma~8.1 and proof of Corollary~0.3]{lemanczykmuellner2020}.
+The fixed-lag hypothesis of Corollary~\ref{cor:momo-models} implies
+aperiodicity and their condition~(4). Indeed, for fixed $H$ and
+$\beta\in\R$, expanding the square gives
+\[
+ \frac1N\sum_{n=1}^N
+ \left|\frac1H\sum_{j=1}^H u(n+j)\e(\beta j)\right|^2
+ \le \frac{\|u\|_\infty^2}{H}+o_{H}(1).
+\]
+By Cauchy--Schwarz and a translation of the summation interval, the means of
+$u(n)\e(\beta n)$ tend to zero; rational $\beta$ gives aperiodicity. For
+$\beta=0$, replace $u(n)$ by the inner average on each of $J_N=o(N)$
+intervals, with a total endpoint error $O(HJ_N\|u\|_\infty)$. By
+Cauchy--Schwarz the sum of the absolute block sums, divided by $N$, has
+limit superior at most $\|u\|_\infty/\sqrt H$. Letting $H\to\infty$ gives
+their condition~(4).
+
+\subsection{Outline of the proof}
+
+The proof of the first part of Theorem~\ref{master:D} assumes that
+\eqref{eq:main-morphic} fails, passes to a joint empirical limit of the
+orbit and the weight, and shows that the limiting pairing of $F$ with the
+weight vanishes. It has five steps.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item A normal form of the presentation: no erasing, positive diagonal
+blocks, and output letters that record a cylinder function
+(Lemmas~\ref{d:erasure} and~\ref{d:cylinder-recoding}).
+\item The invariant measures of $X_w$ and their components
+(Section~\ref{d:components}).
+\item Two prime speeds on the same component, which give
+\eqref{eq:main-ac-transfer} below
+(Theorems~\ref{d:same-component} and~\ref{d:ac-transfer}).
+\item The spectral measure of a multiplicative weight
+(Theorem~\ref{d:weight-spectrum}).
+\item Logarithmic phases and the rational part of the weight
+(Theorem~\ref{d:logphase} and Proposition~\ref{d:rational-pairing}).
+\end{enumerate}
+Steps (1) and the final deductions are proved in this section, the others in
+Appendix~\ref{app:morphic}.
+
+\subsection{A normal form of the presentation}
+
+\input{sections/morphic-erasure}
+
+\input{sections/morphic-cylinder-recoding}
+
+\subsection{Invariant measures}
+
+The incidence graph of the presentation of Lemma~\ref{d:erasure} has finitely
+many recurrent components, and an invariant measure need not come from a single
+one of them. For example,
+\[
+       a\mapsto abc,\qquad b\mapsto bb,\qquad c\mapsto cc
+\]
+generates $a\,bc\,b^2c^2\,b^4c^4\cdots$. The limits of the empirical measures
+of its prefixes are the measures $t\delta_{b^\infty}+(1-t)\delta_{c^\infty}$
+with $\tfrac12\le t\le\tfrac23$. The proof therefore keeps the weights of all
+components in each limit. Polynomial growth and erasing outputs also occur:
+\[
+ a\mapsto ab,\quad b\mapsto bc,\quad c\mapsto c,
+ \qquad \pi(a)=\varnothing,\quad\pi(b)=1,\quad\pi(c)=0
+\]
+gives $1\,10\,100\,1000\cdots$.
+
+For an ergodic measure, Lemma~\ref{d:dominant-component} finds a component of
+positive mass without predecessors of positive mass, and
+Lemma~\ref{d:bounded-components} shows that the measures that give no mass to
+growing letters are finitely many periodic orbit measures.
+Proposition~\ref{d:tile-frequencies} shows that there are finitely many ergodic
+measures and compares each of them with the complete words of its component.
+
+The central estimate, Theorem~\ref{d:same-component}, compares two distinct
+prime speeds $p,q$ on the same component. After excluding finitely many primes,
+every invariant joining of $T^{Dp}$ and $T^{Dq}$ with marginals absolutely
+continuous with respect to one ergodic measure pairs the absolutely continuous
+part of the first coordinate to zero. The proof depends on the roots of the
+recurrence satisfied by the lengths of return words. If a root other than the
+Perron root has modulus at least one, the prefix sums form a fractal graph or
+have logarithmically growing oscillations, and this separates the two speeds.
+Otherwise the Perron root is an integer or a Pisot number, and
+Proposition~\ref{d:return-recoding} reduces the estimate to the finite-state
+constructions of Appendices~\ref{app:integer} and~\ref{app:pisot}.
+
+\subsection{Spectral measures}
+
+\input{sections/morphic-transport}
+
+For an invariant probability write $F=F_{\rm ac}+F_{\rm s}$ for the
+absolutely continuous and singular parts of $F$. The proof uses three facts
+about spectral measures in a joint empirical limit $\xi$ of the orbit and a
+weight with coordinate $B$.
+
+\emph{The absolutely continuous part.} For every bounded multiplicative array
+$(b_N)$, also if the orbit has $o(N)$ resets,
+\begin{equation}\label{eq:main-ac-transfer}
+           \int F_{\rm ac}(x)\overline{B(y)}\,d\xi(x,y)=0
+\end{equation}
+(Theorem~\ref{d:ac-transfer}). No correlation hypothesis is needed. The proof
+combines Theorem~\ref{d:same-component} with a finite set of primes, in the
+manner of K\'atai's criterion; the set is fixed before the empirical limit and
+enlarged afterward.
+
+\emph{The spectrum of the weight.} The coordinate spectral measure of every
+bounded multiplicative array is the sum of an absolutely continuous measure
+and a measure supported on $\mathbb Q/\mathbb Z$
+(Theorem~\ref{d:weight-spectrum}). The proof removes a possible twist
+$n^{\mathrm it_N}$, projects off the rational eigenspaces, and shows that the
+remaining coordinate has vanishing autocorrelations. It uses the divisor
+graph estimates of \cite{OAI} and the short-interval theorem
+\cite[Theorem~1.7]{MR}.
+
+\emph{The rational part.} Progression means alone do not remove the rational
+part of the weight, because the twist $n^{\mathrm it_N}$ may move with $N$. The
+missing estimate is
+\begin{equation}\label{eq:main-logphase}
+ \sup_{y\in X_w,\ I\subseteq[1,N]}
+ \left|\sum_{n\in I} n^{\mathrm it}b(n)F(T^{Dn}y)\right|=o(N)
+ \qquad (|t|\to\infty,\ |t|/N\to0)
+\end{equation}
+for every fixed periodic $b$ (Theorem~\ref{d:logphase}). Complete substituted
+words have limiting profiles. Exponentially growing words are cut near the
+scale $N/|t|$, and polynomially growing words are treated as ordered lists of
+words of lower degree. A boundary path of a factor can shed a long list of
+polynomial words, so this case occurs also for substitutions of exponential
+growth. Proposition~\ref{d:rational-pairing} completes the argument: if the
+twist stays bounded, the means along progressions remove the rational part; if
+it tends to infinity with $t_N/N\to0$, use \eqref{eq:main-logphase}; and if
+$t_N/N$ has a nonzero limit, the twisted weight has no rational part.
+
+\subsection{Proof of Theorem~\ref{master:D}}
+
+\input{sections/morphic-fixed-conclusion}
+
+\input{sections/morphic-block-conclusion}

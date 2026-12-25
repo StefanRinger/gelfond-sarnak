@@ -1,0 +1,205 @@
+\section{Substitution spectra and quantitative word outputs}
+\label{sec:spectral}
+
+\subsection{Definitions and results}
+
+Let $\sigma$ be a primitive substitution on an alphabet $\mathcal A$ of
+$d\ge2$ letters. Its incidence matrix $M$ is written with count rows:
+$M_{ab}$ is the number of occurrences of $b$ in $\sigma(a)$. Its Perron root
+is $\theta>1$. For a finite word $V$ let $p(V)$ be the row vector that counts
+the letters of $V$. The Fourier matrix of $\sigma$ and its products are
+\begin{align}
+ B(z)_{ab}
+   &=\sum_{\substack{0\le j<|\sigma(a)|\\\sigma(a)_j=b}}
+          \e\bigl(p(\sigma(a)_{[0,j)})z\bigr),\label{eq:main-fourier}\\
+ B_n(z)&=B(M^{n-1}z)\cdots B(z),\qquad B_0(z)=I,\qquad z\in\mathbb T^d.
+                                                        \label{eq:main-cocycle}
+\end{align}
+Thus $B_n(z)_{ab}$ is the sum of $\e(p(V)z)$ over the prefixes $V$ of
+$\sigma^n(a)$ that are followed by the letter $b$. We write $\|\cdot\|$ for
+Euclidean vector norms and their operator norms and $\|\cdot\|_{\rm F}$ for
+the Frobenius norm. Haar measure has total mass one.
+
+A \emph{word output} is a map $\pi$ from $\mathcal A$ to the finite words over
+a finite alphabet $\mathcal B$. It is \emph{nontrivial} if at least one of the
+words $\pi(a)$ is nonempty; the others may be empty. Let $X_\pi$ be the
+one-sided or two-sided subshift whose finite words occur in the words
+$\pi\sigma^n(a)$. For $H\ge2$ and $l\ge1$ put
+\begin{equation}\label{eq:main-word-maximum}
+ A_{H,l}(t)=
+ \sup_{\substack{x\in X_\pi\\F:\mathcal B^l\to\mathbb C,\ |F|\le1}}
+ \left|\sum_{j=0}^{H-1}F(x_{[j,j+l)})\e(jt)\right|.
+\end{equation}
+Only finitely many words of length $H+l-1$ occur in $X_\pi$, and for each of
+them the supremum over $F$ is a finite sum of moduli of trigonometric
+polynomials. Hence $A_{H,l}$ is continuous. It also bounds the sums over all
+other intervals of length $H$, because
+\begin{equation}
+ \sum_{j=m}^{m+H-1}F(x_{[j,j+l)})\e(jt)
+ =\e(mt)\sum_{j=0}^{H-1}F\bigl((T^mx)_{[j,j+l)}\bigr)\e(jt).
+\end{equation}
+A substitution is called \emph{irreducible Pisot} if the characteristic
+polynomial of $M$ is irreducible over $\mathbb Q$ and $\theta$ is a Pisot
+number.
+
+\begin{maintheorem}[Strict moments and singular spectra]\label{master:E}
+Every primitive substitution on two letters has purely singular spectrum.
+More precisely, let $\sigma$ be a primitive substitution on two letters or an
+irreducible Pisot substitution. There are $C,\epsilon_T>0$ such that
+\begin{equation}\label{eq:main-torus-moment}
+ \int_{\mathbb T^d}\|B_n(z)\|_{\rm F}\,dz
+       \le C\theta^{n/2}e^{-\epsilon_T n}\qquad(n\ge1).
+\end{equation}
+For every nontrivial word output $\pi$ there exist
+$\epsilon_\pi,\delta_\pi>0$ and constants $C_\pi$, $C_{\pi,l}$ and
+$C_{\pi,l,s}$ with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For each $H\ge2$ there is a Borel set $E_H\subseteq\mathbb T$,
+independent of $l$, such that
+\begin{equation}\label{eq:main-word-exception}
+ |E_H|\le C_\pi H^{-\delta_\pi},\qquad
+ A_{H,l}(t)\le C_{\pi,l}H^{1/2-\epsilon_\pi}
+       \quad(t\notin E_H,\ l\ge1).
+\end{equation}
+\item For each $0<s<2$,
+\begin{equation}\label{eq:main-word-moment}
+ \int_{\mathbb T}A_{H,l}(t)^s\,dt
+       \le C_{\pi,l,s}H^{s/2-\kappa_s},\qquad
+ \kappa_s=\min\{s\epsilon_\pi,(1-s/2)\delta_\pi\}>0.
+\end{equation}
+\item There is a Borel set $D_\pi\subseteq\mathbb T$ with
+$\dim_{\rm H}D_\pi\le1-\delta_\pi$ that carries every spectral measure of
+every observable in $L^2(\nu)$, for every invariant probability $\nu$
+on $X_\pi$.
+\end{enumerate}
+Positive rational values of the savings $\epsilon_T$, $\epsilon_\pi$ and
+$\delta_\pi$ can be found by a terminating algorithm that returns finite
+certificates for them.
+\end{maintheorem}
+
+The two classes are treated in Theorems~\ref{e:pisot} and~\ref{e:binary}, and
+the algorithm in Theorem~\ref{e:effective}. The system $X_\pi$ may be
+periodic. For two letters the proof also gives, for every positive integral
+column $u$, a constant $\epsilon_u>0$ with
+\begin{equation}\label{eq:main-binary-line}
+       \int_{\mathbb T}\|B_n(tu)\|_{\rm F}\,dt
+          \le C_u\theta^{n/2}e^{-\epsilon_u n}\qquad(n\ge1).
+\end{equation}
+This does not follow from \eqref{eq:main-torus-moment}, since the line
+$\{tu\}$ is a null set of the torus. The line with $u_a=|\pi(a)|$ is the one
+that controls the word output $\pi$.
+
+\subsection{The binary class}
+
+The following examples show the different second eigenvalues that occur for
+two letters.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Images of $a,b$ & Characteristic polynomial & Second eigenvalue\\
+\midrule
+$ab,\ a$ & $X^2-X-1$ & $-1/\phi$, with $\phi=(1+\sqrt5)/2$\\
+$ab,\ ba$ & $X(X-2)$ & $0$\\
+$ab,\ aa$ & $(X-2)(X+1)$ & $-1$\\
+$aaab,\ abbb$ & $(X-4)(X-2)$ & $2$\\
+$ab,\ ab$ & $X(X-2)$ & $0$; periodic output\\
+\bottomrule
+\end{tabular}
+\end{center}
+If the second eigenvalue is irrational of modulus less than one, the
+substitution is irreducible Pisot. The other cases need separate arguments,
+which are given in Section~\ref{e:binary-proof}.
+
+\input{sections/abbb-example}
+
+\subsection{A periodic test for a strict moment}
+
+Suppose that the characteristic polynomial of $M$ is irreducible and that $M$
+has no eigenvalue of modulus one. The main step is the inequality
+\begin{equation}\label{eq:main-finite-spectral-gap}
+             \theta^{-h/2}\int_{\mathbb T^d}\|B_h(z)\|_{\rm F}\,dz<1
+\end{equation}
+for a single $h\ge1$. By Parseval the left side is bounded in $h$, so the
+inequality asks for a small gain over the square-root bound. We obtain it from
+one periodic point $z_*=M^qz_*$ of the toral endomorphism $z\mapsto Mz$. Let
+$\nu$ be an eigenvalue of $B_q(z_*)$, and multiply $|\nu|$ by any
+(possibly empty) product of the numbers $\min(|\alpha|,|\alpha|^{-1})^q$, where $\alpha$ runs through the
+eigenvalues of $M$. If no number obtained in this way equals $\theta^{q/2}$,
+then \eqref{eq:main-finite-spectral-gap} holds for some $h$
+(Theorem~\ref{e:period-test}). Only finitely many products have to be checked,
+because each additional factor is at most a constant less than one.
+
+The proof is by contradiction. If \eqref{eq:main-finite-spectral-gap} fails
+for all $h$, weak limits of averages of $\theta^{-n}B_nB_n^*$ and
+$\theta^{-n}B_n^*B_n$ give an overlap that stays constant along the
+cocycle. The two limits have Gram factors that are entire functions along the
+unstable and the stable directions. Their Taylor expansions at $z_*$ turn the
+constant overlap into a statement about the powers of one operator, whose
+eigenvalues have the moduli listed in the test, divided by $\theta^{q/2}$. If
+none of them has modulus one, the powers cannot have constant size.
+
+It remains to find a point that passes the test.
+\begin{itemize}
+\item If $|\det M|\ge2$, the point $z_*=0$ passes, by a comparison of field
+norms. This does not use the Pisot property; see
+Corollary~\ref{e:irreducible-nonunit}. The point $0$ can fail if
+$|\det M|=1$; see Remark~\ref{e:small-tests}.
+\item If $|\det M|=1$ and $\theta$ is Pisot, we use a torsion point of large
+prime order. Telescoping gives the identity of Rajabzadeh and Safaee
+\cite[Lemma~3.1 and Remark~3.2]{RajabzadehSafaee}, see also
+\cite[Proposition~3.1]{S},
+\begin{equation}\label{eq:main-telescoping-column}
+ B(z)R(z)=R(Mz),\qquad R(z)=(1-\e(z_i))_{i=1}^d,
+\end{equation}
+so $B_q(z_*)$ has the eigenvalue one if $z_*\ne0$. Every other eigenvalue has
+degree at most $d-1$ over the cyclotomic field of $z_*$, whereas an
+eigenvalue of modulus $\theta^{q/2}$ has degree at least $d$ by the
+following proposition.
+\end{itemize}
+
+\input{sections/spectral-degree}
+
+\input{sections/spectral-nonunit}
+
+\subsection{The remaining binary cases}
+
+For two letters, \eqref{eq:main-telescoping-column} determines the growth of
+$B_n$ up to the scalar determinant $D(z)=\det B(z)$. This reduction and the
+following formula are due to Rajabzadeh and Safaee
+\cite[proof of Proposition~5.1]{RajabzadehSafaee} and Solomyak
+\cite[Corollary~3.3 and Lemma~3.7]{S}:
+\begin{equation}\label{eq:main-binary-determinant}
+ (1-\e(z_b))\prod_{j<n}D(M^jz)
+       =P_{\sigma^n(ab),a}(z)-P_{\sigma^n(ba),a}(z),
+\end{equation}
+where $P_{V,a}(z)$ is the sum of $\e(p(V')z)$ over the prefixes $V'$ of $V$
+that are followed by $a$. Parseval bounds the second moment of the right side.
+A comparison of the extreme coefficients of $D$ then shows that the mean of
+$\log|D|$ is smaller than $\frac12\log\theta$. If the second eigenvalue is
+$\pm1$, the argument is carried out on the circles parallel to the Perron
+direction, with a margin that is uniform over these circles. If it is $0$,
+one step of the cocycle reduces the torus to a single circle.
+Section~\ref{e:binary-proof} contains the proofs for the torus and for every
+positive integral line.
+
+\subsection{From moments to words and spectral measures}
+
+A strict moment at one level has to be transferred to the sums
+\eqref{eq:main-word-maximum}. We first replace
+\eqref{eq:main-finite-spectral-gap} by a trigonometric majorant of mean less
+than one. The frequencies of its translates under powers of $M$
+grow geometrically, so products of translates have the mean of independent
+factors. This bounds all products $B_{j-i}(tM^iu)$ with
+$0\le i\le j\le K$ outside a single set of frequencies $t$ of exponentially
+small measure (Proposition~\ref{e:line}). The next proposition transfers such
+a bound to all words.
+
+\input{sections/spectral-word-output}
+
+The moment bound \eqref{eq:main-word-moment} also needs an estimate of
+$A_{H,l}$ on the exceptional set $E_H$. It follows by H\"older's inequality
+from the next corollary; see Theorem~\ref{e:maximal-strict}.
+
+\input{sections/spectral-maximal-sharp}
+
+\input{sections/spectral-carrier}

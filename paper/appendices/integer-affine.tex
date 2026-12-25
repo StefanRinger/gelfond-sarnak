@@ -1,0 +1,44 @@
+\subsection{Rational affine inputs with one position in each base}
+\label{b:affine-extension}
+
+\begin{corollary}[Rational affine inputs]
+\label{b:rational-affine}
+The two conclusions of Theorem~\ref{thm:integer-words} hold with
+$\ell=1$ and $F(x)=\alpha x+\beta$, where $\alpha>0$ is any fixed
+rational number and $\beta\in\R$ is fixed. No independence or
+coprimality between the distinct bases is required. The proof
+does not use Dirichlet GRH.
+\end{corollary}
+\begin{proof}
+Write $\alpha=A/B$ in lowest terms. Combine dependent bases by
+Lemma~\ref{b:mb-class}. Every nonzero Fourier array for the prescribed
+residues gives active digit weights in some representative base.
+
+Apply \S\ref{b:affine-models}
+with $A_\alpha=A$, $B_\alpha=B$, one position per base,
+$\beta_a=\beta$, and this representative as the selected base.
+Choose the fixed upper-height exponent also larger than $2/\tau+20$,
+so the periodic products contain every original nonnegative input.
+The table there verifies all upper and lower tests, including their
+frequency ranges and their $O(Q^{-1})$ total exceptional mass.
+The lower congruence has zero residual with
+$\Omega_{i,a}=\alpha m_iL$, and the retained set is a singleton.
+The small-modulus case uses the exact rational denominator
+$B U'u=A m\ind_{i=g}k+A m lU'/T_*$. Type I chooses $L$ separately for each
+multiplier; Type II excludes $O(M^2Q^{-1})$ pairs before
+choosing the origin. All constants may depend on the fixed
+$A,B,\beta$ and bases.
+
+Theorem~\ref{b:local-window} now gives a fixed positive saving
+for every active array, and Lemma~\ref{a:l2-bilinear} and
+Proposition~\ref{a:weight-transfer} supply all five weights.
+Finite Fourier inversion, with zero mode $N\prod_i m_i^{-1}$
+or $\pi(N)\prod_i m_i^{-1}$, proves the two counts.
+Removing prime powers and partial summation give the stated
+prime error after decreasing the fixed positive exponent.
+\end{proof}
+
+With two positions in one affine digit stream, the slopes at the same
+height coincide, so the mixed test with coefficients $1,-1$ vanishes.
+Their fixed offset divided by $T_*$ also violates \eqref{b:sp-base}.
+Remark~\ref{b:thue-morse-affine} shows the resulting bias.

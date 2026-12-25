@@ -1,0 +1,484 @@
+\section{Integer bases: joint words and automatic orbits}
+\label{sec:integer}
+
+The first application concerns several digit sums evaluated at the same
+nonlinear input. The bases may share primes or be powers of one another.
+Powers of a common integer are first combined into one digit table;
+Lemma~\ref{b:mb-class} shows that this loses no cancellation.
+
+The second application concerns the orbit closure of a fixed automatic
+word. The time is again a polynomial, but an observable reads consecutive
+letters of the original word. These are two different sampling
+operations, with different obstructions in degree one.
+
+Throughout, \(s_q(0)=0\), and for \(v=\sum_{a\ge0}d_aq^a\ge0\),
+\(s_q(v)=\sum_a d_a\). We use either one of the fixed inputs
+\begin{equation}\label{b:inputs}
+ \begin{aligned}
+ &F(x)=P(x)\in\R[x],\quad \deg P\ge2,\quad\lc(P)>0,\\
+ \text{or}\quad &F(x)=\lambda x^c,\quad\lambda>0,\ c>1,\ c\notin\Z.
+ \end{aligned}
+\end{equation}
+An initial value with a negative digit argument is omitted. For fixed
+\(F\) and nonnegative shifts this changes a count by a bounded amount.
+All asymptotic statements refer to integer \(N\to\infty\).
+
+\begin{definition}[Word frequencies]\label{b:def-words}
+For a sequence \(u:\N\to\mathcal A\) on a finite alphabet and a word
+\(b=(b_0,\ldots,b_{\ell-1})\in\mathcal A^\ell\), set
+\[
+ W_u(b;N)=\#\{1\le n\le N:u(n+j)=b_j\ (0\le j<\ell)\}.
+\]
+The sequence is normal if \(W_u(b;N)/N\to|\mathcal A|^{-\ell}\)
+for every fixed word. Its words are uniform at prime starts if the
+same count restricted to prime \(n\) divided by \(\pi(N)\) has that limit.
+\end{definition}
+
+\begin{maintheorem}[Joint words at integer and prime starts]\label{master:B}\label{thm:integer-words}
+Let \(F\) satisfy \eqref{b:inputs}. Let \(q_1,\ldots,q_r\ge2\) be
+distinct integers and \(m_1,\ldots,m_r\ge2\) integers with
+\(\gcd(m_i,q_i-1)=1\). For each fixed \(\ell\ge1\) there are
+\(\eta>0\) and a constant \(C\), depending on the fixed data, such that
+for all \(N\ge2\) and every array \(a_{i,j}\in\Z/m_i\Z\),
+\(1\le i\le r\), \(0\le j<\ell\), the counts
+\begin{align}
+ &\#\{n\le N:s_{q_i}(\lfloor F(n+j)\rfloor)
+                 \equiv a_{i,j}\pmod{m_i}\text{ for all }i,j\},
+                                             \label{b:main-integers}\\
+ &\#\{p\le N:s_{q_i}(\lfloor F(p+j)\rfloor)
+                 \equiv a_{i,j}\pmod{m_i}\text{ for all }i,j\}
+                                             \label{b:main-primes}
+\end{align}
+equal \(N\prod_{i=1}^r m_i^{-\ell}\) with an error at most
+\(CN^{1-\eta}\) and \(\pi(N)\prod_{i=1}^r m_i^{-\ell}\) with an error at
+most \(CN^{1-\eta}/\log N\), respectively.
+Here \(n\) ranges over positive integers and \(p\) over primes.
+No coprimality or multiplicative independence is required between
+different bases.
+The same conclusions hold for \(F(x)=\alpha x+\beta\), with fixed
+\(\alpha\in\Q_{>0}\), \(\beta\in\R\), when \(\ell=1\).
+The proof does not use Dirichlet GRH.
+\end{maintheorem}
+
+The affine clause is Corollary~\ref{b:rational-affine}; it includes the
+input \(F(n)=n\). At affine inputs words of length two can be biased, see
+Remark~\ref{b:thue-morse-affine}.
+
+With \(r=1\) and \(q_1=m_1=2\), the theorem states that the Thue--Morse
+sequence \(s_2(n)\bmod2\) is normal along \(P(n)\), also at prime starts,
+for every integer-valued polynomial \(P\) of degree at least two with
+positive leading coefficient. For integer starts, Drmota, Mauduit and Rivat
+proved this for squares and conjectured it for every polynomial of degree at
+least three \cite[Conjecture~1]{dmrnormal}.
+
+\subsection{Combining dependent bases}
+
+\input{sections/integer-base-classes}
+
+\subsection{The two estimates behind the theorem}
+
+The first is the local window theorem, Theorem~\ref{b:local-window}. It
+is a finite statement on digit windows for one or two groups of polynomial
+models. It assumes the four tests \eqref{b:sp-root}--\eqref{b:sp-base}
+and gives the contraction \eqref{b:sp-loc}, whose exponent is a fixed
+positive multiple of \(\Gamma(w)\), uniformly in the digit weights. The
+second is its global consequence, for the arithmetic weights
+\(\mathcal H=\{1,\mu,\Liou,\Lambda,\mathbf1_{\rm prime}\}\) of
+Section~\ref{sec:framework}.
+
+\begin{theorem}[The uniform digital estimate]\label{b:digital-estimate}
+Fix distinct bases \(q_1,\ldots,q_r\), the numbers of positions in finite
+nonempty sets \(S_i\subseteq\Z_{\ge0}\), and a twist degree bound
+\(d_0\ge1\). For \(F\) in \eqref{b:inputs} there are constants
+\(\epsilon,c,C_0,C_1>0\), independent of the digital frequencies, such
+that the following holds. The positions are distinct within each
+\(S_i\) and satisfy \(\max_i\max S_i\le N^\epsilon\). For arbitrary
+real \(\theta_{i,j}\), put
+\[
+ D=\max_{i,j}\|(q_i-1)\theta_{i,j}\|,\qquad
+ f(n)=\e\left(T_{\rm orig}(n)+
+       \sum_{i,j}\theta_{i,j}s_{q_i}(\lfloor F(n+j)\rfloor)\right),
+\]
+where \(T_{\rm orig}\in\R[x]\) has degree at most \(d_0\). Put \(f(n)=0\)
+when any digit argument is negative. For every interval
+\(I\subseteq[1,N]\), every progression \(a+d\Z\), \(d\ge1\), and
+every \(h\in\mathcal H\),
+\begin{equation}\label{b:global-uniform}
+ \left|\sum_{n\in I\cap(a+d\Z)}h(n)f(n)\right|
+ \le C_0N(\log(2N))^{C_1}\exp(-cD^2\log N).
+\end{equation}
+For \(h=1\) the logarithmic factor can be omitted. The constants are
+uniform in the progression, interval, positions, frequencies and all
+coefficients of the twist.
+
+In the polynomial case the conclusion also holds uniformly for
+scale-dependent polynomials \(P=P_N\) of a fixed degree \(s\ge2\),
+provided, for fixed \(a_0>0\) and \(B_0>0\),
+\[
+        a_0\le\lc(P_N)\le N^\epsilon,
+        \qquad |[x^k]P_N|\le N^{B_0}\quad(0\le k<s).
+\]
+The constants may depend on \(a_0,B_0,s\).
+\end{theorem}
+
+For fixed frequencies with \(D>0\) this is a power saving for all five
+weights, and for primes one obtains \(O(N^{1-\eta}/\log N)\) after
+decreasing \(\eta>0\). When \(D\) tends to zero with \(N\), the
+logarithms cannot be absorbed in this way.
+The lower bound \(a_0>0\) is necessary for the uniform polynomial
+form: \(P_N(x)=N^{-s-1}x^s\) has zero floor on \([1,N]\).
+
+\subsection{Congruences and normality in one base}
+
+\begin{theorem}[All output moduli]\label{b:thm-all-moduli}
+Let \(F\) satisfy \eqref{b:inputs}, let \(q,m\ge2\), and put
+\(d=\gcd(m,q-1)\). Fix distinct nonnegative positions
+\(j_1,\ldots,j_\ell\) and prescribed residues \(a_1,\ldots,a_\ell\)
+modulo \(m\). If \(h=1\) or \(h=\mathbf1_{\rm prime}\), then
+\begin{align}\label{b:allmod-formula}
+ &\sum_{n\le N}h(n)
+    \prod_{t=1}^\ell
+       \mathbf1_{\{s_q(\lfloor F(n+j_t)\rfloor)\equiv a_t\ (m)\}}
+ \nonumber\\
+ &\hspace{10mm}=
+ \left(\frac d m\right)^\ell
+ \sum_{n\le N}h(n)
+    \prod_{t=1}^\ell
+       \mathbf1_{\{\lfloor F(n+j_t)\rfloor\equiv a_t\ (d)\}}
+ \nonumber\\
+ &\hspace{10mm}+\begin{cases}O(N^{1-\eta}),&h=1,\\
+ O(N^{1-\eta}/\log N),&h=\mathbf1_{\rm prime},\end{cases}
+\end{align}
+for some \(\eta>0\), summing on both sides over inputs with
+\(\lfloor F(n+j_t)\rfloor\ge0\) for all \(t\).
+\end{theorem}
+
+The main term counts residues of the inputs, which need not be
+equidistributed.
+
+\input{sections/integer-fourier-mainterms}
+
+\input{sections/integer-residue-density}
+
+\begin{corollary}[Complete normality criterion for a digit sum]
+\label{b:cor-digit-normality}
+Let \(q,m\ge2\). For every \(F\) in \eqref{b:inputs}, the sequence
+\(s_q(\lfloor F(n)\rfloor)\bmod m\) is normal
+(Definition~\ref{b:def-words}) if and only if
+\(\gcd(m,q-1)=1\). The same condition is equivalent to uniform words
+at prime starts. If it holds, every fixed word has the
+power-error counts in Theorem~\ref{thm:integer-words}.
+\end{corollary}
+
+For example, every word of length \(\ell\) in
+\(s_2(n^d)\bmod2\) has frequency \(2^{-\ell}\) for each fixed integer
+\(d\ge2\), and
+\(\sum_{p\le N}(-1)^{s_2(p^d)}=O(N^{1-\eta}/\log N)\).
+For a noncoprime modulus the single letters may still be equidistributed.
+The obstruction appears in long words: by \eqref{b:cons-digit-congruence}
+the sequence determines \(\lfloor F(n)\rfloor\) modulo \(\gcd(m,q-1)\),
+and polynomials produce only polynomially many residue words, whereas
+normality requires exponentially many.
+
+\input{sections/integer-few-words}
+
+\begin{corollary}[Growing output moduli]\label{b:cor-growing-moduli}
+Fix \(F,q,\ell\) and \(A>0\). There is \(c_A>0\) such that,
+uniformly over \(\gcd(m,q-1)=1\) and
+\[
+             2\le m\le c_A\sqrt{\log N/\log\log N},
+\]
+every word of length \(\ell\) has count
+\(Nm^{-\ell}(1+O((\log N)^{-A}))\), and at prime starts count
+\(\pi(N)m^{-\ell}(1+O((\log N)^{-A}))\).
+Every such word has an integer start and a prime start at most
+\(\exp(Cm^2\log(2m))\), with \(C\) depending only on \(F,q,\ell\).
+If \(F=P\) is integer-valued, the same bound for an integer start
+holds for any \(m\ge2\) whenever the conditions
+\(P(n+j)\equiv a_j\pmod{\gcd(m,q-1)}\), \(0\le j<\ell\),
+are simultaneously solvable.
+\end{corollary}
+
+\input{sections/thue-morse-example}
+
+\subsection{A finite example: Rudin--Shapiro}
+
+\input{sections/integer-rudin-shapiro}
+
+\subsection{An exact digit sum}
+
+\begin{theorem}[One-place local limit]\label{b:thm-llt-statement}
+Let \(q\ge2\) and let \(P\) be an integer-valued polynomial of
+degree \(g\ge2\) with positive leading coefficient. Fix a progression
+\(\mathcal P\), and take \(h=1\) or \(h=\mathbf1_{\rm prime}\).
+Write \(B_h(N)=N\) or \(\pi(N)\), respectively, and put
+\[
+ L=g\log_qN,\quad\mu_q=(q-1)/2,\quad v_q=(q^2-1)/12,\qquad
+ R_{h,k}(N)=\sum_{\substack{n\le N,\ n\in\mathcal P\\P(n)\equiv k\ (q-1)}}h(n).
+\]
+Then, uniformly for integers \(k\),
+\begin{align}\label{b:llt-formula-statement}
+ \sum_{\substack{n\le N,\ n\in\mathcal P\\s_q(P(n))=k}}h(n)
+ ={}&\frac{(q-1)R_{h,k}(N)}{\sqrt{2\pi v_qL}}
+       \exp\left(-\frac{(k-\mu_qL)^2}{2v_qL}\right)
+       +O\left(B_h(N)\frac{(\log L)^4}{L}\right).
+\end{align}
+Negative initial values are omitted. For \(q=2\) the congruence is void.
+\end{theorem}
+
+For squares and $q\ge3$ a local limit theorem is due to Morgenbesser
+\cite{MorgenbesserThesis}; all strongly $q$-additive functions along squares,
+also for $q=2$, are treated in \cite[Theorem~1.1]{squareslocal}.
+The proof in Section~\ref{b:local-limit-section} uses
+Theorem~\ref{b:digital-estimate}
+only for frequencies outside a shrinking neighborhood of the inactive
+ones. A comparison of a logarithmic number of digit moments handles
+those neighborhoods.
+
+\input{sections/integer-binary-attainment}
+
+\subsection{Polynomial times in automatic systems}
+\label{b:automatic-statements}
+
+In Theorem~\ref{thm:integer-words}, the word positions are evaluated at
+$F(n),F(n+1),\ldots$. For a cylinder in an automatic system, the positions
+are $P(n),P(n)+1,\ldots$:
+\[
+ \begin{array}{c|ccc}
+ &0&1&2\\\hline
+ \text{word of the sampled sequence}&n^2&(n+1)^2&(n+2)^2\\
+ \text{cylinder sampled at a square}&n^2&n^2+1&n^2+2.
+ \end{array}
+\]
+The first row produces uniform words. In the second row there can be exact
+relations between consecutive letters; the conclusions are orthogonality
+of every observable to the M\"obius function and the existence of its
+prime mean.
+
+Let $a=(a_1,\ldots,a_t)$, where $a_i$ is automatic to the integer
+base $q_i\ge2$. This means the output of a finite deterministic
+automaton on the usual representation of the argument, with one fixed
+direction of reading. The output alphabets are finite. Let $X_a$ be the
+one-sided orbit closure with shift $T$ and define
+\[
+ \osc_f(H)=\sup\{|f(x)-f(y)|:x,y\in X_a,\ x_{[0,H)}=y_{[0,H)}\}.
+\]
+In the automatic statements below, $P$ is a fixed
+polynomial mapping the positive integers to $\N_0=\{0,1,2,\ldots\}$. Then
+$BP\in\Z[x]$ for $B=(\deg P)!$, by the finite-difference formula on
+consecutive integers, and a nonconstant $P$ has positive leading
+coefficient.
+
+\begin{theorem}[Uniform polynomial orthogonality]\label{thm:automatic-orbit}
+For every continuous $f:X_a\longrightarrow\C$,
+\[
+ \sup_{x\in X_a}\sup_{I\subset[1,X]}
+ \left|\sum_{n\in I}\mu(n) f(T^{P(n)}x)\right|=o_f(X).
+\]
+The inner supremum is over intervals. This also holds with Liouville's
+function. No coprimality or independence condition is imposed on the
+bases.
+\end{theorem}
+
+\begin{corollary}[Using Dirichlet GRH]\label{cor:automatic-rate}
+There are $\kappa,\eta,C>0$ depending only on the presentations and $P$
+such that the preceding supremum is at most
+\[
+ C\|f\|_\infty X^{1-\eta}+X\,\osc_f(\lfloor X^\kappa\rfloor)
+ \qquad (X\ge2).
+\]
+In particular the saving is a power of $X$ for bounded functions of the
+first $\lfloor X^\kappa\rfloor$ coordinates.
+For a fixed $k\ge0$ the same bound, with constants depending also
+on $k$, holds for
+\[
+ \sum_{n\in I\cap\mathcal P}u(n)\e(Q(n))f(T^{P(n)}x),\qquad
+ u\in\{\mu,\Liou\},
+\]
+uniformly over arithmetic progressions $\mathcal P$ and real
+polynomials $Q$ of degree at most $k$.
+\end{corollary}
+
+For a bounded automatic $a$ in one base, let $b_{r,R}$ denote the limit
+of its averages over $r\bmod R$, if it exists. We call $a$ primitive if
+it has a strongly connected presentation reading from the most significant
+end whose initial state is fixed by zero.
+
+\begin{theorem}[Prime means]\label{thm:automatic-prime}
+Suppose $P$ is nonconstant, $a$ is a single scalar automatic sequence and
+all $b_{r,R}$ exist. For primitive $a$ they exist by
+Lemma~\ref{b:aut-primitive-means}. For $x\in X_a$ there
+is a constant $c_x$ such that
+\[
+ \sum_{n\le X}\Lambda(n)x_{P(n)}=Xc_x+o(X).
+\]
+The error is uniform in $x$. For primitive $a$ the same holds for
+$f(T^{P(n)}x)$ with every fixed continuous $f$, with a constant $c_x(f)$.
+\end{theorem}
+
+\begin{corollary}[Using Dirichlet GRH]\label{cor:automatic-prime-rate}
+The errors of Theorem~\ref{thm:automatic-prime}, for the coordinate and for
+fixed cylinder functions, are $O(X^{1-\eta})$ for some $\eta>0$.
+In both cases the sum over primes without logarithmic weights has main
+term $\pi(X)c_x$ or $\pi(X)c_x(f)$ and error $O(X^{1-\eta'}/\log X)$ with
+some $\eta'>0$.
+\end{corollary}
+
+
+\subsection{Fixed aperiodic weights and the affine boundary}
+
+A function $a:\N_0\to\C$ is strongly $q$-multiplicative if $a(0)=1$ and
+$a(qn+r)=a(n)a(r)$ for $0\le r<q$. The orbit closure of a bounded one is
+taken in the product of closed unit discs. The next theorem is
+qualitative: the weight $u$ is fixed, and there is no rate uniform over a
+class of weights.
+
+\begin{theorem}\label{b:aperiodic-orbit}
+Let $a$ be any finite tuple of automatic sequences in arbitrary integer
+bases and $X_a$ its one-sided orbit closure. Alternatively let $a$ be
+a single bounded strongly $q$-multiplicative sequence with its compact
+disc alphabet. For every aperiodic bounded multiplicative $u$, every
+fixed polynomial $P:\N\to\N_0$ on the positive integers and
+$f\in C(X_a)$,
+\[
+ \sup_{x\in X_a,\ I\subseteq[1,X]}
+  \left|\sum_{n\in I}u(n)f(T^{P(n)}x)\right|=o_{u,f}(X).
+\]
+Here $I$ ranges over intervals. The proof does not use Dirichlet GRH.
+\end{theorem}
+
+The hypothesis on the means of $u$ along progressions is necessary, since
+the indicator function of a progression is itself automatic.
+
+For automatic $a$, both theorems also hold on two-sided orbit closures. Let
+$X_a^{\pm}$ be the set of two-sided sequences whose finite words all occur
+in $a$, with left shift $S$. For $x\in X_a^{\pm}$ and $H\ge0$, the sequence
+$y=(x_{m-H})_{m\ge0}$ lies in $X_a$ and $(S^kx)_{[-H,H]}=(T^ky)_{[0,2H]}$
+for $k\ge0$. Since continuous functions on $X_a^{\pm}$ are uniform limits of
+functions of $x_{[-H,H]}$, Theorems~\ref{thm:automatic-orbit}
+and~\ref{b:aperiodic-orbit} hold on $X_a^{\pm}$, with the supremum over
+$x\in X_a^{\pm}$. For a primitive substitution $\theta$ of constant length at
+least two, the two-sided subshift $X_\theta$ equals $X_w^{\pm}$ for a
+one-sided automatic fixed point $w$ of a power of $\theta$
+\cite[\S2]{lemanczykmuellner2020}.
+With $P(n)=n$, Theorem~\ref{b:aperiodic-orbit} shows that the orthogonality in
+\cite[Theorem~0.1]{lemanczykmuellner2020} is uniform in the point
+$x\in X_\theta$ for every bounded aperiodic multiplicative $u$. This was left
+open at the end of \cite[\S8]{lemanczykmuellner2020}, where uniformity is
+proved for $u$ satisfying the short-interval condition~(4) of that paper.
+
+\input{sections/integer-thue-morse}
+
+\subsection{Densities along Piatetski--Shapiro inputs}
+\label{b:adm-statements}
+
+For a sequence $u$ on a finite alphabet, a letter $\alpha$, and
+nonnegative integers $(n_\ell)_{\ell\ge1}$ put, as in
+\cite[Theorem~1.1]{adm2022},
+\[
+ d(u(n_\ell),\alpha)=\lim_{x\to\infty}
+   \frac{\#\{1\le\ell\le x:u(n_\ell)=\alpha\}}{x},\qquad
+ d_{\log}(u(n_\ell),\alpha)=\lim_{x\to\infty}\frac1{\log x}
+   \sum_{1\le\ell\le x}\frac{\ind_{u(n_\ell)=\alpha}}{\ell},
+\]
+whenever the limits exist. For $n_\ell=\ell$ these are the density and the
+logarithmic density of $\alpha$ in $u$. For an automatic sequence $a$ every
+$d_{\log}(a(n),\alpha)$ exists \cite[Lemma~3.5]{adm2022}, whereas
+$d(a(n),\alpha)$ need not exist; the leading digit in a base $q\ge3$ is an
+example.
+
+For $1<c<7/5$, Deshouillers, Drmota and Morgenbesser proved that the
+logarithmic densities of $a(\lfloor n^c\rfloor)$ are those of $a(n)$, and
+that the densities exist simultaneously and then agree \cite{ddm2012}.
+Adamczewski, Drmota and M\"ullner conjectured the same for all $c\in(1,2)$
+\cite[Conjecture~1.7]{adm2022}. For synchronizing automatic sequences and
+every nonintegral $c>1$, Deshouillers, Drmota, M\"ullner, Shubin and
+Spiegelhofer proved that the letter frequencies along both
+$\lfloor n^c\rfloor$ and $\lfloor p_\ell^c\rfloor$ exist and agree with those
+of the original sequence \cite[Theorem~1.1 and Corollary~1.5]{ddmss2025}.
+They expect a corresponding result for general automatic sequences.
+
+\begin{corollary}[Automatic sequences along $\lfloor\lambda n^c\rfloor$]
+\label{cor:adm-densities}
+Let $a$ be an automatic sequence on a finite alphabet, let $\alpha$ be
+a letter, and let $\lambda>0$ and $c>1$ with $c\notin\Z$. Write $p_\ell$
+for the $\ell$th prime.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The logarithmic densities
+$d_{\log}(a(\lfloor\lambda\ell^c\rfloor),\alpha)$ and
+$d_{\log}(a(\lfloor\lambda p_\ell^c\rfloor),\alpha)$ exist and are
+equal to $d_{\log}(a(n),\alpha)$.
+\item The density $d(a(\lfloor\lambda\ell^c\rfloor),\alpha)$ exists if
+and only if $d(a(n),\alpha)$ exists, and then the two are equal.
+\item The density $d(a(\lfloor\lambda p_\ell^c\rfloor),\alpha)$, that
+is, the limit of $\#\{p\le x:a(\lfloor\lambda p^c\rfloor)=\alpha\}/\pi(x)$,
+exists if and only if $d(a(n),\alpha)$ exists, and then the two are
+equal.
+\item Put
+\[
+ \Sigma_\alpha(N)=\frac1{c\lambda^{1/c}}
+  \sum_{\substack{1\le m\le\lambda N^c\\a(m)=\alpha}}m^{1/c-1}.
+\]
+Then, as $N\to\infty$,
+\begin{align*}
+ \#\{n\le N:a(\lfloor\lambda n^c\rfloor)=\alpha\}
+   &=\Sigma_\alpha(N)+o(N),\\
+ \#\{p\le N:a(\lfloor\lambda p^c\rfloor)=\alpha\}
+   &=\frac{\pi(N)}N\,\Sigma_\alpha(N)+o(\pi(N)).
+\end{align*}
+\end{enumerate}
+In particular \cite[Conjecture~1.7]{adm2022} holds, and it holds for
+every nonintegral $c>1$. The proof does not use Dirichlet GRH.
+\end{corollary}
+
+The proof is in \S\ref{b:adm-section}. Part~(iv) describes the counts also
+when the densities do not exist. Near $m$ the sequence
+$\lfloor\lambda n^c\rfloor$ has density $m^{1/c-1}/(c\lambda^{1/c})$. Up to an
+error $o(N)$ it meets the set $\{m:a(m)=\alpha\}$ as often as a random set of
+integers with this density would.
+
+The proof uses that $\lfloor\lambda n^c\rfloor$ is equidistributed modulo
+every fixed integer, also at primes
+(Corollary~\ref{b:power-phase-cylinders}). For polynomial inputs the equality
+of densities can fail. The letter $1$ in the paperfolding sequence has
+density $1/2$ and density $1$ along the squares
+\cite[Examples~9.3 and~9.6]{adm2022}. For primes, part~(iii) extends
+\cite[Corollary~1.5]{ddmss2025} from synchronizing to all automatic
+sequences; it gives no rate.
+
+\subsection{How the comparison works}
+
+The proofs are in Appendix~\ref{app:integer}. For an automaton, a word of
+minimum rank maps each minimal image bijectively onto another. Choosing
+frames identifies these bijections with elements of a finite permutation
+group. The normal subgroup generated by
+changes of the entering image and by the elementary carry relations
+splits the output into an orbit average and a centered remainder.
+The orbit average is an explicit finite-state function, which carries the
+congruence information. The remainder contracts in one selected window.
+
+The proof of this contraction must isolate a carry at a single vertex of
+a difference cube, since a diagonal action at several vertices can have
+invariant vectors although each separate centered representation has none.
+Lemma~\ref{b:two-slopes} therefore compares inputs with identical outgoing
+images and carries, takes their left quotients, and cancels all other
+vertices in a specified order. It treats one slope, which is needed for
+Type~II averages, and two fixed coprime slopes, which occur in K\'atai's
+argument, together.
+
+For orbit points there is a further issue: a finite prefix of a very far
+shift can have an arbitrarily long digit expansion.
+Lemma~\ref{b:integer-conversion} replaces the needed finite output word by
+an occurrence whose position is comparable to the sampled range. A two-end
+approximation (\S\ref{b:two-ends}) then confines
+its structured value to finitely many progression intervals. For a
+growing cylinder, one addition transformation reads the
+whole cylinder at once (Lemma~\ref{b:z1-cylinder}). This gives one common
+exponent for all bounded tables of width at most $X^\kappa$.
+
+The prime main term requires a separate convergence argument.
+If $b_{r,R}$ is the ordinary mean on a residue class, prime sampling
+weights the reduced classes rather than all classes. At a finite
+resolution this gives a finite average over reduced classes, and the
+two-end comparison makes these averages uniformly Cauchy. The limiting
+constant may depend on the orbit point.

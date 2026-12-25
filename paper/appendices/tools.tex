@@ -1,0 +1,820 @@
+\section{Analytical and arithmetic tools}\label{app:tools}
+\subsection{Finite Fourier estimates and differencing}\label{a:basics}
+Limiting statements are for sufficiently large scales, with the
+fixed parameters and the constants in the hypotheses held fixed.
+We write $[L]=\{0,\ldots,L-1\}$ for a positive integer $L$, and $\E$
+for the average under the specified law, uniform if none is specified.
+
+\paragraph{Fourier tools.}
+A geometric sum over $L$ consecutive integers of $\e(ux)$,
+divided by $L$, has modulus at most $\min(1,1/(2L\|u\|))$;
+see \cite[(3.9), p.~34]{DMS} and use $|\sin\pi u|\ge2\|u\|$.
+If a probability on $\T$ has Fourier
+coefficients of modulus at most $B$ at $0<|h|\le H$, then the
+probability of every arc, with or without its endpoints, differs
+from its length by
+\begin{equation}\label{a:fejer}
+                    O(H^{-1/2}+HB).
+\end{equation}
+Indeed, integrating the trigonometric majorants and minorants of the
+indicator of an interval in \cite[Theorem~3.3, p.~25]{DMS} against the
+probability gives the error $O(H^{-1}+B\log(2H))$.
+
+\begin{lemma}[The tent]\label{a:tent}
+For $0<r\le1/2$ let $K_r(x)=\max(0,1-\|x\|/r)$ on $\T$. Its Fourier
+coefficients are nonnegative, equal to $r$ at zero, sum to one, and
+their sum over $|h|>H$ is $O(1/(rH))$.
+\end{lemma}
+\begin{proof}
+$K_r$ is $r^{-1}$ times the convolution of the indicator of
+$[-r/2,r/2]$ with itself. Hence its coefficients are $r$ at zero and
+$\sin^2(\pi hr)/(r\pi^2h^2)$ at $h\ne0$. They are summable, so the
+Fourier series of the continuous function $K_r$ converges to it
+everywhere; at $x=0$ this gives the sum $K_r(0)=1$.
+\end{proof}
+Translates of $K_r$ have the same absolute coefficient sum.
+
+\begin{lemma}[One boundary estimate for bounded readouts]\label{a:readout-smoothing}
+Fix $d\ge1$. Let $f:\T^d\to\C$ be Borel measurable, with $|f|\le1$,
+and constant off its closed jump
+set $\Gamma$ on every connected component, with
+$|\Gamma_\delta|\le B\delta$ for $0<\delta\le1/8$ and $B\ge1$.
+Here $\Gamma_\delta$ is its $\ell^\infty$ neighborhood.
+Let $\nu$ be a positive measure of mass at most one with
+$|\widehat\nu(k)|\le e$ for $0<\|k\|_\infty\le K$, where $K\ge2$ is an integer.
+For the product Fej\'er convolution $f_K$,
+\begin{equation}\label{cllt:readout-error}
+ \|f-f_K\|_{L^1(\nu)}+
+ \left|\int f\,d\nu-\nu(1)\int f\,dx\right|
+       \ll_d BK^{-1/8}+K^d e.
+\end{equation}
+The function $f_K$ is bounded by one, and its Fourier coefficients
+have absolute sum at most $(2K+1)^d$. The estimate includes arbitrary values and
+atoms on $\Gamma$. For several possibly dependent coordinates,
+telescoping bounds the mean error in a product by the sum of
+these individual errors. If the readouts have common bound $A$
+instead, normalize first and multiply this error by $A^j$ for
+$j$ factors.
+\end{lemma}
+\begin{proof}
+Put $\delta=K^{-1/8}$. The product kernel has mass
+$O_d((K\delta)^{-1})$ outside the $\delta$-box.
+Its convolution with $\mathbf1_{\Gamma_{2\delta}}$ is at least
+$1/2$ on $\Gamma_\delta$ for large $K$, so Fourier expansion
+bounds $\nu(\Gamma_\delta)$ by $O_d(B\delta+K^de)$.
+Outside this neighborhood $f$ is constant throughout the box;
+the kernel tail therefore proves the first bound. Expanding $f_K$
+and using its constant coefficient $\int f$ proves the second.
+Boundedly many smaller $K$ are absorbed by the constant. The same
+estimate applies to a failure indicator with this jump set: its
+sample mass is at most its Haar mass plus the displayed error.
+\end{proof}
+
+\paragraph{Differencing.}
+For $a\ge1$ independent draws $p_i\in[B]$, let $p_i'$ be
+independent copies and $b_i=p_i-p_i'$. For $|V|\le1$ on
+$\Z$ times a probability space with variable $w$, put
+$\mathcal C z=\bar z$. Then on an interval $I$ of $L$ integers
+\begin{equation}\label{a:vd}
+ \begin{split}
+ |\E_{y\in I,w} V(y,w)|^{2^a}\le{}&
+ \operatorname{Re}\E_{\boldsymbol b}\E_{y\in I,w}\prod_{\omega\in\{0,1\}^a}
+  \mathcal C^{|\omega|} V(y+\omega\cdot\boldsymbol b,w)
+    + O_a(B/L).
+ \end{split}
+\end{equation}
+The case $B>L$ is trivial. Otherwise apply van der Corput's
+inequality in the form \cite[Proposition~6.14, (6.43), p.~71]{DMS}
+to the sequence extended by zero outside $I$, with
+$K=\{1,\ldots,B\}$. After normalization its prefactor is
+$1+(B-1)/L$, and the shift $k_1-k_2$ has the law of $p_i-p_i'$.
+Iterate $a$ times, applying Jensen's inequality in $w$ and in the
+earlier draws before each step. Restoring each shifted range to
+$I$ costs $O_a(B/L)$, since every vertex of the cube lies within
+$aB$ of its base point. The real part is taken after the last step.
+
+In particular suppose $D$ has degree $k\ge2$ with leading
+coefficient $\alpha$, and
+$\|k!\alpha h_1\cdots h_{k-1}\|\ge\lambda$ for integers
+$1\le h_i\le H$. Then
+\begin{equation}\label{a:weyl}
+  |\E_{y\in I}\e(D(y))|^{2^{k-1}}
+          \ll_k H^{-1}+H/L+1/(L\lambda).
+\end{equation}
+Indeed, apply \eqref{a:vd} with $a=k-1$ and uniform draws in $[H]$.
+Some $b_i$ vanishes with probability at most $(k-1)/H$. Otherwise
+the phase on the cube is linear in $y$ with slope
+$\pm k!\alpha\prod_i b_i$, and the geometric bound applies. For
+$k=1$, with the empty product, the geometric bound gives
+\eqref{a:weyl} directly.
+
+\paragraph{A simultaneous return estimate.}
+For $k\ge2$, $m\ge1$ let
+\[
+ h=2^{k+1}(m+2),\qquad D=kh+4m+10,\qquad
+ R_{0,k}=1,\qquad R_{m,k}=10kD(R_{m-1,k}+1).
+\]
+For large $U$ and arbitrary reals $\alpha_1,\ldots,\alpha_m$
+there is some $1\le z\le U^R$, $R=R_{m,k}$, with
+$\max_i\|\alpha_i z^k\|\le1/(2U)$. Indeed if there is no such
+$z$, the mean of $\prod_iK_{1/(2U)}(\alpha_i z^k)$ is zero.
+By Lemma~\ref{a:tent}, its constant Fourier term is $(2U)^{-m}$. Truncate each tent
+at $U^{3m+3}$, at total cost $O_m(U^{-3m-2})$. The absolute
+sum bound gives a nonzero vector $v$, $|v_i|\le U^{3m+3}$,
+whose phase $(\sum v_i\alpha_i)z^k$ has mean of modulus
+$\gg_m U^{-m}$. By \eqref{a:weyl} with $H=\lfloor U^h\rfloor$
+some common multiple $a_i=k!h_1\cdots h_{k-1}v_i$ satisfies
+\[
+       1\le\max|a_i|\le U^D,\qquad
+       \Big\|\sum a_i\alpha_i\Big\|<U^{-R+h}.
+\]
+Otherwise the mean would be $O_k(U^{-h/2^{k-1}})$. Take $a_1\ne0$
+after relabeling. By induction applied at $U^{D+3}$ to
+$a_1^{k-1}\alpha_i$ for $i>1$, choose
+$t\le U^{(D+3)R_{m-1,k}}$, $t\ge1$, with all errors
+$\le U^{-D-3}$, taking $t=1$ for the empty list. For $z=|a_1|t$
+the errors at $i>1$ are $\le U^{-3}$. At $i=1$ the error is
+at most $|a_1|^{k-1}t^k U^{-R+h}+(m-1)U^{-3}<1/(2U)$,
+a contradiction. If $L\ge2U^R$, apply this to $v^k\alpha_i$
+for $1\le v\le L/U^R$. Each product $vz$ occurs at most $U^R$
+times. At these products every tent of radius $1/U$ is at
+least $1/2$. Hence
+\begin{equation}\label{a:polynomial-return}
+       \E_{1\le l\le L}\prod_i K_{1/U}(\alpha_i l^k)
+                   \ge 2^{-m-1}U^{-2R}.
+\end{equation}
+
+\subsection{Stability of digit readings under shifts}
+
+\begin{lemma}\label{a:grid-stability}
+Let $Q\ge4$ and $s\ge1$ be integers, $D_Q(x)=\floor{Q\{x\}}$,
+$Q^{-1}\le\sigma\le1$ and $\Delta=\sigma/Q$.
+Let $L,B$ be positive integers with $L\ge Q^6B$.
+Let $V(y)=c+vy+g(y)$, where $c,v\in\R$ and $g$ is a real
+polynomial of degree at most $s$ with $|g|\le Q^{-10}$ on the
+real interval $[-B,L+B]$. If $b$ is an integer with $|b|\le B$
+and $\|bv\|\le\Delta$, then
+\[
+ \frac1L\#\{y\in[L]:D_Q(V(y+b))\ne D_Q(V(y))\}\ll_s\sigma .
+\]
+The conclusion also applies at $y+r$ in place of $y$ if the
+perturbation bound holds on the correspondingly translated interval.
+\end{lemma}
+\begin{proof}
+Put $R=BQ^3$. Two of $0,v,\ldots,Rv$ modulo one belong to
+the same one of $R$ equal half-open arcs. Subtracting and reducing
+the fraction gives coprime $a,k$ with $1\le k\le R$ and
+$|v-a/k|\le1/(kR)$.
+
+If $k>1/(2\Delta)$, split $[L]$ into blocks of $k$ integers and
+a remainder. On each full block, $c+vy$ modulo one differs from
+a translate of the complete $k$-point grid by at most $1/R$
+pointwise, by replacing the slope from the start of the block
+by $a/k$. A change requires $c+vy$ to be within
+$\Delta+3Q^{-10}$ of $Q^{-1}\Z$. Counting the grid points in
+the $Q$ enlarged arcs gives a proportion at most
+\[
+  O\big(Q(\Delta+Q^{-10}+1/R+1/k)+k/L\big)=O(\sigma).
+\]
+
+If $k\le1/(2\Delta)$, then $\|ba/k\|\le\Delta+B/(kR)<1/k$,
+so $k$ divides $b$. On a residue class $y=y_0+kj$ subtract
+$aj$ from $V(y)$, which preserves the digit at integer $j$.
+On the extended real interval the resulting polynomial in $j$
+has oscillation at most $2Q^{-10}+(L+2B)/(kR)$. A constant
+gives no changes. Otherwise each level in $Q^{-1}\Z$ has at
+most $\max(1,s)$ preimages, and the number of levels met is
+at most one plus $Q$ times the oscillation. A change requires
+the closed segment from $j$ to $j+b/k$ to contain a preimage.
+Each preimage is covered by at most $1+B/k$ such segments.
+After summing the $k$ classes, the proportion is
+\[
+ \ll_s \frac{k+B}{L}+\frac{Q}{R}(1+B/k)\ll Q^{-2}.
+\]
+For the translated assertion replace $c$ by $c+vr$ and $g(y)$
+by $g(y+r)$.
+\end{proof}
+
+\subsection{Type I and Type II sums}
+\label{a:glob-weights-section}
+
+This subsection proves part~(i) of Theorem~\ref{master:A}. In a
+bilinear sum, the coefficient of the variable to which Cauchy--Schwarz
+is applied enters only through its mean square
+(Lemma~\ref{a:l2-bilinear}). For the divisor-type coefficients of the
+identity \eqref{a:glob-convolution-identity} below, the mean square
+costs a power of $\log X$ (Lemma~\ref{a:glob-divisor-moments}); a
+pointwise bound for the divisor function would cost a power of $X$.
+
+\begin{lemma}[Divisor moments]\label{a:glob-divisor-moments}
+Let $r\ge1$ be an integer, let $d_r(n)$ count ordered factorizations of $n$ into $r$ positive
+integers, and let $Z\ge2$. Then
+\[
+ \sum_{n\le Z}\frac{d_r(n)}n\le(1+\log Z)^r,
+ \qquad
+ \sum_{n\le Z}d_r(n)^2\le Z(1+\log Z)^{r^2-1}.
+\]
+In particular $\sum_{n\le Z}d_2(n)^2\ll Z\log^3(2Z)$.
+\end{lemma}
+\begin{proof}
+Expanding the first sum over the $r$ factors and dropping the
+restriction on their product proves the first assertion. For the
+second, $d_r(n)^2\le d_{r^2}(n)$. Indeed, given two ordered
+factorizations, distribute the exponent of each prime into an
+$r$ by $r$ matrix with the prescribed row and column sums. Such a
+matrix exists: fill each row from the remaining column capacities
+in their fixed order. The resulting $r^2$ integer factors determine
+the original two lists by their row and column products, so this
+choice is an injection. Finally
+\[
+ \sum_{n\le Z}d_t(n)
+ =\sum_{n_1\cdots n_{t-1}\le Z}
+          \left\lfloor\frac{Z}{n_1\cdots n_{t-1}}\right\rfloor
+ \le Z(1+\log Z)^{t-1}.
+\]
+Take $t=r^2$.
+\end{proof}
+
+\begin{lemma}[Elementary prime bounds]\label{a:glob-prime-bounds}
+There are absolute constants $c,C>0$ such that
+$cN/\log N\le\pi(N)\le CN/\log N$ for all $N\ge3$.
+\end{lemma}
+\begin{proof}
+Rosser--Schoenfeld
+\cite[Corollary~1, (3.5)--(3.6), p.~69]{RosserSchoenfeld1962}
+give $\pi(x)>x/\log x$ for $x\ge17$ and
+$\pi(x)<1.25506x/\log x$ for $x>1$.
+Decreasing the lower absolute constant to cover $3\le N<17$
+proves the stated bounds.
+\end{proof}
+
+\begin{lemma}[Retaining the squared norm]\label{a:l2-bilinear}
+Let $I$ be an interval, let $f$ be a complex function on the positive
+integers, and let $M,Y\ge1$, $E\ge0$ and $C>0$. For
+$M\le m_1,m_2<2M$ put
+$J(m_1,m_2)=\{n\in[Y,2Y):m_1n\in I,\ m_2n\in I\}$, and suppose that
+\[
+ \sum_{M\le m_1,m_2<2M}
+ \left|\sum_{n\in J(m_1,m_2)}
+            f(m_1n)\overline{f(m_2n)}\right|
+       \le C M^2Y E^2.
+\]
+Then, whenever $|a_m|\le1$ and the $b_n$ are complex numbers,
+\[
+ \left|\sum_{\substack{M\le m<2M,\ Y\le n<2Y\\mn\in I}}
+                 a_m b_n f(mn)\right|
+       \le C^{1/2}M Y^{1/2}E
+                  \left(\sum_{Y\le n<2Y}|b_n|^2\right)^{1/2}.
+\]
+Since $a_m$ and $b_n$ may vanish, the sum may carry further cutoffs
+on $m$ and on $n$.
+\end{lemma}
+\begin{proof}
+By Cauchy--Schwarz in $n$, the square of the left side is at most
+$\sum_n|b_n|^2$ times
+\[
+ \sum_{Y\le n<2Y}\Bigl|\sum_{\substack{M\le m<2M\\mn\in I}}a_mf(mn)\Bigr|^2
+ \le\sum_{M\le m_1,m_2<2M}
+ \Bigl|\sum_{n\in J(m_1,m_2)}f(m_1n)\overline{f(m_2n)}\Bigr|,
+\]
+where we expanded the square and used $|a_m|\le1$. The hypothesis
+bounds the right side by $CM^2YE^2$.
+\end{proof}
+
+\begin{proposition}[A common weight transfer]\label{a:weight-transfer}
+Let $X\ge3$, $1\le U\le X^{1/4}$, $X^{-1/4}\le E\le1$, $C\ge1$,
+and let $f$ be a function on the positive integers with $|f|\le1$.
+Assume that for every interval $I\subseteq[X,2X)$
+\[
+ \left|\sum_{n:\,mn\in I}f(mn)\right|
+        \le C(X/m)E\qquad(1\le m\le U^2),
+\]
+and that the conclusion of Lemma~\ref{a:l2-bilinear} holds for these
+$I$, $C$ and $E$ on every box with $M,Y>U/2$ and $X/4<MY<2X$, also
+after interchanging $M$ and $Y$. Then for every interval
+$I\subseteq[X,2X)$
+\[
+ \left|\sum_{n\in I}h(n)f(n)\right|
+       \ll_C XE\log^6(2X)
+       \quad(h=\mu,\Liou,\Lambda,\mathbf1_{\rm prime}).
+\]
+For $h=1$ the bound is $CXE$. If the hypotheses hold uniformly after
+multiplication of $f(n)$ by every linear phase $\e(\alpha n)$, the
+conclusions hold on the intersection of $I$ with any arithmetic
+progression, with the same constants.
+\end{proposition}
+\begin{proof}
+Write $u*v$ for Dirichlet convolution and $1$ for the constant
+function one. Comparing the divisor sums at prime powers gives
+\[
+ 1*\mu=\mathbf1_{\{1\}},\qquad
+ 1*\Liou=\mathbf1_{\rm squares},\qquad
+ 1*\Lambda=\log.
+\]
+Let $h\in\{\mu,\Liou,\Lambda\}$. Put $A=\mu\mathbf1_{[1,U]}$,
+$B=\mu-A$, $h_{\le U}=h\mathbf1_{[1,U]}$ and $h_{>U}=h-h_{\le U}$.
+Expand $h=(A+B)*(1*h)$, split $h$ at $U$, use
+$B*1=\mathbf1_{\{1\}}-A*1$, and note that $h_{\le U}=0$ on $[X,2X)$.
+This gives, on $[X,2X)$,
+\begin{equation}\label{a:glob-convolution-identity}
+ h=A*(1*h)-(A*h_{\le U})*1+(B*1)*h_{>U}.
+\end{equation}
+For $h=\Lambda$ this is Vaughan's identity \cite{Vaughan1977}. We bound the three terms.
+
+The first term vanishes for $h=\mu$, since $U<X$. For $h=\Liou$ it is
+at most the number of pairs $m\le U$ and squares $k<2X/m$, which is
+$\sum_{m\le U}\sqrt{2X/m}\ll(XU)^{1/2}\le X^{5/8}\le XE$. For
+$h=\Lambda$, partial summation with the weight $\log k$ in the inner sum
+over $k$ with $mk\in I$, followed by $\sum_{m\le U}1/m\ll\log(2X)$,
+gives $O(XE\log^2(2X))$; this uses the Type~I estimate on every
+subinterval.
+
+The second term is $\sum_{m\le U^2}c_m\sum_{k:\,mk\in I}f(mk)$ with
+$|c_m|\le d_2(m)\log(2X)$. By the Type~I estimate and
+Lemma~\ref{a:glob-divisor-moments} it is at most
+\[
+ CXE\log(2X)\sum_{m\le U^2}\frac{d_2(m)}m\ll XE\log^3(2X).
+\]
+
+In the third term both variables exceed $U$, because $(B*1)(m)=0$ for
+$m\le U$. The coefficients have moduli at most $d_2$ and $\log(2X)$.
+Split the variables into $O(\log^2(2X))$ dyadic boxes, call the
+variable with the coefficient $d_2$ the variable $n$ with range
+$[Y,2Y)$, and divide the other coefficient by $\log(2X)$. Since
+$\sum_{Y\le n<2Y}d_2(n)^2\ll Y\log^3(2Y)$,
+Lemma~\ref{a:l2-bilinear} bounds each box by $O(XE\log^{5/2}(2X))$.
+The sum over the boxes is $O(XE\log^{9/2}(2X))$. This proves the bound
+for $\mu$, $\Liou$ and $\Lambda$.
+
+The prime powers $p^j<2X$ with $j\ge2$ contribute
+$O(X^{1/2}\log^2(2X))$ to the sum with $\Lambda$, since for each $j$
+there are at most $(2X)^{1/j}$ bases. Removing them and summing by
+parts with the weight $1/\log n$ gives the bound for
+$\mathbf1_{\rm prime}$. For $h=1$ the bound is the Type~I estimate
+with $m=1$. For a progression $n\equiv a\pmod d$, insert
+$\mathbf1_{n\equiv a\,(d)}=d^{-1}\sum_{r=0}^{d-1}\e(r(n-a)/d)$;
+the coefficients have absolute sum one.
+\end{proof}
+
+\subsection{A simultaneous inverse estimate}
+
+\begin{lemma}\label{a:weyl-inverse}
+Let $d\ge0$ be an integer, $C_d=100^{d+1}$, $0<\delta\le1/8$,
+$Y\ge\delta^{-C_d}$ and $0\le\eta\le\delta^{C_d}$.
+Suppose $P(x)=\sum_{i=0}^d a_i x^i\in\R[x]$ satisfies
+$\|P(n)\|\le\eta$ for all $n$ in a set
+$A\subseteq[0,2Y]\cap\Z$ of size at least $\delta Y$.
+Then some integer $1\le q\le\delta^{-C_d}$ satisfies
+\[
+           \|q a_i\|\le \eta\delta^{-C_d}Y^{-i}
+                      \qquad(0\le i\le d).
+\]
+\end{lemma}
+\begin{proof}
+For $d=0$ take $q=1$. For $d=1$ we prove the assertion with
+$10$ in place of $C_1$ throughout. Two consecutive points of
+$A$ have gap $1\le r\le 4/\delta$, since all gaps sum to at
+most $2Y$. Choose $\theta$ congruent to $ra_1$ modulo one with
+$|\theta|=\|ra_1\|\le2\eta$ and put $x=Y|\theta|$.
+On $A$ we have $\|\theta n+ra_0\|\le r\eta$.
+If $x>0$, the interval of values meets at most $3+2x$ integer
+neighborhoods of radius $r\eta$, each containing values from
+at most $1+2r\eta Y/x$ integers. Hence
+\[
+  \delta\le (3+2x)(1/Y+2r\eta/x)
+       \le 3/Y+4\eta+4r\eta+6r\eta/x.
+\]
+The first three terms sum to at most $\delta/2$, so
+$x\le12r\eta/\delta$, also true for $x=0$. Evaluating at any
+$n\in A$ gives $\|ra_0\|\le r\eta+2x\le\eta\delta^{-10}$.
+This proves the linear case with $q=r$.
+
+Let $d\ge2$ and $C=C_{d-1}$. There are at least $\delta^4Y$
+positive integers $h\le2Y$ for which at least $\delta^4Y$ pairs
+$n,n+h$ belong to $A$. Indeed the total number of pairs is at
+least $\delta^2Y^2/3$, the other differences contribute at most
+$2\delta^4Y^2$, and each difference contributes at most $3Y$.
+For each such $h$, apply induction to $P(x+h)-P(x)$ with
+density parameter $\delta^4$ and error $2\eta$. It gives an
+integer $1\le q_h\le\delta^{-4C}$ with
+\[
+       \|q_h d h a_d\|\le \eta\delta^{-5C}Y^{1-d}.
+\]
+One value $q_0$ of $q_h$ occurs for at least $\delta^{5C}Y$
+differences. Apply the linear case to $q_0 d a_d h$ in $h$
+with density parameter $\delta^{5C}$ and the displayed error.
+The required bounds hold since $Y\ge\delta^{-100C}$ and
+$\eta\delta^{-5C}Y^{1-d}\le\delta^{50C}$. We obtain
+$1\le r\le\delta^{-50C}$ such that, with $q_1=r q_0 d$,
+\[
+     q_1\le\delta^{-56C},\qquad
+     \|q_1 a_d\|\le\eta\delta^{-55C}Y^{-d}.
+\]
+Consequently $\|q_1(P(n)-a_d n^d)\|\le\eta\delta^{-60C}$ on $A$,
+using $n\le2Y$ and $2^d\le\delta^{-C}$. Apply induction to this
+polynomial on $A$, with the original $\delta$ and the new
+error, which is at most $\delta^C$. The resulting multiplier
+$q'\le\delta^{-C}$ gives $q=q'q_1\le\delta^{-57C}$. For $i<d$
+we obtain $\|q a_i\|\le\eta\delta^{-61C}Y^{-i}$, and for $i=d$
+the same bound follows by multiplying the preceding leading
+coefficient estimate by $q'$. This completes the induction.
+\end{proof}
+
+\subsection{Polynomial exponential sums with logarithmic losses}
+\label{a:classical-section}
+
+\begin{lemma}[A rational approximation sum]\label{a:classical-rational-sum}
+Suppose $(a,r)=1$ and $|\alpha-a/r|\le r^{-2}$, with $r\ge2$.
+For $Y,Z\ge1$ and $V_Y(x)=\min(Y,\|x\|^{-1})$, using the value $Y$ at
+integers, one has
+\[
+ \sum_{0\le v\le Z}V_Y(v\alpha)
+       \ll (Z/r+1)(Y+r\log(2r)).
+\]
+\end{lemma}
+\begin{proof}
+In each consecutive block of at most $\lfloor r/2\rfloor$
+indices, two distinct points $v\alpha$ on the circle have
+distance at least $1/(2r)$: their difference $h$ has
+$0<|h|<r/2$, so $\|ha/r\|\ge1/r$ and
+$|h(\alpha-a/r)|<1/(2r)$. Sorting these points by distance
+from zero gives a contribution $O(Y+r\sum_{j\le r}1/j)$
+per block. There are $O(Z/r+1)$ blocks.
+\end{proof}
+
+\begin{lemma}[Weyl's inequality with a logarithmic loss]
+\label{a:classical-weyl-log}
+Let $g\ge2$ be a fixed integer, $X\ge2$, and let $f$ be a real polynomial of
+degree $g$ with leading coefficient $\alpha$. If
+$(a,r)=1$ and $|\alpha-a/r|\le r^{-2}$, then, on any interval
+of at most $X$ consecutive integers,
+\[
+ \left|\sum_n\e(f(n))\right|
+  \ll_g X\log^{C_g}(2X)
+           (r^{-1}+X^{-1}+rX^{-g})^{2^{-g}}.
+\]
+\end{lemma}
+\begin{proof}
+The assertion is trivial if $r=1$ or $r>X^g$. Otherwise apply
+Cauchy--Schwarz and the identity obtained by expanding a square
+$g-1$ times, extending the summand by zero outside its interval.
+After fixing the nonzero differences $h_1,\ldots,h_{g-1}$,
+the last phase is linear with slope
+$g!\alpha h_1\cdots h_{g-1}$. A geometric sum of length at
+most $X$ has modulus at most $V_X$ of this slope. Terms with
+a zero difference contribute $O_g(X^{g-1})$. Thus, with
+$p=2^{g-1}$ and $M=g!X^{g-1}$ rounded upward,
+\[
+ |S|^p\ll_g X^{p-g}
+ \left(X^{g-1}+\sum_{m\le M}r_g(m)V_X(m\alpha)\right),
+\]
+where $r_g(m)\le2^{g-1}d_{g-1}(m)$ counts the signed products
+that give $m=g!|h_1\cdots h_{g-1}|$.
+This usual differencing inequality also follows inductively
+by grouping the zero differences separately at each expansion;
+at each nonzero stage the degree decreases by one and the
+highest coefficient is multiplied by the current degree and
+the new difference.
+
+Since $V_X^2\le X V_X$, Cauchy--Schwarz, the divisor moment
+bound, and Lemma~\ref{a:classical-rational-sum} give
+\begin{align*}
+ \sum_{m\le M}r_g(m)V_X(m\alpha)
+ &\le \left(X\sum_{m\le M}r_g(m)^2\right)^{1/2}
+           \left(\sum_{m\le M}V_X(m\alpha)\right)^{1/2}\\
+ &\ll_g X^g\log^{C_g}(2X)
+           (r^{-1}+X^{-1}+rX^{-g})^{1/2}.
+\end{align*}
+Here $M\asymp_g X^{g-1}$ and $\log r\ll_g\log(2X)$.
+Taking the $p$th root proves the assertion; the diagonal
+term is absorbed by the $X^{-1}$ term.
+\end{proof}
+
+\begin{lemma}[Polynomial phases at primes away from small denominators]
+\label{a:classical-prime-minor-leading}
+Fix an integer $s\ge2$. There are $c_s,C_s>0$ such that the
+following holds. Let $X\ge3$, $R\ge1$, and let $f$ be a real
+polynomial of degree $s$ with leading coefficient $\alpha$.
+Suppose that no integers $a,b$ satisfy
+\[
+       1\le b\le R,\qquad |\alpha-a/b|\le R X^{-s}.
+\]
+Then, on every interval $I\subseteq[X,2X)$,
+\[
+ \left|\sum_{n\in I}h(n)\e(f(n))\right|
+       \ll_s X\log^{C_s}(2X)R^{-c_s}
+ \quad(h=1,\mu,\Liou,\Lambda,\mathbf1_{\rm prime}).
+\]
+All coefficients may vary with $X$. One may take
+$c_s=(16s^2 2^{2s+1})^{-1}$, with an enlarged $C_s$.
+\end{lemma}
+\begin{proof}
+The hypothesis implies $R<X^s$ by rounding $\alpha$ to an
+integer. Pigeonholing the points $0,\alpha,\ldots,K\alpha$
+modulo one, where $K=\lceil X^s/R\rceil$, gives a reduced
+fraction $a/r$ such that
+\begin{equation}\label{a:classical-dirichlet-range}
+     R<r\le2X^s/R,\qquad |\alpha-a/r|\le r^{-2}.
+\end{equation}
+The strict lower bound follows because the obtained error
+$1/(rK)$ is at most $R X^{-s}$.
+
+Put $L=\log(2X)$. For positive integers $B,D,Y$ of sizes bounded
+by a fixed power of $X$, and fixed $k\ge1$,
+Lemmas~\ref{a:glob-divisor-moments} and~\ref{a:classical-rational-sum}
+imply
+\begin{equation}\label{a:classical-product-grid}
+ \left(\frac1{DY}\sum_{u\le D}d_k(u)V_Y(Bu\alpha)\right)^2
+ \ll_{s,k} L^{k^2}
+       \left(\frac B r+\frac B Y+\frac1D+\frac r{DY}\right).
+\end{equation}
+Apply Cauchy--Schwarz to the numerator. The first squared-norm
+factor is $\sum_{u\le D}d_k(u)^2$; the second is
+$\sum_{u\le D}V_Y(Bu\alpha)^2$. The second is at most
+$Y\sum_{v\le BD}V_Y(v\alpha)$. Inserting the two bounds and
+dividing by $(DY)^2$ gives the displayed inequality, absorbing
+$\log(2r)$ into $L$.
+
+Set
+\[
+ \beta=\frac1{16s^2},\qquad
+ \gamma=\frac\beta{2^{2s+1}},\qquad
+ U=R^\beta,\qquad E=L^{4s^2}R^{-2\gamma}.
+\]
+We establish Type I and the norm form of Type II required by
+Proposition~\ref{a:weight-transfer}. If $E\ge1$, the final
+claim follows already from the trivial bound, after increasing
+$C_s$; hence assume $E<1$.
+
+For Type I take $m\le U^2$, put $Y=\lceil2X/m\rceil$, and
+take $s-1$ differences in $n$. As in the preceding proof,
+the $2^{s-1}$th power of the normalized modulus is at most
+\[
+ O_s\left(\frac1Y+
+ \frac1{DY}\sum_{u\le D}d_{s-1}(u)V_Y(Bu\alpha)\right),
+ \qquad D=Y^{s-1},\quad B=s!m^s.
+\]
+Rounding $D$ only changes the implicit constant. The terms in
+the last bracket of \eqref{a:classical-product-grid} satisfy
+\[
+ B/r+r/(DY)\ll_s m^s/R\le R^{-1+1/(8s)},\qquad
+ B/Y+1/D\ll_s X^{-3/4}\le R^{-\beta}.
+\]
+Here $m\le X^{1/(8s)}$ by $R<X^s$. The square root in
+\eqref{a:classical-product-grid}, followed by the differencing
+root, proves the required Type I estimate with $E$.
+
+For Type II let $M,Y>U/2$ and $X/4<MY<2X$. Take
+$|a_m|\le1$ and arbitrary $b_n$. Write $W(m,n)$ for the
+indicator of the box and product interval, and put
+\[
+ S=\sum_{m,n}a_m b_n\e(f(mn))W(m,n),\qquad
+ H=\frac{|S|}{M\sqrt Y\,\|b\|_2}.
+\]
+There is nothing to prove if $b=0$. All sums below extend by
+zero outside the indicated boxes. Write
+$\Delta_u^m f(mn)=f((m+u)n)-f(mn)$ and use the analogous
+notation for differences in $n$.
+
+We write out the first two Cauchy--Schwarz steps, which remove
+the coefficients $a_m$ and $b_n$. The first, in $n$, gives
+\begin{equation}\label{a:classical-typeII-first}
+ H^2\le\frac1M\sum_{|u|<M}|C_u|,\qquad
+ C_u=\frac1{MY}\sum_{m,n}a_{m+u}\overline{a_m}
+                 \e(\Delta_u^m f(mn))W_u(m,n),
+\end{equation}
+where $W_u(m,n)=W(m+u,n)W(m,n)$. Harmless absolute
+constants allow nonintegral box endpoints. For fixed $u$,
+Cauchy--Schwarz in $m$, using $|a_{m+u}\overline{a_m}|\le1$,
+gives
+\begin{equation}\label{a:classical-typeII-second}
+ |C_u|^2\ll\frac1Y\sum_{|v|<Y}|C_{u,v}|,\qquad
+ C_{u,v}=\frac1{MY}\sum_{m,n}
+       \e(\Delta_v^n\Delta_u^m f(mn))W_{u,v}(m,n),
+\end{equation}
+with $W_{u,v}(m,n)=W_u(m,n+v)W_u(m,n)$. In each formula
+the expanded square is first grouped by the displacement and
+then bounded by the sum of absolute values. Cauchy--Schwarz
+in $u$, whose averaging mass is bounded, now gives
+$H^4\ll (MY)^{-1}\sum_{u,v}|C_{u,v}|$, in which the coefficients
+$a_m$ and $b_n$ no longer appear.
+
+Continue, alternating the variables, to a total of $s$
+differences in $m$ and $s-1$ in $n$. The phase after these
+differences has coefficient of $n$ equal to
+\[
+          (s!)^2\alpha
+             \prod_{i=1}^{s}u_i\prod_{j=1}^{s-1}v_j.
+\]
+To check this, commute the differences on the phase and take
+all $m$ differences first. Every lower power vanishes and the
+leading term becomes $s!\alpha n^s\prod_i u_i$.
+For fixed $m$ and differences the final support in $n$ is an
+interval: each shifted product restriction is linear in $n$,
+and all its multiplier values are positive on the support.
+A geometric sum therefore applies.
+
+The expansion identity at each stage averages a displacement
+with mass $1/M$ or $1/Y$ over the admissible displacements.
+The total masses are bounded by an absolute constant;
+Cauchy--Schwarz over earlier displacements consequently costs
+only a constant depending on $s$. A zero displacement costs
+$O_s(M^{-1}+Y^{-1})$. Group the remaining signed products
+by absolute value. The $2^{2s-1}$th power of $H$ is bounded by
+\[
+ O_s\left(M^{-1}+Y^{-1}+
+ \frac1{DY}\sum_{u\le D}d_{2s-1}(u)
+                    V_Y((s!)^2u\alpha)\right),
+ \qquad D=M^sY^{s-1}.
+\]
+Since $DY=(MY)^s\asymp_s X^s$, all terms in
+\eqref{a:classical-product-grid} are $O_s(R^{-\beta})$.
+Taking the grid square root and then the differencing root
+gives $H\ll_s E$. Undoing its normalization proves the norm
+form directly:
+\[
+ |S|\ll_s M Y^{1/2}E\left(\sum_n|b_n|^2\right)^{1/2}
+       \qquad(|a_m|\le1).
+\]
+This proof is symmetric in the two box lengths. Also
+$U\le X^{1/(16s)}\le X^{1/4}$ and
+$E\ge R^{-2\gamma}\ge X^{-2s\gamma}\ge X^{-1/4}$.
+Proposition~\ref{a:weight-transfer} now applies. Its result
+$O_s(XL^{4s^2+6}R^{-2\gamma})$ is stronger than the claimed
+bound with $c_s=\gamma$ and, for example, $C_s=4s^2+8$.
+\end{proof}
+
+\subsection{Progressions using Dirichlet GRH}\label{a:grh-section}
+\begin{lemma}[Progressions using Dirichlet GRH]\label{a:grh-progression}
+Let $\gamma=1/20000$ and $X\ge2$. For every integer $1\le R\le X^\gamma$,
+every integer $r$ and every interval $I\subseteq[1,X]$,
+\[
+ \sum_{n\in I,\ n\equiv r\bmod R} h(n)
+ =\ind_{h=\Lambda}\ind_{(r,R)=1}\frac{|I|}{\varphi(R)}
+    +O(X^{1-\gamma}),
+ \qquad h\in\{\mu,\Liou,\Lambda\},
+\]
+where $|I|$ is the number of integers in $I$. The implied constant is
+absolute.
+\end{lemma}
+\begin{proof}
+We bound the Dirichlet series twisted by characters, apply Perron's
+formula with the kernel $T^{s+1}/(s(s+1))$, remove this smoothing by a
+finite difference, and pass from characters to residue classes.
+Implied constants are absolute, and $s=\sigma+it$.
+
+\emph{Growth.} Let $\chi$ be a character modulo $R$, let $\delta_\chi=1$
+if $\chi$ is principal and $\delta_\chi=0$ otherwise, and let
+$F(s)=L(s,\chi)((s-1)/s)^{\delta_\chi}$. By Dirichlet GRH, $F$ is
+holomorphic and nonzero in $\sigma>1/2$. Partial summation gives
+$L(s,\chi)=\delta_\chi\varphi(R)R^{-1}s/(s-1)+O(R|s|/\sigma)$ for
+$\sigma>0$. Hence $|F(s)|\ll R(2+|t|)$ on the disc of radius $7/5$
+about $2+it$, and for $\sigma\ge9/8$ the Euler product gives a branch of
+$\log F$ with $|\log F(s)|\ll1$. For $63/64\le\sigma\le2$ let
+$c=\max(9/8,\sigma)+it$. The disc of radius $1/2$ about $c$ lies in
+$\Re z>1/2$ and in the disc of radius $7/5$ about $2+it$. The
+Borel--Carath\'eodory inequality with the radii $1/2$ and $1/7$
+therefore gives
+$|\log F(z)|\le\frac45\log(R(2+|t|))+O(1)$ for $|z-c|\le1/7$, since
+$2\cdot\frac17/(\frac12-\frac17)=\frac45$. As $|s-c|\le9/64<1/7$, we
+obtain $|F(s)|^{-1}\ll(R(2+|t|))^{4/5}$, and Cauchy's estimate on the
+disc of radius $1/1024$ about $s$ gives
+$|F'(s)/F(s)|\ll\log(2R(2+|t|))$.
+
+Let $\rho=\delta_\chi$ if $h=\Lambda$ and $\rho=0$ otherwise. For
+$\sigma>1$ the Dirichlet series of $\chi h$ is $1/L(s,\chi)$,
+$L(2s,\chi^2)/L(s,\chi)$ or
+$-L'(s,\chi)/L(s,\chi)=-F'/F+\delta_\chi/(s-1)-\delta_\chi/s$. Since
+$|L(2s,\chi^2)|\le\zeta(63/32)$ for $\sigma\ge63/64$, it equals
+$\rho/(s-1)+G(s)$, where $G$ is holomorphic in $\sigma>1/2$ and
+$|G(s)|\ll(R(2+|t|))^{4/5}$ for $63/64\le\sigma\le2$.
+
+\emph{Perron formula.} Let $a_n=\chi(n)h(n)$ and
+$S(T)=\sum_{n<T}(T-n)a_n$ for integers $T\ge1$. Since
+$(2\pi i)^{-1}\int_{(2)}y^s\,ds/(s(s+1))=\max(0,1-1/y)$ for $y>0$,
+\[
+ S(T)=\frac1{2\pi i}\int_{(2)}\Bigl(\frac\rho{s-1}+G(s)\Bigr)
+       \frac{T^{s+1}}{s(s+1)}\,ds .
+\]
+Move the line of integration to $\sigma=63/64$. In the strip
+$|s(s+1)|\ge(1+t^2)/4$ and $|s-1|^{-1}\le64$, so the horizontal
+integrals tend to zero. The pole at $s=1$ gives $\rho T^2/2$, and the
+new line gives $O(R^{4/5}T^{127/64})$.
+
+\emph{Unsmoothing.} For integers $N,H\ge1$,
+\[
+ S(N+H)-S(N)=H\sum_{n<N}a_n+\sum_{0\le j<H}(H-j)a_{N+j}.
+\]
+Take $1\le N\le2X$ and $H=\lceil X^{999/1000}\rceil$, so that
+$N+H\le4X$ and $|a_n|\le\log(4X)$ for $n<N+H$. Divide by $H$, and use
+$R^{4/5}\le X^{1/25000}$ and $1/25000+127/64-999/1000<1-1/2000$. This
+gives $\sum_{n<N}\chi(n)h(n)=\rho N+O(X^{1-1/2000})$.
+
+\emph{Residue classes.} For $(r,R)=1$, orthogonality of characters gives
+\[
+ \sum_{\substack{n<N\\n\equiv r\ (R)}}h(n)
+ =\ind_{h=\Lambda}\frac N{\varphi(R)}+O(X^{1-1/2000})
+ \qquad(1\le N\le2X),
+\]
+for every modulus $R\le X^\gamma$. Now let $d=(r,R)>1$. For $\Lambda$,
+only powers of primes dividing $d$ lie in the class; they contribute
+$O(\log(2R)\log(2X))$. For $\Liou$, write $n=dm$; by complete
+multiplicativity the sum is $\Liou(d)$ times a sum over the unit class
+$m\equiv r/d$ modulo $R/d$. For $\mu$, the sum vanishes unless $d$ is
+squarefree. Then it is $\mu(d)$ times the sum of $\mu(m)$ over the
+$m\equiv r/d\pmod{R/d}$ with $(m,d)=1$, which form at most $R$ unit
+classes modulo $R$. Since $RX^{1-1/2000}\le X^{1-\gamma}$, every class
+satisfies the last display with the error $O(X^{1-\gamma})$ and with
+main term zero when $(r,R)>1$. For $I=[u,v]\cap\Z$, subtract the
+estimates at $N=v+1$ and $N=u$.
+\end{proof}
+
+\subsection{Fixed prime dilations}\label{a:prime-dilations}
+K\'atai's criterion \cite{Katai1986} deduces cancellation against every bounded
+multiplicative function from cancellation in the correlations of a
+sequence at two distinct prime dilations. Lemma~\ref{a:prime-transfer}
+is the finite inequality behind it, for one finite set of primes and one
+scale. Lemma~\ref{a:katai} then takes the limits.
+
+\begin{lemma}[Finite-prime transfer with an $L^2$ input]
+\label{a:prime-transfer}
+Let $\mathcal P$ be a finite set of primes and $V=\sum_{p\in\mathcal P}p^{-1}$.
+Let $N\ge1$, let $b:\mathbb N\to\mathbb C$ be multiplicative with
+$|b(n)|\le C$, where $C\ge1$, and let $w:\mathbb N\to\mathbb C$ vanish
+outside $[1,N]$. Write
+\begin{align*}
+ A_N^2&=\frac1N\sum_{n\le N}|w(n)|^2,
+ & R_N&=\sum_{p\in\mathcal P}\frac1N
+                  \sum_{\substack{n\le N\\p^2\mid n}}|w(n)|,\\
+ D_N&=\sum_{p\in\mathcal P}\frac1N
+                  \sum_{m\le N/p}|w(pm)|^2,
+ & E_N&=\sum_{p<q\in\mathcal P}\left|
+       \frac1N\sum_{m\le N/\max(p,q)}w(pm)\overline{w(qm)}\right|.
+\end{align*}
+Then
+\begin{equation}\label{a:prime-transfer-bound}
+ V\left|\frac1N\sum_{n\le N}b(n)w(n)\right|
+ \le C A_N\sqrt{V+\frac{|\mathcal P|^2+2|\mathcal P|V}{N}}
+       +(C+C^2)R_N+C^2\sqrt{D_N+2E_N}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $\omega_{\mathcal P}(n)=\sum_{p\in\mathcal P}\mathbf1_{p\mid n}$.
+Count the multiples of $p$ and of $pq$ up to $N$; each floor differs
+from its argument by less than one. This gives
+\[
+ \frac1N\sum_{n\le N}(\omega_{\mathcal P}(n)-V)^2
+ \le V+\frac{|\mathcal P|^2+2|\mathcal P|V}{N}.
+\]
+By Cauchy--Schwarz, replacing $V$ by $\omega_{\mathcal P}(n)$ on the left
+of \eqref{a:prime-transfer-bound} costs at most the first term on the
+right. Then write $n=pm$ and replace $b(pm)$ by $b(p)b(m)$. This
+changes nothing unless $p\mid m$, so the total error is at most
+$(C+C^2)R_N$. The remaining expression is
+\[
+ \left|\frac1N\sum_{m\le N}b(m)
+                       \sum_{p\in\mathcal P}b(p)w(pm)\right|
+ \le C\left(\frac1N\sum_{m\le N}
+                  \left|\sum_{p\in\mathcal P}b(p)w(pm)\right|^2
+         \right)^{1/2}
+ \le C^2\sqrt{D_N+2E_N},
+\]
+where the last step expands the square and bounds the off-diagonal
+terms by their absolute values.
+\end{proof}
+
+In applications $\mathcal P$ is fixed while $N\to\infty$ and while
+any $L^2$ approximation is removed; only afterward is $\mathcal P$
+enlarged. Since \eqref{a:prime-transfer-bound} is explicit, $b$ and
+$w$ may depend on $N$. In particular the values $b_N(p)$ need not
+converge, and $w$ need not be bounded.
+
+\begin{lemma}[Uniform finite-prime form of K\'atai's argument]
+\label{a:katai}
+Suppose $|b_X(n)|\le1$ for $n\le X$, possibly with additional
+parameters. Suppose that for distinct fixed primes $p,p'$ above
+some fixed threshold one has
+\[
+ \sum_{m\le X/\max(p,p')} b_X(pm)\overline{b_X(p'm)}=o_{p,p'}(X)
+\]
+uniformly in the additional parameters. Then
+$\sum_{n\le X}u(n)b_X(n)=o(X)$ uniformly in those parameters for
+every bounded multiplicative function $u$.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{a:prime-transfer} with $N=X$, $b=u$,
+$w=b_X\mathbf1_{[1,X]}$ and
+$C=\max(1,\|u\|_\infty)$. For every fixed finite set $\mathcal P$
+of allowed primes, its parameters satisfy
+\[
+ A_X\le1,\qquad R_X\le\sum_{p\in\mathcal P}p^{-2},\qquad
+ D_X\le V,\qquad E_X=o_{\mathcal P}(1),
+ \qquad V=\sum_{p\in\mathcal P}p^{-1}.
+\]
+All four bounds are uniform in the additional parameters; the last
+uses only finitely many of the assumed pair estimates. Divide
+\eqref{a:prime-transfer-bound} by $V$ and first let $X\to\infty$.
+The resulting bound is $O_C(V^{-1/2}+V^{-1}\sum_p p^{-2})$.
+Then enlarge $\mathcal P$ within the allowed primes, whose reciprocal
+sum diverges. This proves the claimed uniform $o(X)$.
+\end{proof}

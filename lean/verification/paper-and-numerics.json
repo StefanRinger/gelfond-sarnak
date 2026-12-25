@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "scope": "Typesetting of the two PDFs and exact finite computations; the formal proofs do not use the certificate scripts.",
+  "paper": [
+    {
+      "file": "paper/gelfond_sarnak_morphic.pdf",
+      "pages": 251,
+      "sha256": "7b3ac31effcc168d73dfe745da25b99dd683697e0715468e26fc47114a57bccd",
+      "title": "Gelfond's problem for polynomials and Sarnak's conjecture for morphic sequences",
+      "author": "Stefan Ringer",
+      "producer": "pdfTeX-1.40.25",
+      "typesetting_log_sha256": "9c48167c60b1c967c8eef6c694cbf5f9281c8c4c2ae8ae2b5d7ae46e925f8d91",
+      "layout_checks": {
+        "undefined_references": 0,
+        "multiply_defined_labels": 0,
+        "overfull_boxes": 0,
+        "underfull_boxes": 5,
+        "latex_or_package_warnings": 0
+      }
+    },
+    {
+      "file": "paper/overview.pdf",
+      "pages": 6,
+      "sha256": "1d28fc8db78afca2e46ba3e66050ca19945e2234207c7c3eb6d92632868788da",
+      "title": "Gelfond's problem for polynomials and Sarnak's conjecture for morphic sequences: an overview",
+      "author": "Stefan Ringer",
+      "producer": "pdfTeX-1.40.25",
+      "typesetting_log_sha256": "8dcdc7f353e8786a9def1dd847354c0cc8da27523b98fe9a204c3db8954c1680",
+      "layout_checks": {
+        "undefined_references": 0,
+        "multiply_defined_labels": 0,
+        "overfull_boxes": 0,
+        "underfull_boxes": 0,
+        "latex_or_package_warnings": 0
+      }
+    }
+  ],
+  "certificates": [
+    {
+      "script": "certificates/rudin_shapiro.py",
+      "command": "python3 certificates/rudin_shapiro.py --check",
+      "exit_code": 0,
+      "result": "Verified: two minimal images, four framed transitions, group of order two.",
+      "stored_results_unchanged": true
+    },
+    {
+      "script": "certificates/dependent_bases.py",
+      "command": "python3 certificates/dependent_bases.py --check",
+      "exit_code": 0,
+      "result": "Verified: four carry tables; the three nonzero rows have defect 1/2.",
+      "stored_results_unchanged": true
+    },
+    {
+      "script": "certificates/zeckendorf_chain.py",
+      "command": "python3 certificates/zeckendorf_chain.py --check",
+      "exit_code": 0,
+      "result": "Verified: transition matrix, stationary row, mean, variance and 2 = phi + phi^(-2).",
+      "stored_results_unchanged": true
+    },
+    {
+      "script": "certificates/golden_ratio_transducer.py",
+      "command": "python3 certificates/golden_ratio_transducer.py --check",
+      "exit_code": 0,
+      "result": "Verified: 4053 reachable states, 46 trimmed states, 69 edges, 19 pair states, 46 pair edges, positive fifth power, characteristic polynomial, mean and variance.",
+      "stored_results_unchanged": true
+    },
+    {
+      "script": "certificates/spectral_tables.py",
+      "command": "python3 certificates/spectral_tables.py --check",
+      "exit_code": 0,
+      "result": "Verified: matrix and Fourier identities of the five examples and of a -> aaab, b -> abbb.",
+      "stored_results_unchanged": true
+    },
+    {
+      "script": "certificates/nonunit_example.py",
+      "command": "python3 certificates/nonunit_example.py --check",
+      "exit_code": 0,
+      "result": "Verified: matrix, positive third power, irreducibility and location of the roots.",
+      "stored_results_unchanged": true
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,137 @@
+\subsection{Polynomial phases from the same progression estimate}
+\label{a:polynomial-phases}
+
+We deduce part~(iii) of Theorem~\ref{master:A} from
+Lemma~\ref{a:grh-progression}. Besides that lemma, the proof uses only
+the minor-arc estimates of Lemma~\ref{a:classical-prime-minor-leading}
+and of Lemma~\ref{a:linear-minor} below.
+
+\begin{lemma}[The linear minor arcs]\label{a:linear-minor}
+Let $X\ge3$, $R\ge2$ and $\alpha\in\R$. Suppose there are no integers
+$a,b$ with $1\le b\le R$ and
+$|\alpha-a/b|\le R/X$. Uniformly for intervals $I\subseteq[X,2X)$,
+\[
+ \left|\sum_{n\in I}h(n)\e(\alpha n)\right|
+ \ll X\log^8(2X)R^{-1/32},
+ \qquad h\in\{1,\mu,\Liou,\Lambda,\mathbf1_{\rm prime}\}.
+\]
+The constant is absolute.
+\end{lemma}
+\begin{proof}
+The hypothesis implies $R<X$ by rounding $\alpha$ to an integer.
+Dirichlet approximation, with $K=\lceil X/R\rceil$, gives a reduced
+fraction $a/r$ such that
+\[
+ R<r\le 2X/R,\qquad
+ |\alpha-a/r|\le (rK)^{-1}\le r^{-2}.
+\]
+If the reduced denominator were at most $R$, its error would be
+at most $R/X$, contrary to the hypothesis. Put $U=R^{1/16}$;
+integer parts in the splitting parameter change only absolute constants.
+For $m\le U^2$, and $R$ above an absolute constant, we have $m<r/2$.
+The reduced fraction therefore gives
+\[
+ \|m\alpha\|\ge r^{-1}-m r^{-2}\ge(2r)^{-1}.
+\]
+A geometric sum on every subinterval of length $O(Y)$, $Y=X/m$,
+is at most $O(r)$, and its normalized size is
+$O(m/R)=O(R^{-7/8})$. This is the required Type~I bound.
+
+For Type~II let $M,Y>U/2$ and $X/4<MY<2X$. After the first
+Cauchy--Schwarz step, the absolute correlation for multipliers
+$m_1,m_2$ is bounded by
+$C\min(Y,\|(m_1-m_2)\alpha\|^{-1})$. This bound is valid for
+every interval produced by the product cutoff. The diagonal contributes
+$O(MY)$. Lemma~\ref{a:classical-rational-sum}, applied to the remaining
+differences, gives
+\[
+ \begin{aligned}
+ \frac{1}{M^2Y}\sum_{m_1,m_2}
+  \left|\sum_{n\in J(m_1,m_2)}
+       \e(\alpha(m_1-m_2)n)\right|
+ &\ll \log(2X)\left(\frac1r+\frac1M+\frac1Y+\frac r{MY}\right)\\
+ &\ll \log(2X)R^{-1/16}.
+ \end{aligned}
+\]
+Here $r/(MY)\ll R^{-1}$ and $M,Y\gg R^{1/16}$. Consequently
+Lemma~\ref{a:l2-bilinear} supplies its squared-norm form with
+$E=\log^2(2X)R^{-1/32}$, after enlarging its fixed constant.
+If $E\ge1$, the stated conclusion follows from the trivial bound;
+otherwise $X^{-1/4}\le E<1$ and $U\le X^{1/4}$.
+Proposition~\ref{a:weight-transfer} gives the assertion. Bounded $R$
+is absorbed by the same trivial bound.
+\end{proof}
+
+\begin{theorem}[Polynomial phases using Dirichlet GRH]
+\label{a:polynomial-twist}
+Put $\epsilon_0=1/20000$ and, for $k\ge1$, put
+\[
+                 \epsilon_k=
+             \frac{\epsilon_{k-1}}{1024k^2 4^k}.
+\]
+For each fixed $k\ge1$ there is $C_k>0$ such that, for every
+$N\ge2$, every real polynomial $Q$ of degree at most $k$, every
+integer progression $a+d\Z$ with $d\ge1$, every interval
+$I\subseteq[1,N]$, and $h\in\{\mu,\Liou\}$,
+\[
+ \left|\sum_{n\in I\cap(a+d\Z)}h(n)\e(Q(n))\right|
+                  \le C_k N^{1-\epsilon_k}.
+\]
+The constant $C_k$ depends only on $k$.
+\end{theorem}
+\begin{proof}
+We prove the bound for intervals $I\subseteq[X,2X)$ and sum
+dyadically at the end. At each degree $k\ge1$, the bound without a
+progression implies the bound on progressions with the same constant:
+insert
+\[
+       \mathbf1_{n\equiv a\ (d)}
+        =d^{-1}\sum_{j=0}^{d-1}\e(j(n-a)/d),
+\]
+whose coefficients have absolute sum one, and note that adding a
+linear phase does not raise the degree.
+
+For $k=1$ write $Q(n)=\alpha n+\beta$ and take
+$R=X^{\epsilon_0/4}$. In the minor arcs, Lemma~\ref{a:linear-minor}
+gives $O(X\log^8(2X)R^{-1/32})$, which is
+$O(X^{1-\epsilon_1})$. In a major arc choose integers
+$b\le R$ and $a$ with $|\alpha-a/b|\le R/X$. Split into the
+$b$ residue classes modulo $b$. On each, $\e(an/b+\beta)$ is
+constant. By Lemma~\ref{a:grh-progression}, every partial sum
+of $h$ on this class is $O(X^{1-\epsilon_0})$, since
+$b\le X^{\epsilon_0/4}\le(2X)^{\epsilon_0}$.
+The factor $\e((\alpha-a/b)n)$ has supremum one and total
+variation $O(R)$ on $[X,2X)$. Partial summation and then summation
+over the classes cost at most $O(bR)$, giving
+$O(X^{1-\epsilon_0}R^2)=O(X^{1-\epsilon_0/2})$.
+This proves the degree-one bound and, by the observation above,
+its version on arbitrary progressions.
+
+Now suppose the result, including arbitrary progressions, holds through
+degree $k-1\ge1$. Write $Q(n)=\alpha n^k+Q_0(n)$, with
+$\deg Q_0\le k-1$, allowing $\alpha=0$, and put
+$R=X^{\epsilon_{k-1}/4}$. If no approximation
+\[
+       1\le b\le R,\qquad |\alpha-a/b|\le R X^{-k}
+\]
+exists, Lemma~\ref{a:classical-prime-minor-leading} gives
+$O_k(X\log^{A_k}(2X)R^{-c_k})$ with a constant $A_k$ and
+$c_k=(16k^2 2^{2k+1})^{-1}$. Since $R^{c_k}=X^{8\epsilon_k}$, this is
+$O_k(X^{1-\epsilon_k})$.
+
+Otherwise split into classes $n\equiv r\pmod b$. The factor
+$\e(an^k/b)$ is constant on each class. The induction hypothesis
+bounds every partial sum of $h(n)\e(Q_0(n))$ there by
+$C_{k-1}X^{1-\epsilon_{k-1}}$, uniformly in the class and in
+the coefficients of $Q_0$. For $\Delta=\alpha-a/b$, the factor
+$\e(\Delta n^k)$ has total variation at most
+$2\pi|\Delta|((2X)^k-X^k)=O_k(R)$. Partial summation, followed
+by the sum over at most $R$ classes, therefore gives
+\[
+ O_k(R^2X^{1-\epsilon_{k-1}})
+       =O_k(X^{1-\epsilon_{k-1}/2}).
+\]
+This proves the degree-$k$ bound without a progression, and hence
+with one. Bounded $X$ are covered by enlarging $C_k$. Finally, summing
+the dyadic bounds over the pieces of $I$ gives $O_k(N^{1-\epsilon_k})$.
+\end{proof}

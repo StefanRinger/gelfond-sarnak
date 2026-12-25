@@ -1,0 +1,99 @@
+Exact trace lengths provide a finite test for converting
+substitution addresses to greedy digits. Write
+$\mathcal O=\mathbb Z[\beta]$, $d=[\mathbb Q(\beta):\mathbb Q]$,
+and let $\operatorname{Tr}$ be the
+field trace from $\mathbb Q(\beta)$.
+
+\begin{theorem}[Finite-state conversion of trace addresses]
+\label{c:trace-address}
+Let $\beta$ be a Pisot number, allowing the integer case $\beta=k\ge2$.
+Consider a finite directed graph of address edges $e$, with a regular
+language of finite paths and a finite terminal choice $b$.  At index $i$
+the integer cost of edge $e$ is $U_e(i)$, and for some fixed $i_0$,
+\begin{equation}\label{c:address-trace}
+ U_e(i)=\operatorname{Tr}(c_e\beta^i)\quad(i\ge i_0),\qquad
+                         c_e\in\mathbb Q(\beta).
+\end{equation}
+Assign the address the integer value $v=b+\sum_iU_{e_i}(i)$ and a label
+from a finite alphabet.  Suppose every $v\ge0$ has at least one address
+and all its addresses give the same label.  There is a fixed integer
+$m\ge1$ and a finite automaton reading the nonnegative greedy
+digits of $mv$ which returns that label.  It may read in either direction
+and ignores additional high zeros.  For integral $\beta$ one may take
+$m=1$.
+
+In particular, let $\tau$ have incidence matrix $M$ in row convention,
+let $u_a=|\pi(a)|$, and suppose the nested prefixes defining
+$\pi\tau^\infty(a_*)$ have unbounded output length.  The conclusion
+applies when
+\begin{equation}\label{c:trace-criterion}
+                    M^{i_0}f(M)u=0
+\end{equation}
+on the reachable letters, where $f$ is the minimal polynomial of $\beta$.
+If such an $i_0$ exists, it can be chosen no larger than the number of
+reachable letters.  Erasures in the output morphism are allowed.
+\end{theorem}
+\begin{proof}
+Let $Y=\sum_{i\ge0}d_i\beta^i$ be the nonnegative greedy part of
+$mv$. The omitted fraction is in $[0,1)$ and the conjugate sums
+are geometric, so
+\[
+ |mv-\operatorname{Tr}(Y)|<C_\beta,
+ \qquad C_\beta=1+\lfloor\beta\rfloor
+             \sum_{\gamma\ne\beta}(1-|\gamma|)^{-1}.
+\]
+Choose an integer $m>2C_\beta$. Then $r=mv-\operatorname{Tr}(Y)$
+is the unique representative of $-\operatorname{Tr}(Y)\pmod m$
+in $(-m/2,m/2)$, read by a Horner machine in $\mathcal O/m\mathcal O$.
+For integral $\beta$, take $m=1$, $Y=v$, $r=0$.
+
+Choose $D_1$ with $D_1c_e\in\mathcal O$ and set
+\[
+ B=b+\sum_{i<i_0}\bigl(U_{e_i}(i)
+                         -\operatorname{Tr}(c_{e_i}\beta^i)\bigr).
+\]
+These finitely many $B$ have integral $D_1B$.
+Synchronize address and digits by high blanks, with coefficient zero
+for a blank. Put $\eta_i=D_1(mc_{e_i}-d_i)$ and
+$Z=\sum_i\eta_i\beta^i$. The address has value $v$ exactly when
+\begin{equation}\label{c:address-check}
+                 \operatorname{Tr}(Z)=D_1(r-mB).
+\end{equation}
+Read high to low with carry $z\leftarrow\beta z+\eta$.
+Every stable coordinate is bounded by
+$\max|\eta^\sigma|/(1-|\beta_\sigma|)$.
+At acceptance \eqref{c:address-check} therefore bounds the physical
+coordinate. Solving backward bounds every potentially accepting
+earlier physical carry by this endpoint bound plus
+$\max|\eta|/(\beta-1)$. The embedding lattice leaves finitely many
+states; reject departures.
+
+Guess a regular address path, retaining its last $i_0$ edges and
+terminal choice for $B$, and run the residue and carry tests.
+Arbitrary length differences use high zero or blank prefixes and
+the finite closure of their initial-state transitions.
+Every greedy input has an accepting path and all such paths
+give the same output by hypothesis. Subset construction gives the
+deterministic output machine; the finite transformations of
+Section~\ref{c:frames} give high-zero invariance and reversal.
+
+For $\tau(a)=p\,a'\,s$, the occurrence edge has cost
+$U_e(i)=|\pi\tau^i(p)|$; a terminal choice
+$0\le b<|\pi(a')|$ selects its output letter. Iterated subdivision
+identifies exactly the position $b+\sum_iU_{e_i}(i)$.
+Every position lies in a sufficiently long nested prefix, and every
+address gives its letter. Empty outputs simply have no
+terminal choice.
+
+Condition \eqref{c:trace-criterion} is the recurrence $f$ for every
+reachable scalar length sequence beyond $i_0$. Nonsingularity of
+the trace pairing determines $c_a$ from the first $d$ values there;
+the recurrence then gives
+$|\pi\tau^i(a)|=\operatorname{Tr}(c_a\beta^i)$ for all $i\ge i_0$.
+Adding prefix coefficients proves \eqref{c:address-trace}; exact
+eventual traces conversely give \eqref{c:trace-criterion}.
+The kernels of powers of $M$ stabilize by the reachable alphabet
+dimension, proving the bound on $i_0$. Thus nilpotent initial errors
+are allowed, but further nonzero characteristic factors require
+the stated test.
+\end{proof}

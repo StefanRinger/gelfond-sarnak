@@ -1,0 +1,34 @@
+\paragraph{An example with an expanding second eigenvalue.}\label{ex:abbb}
+Consider
+\[
+       \sigma:a\mapsto abbb,\qquad b\mapsto a.
+\]
+Table~\ref{ex:abbb-data} is computed by the script
+\texttt{spectral\_tables.py}. The square of the incidence matrix is positive,
+so $\sigma$ is primitive. The second eigenvalue $\beta=(1-\sqrt{13})/2$ has
+modulus between $1$ and $\theta$. Hence $\sigma$ is not a Pisot substitution,
+but Theorem~\ref{master:E} applies.
+
+\input{tables/abbb_example}
+
+The scalar estimate behind the theorem is explicit here. By the last line of
+the table,
+\[
+ \log|\det B(z)|=\log|1-\e(3z_b)|-\log|1-\e(z_b)|
+\]
+almost everywhere. Multiplication by three preserves Haar measure, so
+$\log|\det B|$ has mean zero, which is smaller than $\frac12\log\theta$.
+
+Baake, Frank, Grimm and Robinson proved that this substitution has no
+absolutely continuous diffraction for the tiling with tile lengths
+$(\theta,1)$ and arbitrary complex weights
+\cite[(2.1), Theorem~6.20 and Corollary~6.21]{BaakeFrankGrimmRobinson}; see
+also \cite[Theorem~3]{BaakeGrimm2017} and, for the family $a\mapsto ab^m$,
+$b\mapsto a$, \cite[Theorems~1.1(3) and~2.5]{BaakeGrimmManibo}. For the
+difference between diffraction and the spectral measures of all observables see
+\cite[\S7.2]{BaakeFrankGrimmRobinson}. For the unit-step shift, singularity of
+all spectral measures is due to Solomyak
+\cite[Corollary~3.3, Theorem~3.4(i), and the example after it]{S}, since
+$X^2-X-3$ is irreducible. Theorem~\ref{master:E} adds the bounds for the
+maximal sums and their moments, for every word output of $\sigma$, and the
+common carrier.

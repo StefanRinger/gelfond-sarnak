@@ -1,0 +1,38 @@
+\begin{proof}[Proof of Theorem~\ref{d:block}]
+Let $C=\sup_{N,n}|b_N(n)|$, let $S$ be the shift on sequences in the disk of
+radius $C$, and let $B(y)=y_0$.
+
+\emph{The weight in a limit.} In an empirical limit $\eta$ of the shifts
+$S^nb_N$, $n\le N$, the coordinate $B$ has spectral measure $c_0\,dt$, where
+$c_0=\lim N^{-1}\sum_{n\le N}|b_N(n)|^2\le C^2$ along a subsequence: every
+fixed nonzero Fourier coefficient vanishes by \eqref{d:two-point}, since a
+shift of the summation range changes only $O(1)$ terms. Consider a joint limit
+$\xi$ of the orbit and the weight over intervals $I_N$ with $|I_N|/N\to c>0$.
+Positivity gives $\xi_Y\le c^{-1}\eta$ for its second marginal, and
+Lemma~\ref{d:spectral-transport}, with the transformation $S$, $a=1$ and
+$K=1/c$, bounds the spectral measure of $B$ by $(C^2/c)\,dt$. Hence $B$ is
+orthogonal to the singular part of every function of the first coordinate, and
+to its absolutely continuous part by Theorem~\ref{d:ac-transfer}. That theorem
+allows $o(N)$ resets of the orbit and a finite tag that is constant between
+resets.
+
+\emph{The block estimate.} Suppose that \eqref{d:block-eq} fails. By
+compactness, choose on every block a point at which the supremum is attained,
+and a tag in $\{1,-1,\mathrm i,-\mathrm i\}$ that rotates the block sum to a
+number whose real part is at least its modulus divided by $\sqrt2$. Follow the
+chosen point with step $D$ and keep its tag on the block. The resulting tagged
+orbit has at most $J_N-1=o(N)$ resets. A joint limit with the observable
+$(x,z)\mapsto zF(x)$ would have a positive real pairing with the conjugated
+weight, contrary to the preceding paragraph.
+
+\emph{One interval.} For an interval $I$ and a shifted orbit, partition
+$[1,N]$ into $I$ and at most two complementary intervals, and start the block
+$I$ at $T^{Da_I+s}x$. This gives \eqref{eq:main-morphic} with $b_N$ in place
+of $u$.
+\end{proof}
+
+In this proof the hypothesis \eqref{d:two-point} makes the spectrum of the
+weight absolutely continuous, so no rational part has to be removed. For a
+fixed aperiodic weight the rational part is removed instead by
+Proposition~\ref{d:rational-pairing}, and Theorem~\ref{master:D} does not
+assert the block conclusion for such weights.

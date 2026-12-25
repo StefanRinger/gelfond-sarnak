@@ -1,0 +1,36 @@
+Here the automatic output records adjacent pairs of digits rather
+than their sum. The normality criterion, Theorem~\ref{b:automatic-normality},
+averages the outputs over orbits
+of a finite permutation group $K$. Its definitions, including the
+frames of minimal images and their transition permutations $g(U,d)$,
+are in Section~\ref{b:automatic-structure}. In this example the whole
+calculation has four rows.
+
+\begin{corollary}[Rudin--Shapiro]\label{b:rudin-shapiro}
+Let $r(y)$ be the parity of the number of overlapping occurrences
+of $11$ in the binary expansion of $y$. For every \(F\) in \eqref{b:inputs},
+$r(\lfloor F(n)\rfloor)$ is normal, and its words are uniform at prime
+starts, with a power error for each fixed word.
+\end{corollary}
+
+\begin{proof}
+Use states $(p,c)\in\{0,1\}^2$, start $(0,0)$, output $p$, and
+$\delta_0(p,c)=(p,0)$, $\delta_1(p,c)=(p\mathbin\oplus c,1)$.
+The minimal images are $U_c=\{(0,c),(1,c)\}$; take $z=0$ and
+$V=U_0$. The script \texttt{rudin\_shapiro.py} reproduces the table
+\input{tables/rudin_shapiro}
+where $\tau$ exchanges the two frame states. Hence
+$G=K_1=K=\{1,\tau\}$ and $D=D_0=1$.
+Every orbit contains one output of each kind, so every law
+\eqref{b:aut-test} is uniform. Theorem~\ref{b:automatic-normality} applies.
+\end{proof}
+
+At the square input, normality and a power error were
+proved by M\"ullner: Definition~1.1 and Theorem~1.4 of
+\cite{MuellnerRS} apply to the binary block function $F(x,y)=xy$,
+and Theorem~1.6 with Lemma~1.7 gives the word error.
+The two coprimality hypotheses there hold because $q-1=1$
+and the value one occurs.
+For integer-valued cubic polynomials, normality without a rate is also
+claimed in Chen's preprint \cite[Theorem~1.1]{chen2026b}, which covers
+every non-coboundary binary finite-range rule.

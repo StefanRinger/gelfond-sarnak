@@ -1,0 +1,30 @@
+In this subsection $g$ denotes the weight $u$ of the first part of
+Theorem~\ref{master:D}. In its empirical model, $S$ is the two-sided shift on
+sequences in the disk of radius $\|g\|_\infty$, and $B(y)=y_0$ is the
+coordinate. Under an $S$-invariant probability, $\mathcal R$ denotes the
+orthogonal projection onto the closed span of the eigenvectors of $S$ whose
+eigenvalues are roots of unity.
+
+\begin{proof}[Proof of the first part of Theorem~\ref{master:D}]
+Since $X_w$ is shift invariant, an additional shift of the orbit only changes
+the point, and a continuous factor is handled by pulling $F$ back through the
+factor map. Suppose that \eqref{eq:main-morphic} fails. By uniform
+approximation we may assume that $F$ is a cylinder function, and there are
+$N_j\to\infty$, points $y_j$ and intervals $I_j\subseteq[1,N_j]$ with
+$|I_j|/N_j\to c>0$ such that $N_j^{-1}\sum_{n\in I_j}g(n)F(T^{Dn}y_j)$ has a
+nonzero limit. Let $\xi$ be a joint empirical limit of
+$(T^{Dn}y_j,S^n\bar g)$ over $n\in I_j$. Its first marginal is carried by
+$X_w$, and the limit above equals $c\int F\overline B\,d\xi\ne0$.
+
+By Theorem~\ref{d:weight-spectrum}, $B=\mathcal RB+B_{\rm ac}$, where
+$B_{\rm ac}$ has absolutely continuous spectrum. Split $F=F_{\rm ac}+F_{\rm s}$
+with respect to $T^D$ and the first marginal. In the one-sided case both parts
+are again functions on $X_w$, by the last paragraph of
+Section~\ref{d:transfer-section}. By Lemma~\ref{d:spectral-transport} both
+parts keep their spectral types in the joint system. The singular part $F_{\rm s}$ is orthogonal to $B_{\rm ac}$,
+since their spectral measures are mutually singular, and to $\mathcal RB$ by
+Proposition~\ref{d:rational-pairing}. The absolutely continuous part
+$F_{\rm ac}$ is orthogonal to $B$ by Theorem~\ref{d:ac-transfer}, applied with
+no resets. Hence $\int F\overline B\,d\xi=0$, a
+contradiction.
+\end{proof}

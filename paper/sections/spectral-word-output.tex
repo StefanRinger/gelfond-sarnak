@@ -1,0 +1,86 @@
+\begin{lemma}[Decomposition of a factor]\label{e:two-tile-cover}
+Let $\pi$ be a word output with $|\pi(c)|\ge1$ for every letter $c$. Put
+$W_{j,c}=\pi\sigma^j(c)$ and $q=\max_c|\sigma(c)|$. For $H\ge1$ let $K\ge0$ be
+least such that $|W_{K,c}|>H$ for every $c$. Then every word of length $H$ in
+the language of $X_\pi$ is a concatenation of words $W_{j,c}$ with
+$0\le j<K$, at most $2q$ of them for each $j$, and of at most two further
+words of length at most $\max_c|\pi(c)|$.
+\end{lemma}
+\begin{proof}
+By primitivity the word occurs in some $\pi\sigma^n(a)$ with $n\ge K$. In the
+decomposition of $\pi\sigma^n(a)$ into words $W_{K,c}$ it meets at most two of
+them, because each is longer than $H$. Decompose these into words
+$W_{K-1,c'}$. Keep those that lie completely in the given word; there are at
+most $2q$. At most two of the others meet the given word, one at each end.
+Decompose these in turn, and continue down to level zero.
+\end{proof}
+
+\begin{proposition}[Transfer from simultaneous subproducts]
+\label{e:word-transfer}
+Let $\sigma$ be any primitive substitution, and let $\pi$ be a word output
+whose length column $u=(|\pi(a)|)_a$ is positive. Suppose that there are
+$c>0$, $a\ge0$, $\omega>0$ and $C$ with $a+\omega<\tfrac12\log\theta$ such that
+for every $K\ge1$, outside a Borel set of measure at most $Ce^{-cK}$,
+\begin{equation}
+ \|B_{j-i}(tM^iu)\|
+       \le C e^{aK}e^{\omega(j-i)}
+       \qquad(0\le i\le j\le K).
+ \label{e:generic-subproducts}
+\end{equation}
+Then \eqref{eq:main-word-exception} holds for any fixed
+\[
+ 0<\epsilon_\pi<
+       \tfrac12-\frac{a+\omega}{\log\theta},
+ \qquad
+ 0<\delta_\pi<\frac c{\log\theta}.
+\]
+\end{proposition}
+
+\begin{proof}
+By primitivity there are constants $0<c_\pi<C_\pi$ such that
+\begin{equation}\label{e:word-lengths}
+           c_\pi\theta^j\le |W_{j,c}|
+                         \le C_\pi\theta^j
+                \quad(j\ge0,\ c\in\mathcal A).
+\end{equation}
+Let $K$ be as in Lemma~\ref{e:two-tile-cover}. Then
+$K=\log H/\log\theta+O_\pi(1)$. We bound the sums over the words
+$W_{j,c}$, $j\le K$, by \eqref{e:generic-subproducts} and then add up the
+pieces of a factor of length $H$.
+
+For a table $F$ of width $l$ define
+\[
+ S(V)=\sum_{0\le r\le |V|-l}
+                   F(V_{[r,r+l)})\e(rt),
+\]
+which is zero if $|V|<l$. The column $Y_j=(S(W_{j,c}))_c$ satisfies
+\begin{equation}
+ Y_{j+1}=B(tM^ju)Y_j+D_j,\qquad
+ \|D_j\|\le
+       \sqrt d\,\max_c|\sigma(c)|(l-1).
+ \label{e:word-recurrence}
+\end{equation}
+The error $D_j$ comes from the starts $r$ whose window crosses a cut between
+two consecutive words. Also $\|Y_0\|\le\sqrt d\,\max_c|\pi(c)|$. Iterating
+\eqref{e:word-recurrence} and using \eqref{e:generic-subproducts} for all
+products that occur, we get a geometric sum with ratio $e^\omega>1$, and
+\[
+          \max_{j\le K}\|Y_j\|
+                    \le C_{\pi,l}e^{(a+\omega)K}
+\]
+outside the exceptional set for $K$.
+
+Now let $x\in X_\pi$, and decompose $x_{[0,H)}$ by
+Lemma~\ref{e:two-tile-cover} into $O(K+1)$ pieces. In each piece at most $l-1$
+starts have a window that leaves the piece; for the last piece these windows
+extend beyond $x_{[0,H)}$. Together with the two end pieces they contribute
+$O_{\pi,l}(K+1)$. Hence, uniformly in $x$ and $F$,
+\[
+ A_{H,l}(t)\le
+             C_{\pi,l}(K+1)e^{(a+\omega)K}.
+\]
+The strict inequalities for $\epsilon_\pi$ and $\delta_\pi$ absorb the factor
+$K+1$ and the bounded error in $K$. Bounded values of $H$ are covered by
+enlarging the constants. The exceptional set depends only on $K$, hence only
+on $H$.
+\end{proof}

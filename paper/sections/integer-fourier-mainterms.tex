@@ -1,0 +1,46 @@
+Theorem~\ref{b:digital-estimate} makes every active Fourier term small. The
+remaining terms are explicit, since
+\begin{equation}\label{b:cons-digit-congruence}
+                    s_q(v)\equiv v\pmod{q-1}\qquad(v\ge0),
+\end{equation}
+as \(q\equiv1\pmod{q-1}\).
+All counts below omit the bounded initial set on which an input is negative.
+Its contribution is absorbed in the errors.
+
+\begin{proof}[Proof of Theorems~\ref{thm:integer-words} and
+\ref{b:thm-all-moduli}]
+For every coordinate use
+\[
+ \ind_{z\equiv a\ (m)}=\frac1m\sum_{u\bmod m}\e(u(z-a)/m).
+\]
+The product expansion has total absolute coefficient mass one.
+In base $q$, put $d=\gcd(m,q-1)$. A coordinate frequency is inactive
+exactly when $u=(m/d)v$, $v\bmod d$. By
+\eqref{b:cons-digit-congruence}, summing these inactive frequencies
+gives the coordinate factor
+\[
+ \frac1m\sum_{v\bmod d}\e\big(v(y-a)/d\big)
+                =\frac dm\ind_{y\equiv a\ (d)},
+ \qquad y=\lfloor F(n+j)\rfloor .
+\]
+Their product is the main term in \eqref{b:allmod-formula}.
+When every $d_i=1$ it is constant, giving
+$N\prod_i m_i^{-\ell}$ or $\pi(N)\prod_i m_i^{-\ell}$.
+
+Every remaining array has an active coordinate with
+$\|(q-1)u/m\|\ge d/m$: the integers $(q-1)/d$ and $m/d$
+are coprime. Apply Theorem~\ref{b:digital-estimate} with zero
+twist and sum using the unit coefficient mass. For fixed moduli,
+absorb its logarithmic loss, and one additional $\log N$ at prime
+starts, into a smaller positive exponent. This proves both theorems,
+uniformly in the prescribed residues. The affine clause of
+Theorem~\ref{thm:integer-words} is Corollary~\ref{b:rational-affine}.
+\end{proof}
+
+The proof also gives the dependence on the modulus. For fixed $F,q$ and
+positions, the error in \eqref{b:allmod-formula} is at most
+\begin{equation}\label{b:cons-uniform-moduli}
+ C N(\log(2N))^{C_*}
+              \exp\left(-c\frac{d^2}{m^2}\log N\right),
+\end{equation}
+where $c,C,C_*>0$ are independent of $m$ and the residues.

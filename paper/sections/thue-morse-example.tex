@@ -1,0 +1,32 @@
+\subsection{Thue--Morse and two dependent bases}
+\label{main:thue-morse-pair}
+
+The bases two and four show Lemma~\ref{b:mb-class} in the smallest case.
+Put $t_2(v)=(-1)^{s_2(v)}$ and $t_4(v)=(-1)^{s_4(v)}$. For a base-four
+digit $d\in\{0,1,2,3\}$
+and $(\theta_2,\theta_4)\in\{0,1/2\}^2$, the combined weights are
+\[
+        w_d=\theta_2s_2(d)+\theta_4d,
+\]
+and $\e(\theta_2s_2(v)+\theta_4s_4(v))=\chi_w(v)$ for every $v$.
+Table~\ref{tab:thue-morse-dependent-bases} gives their carry defects,
+with $w_4=w_1$; the script \texttt{dependent\_bases.py} reproduces the
+entries.
+
+\input{tables/dependent_bases}
+
+In every nonzero Fourier row the defect is $1/2$.
+A nonzero frequency array for a word of length $\ell$ has such a row
+at some position. Hence, for prescribed
+$a_j,b_j\in\{0,1\}$,
+\begin{align*}
+ \#\{n\le N:s_2(n_j)\equiv a_j,\ s_4(n_j)\equiv b_j\ (2),\ j<\ell\}
+       &=N4^{-\ell}+O(N^{1-\eta}),\\
+ \#\{p\le N:s_2(p_j)\equiv a_j,\ s_4(p_j)\equiv b_j\ (2),\ j<\ell\}
+       &=\pi(N)4^{-\ell}+O(N^{1-\eta}/\log N),
+\end{align*}
+where $n_j=P(n+j)$, $p_j=P(p+j)$ and $P$ is any fixed integer-valued
+polynomial of degree at least two with positive leading coefficient.
+Thus the words of $t_2$ and $t_4$ along $P$ are independent, although both
+are read from the same binary expansion. At affine inputs this holds for
+words of length one only (Remark~\ref{b:thue-morse-affine}).

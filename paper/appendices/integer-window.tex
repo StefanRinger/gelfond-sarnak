@@ -1,0 +1,360 @@
+\subsubsection{A common window proof for one or two slopes}\label{b:common-window}
+
+Let $a\ge2$ be an integer, the cube dimension, and $Q=q^\ell$. The window
+entries above are read as functions of $x\in\T$ through the
+$q$-word of length $\ell$ for $\lfloor Q\{x\}\rfloor$.
+For a function $B$ on the circle put
+\[
+ \mathcal A(B)=
+ \int_{\T^{a-1}}\left|\int_{\T}
+ \prod_{\omega\in\{0,1\}^{a-1}}
+ \mathcal C^{|\omega|} B(x+\omega\cdot t)\,dx\right|dt,
+ \qquad\mathcal C z=\bar z.
+\]
+On the finite grid replace every circle integral by the corresponding
+normalized grid average.
+
+\begin{lemma}[One or two slopes]\label{b:two-slopes}
+Fix $a$, a base $q$ and a finite list of automata and labels.
+Either take $c=d=1$ and $J'=0$, or take integers $c>d\ge1$
+prime to $q$ with $(c,d)=1$. In the second case there is a fixed
+threshold $p_0$, depending only on $a,q$, the automata and the numbers
+of labels (not on $c,d,Q$), such that
+every prime factor of $c$ is required to exceed $p_0$.
+The underlying group may be the circle or the grid
+$Q^{-1}\Z/\Z$, both with normalized Haar measure. For
+\[
+ B(x)=\prod_{j=0}^{J-1} F_j(c x+\beta_j)
+             \prod_{j=1}^{J'} F'_j(d x+\beta'_j),
+ \quad J\ge1,\quad J'\ge0,\quad \beta_0=0,
+\]
+one has $\E[\ind_E\mathcal A(B)]\ll Q^{-\zeta}$ for some
+$\zeta>0$ depending on the fixed data including $c,d$.
+Here $F_0$ is centered, other entries may be ordinary or centered,
+and any entries may be conjugated. The offsets and event $E$
+can have any joint law satisfying
+\[
+ \Pr(E,\ \lfloor Q\{\beta_j\}\rfloor=v)\ll 1/Q
+       \quad(1\le j<J,\ 0\le v<Q).
+\]
+There is no assumption on $\beta'_j$.
+The same result holds if all entries are scalar digit characters
+and $F_0$ is active.
+\end{lemma}
+
+\begin{proof}
+The digits are read in blocks of bounded length. A block acts on the
+tensor product of the frame spaces over all labels and cube vertices. For
+most blocks we exhibit finitely many inputs with common outgoing images
+and carries whose actions have no common invariant vector. Each such block
+contracts by a fixed factor, and the bad blocks are controlled by an
+exponential moment.
+
+Cauchy--Schwarz in the increments bounds $\mathcal A(B)^2$ by
+the full $a$-dimensional cube average, adding an independent
+difference between the two base points. Decompose the $a+1$
+independent Haar inputs as $(u_i+v_i)/Q$ with independent
+uniform $u_i\in[0,Q)\cap\Z$ and fractional parts in $[0,1)$.
+On the grid every fractional part is zero.
+After fixing the fractional parts and offsets, the low word at
+a vertex $I\subseteq\{1,\ldots,a\}$ and a label of slope
+$e\in\{c,d\}$ and integer offset $D$ is read from
+\[
+ e\left(u_0+\sum_{i\in I}u_i\right)+D+r_I\bmod Q,
+ \qquad D=\lfloor Q\{\beta\}\rfloor,\quad 0\le r_I\le C_0,
+ \qquad C_0=(a+2)c .
+\]
+The carry bound follows by taking the floor of the residual terms.
+It persists in every block of radix $R$ since
+$((a+1)c+1)(R-1)+C_0\le R C_0$.
+
+\paragraph{Entry and continuation.}
+Read $\lfloor\ell/2\rfloor$ low digits. At every vertex and label
+the input modulo this power of $q$ is uniform because $e$ is a unit
+and $u_0$ is uniform. Disjoint trials for a reset word and a union
+bound give probability $O(Q^{-\delta_0})$ of any nonminimal
+incoming image after these digits, for some fixed $\delta_0>0$.
+On success a prescribed nonminimal exit gives zero. At minimal
+images the actions on the frame spaces are unitary permutations.
+For each centered factor restrict to the invariant subspace
+$H=((\C^V)^K)^\perp$ of its machine, since the centered entry is
+a matrix coefficient there. Projection and unit vectors have
+norm at most one. If the subspace is zero the successful term
+vanishes. Take tensor products over all labels and vertices, using
+the conjugate representation where appropriate.
+
+For one block of $b$ digits with incoming images and carries fixed,
+an input tuple $\nu$ yields a tensor unitary $M_\nu$ and outgoing
+images and carries $t_\nu$. The backward operator on continuation
+rows acts by
+\[
+ (L_t)_t\longmapsto q^{-(a+1)b}\sum_\nu L_{t_\nu}M_\nu .
+\]
+Its norm for the supremum of row norms is at most one. We will
+exhibit a subset with common outgoing data whose left quotients
+$M_\nu M_{\nu'}^{-1}$ have no common nonzero fixed vector.
+This gives strict loss since equality for the norm of the
+unweighted sum over that subset would give a common unit vector
+$M_\nu^* y$ for all $\nu$ by equality in the triangle inequality.
+
+\paragraph{Control words with assigned residue.}
+All groups and words from now on refer to the reference automaton.
+In the two-slope case, for $i=0,1$ the word $R_i=(i z)^{|G|}$ is an identity loop at
+$V$. These two words have a common length $r_0$ and distinct
+numeric values whose positive difference is
+$D_*=\sum_{j=0}^{|G|-1}q^{j(1+|z|)}$.
+Require that no prime dividing $c$ divide $D_*$.
+To a control word ending at $V$ append $(c-1)o$ such loops
+where $o$ is the multiplicative order of $q^{r_0}$ modulo $c$.
+Use only $R_0$ except that at positions $0,o,\ldots,(c-2)o$
+in the appended list one can use $R_1$. Each switch adds the
+same unit $q^{l_0}D_*$ modulo $c$, where $l_0$ is the original
+control length. Thus we can prescribe any residue of the value
+$u$ modulo $c$ without changing the exit, the action or the
+resulting length. This also works if a carry of one at the start
+changes only the first two control digits and leaves the reset
+and its continuation intact.
+In the one-slope case $c=1$, no residue needs prescribing: omit this
+loop construction entirely and keep the original controls.
+
+\paragraph{Comparison families.}
+The following specifies the words, their common cut height within
+a family, and the lower coordinates in target units. Put
+$M=q|G|(|\mathcal U|^2+1)$, bounding the number of families
+below. Choose $0<\epsilon<1/(1000(M+1)(J+J'+1))$.
+Take $L$ large enough that the probability of missing its reset
+word in $L$ digits for any one machine is at most $\epsilon$.
+Choose $R>L$ with $q^{L-R}<\epsilon/10$. In the two-slope case
+require $c>10q^L/\epsilon$; along with $D_*$ this fixes a threshold
+on the prime factors of $c$, independently of $\ell$.
+For $c=1$ this size requirement is omitted, since there are no
+other-slope cuts to prepare.
+For the two words in a family let $l'$ be their common length
+including the added loops. With $b$ large put
+\[
+                 Z=q^{b-R-2-l'},\qquad Z_0=Z/q^L.
+\]
+The same $b$ will be used for all families. Its size may depend
+on $c,d$ and on all fixed controls.
+
+Color a point of $(0,1)$ by the minimal image forced by some
+open high cylinder containing it. Explicitly the cylinder
+$(v/q^k,(v+1)/q^k)$ has color $\mathcal S[v]_k$ when that
+image is minimal. Overlapping cylinders have the same color
+since the shorter high suffix forces the terminal image.
+These sets have full measure by disjoint reset trials and every
+color occurs. Join colors with points at distance less than
+$\epsilon q^{-L}/20$. This graph is connected, for a disconnected
+partition would separate a dense subset of an interval into two
+nonempty parts at positive distance.
+
+For each edge take ordered endpoints in the two color sets
+and a progression $x_i=x_0+i t$, $0\le i\le n$, joining
+them with span less than $\epsilon q^{-L}/10$, all points
+colored and the first $a$ in the starting color. To obtain it,
+first restrict the endpoints to small closed intervals inside
+the prescribed sets, then choose $n>a$ large enough for the
+first $a$ points, and vary the endpoints independently with
+continuous uniform laws. Each intermediate point has an
+absolutely continuous law. Fix witnessing cylinders for the
+finitely many points and denote their colors by $U_i$.
+
+For this edge, a digit $j$ and $\sigma\in G$, one family has
+the two controls
+\[
+                  z\,0\,z\,w_\sigma,\qquad j\,z\,z\,w_\sigma
+\]
+before appending the extra loops. Set $B_0=Z x_0$. For every
+$a\le n'\le n$ and nonempty $S\subseteq\{1,\ldots,a\}$ use
+\[
+ A=Z x_{n'-|S|},\qquad P_i=\ind_{i\in S} Zt,
+\]
+together with the flat choice at the same $A$ with all $P_i=0$.
+The second kind of family, for $1\le j<q$ and $\sigma\in G$,
+uses
+\[
+ [0]_2 z w_\sigma,\qquad [j]_2 z w_\sigma,\qquad
+ P=20 C_0,\quad B_0=A=Z-aP+4 C_0,\quad P_i=P
+\]
+and again the flat choice. For both kinds, $A+\sum_{i\in I}P_i$ differs
+from $B_0$ by at most $\epsilon Z_0/5$ for sufficiently large $b$.
+
+\paragraph{Preparing the cuts.}
+For each nonreference offset of slope $c$, let $D$ denote its
+$b$-digit portion in this block. Require, for every family, that
+the top $L$ digits below the cut $Z$ of $D+B_0$ contain the
+appropriate reset, and
+\[
+             \{(D+B_0)/Z_0\}\in[2\epsilon,1-2\epsilon].
+ \tag{1}\label{b:z1-c-cut}
+\]
+Digits here are those of the integer part. For uniform
+$D\in[0,q^b)\cap\Z$ the first failure probability is at most
+$\epsilon$ by translation modulo $Z$. For the second it is
+at most $4\epsilon+2/Z_0$. Thus each such offset has failure
+probability at most $6M\epsilon$ for all its tests. A block is
+called good when all these requirements hold. No condition on
+the other slope is in the definition of goodness.
+
+If $J'>0$, for the $d$-offsets choose, separately in each family, a common
+integer $0\le k<c$ so that the same two tests hold for
+\[
+                 D+(d/c)(B_0+Z k)
+ \tag{2}\label{b:z1-d-cut}
+\]
+in place of $D+B_0$, with $D$ the appropriate $d$-offset block.
+Indeed after division by $Z$ the points as $k$ varies form
+a translated $1/c$-mesh modulo one, since $(c,d)=1$.
+The forbidden arcs have total length at most $5\epsilon$
+and at most $3q^L$ pieces, so the proportion failing is at most
+$5\epsilon+6q^L/c$ per offset. The union bound is less than one.
+Use the identity loops to prescribe $u\equiv k\bmod c$ in
+both controls, uniformly through this family.
+When $c=1$ and $J'=0$, omit this paragraph and set $k=0$; no
+choice of a lower cut for another slope is then needed.
+
+Finally choose $v\in[0,q^R)\cap\Z$ common to all families.
+For every label, including the reference, require that
+$D+e v q^{b-R}$ have a reset in its highest $L$ block digits
+and be at distance at least $2\epsilon q^{b-L}$ from the
+next boundary of those digits. Modulo $q^b$, after normalization,
+this is a translated $1/q^R$-mesh because $e$ is prime to $q$.
+The failure proportion for one label is at most
+$3\epsilon+4q^{L-R}$. Thus a simultaneous choice exists.
+These choices work for arbitrary incoming arrays of images
+and carries.
+
+\paragraph{Block inputs and common outgoing data.}
+Take the integers
+\[
+        \nu_0=v q^{b-R}+\lfloor(A+Zu)/c\rfloor,\qquad
+        \nu_i=\lfloor P_i/c\rfloor\quad(1\le i\le a).
+\]
+They are in $[0,q^b)$ because the variations in slope-$c$
+units, including incoming carries, are nonnegative and at most
+$q^{b-R-2}+O_a(C_0)<q^{b-R}$ for all large $b$.
+The same holds for slope $d<c$ when that slope is present. Thus all highest $L$ digits
+and outgoing carries at each label are independent of the
+family, the control and the lower choice. All outgoing images
+are fixed by the corresponding resets.
+
+In slope-$c$ units the floor and incoming carry error has absolute
+value at most $2C_0$. At a reference edge comparison, make
+$b$ large enough for every prescribed point, perturbed by
+$2C_0/Z$, to stay inside its witnessing cylinder. Thus at
+vertex $I$ the lower image is $U_{n'-|S|+|S\cap I|}$
+(or $U_{n'-|S|}$ in the flat tuple), with no carry into
+the control. In the second kind of family exactly the full
+vertex has carry one, because its ideal lower value is
+$Z+4C_0$ and every proper one is at most $Z-16C_0$.
+The flat tuple never carries. The first two digits absorb
+the extra unit even for $j=q-1$. In every reference comparison
+the input above the controls consists of the same two zeros
+and the high suffix given by $cv$ modulo $q^R$.
+
+At a nonreference slope-$c$ label, the part below the cut
+is unchanged between the two controls since their contributions
+are multiples of $Z$. Test \eqref{b:z1-c-cut} and the margin
+$\epsilon Z_0/5+2C_0<\epsilon Z_0$ ensure that the image and
+the carry into that control are the same throughout the family.
+At a slope-$d$ label, write
+\[
+ \left\lfloor\frac{A+Zu}{c}\right\rfloor
+  =\left\lfloor\frac{A+Zk}{c}\right\rfloor+Z\,\frac{u-k}{c}.
+\]
+Its second term is an integer multiple of $Z$.
+Test \eqref{b:z1-d-cut} and $d/c\le1$ yield the identical conclusion
+there, with the upper input getting the additional integer
+$d(u-k)/c$ above the cut. In each case taking the left quotient
+of the two controls cancels the lower permutations exactly.
+The quotient at any of these other labels is independent of
+the lower choice. Dividing by its flat counterpart cancels the
+other labels completely. All lower bounds on $b$ have been
+on a finite list after all other parameters were fixed, and are
+uniform in the offsets, images and incoming carries.
+
+\paragraph{Isolating the reference vertex.}
+Let $\mathcal D$ be the group generated by the left quotients
+of these inputs at fixed incoming data. Let $w$ denote the common
+reference suffix above the controls, $C_\sigma=g(V,w)\sigma$,
+and $b_i=C_\sigma g(U_i,j) C_\sigma^{-1}$.
+After division by the flat comparison an edge family gives
+a tuple in $\mathcal D$ trivial on all other labels, with
+reference component
+\begin{equation}\label{b:aut-vertex-tuples}
+              I\longmapsto b_{n'-|S|+|I\cap S|}
+                                      b_{n'-|S|}^{-1}.
+\end{equation}
+Indeed the first control acts as $\sigma a_0$ below the suffix
+and the second as $\sigma g(U_i,j)$, since all extra loops
+act trivially. For $n'<a$ the ratios $b_{n'}b_0^{-1}$ are
+trivial. Induct on $n'$ to isolate this ratio separately
+at every nonempty vertex. For vertices not containing $S$
+both indices in the tuple are smaller than $n'$ and their
+ratios can be canceled by induction, with the empty vertex
+already trivial. On each superset of $S$ right multiply
+by the isolated $b_{n'-|S|}b_0^{-1}$.
+Descending in $|S|$ cancels strict supersets already isolated,
+leaving the ratio at $S$ alone. By connectedness of the
+color graph and the fact that $C_\sigma$ ranges over $G$,
+this yields $K_1$ at each nonempty vertex separately.
+
+Modulo $K_1$ put $J(i)=a_{\lfloor i/q\rfloor}a_{i\bmod q}$
+for $0\le i\le q$. In the carry family the empty vertex cancels
+exactly by comparison with its flat tuple. Proper nonempty
+vertices contribute only elements of $K_1$, already available
+separately. The full vertex, after this cancellation, contributes
+modulo $K_1$
+\[
+ C_\sigma J(j+1)J(1)^{-1}(J(j)J(0)^{-1})^{-1} C_\sigma^{-1}.
+\]
+These relations force $J(j+1)=J(j)J(0)^{-1}J(1)=J(j)h$
+in their quotient. Starting at $J(0)=a_0^2$ this gives
+$a_j=a_0h^j$ and $a_1a_0=a_0^2 h^q$, hence
+$a_0^{-1}ha_0=h^q$. Since all conjugates occur, the isolated
+subgroup contains $K$. That subgroup at the full vertex has
+no nonzero common fixed vector on the tensor space: averaging
+over it is the zero projection on that factor.
+
+For scalar characters the proof needs only the carry family.
+Use no reset tests, retaining the same safety margins, and
+take $G$ trivial for planning the number of families and word
+lengths. Use controls $[0]_2,[j]_2$ followed by equal-length
+residue corrections of digits $0,1$ placed at intervals
+$\operatorname{ord}_c(q)$, exactly as for the extra loops.
+For $c=1$ use the two original controls, with no residue correction.
+Their scalar phases cancel on division by the flat comparison.
+All nonreference contributions cancel by the same margin tests.
+At the full vertex the quotient (or its conjugate) is
+$\e(w(j+1)-w(j)-w(1))$ with $w(q)=w(1)$.
+Choose the active digit $j$; this quotient is different from one.
+Thus the strict loss also holds in one dimension.
+
+\paragraph{Iteration.}
+For a good block the loss is at least
+\[
+ q^{-(a+1)b}\left(|\mathcal P|-
+             \left\|\sum_{\nu\in\mathcal P} M_\nu\right\|_{\rm op}\right)
+\]
+for the finite set $\mathcal P$ of distinct prescribed tuples.
+It is strictly positive by the fixed-vector argument.
+All offsets in a block are integers in a finite range, as are the
+incoming data. Take a common lower bound $g>0$, decreased to
+$g\le1/J$. Bad blocks have norm at most one.
+Let $m=\lfloor(\ell-\lfloor\ell/2\rfloor)/b\rfloor$, and let
+$V_j$ count failed complete blocks for $1\le j<J$, $V_0=0$.
+By iteration, including the entry error and the leftover digits,
+\[
+ \mathcal A(B)\ll Q^{-\delta_0/2}
+    + \exp\left(-\tfrac12 g(m-\sum_j V_j)\right).
+\]
+In the scalar case omit the entry term.
+Apply the exponential-moment calculation at the end of the
+proof of Lemma~\ref{b:lem-randomoffsets}, with its $s=J$, the
+present $m,g$, and failure probability
+$6M\epsilon\le1/(8J)$. Its hypotheses hold since $Jg\le1$ and
+the given single-offset bound dominates each moment under the
+original measure by its uniform-residue moment. This gives
+$O(e^{-3gm/8})$ and hence the stated power bound.
+\end{proof}
+

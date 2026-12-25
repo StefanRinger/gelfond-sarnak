@@ -1,0 +1,95 @@
+{
+  "states": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "transitions": [
+    [
+      0,
+      0,
+      2,
+      2
+    ],
+    [
+      1,
+      3,
+      3,
+      1
+    ]
+  ],
+  "transition_monoid_size": 9,
+  "minimal_rank": 2,
+  "minimal_images": [
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      3
+    ]
+  ],
+  "rows": [
+    {
+      "image": 0,
+      "digit": 0,
+      "exit_image": 0,
+      "frame_permutation": [
+        0,
+        1
+      ]
+    },
+    {
+      "image": 0,
+      "digit": 1,
+      "exit_image": 1,
+      "frame_permutation": [
+        0,
+        1
+      ]
+    },
+    {
+      "image": 1,
+      "digit": 0,
+      "exit_image": 0,
+      "frame_permutation": [
+        0,
+        1
+      ]
+    },
+    {
+      "image": 1,
+      "digit": 1,
+      "exit_image": 1,
+      "frame_permutation": [
+        1,
+        0
+      ]
+    }
+  ],
+  "group_order": 2,
+  "K1_order": 2,
+  "K_order": 2,
+  "D": 1,
+  "D0": 1,
+  "output_counts": [
+    1,
+    1,
+    1,
+    1
+  ]
+}

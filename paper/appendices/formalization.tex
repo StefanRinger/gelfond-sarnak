@@ -1,0 +1,57 @@
+\section{Formalization}\label{app:formalization}
+The results of this paper are formalized in Lean~4.
+Table~\ref{tab:formalization} lists the formal counterparts of the numbered
+theorems, propositions, lemmas and corollaries. The names belong to the namespace
+\path{GelfondSarnak.Paper} in the file \path{GelfondSarnak/Paper.lean}. All
+entries were compiled with Lean~4.34.1 and Mathlib commit
+\path{d13f23b723b8a846827a245b89c10fc7d3f11612}. The command
+\texttt{\#print axioms} reports only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound} for each of them. No entry
+has a hypothesis that stands for an unproved result from the literature.
+
+The external results of Section~\ref{intro:external} are proved in Lean in the
+form in which this paper uses them, which is sometimes weaker than the cited
+theorem.
+\begin{center}
+\begin{tabular}{@{}p{.42\textwidth}p{.54\textwidth}@{}}
+\toprule
+Result & Formal proof\\
+\midrule
+two-point estimate \cite[Theorem~E.1]{Ringer1} & package of \cite{Ringer1}\\
+\cite[Proposition~10.1, Lemmas~11.2, 12.3, 18.2, 18.3]{OAI} & this package\\
+\cite[Theorem~1.7]{MR} & this package, in mean square for a fixed interval
+ length\\
+\cite[Lemma~C.1]{MRT} & this package, divergence for the constant function $1$\\
+\cite[Lemma~14]{RV} & this package, for primes\\
+Hal\'asz's theorem \cite{Halasz} & this package, qualitative form\\
+weak finiteness \cite[Corollary~17]{Barge2018} & this package\\
+linear forms in logarithms & this package, three logarithms, following
+ \cite{CijsouwWaldschmidt}\\
+subspace theorem & library of Stephan \cite{StephanSubspace}\\
+Riemann hypothesis for Dirichlet characters & library \cite{OpenAIERH}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Theorems~\ref{master:A} to~\ref{master:E} are formalized as stated, and so are
+all other entries of Table~\ref{tab:formalization}. In some entries the formal statement is more
+general or is written in a different but equivalent form.
+Lemmas~\ref{e:overlap-lemma} and~\ref{e:gram} are steps inside the formal proof
+of Theorem~\ref{e:period-test} and have no separate entry.
+
+The audit file \path{GelfondSarnak/PaperAudit.lean} prints the types and the
+axioms of all entries. Source code, build instructions and verification records
+are available at \url{https://github.com/StefanRinger/gelfond-sarnak}.
+
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{.09\textwidth}p{.41\textwidth}p{.46\textwidth}@{}}
+\caption{Formal statements.}\label{tab:formalization}\\
+\toprule
+Number & Lean name & Content\\
+\midrule\endfirsthead
+\toprule Number & Lean name & Content\\\midrule\endhead
+\bottomrule\endfoot
+\input{tables/formalization}
+\end{longtable}
+\endgroup

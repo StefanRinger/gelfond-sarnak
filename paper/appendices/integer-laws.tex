@@ -1,0 +1,467 @@
+\subsubsection{Single power phases and digit cylinders}
+\label{b:power-phase-section}
+
+\begin{lemma}[Single shifted powers]\label{b:power-phase-single}
+Fix a nonintegral $c>1$ and a real $j$. There is $\delta>0$
+depending only on $c$ such that, uniformly for
+$X^{-1/5}\le|\alpha|\le X^{1/5}$ and intervals
+$I\subseteq[X,2X)$,
+\[
+       \left|\sum_{n\in I\cap\mathbb Z}
+                   \e(\alpha(n+j)^c)\right|\ll_{c,j}X^{1-\delta}.
+\]
+For every fixed $\alpha\ne0$, one also has
+\[
+       \left|\sum_{p\in I}\e(\alpha(p+j)^c)\right|
+                    \ll_{c,j,\alpha}X^{1-\delta}/\log X.
+\]
+The inputs are positive for sufficiently large $X$.
+\end{lemma}
+\begin{proof}
+Use the derivative estimate established in the proof of
+Lemma~\ref{b:sp-analytic}: if the derivatives through order $r+1$
+have constant signs and magnitudes comparable to $WY^{-k}$,
+and $Y^{1/2}<W\le Y^{r-1}$, the normalized exponential sum
+on every subinterval of $[Y,2Y)$ is $O(Y^{-10\kappa_0})$,
+where $\kappa_0=1/(1000r2^r)$. The next derivative supplies
+the required monotonicity, and the derivative sublevel sets
+are empty for sufficiently small thresholds. This is the
+Fourier estimate before the final arc majorization in that
+proof, at frequency one.
+
+Take $r=\lceil8(c+1)\rceil+2$. For the unweighted assertion,
+$W=|\alpha|X^c$ lies between $X^{c-1/5}$ and $X^{c+1/5}$.
+It therefore lies in the displayed amplitude range with
+$Y=X$. All derivatives have the required comparability,
+uniformly in $\alpha$, since $c$ is not an integer.
+
+For primes, take $U=X^{1/4}$ in the common weight transfer.
+With $D_m(y)=\alpha(my+j)^c$, Type I uses $Y=X/m$ and
+amplitude $W\asymp X^c$ for $m\le U^2$. Type II uses
+$D_{m_1}-D_{m_2}$ with $m_1\ne m_2$ in a box of lengths
+$M,Y$ and $MY\asymp X$. Its amplitude is
+$W\asymp X^c|m_1-m_2|/M$. Comparability even for consecutive
+multipliers follows from
+\[
+ \partial_m D_m^{(k)}(y)
+  =\alpha(c)_k m^{k-1}(my+j)^{c-k-1}(cmy+kj),
+ \qquad(c)_k=\prod_{i=0}^{k-1}(c-i).
+\]
+For large $X$, this has a fixed nonzero sign and magnitude
+comparable to $X^c/(MY^k)$. Integrate between $m_1,m_2$.
+The next derivative gives monotonicity. In the relevant boxes
+$M,Y\ge X^{1/8}$ and $M,Y\le X$ for large $X$, so
+\[
+       W\gg X^{c-1}Y>Y^{1/2},\qquad
+       W\ll X^c\le Y^{r-1}.
+\]
+The derivative estimate gives normalized off-diagonal
+correlations $O(Y^{-10\kappa_0})$. The diagonal pairs have
+relative number $O(M^{-1})=O(Y^{-10\kappa_0})$.
+Lemma~\ref{a:l2-bilinear} supplies Type II with
+$E=X^{-5\kappa_0/8}$; Type I has the stronger factor
+$X^{-5\kappa_0}$. Proposition~\ref{a:weight-transfer}
+bounds the von Mangoldt sum by
+$O(X^{1-5\kappa_0/8}\log^6(2X))$. Remove higher prime powers
+and partially sum with $1/\log n$. Any fixed
+$\delta\le\kappa_0/4$ proves both assertions.
+\end{proof}
+
+\begin{corollary}[Digit cylinders and fixed power residues]
+\label{b:power-phase-cylinders}
+Fix an integer $q\ge2$. Let $F$ be either a fixed real polynomial of degree at least
+two with positive leading coefficient, or $F(x)=\lambda x^c$
+with fixed $\lambda>0$ and nonintegral $c>1$. Fix a real shift
+$j$, and put $L_X=\lfloor(\log_q X)/10\rfloor$. For some
+$\kappa>0$, the points
+\[
+                F(n+j)/q^{L_X}\pmod1,\qquad X\le n<2X,
+\]
+have discrepancy $O(X^{-\kappa})$. The same error, normalized
+by $X$, holds on every subinterval of $[X,2X)$, with the
+number of its integer points in the constant term.
+In the power case, for every fixed positive integer $R$ and
+every arc $A\subseteq\mathbb R/\mathbb Z$,
+\[
+ \#\{n\in I:F(n+j)/R\bmod1\in A\}
+       =|A|\#(I\cap\mathbb Z)+o(X),
+\]
+and
+\[
+ \#\{p\in I:F(p+j)/R\bmod1\in A\}
+       =|A|\#\{p\in I\}+o(X/\log X)
+\]
+uniformly over intervals $I\subseteq[X,2X)$ and arcs $A$.
+\end{corollary}
+\begin{proof}
+For powers, take Fourier frequencies $1\le h\le X^{2\kappa}$
+and use Lemma~\ref{b:power-phase-single} with
+$\alpha=\lambda h/q^{L_X}$. For sufficiently small fixed
+$\kappa$ these coefficients belong to its uniform range.
+Choose $\kappa\le\delta/4$ and apply the one-dimensional
+arc bound \eqref{a:fejer}; both error terms are then
+$O(X^{-\kappa})$.
+
+For a polynomial of degree $s$, use \eqref{a:weyl} with
+difference length $\lfloor X^{1/(100s)}\rfloor$ at the same
+Fourier frequencies. The absolute leading coefficient after
+all differencing multipliers lies between a positive constant
+times $X^{-1/10}$ and
+$O(X^{-1/10+2\kappa+1/100})$. It is less than $1/2$ for
+large $X$, so its distance to an integer equals its modulus.
+The normalized Fourier sum is
+$O(X^{-1/(100s2^{s-1})})$. Taking
+$\kappa\le1/(10^4s2^s)$ makes \eqref{a:fejer} sufficient.
+
+For the last two assertions, each fixed nonzero Fourier
+frequency of $F(n+j)/R$ has a fixed nonzero coefficient
+$\lambda h/R$. Apply Lemma~\ref{b:power-phase-single}, use the
+arc majorant at a fixed cutoff, let $X$ tend to infinity,
+and then let the cutoff grow. In the prime version normalize
+by $X/\log X$; the mass of the prime measure is bounded by
+an absolute constant by Lemma~\ref{a:glob-prime-bounds}.
+The estimates are uniform on subintervals.
+\end{proof}
+
+\subsection{Words, congruences and exact digit sums}
+\label{b:cons-section}
+
+\subsubsection{Why the coprimality condition is necessary for words}
+
+For polynomials the obstruction is the count of residue words in
+Lemma~\ref{b:cons-few-words}. Nonintegral powers are reduced to
+polynomials by Taylor's formula, outside a set of small density.
+
+\begin{proof}[Proof of Corollary~\ref{b:cor-digit-normality}]
+If \(d=\gcd(m,q-1)=1\), Theorem~\ref{thm:integer-words} proves both
+claims. Suppose \(d\ge2\). Uniform words modulo \(m\), whether
+at integer or prime starts, would imply uniform words modulo \(d\):
+each word modulo \(d\) has exactly \((m/d)^\ell\) lifts modulo
+\(m\). By \eqref{b:cons-digit-congruence}, this reduced sequence is
+\(b(n)=\lfloor F(n)\rfloor\bmod d\).
+
+If \(F=P\) has degree \(g\), every length-\(\ell\) word of
+\(b\) belongs to \(\mathcal W_g(\ell)\). For a sufficiently large
+fixed \(\ell\), Lemma~\ref{b:cons-few-words} gives
+\(|\mathcal W_g(\ell)|<d^\ell\). A word is missing at every start,
+so neither uniformity assertion is possible.
+
+Let \(F(x)=\lambda x^c\), with nonintegral \(c>1\), and put
+\(K=\lfloor c\rfloor+1\). For a fixed \(\ell\), Taylor's formula
+gives a polynomial \(G_n(j)\) of degree \(K\) with
+\[
+ \max_{0\le j<\ell}|F(n+j)-G_n(j)|
+                 \ll_{F,\ell}n^{c-K-1}\longrightarrow0.
+\]
+Corollary~\ref{b:power-phase-cylinders}, with $R=1$ and
+the fixed shifts $j<\ell$, gives relative frequency $2\varepsilon$
+for $\|F(n+j)\|<\varepsilon$, at both integer and prime starts.
+Here dyadic summation gives the global count, and
+Lemma~\ref{a:glob-prime-bounds} controls its prime normalization.
+First fix $0<\varepsilon<1/2$ and let the cutoff tend to infinity.
+
+The union of these exceptional events over \(j<\ell\) has upper
+relative density at most \(2\ell\varepsilon\). Outside it, and
+for sufficiently large \(n\), the Taylor error is less than
+\(\varepsilon\), so all floors of \(F(n+j)\) and \(G_n(j)\)
+agree. The words in \(\mathcal W_K(\ell)\) consequently have
+lower relative density at least \(1-2\ell\varepsilon\), hence
+one as \(\varepsilon\downarrow0\). Choose \(\ell\) so that
+\(|\mathcal W_K(\ell)|<d^\ell\). Uniform words would give this
+finite set total relative frequency
+\(|\mathcal W_K(\ell)|d^{-\ell}<1\), a contradiction.
+\end{proof}
+
+\subsubsection{Growing moduli and existence of prescribed values}
+
+\begin{proof}[Proof of Corollary~\ref{b:cor-growing-moduli}]
+Use \eqref{b:cons-uniform-moduli} with \(d=1\). Let
+\(L_N=\log(2N)\). Both counts have their stated main term and
+absolute error at most \(CN L_N^{C_*}\exp(-c\log N/m^2)\).
+The unweighted main term is \(N/m^\ell\). By
+Lemma~\ref{a:glob-prime-bounds}, the prime main term is at least
+\(c_0N/(m^\ell\log N)\) for large \(N\). Thus in either case
+the relative error is at most
+\begin{equation}\label{b:cons-relative-error}
+          C' m^\ell L_N^{C_*+1}
+                            \exp(-c\log N/m^2).
+\end{equation}
+Choose \(c_A\le1\) such that
+\[
+                  \frac c{c_A^2}>A+C_*+1+\ell/2+2.
+\]
+For \(m\le c_A\sqrt{\log N/\log\log N}\), we have
+\(m^\ell\le(\log N)^{\ell/2}\), while the exponential factor
+is at most \((\log N)^{-c/c_A^2}\). This proves the claimed
+uniform relative error.
+
+For the least-start bound take
+\(N=\lfloor\exp(C_2m^2\log(2m))\rfloor\). The right side of
+\eqref{b:cons-relative-error} is at most a constant times
+\[
+ C_2^{C_*+1}m^{\ell+2(C_*+1)}
+       (\log(2m))^{C_*+1}(2m)^{-cC_2}.
+\]
+Choosing the fixed
+\(C_2\) sufficiently large makes this less than \(1/2\), uniformly
+for \(m\ge2\), and also places \(N\) above all fixed lower
+thresholds. Each count is then positive. This produces both an integer
+start and a prime start bounded by \(\exp(C_2m^2\log(2m))\), uniformly
+in the prescribed word.
+
+For the last assertion of the corollary, put \(d=\gcd(m,q-1)\)
+and \(g=\deg P\). The soluble input congruences have period
+\(dg!\), so their density is at least \(1/(dg!)\). Hence the
+unweighted main term in \eqref{b:allmod-formula} is at least
+\(N(d/m)^\ell/(dg!)+O(1)\). Since \(d\mid q-1\), this is
+bounded below by a fixed positive multiple of \(Nm^{-\ell}\)
+for large \(N\). Use \eqref{b:cons-uniform-moduli} with
+\(d^2/m^2\ge1/m^2\). The same choice of \(C_2\), enlarged once,
+makes the count positive.
+\end{proof}
+
+\subsubsection{An exact digit sum at one polynomial value}
+\label{b:local-limit-section}
+
+We prove Theorem~\ref{b:thm-llt-statement} and keep its notation, with
+$\mathcal P=\{n:n\equiv a\pmod d\}$. The finitely many $n$ with $P(n)<0$
+are omitted from all sums. Theorem~\ref{b:digital-estimate}, with one
+base, one position and zero twist, gives constants $C,A,\kappa>0$ such
+that, for all $\theta$ and $N$,
+\begin{equation}\label{b:local-limit-digital-input}
+ \left|\sum_{\substack{n\le N\\n\in\mathcal P}}
+      h(n)\e(\theta s_q(P(n)))\right|
+ \le C N\log^A(2N)
+             \exp\big(-\kappa\|(q-1)\theta\|^2\log N\big).
+\end{equation}
+This suffices unless $\|(q-1)\theta\|$ is small. The remaining
+frequencies are treated by comparison with independent digits. Rational
+modes of $P$ with denominators in a middle range are small
+(Lemma~\ref{b:local-limit-rational-modes}). Hence a few selected digits
+of $P(n)$ are jointly uniform (Lemma~\ref{b:local-limit-selected-digits}),
+the moments of moderate order agree with those of independent digits, and
+the characteristic function is Gaussian near zero
+(Lemma~\ref{b:local-limit-near-zero}). Lattice inversion then gives the
+theorem.
+
+By the proof of
+\eqref{b:cons-periodic-density}, with $G=q-1$ in place of $d$, one has
+$g!P\in\Z[x]$ and $P(n)\bmod G$ has period $g!G$.
+Put $M=g!\operatorname{lcm}(d,G)$, and
+\[
+ w=\lceil(\log L)^3\rceil,\qquad
+ J=\{j\in\mathbb Z:w\le j\le L-w\}.
+\]
+We take $N$ large enough that these are nonempty ranges. For
+each $r\pmod M$ define the positive functional
+\[
+ \nu_r(F)=B_h(N)^{-1}
+           \sum_{\substack{n\le N\\n\equiv r\pmod M}}h(n)F(n),
+ \qquad m_r=\nu_r(1).
+\]
+Its mass $m_r$ is at most one and may be zero, since
+the residue class may contain no prime.
+
+\begin{lemma}[Rational polynomial modes in the middle range]
+\label{b:local-limit-rational-modes}
+Uniformly for $(a,D)=1$ and
+$2^{w/2}\le D\le q^{L-w+1}$, one has
+\[
+             |\nu_r(\e(aP/D))|\ll \exp(-c w)
+\]
+with a fixed $c>0$.
+\end{lemma}
+\begin{proof}
+For $h=1$, substitute $n=r+Mu$. Let $A_P=g!\operatorname{lc}(P)$,
+a positive integer. The leading coefficient of $aP(r+Mu)/D$
+has reduced denominator $D'$ with
+\[
+                 D/(A_PM^g)\le D'\le g!D.
+\]
+Lemma~\ref{a:classical-weyl-log}, on an interval of length
+$O(N/M)$, therefore bounds the unnormalized sum by
+$N\log^C(2N)(D^{-1}+N^{-1}+DN^{-g})^{2^{-g}}$.
+The stated range and $q^L=N^g$ make this $O(N\exp(-c w))$.
+
+For primes, impose $n\equiv r\pmod M$ by additive characters.
+Their absolute coefficient sum is one and they change only
+the linear coefficient of the phase. The leading coefficient
+$aA_P/(g!D)$ has reduced denominator $D'$ between $D/A_P$ and $g!D$.
+Take $R=2^{w/8}$ and split into dyadic intervals of scale
+$X\ge N2^{-w/(16g)}$. Then $D'>R$ and
+\[
+                D'R^2<X^g
+\]
+for sufficiently large $N$, since
+$D'R^2\le g!qN^g q^{-w}2^{w/4}$.
+Every other rational $a'/b'$ with $b'\le R$ differs from
+$aA_P/(g!D)$ by at least $1/(D'R)>RX^{-g}$. Thus
+Lemma~\ref{a:classical-prime-minor-leading} applies on each such
+dyadic interval. The omitted initial interval contributes at
+most $N2^{-w/(16g)}$. Summing gives $O(N\exp(-c w))$ after
+absorbing fixed powers of $\log N$. Finally
+Lemma~\ref{a:glob-prime-bounds} gives $\pi(N)\gg N/\log N$,
+so division by $B_h(N)$ only costs
+one more logarithm, again absorbed by decreasing $c$.
+\end{proof}
+
+\begin{lemma}[A few selected digits]\label{b:local-limit-selected-digits}
+Let $j_1<\cdots<j_t$ lie in $J$, where
+$t\le(\log L)^2$, and let $b_i\in\{0,\ldots,q-1\}$.
+Writing $\varepsilon_j(y)=\lfloor y/q^j\rfloor\bmod q$, one has
+\[
+ \nu_r\!\left(\prod_{i=1}^t
+           \mathbf1_{\{\varepsilon_{j_i}(P)=b_i\}}\right)
+       =m_r q^{-t}+O(\exp(-c w)).
+\]
+The constants are independent of the selected digits and of $t$
+in the stated range.
+\end{lemma}
+\begin{proof}
+Let $I_b=[b/q,(b+1)/q)$ on the circle, put
+$\Delta=q^{-w/4}$, and convolve $\mathbf1_{I_b}$ with the
+normalized indicator of $[-\Delta,\Delta]$. The resulting
+function $\psi_b$ takes values in $[0,1]$, agrees with the
+indicator off the $\Delta$-neighborhoods of its endpoints, and
+has
+\[
+ \widehat\psi_b(0)=1/q,\qquad
+ |\widehat\psi_b(k)|\le
+       \min\left(\frac1{\pi|k|},\frac1{2\pi^2k^2\Delta}\right)
+              \quad(k\ne0).
+\]
+Its absolutely convergent Fourier series has absolute
+coefficient sum $O(w)$. Also
+$\widehat\psi_b(k)=0$ whenever $k\ne0$ and $q\mid k$;
+this follows already from integrating the interval indicator.
+
+Expand $\prod_i\psi_{b_i}(P(n)/q^{j_i+1})$ in its absolutely
+convergent Fourier series. The zero vector contributes $m_rq^{-t}$.
+In a nonzero vector with nonvanishing coefficient, let $j$ be
+the largest occupied digit position. The combined frequency is
+$H/q^{j+1}$ with $q\nmid H$. Choose a prime $p\mid q$ for
+which $v_p(H)<v_p(q)$. The reduced denominator has
+$p$-valuation at least $jv_p(q)+1$, and therefore lies between
+$2^{j+1}$ and $q^{j+1}$. Lemma~\ref{b:local-limit-rational-modes}
+applies to every mode. The total nonconstant contribution is at most
+\[
+       O(\exp(-c w)(Cw)^t)=O(\exp(-c' w)),
+\]
+because $t\log(Cw)=O((\log L)^2\log\log L)=o(w)$.
+
+It remains to bound the endpoint error. For any endpoint $c$,
+the convolution of $\mathbf1_{[-2\Delta,2\Delta]}$ with the
+same normalized interval majorizes
+$\mathbf1_{[-\Delta,\Delta]}$. Its mean is $4\Delta$, and
+its nonzero coefficients have the same bounds, up to absolute
+constants. For $0<|k|\le q^{w/2}$ the frequency
+$k/q^{j+1}$ has reduced denominator at least $q^{w/2}$ and at
+most $q^{L-w+1}$, so the preceding mode estimate applies.
+The absolute coefficient tail beyond $q^{w/2}$ is
+$O(\Delta^{-1}q^{-w/2})=O(q^{-w/4})$.
+Hence
+\[
+ \nu_r\!\left(\mathbf1_{\{\|P/q^{j+1}-c\|\le\Delta\}}\right)
+                     \ll\exp(-c w).
+\]
+Telescoping the product incurs at most $2t$ such errors.
+This proves the lemma, after one further decrease of $c$.
+\end{proof}
+
+\begin{lemma}[The characteristic function near zero]
+\label{b:local-limit-near-zero}
+For every fixed $C_1>0$, uniformly for
+$|t|\le T_0=C_1\sqrt{\log L/L}$,
+\[
+ \nu_r(\e(t s_q(P)))
+   =m_r\e(t\mu_qL)\exp(-2\pi^2v_qt^2L)
+                    +O(|t|w+L^{-3}).
+\]
+\end{lemma}
+\begin{proof}
+Write $S'(n)=\sum_{j\in J}\varepsilon_j(P(n))$ and
+$W(n)=S'(n)-\mu_q|J|$. Since $P(n)\ll_PN^g$, there are at
+most $L+O_P(1)$ digit positions. Thus
+$|s_q(P(n))-S'(n)|\ll_{P,q}w$ for every $n\le N$, and
+discarding the remaining positions costs $O(|t|w)$.
+
+Let $W^*=\sum_{j\in J}\xi_j$ be the sum of independent
+variables uniform on $\{-\mu_q,1-\mu_q,\ldots,q-1-\mu_q\}$.
+For integers $0\le k\le(\log L)^2$, expand $W^k$ into at most
+$|J|^k$ products. A product involves at most $k$ distinct digit
+positions. Summing Lemma~\ref{b:local-limit-selected-digits} over their
+values yields
+\begin{equation}\label{b:local-limit-moment-comparison}
+       |\nu_r(W^k)-m_r\mathbb E(W^*)^k|
+                   \ll (q^2L)^k\exp(-c w).
+\end{equation}
+This is also valid at $k=0$, with error zero.
+
+The independent centered-digit model is the one-vertex
+Markov graph with $q$ equally likely loops, so
+Lemma~\ref{a:markov-moments} gives
+$\mathbb E|W^*|^{2r}\le4(CL)^r r!$ for a fixed $C=C_q$.
+To apply Lemma~\ref{a:central-comparison} without dividing by $m_r$,
+extend $\nu_r$ to a probability space by assigning its missing mass
+an independent copy of $W^*$. Put $X=W$ on the original part,
+$X=W^*$ on the added part, and let $\chi$ indicate the original part.
+Then $a=\mathbb E\chi=m_r$, the selected moments are exactly
+\eqref{b:local-limit-moment-comparison}, and the unweighted even
+moment error is the same: the added part contributes
+$(1-m_r)\mathbb E(W^*)^{2r}$. The lemma's first error regime applies
+with $\Delta_j\ll(q^2L)^j e^{-cw}$, $w=\lceil(\log L)^3\rceil$,
+and its central cutoff $K=C_1$. The required $O(\log L)$ moments
+lie within the available range $(\log L)^2$ for large $L$.
+With the exponent $M=4$ of that lemma (not the modulus above) it gives
+\[
+ \nu_r(\e(tW))=m_r\mathbb E\e(tW^*)+O(|t|L^{-4})
+                         =m_r\mathbb E\e(tW^*)+O(L^{-3}).
+\]
+The characteristic function of one centered digit is
+\[
+ \phi_0(t)=\frac{\sin(\pi qt)}{q\sin(\pi t)}
+        =1-2\pi^2v_qt^2+O_q(t^4),
+\]
+with its continuous value at zero. Since $|J|=L-2w+O(1)$,
+\[
+ \phi_0(t)^{|J|}
+   =\exp(-2\pi^2v_qt^2L)
+               +O_q(t^2w+t^4L).
+\]
+Also $\e(t\mu_q|J|)=\e(t\mu_qL)+O_q(|t|w)$.
+Both additional errors are $O(|t|w)$ on the specified range.
+Restoring the discarded digits completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{b:thm-llt-statement}]
+Apply Lemma~\ref{a:lattice-inversion} to the positive measure
+\[
+ \nu(F)=B_h(N)^{-1}\sum_{\substack{n\le N\\n\in\mathcal P}}h(n)F(n),
+ \qquad S=s_q(P(n)),
+\]
+with the following parameters:
+\[
+ d_{\rm inv}=1,\quad D_1=G=q-1,\quad
+ m=\mu_qL,\quad\Sigma=v_qL,\quad
+ w=\lceil(\log L)^3\rceil,\quad\delta=L^{-3},\quad M_{\rm inv}=3.
+\]
+Since $N/B_h(N)\ll\log(2N)$, the bound
+\eqref{b:local-limit-digital-input} becomes
+$|\widehat\nu(t)|\ll L^{A+1}e^{-cL\|Gt\|^2}$ on the full circle.
+The final observation of the inversion lemma therefore supplies
+its bound for every residue restriction of $\nu$.
+
+For the central hypothesis split that restriction into the finitely
+many input classes $r\pmod M$ compatible
+with $\mathcal P$ and the selected output residue. On each,
+Lemma~\ref{b:local-limit-near-zero} gives the required
+Gaussian with mass $m_r$ and error
+$O(|t|w+L^{-3})$. Summation preserves this error up to a fixed
+constant, and the total mass in the output class $[k]$ is
+$\rho_{[k]}=R_{h,k}(N)/B_h(N)$ by
+\eqref{b:cons-digit-congruence}.
+The inversion error is
+$O(wT_0^2+L^{-3}T_0+L^{-3})=O((\log L)^4/L)$,
+uniformly in $k$. Multiplication by $B_h(N)$ gives
+\eqref{b:llt-formula-statement}, including empty classes and $q=2$.
+\end{proof}

@@ -1,0 +1,2531 @@
+\section{Arbitrary morphic systems at linear times}\label{app:morphic}
+
+This appendix proves the results of Section~\ref{sec:morphic} that are not
+proved there. The presentation may be nonprimitive and erasing, and its
+lengths may grow polynomially. All averages are Ces\`aro averages, and Haar
+measure on $\mathbb T=\mathbb R/\mathbb Z$ has mass one. Spectral measures are
+defined before Lemma~\ref{d:spectral-transport}. The subscripts ${\rm ac}$,
+${\rm s}$ and ${\rm pp}$ denote the orthogonal projections onto the absolutely
+continuous, singular and pure point spectral subspaces, for the transformation
+and the probability measure specified in each case.
+
+\subsection{Removing erasures and locating the invariant measures}
+\label{d:components}
+
+Let $(\sigma,\pi)$ be the nonerasing presentation of $w$ given by
+Lemma~\ref{d:erasure}, and let $M$ be the row incidence matrix of $\sigma$.
+
+Replace the output of $a$ by the distinct slots
+$(a,0),\ldots,(a,u_a-1)$, where $u_a=|\pi(a)|\ge1$.
+The letter map from slots to the original output recovers $w$.
+Let $X$ be the two-sided language subshift of the decorated word.
+Every one-sided point of $X_w$ lifts to the one-sided decorated
+closure by compactness along the same shifts. Put
+\[
+ U_m(a)=\pi\sigma^m(a),\qquad L_m=M^mu,\qquad
+ B_m=\max_a L_m(a).
+\]
+An $m$-tile is an occurrence of a word $U_m(a)$; we do not assume that these
+occurrences are recognizable. A component is a predecessor of another
+when it can reach it by a directed path. A strict predecessor is
+a different component.
+
+\begin{lemma}[A component carrying positive mass]\label{d:dominant-component}
+Let $\nu$ be an ergodic invariant probability on $X$. Choose a
+component $\mathcal C$ of positive slot mass with no strict predecessor
+of positive mass. It is recurrent. Its Perron value $\Lambda$ is
+strictly larger than the Perron values of all recurrent strict
+descendants. If $\Lambda=1$, the component consists of a single
+letter mapping to itself.
+\end{lemma}
+\begin{proof}
+A typical point contains no slot of a strict predecessor at any
+coordinate. Fix $m$ and embed a long typical segment $[0,H)$ in an
+arbitrarily high output prefix. Let $d_0=|\mathcal A|$ and inherit
+its tiles of levels $m$ and $m+d_0$. An occurrence of a
+$\mathcal C$-slot farther than $B_{m+d_0}$ from the ends belongs
+to a complete $(m+d_0)$-tile. Its containing $m$-tile is of type
+$\mathcal C$ or of a predecessor. In the latter case the path
+down these $d_0$ levels stays in strict predecessors, repeats a
+vertex, and therefore passes through a recurrent predecessor.
+Following its loop for the remaining levels supplies a slot of
+that predecessor in the complete tile, a contradiction. The same
+argument excludes a transient $\mathcal C$. We have shown that,
+for each fixed $m$, all but at most $2B_{m+d_0}+2$
+$\mathcal C$-slots of the segment lie in complete $\mathcal C$
+$m$-tiles.
+
+Let $C$ be its positive diagonal block. A tile $U_m(a)$ with
+$a\in\mathcal C$ contains $(C^mu_{\mathcal C})_a\asymp\Lambda^m$
+slots of $\mathcal C$. A descendant of Perron value
+$\Lambda'>\Lambda$ supplies $\gg(\Lambda')^m$ slots, by a fixed
+connecting path. If a strict descendant has value $\Lambda$, fix
+a path from $\mathcal C$ leaving it on the first step and ending
+in that descendant. Waiting $j$ steps in $\mathcal C$ before this
+exit, then staying in the descendant, supplies $\gg\Lambda^m$
+paths for each $j$ away from the two fixed endpoints. They are
+disjoint by their first exit time, so $L_m(a)\gg m\Lambda^m$.
+In both cases the complete-tile observation gives
+\[
+ \nu\{x_0\hbox{ is a }\mathcal C\hbox{-slot}\}
+ \le\max_{a\in\mathcal C}
+          \frac{(C^mu_{\mathcal C})_a}{L_m(a)}\longrightarrow0,
+\]
+first taking $H\to\infty$ at fixed $m$, a contradiction.
+Every strict descendant of a nonerasing substitution reaches a
+recurrent component of rate at least one. Thus none exists if
+$\Lambda=1$, and the positive integer matrix $C$ must be $(1)$.
+\end{proof}
+
+\begin{lemma}[The bounded-letter measures]\label{d:bounded-components}
+Every ergodic probability giving positive mass to a growing letter
+has a component as in Lemma~\ref{d:dominant-component} with
+$\Lambda>1$. The other ergodic probabilities belong to a fixed
+finite list of periodic orbit measures.
+\end{lemma}
+\begin{proof}
+Call a letter bounded when the lengths of its iterates before output
+are bounded. These lengths are nondecreasing; unbounded ones tend
+to infinity. The bounded letters form a descendant-closed set
+$\mathcal B$, and every predecessor of a growing letter is growing.
+Choosing a maximal positive-mass predecessor of a positive-mass
+growing letter in Lemma~\ref{d:dominant-component} therefore gives
+$\Lambda>1$.
+
+The words $\sigma^n(b)$, $b\in\mathcal B$,
+range over a finite set of tuples. Iteration is deterministic, so
+after another power the tuple is constant from a fixed level on.
+Every growing letter has a growing child. Write
+$\sigma(a)=v_a b_a w_a$ with $b_a$ its first growing child and
+$v_a$ bounded. The leading bounded run of $\sigma^n(a)$ is
+\[
+ \sigma^{n-1}(v_a)\sigma^{n-2}(v_{b_a})\cdots
+                                      v_{b^{n-1}(a)}.
+\]
+The finite orbit of $b:a\mapsto b_a$ is eventually periodic.
+Except for boundedly many initial and final factors, this is a
+periodic list of fixed words. It is therefore a concatenation of
+boundedly many bounded words and powers from a fixed finite list.
+The same holds for trailing runs, using last growing children.
+For a bounded-letter factor of an arbitrary iterate, descend to a
+child containing it as long as possible. At its first split there
+are two partial runs and only boundedly many complete intermediate
+children. A complete growing child is impossible because its
+iterate contains a growing letter. Thus the same description holds
+for every bounded-letter factor, allowing subwords of powers.
+It survives the output and cuts inside output images.
+
+A typical point of zero growing-slot mass contains only bounded
+slots. Its long prefixes are concatenations of boundedly many
+pieces from the finite periodic list, up to bounded errors.
+For every fixed cylinder, boundary windows and incomplete periods
+contribute $o(1)$ to its mean. Take a subsequence on which the
+piece proportions converge. Its measure is a convex combination
+of that finite list of periodic measures on every cylinder.
+Ergodicity makes it one of them.
+\end{proof}
+
+Fix now a component from Lemma~\ref{d:dominant-component} with
+$\Lambda>1$, and restrict $M$ to it and its descendants. Call its
+letters active and its strict descendants passive. Then
+\[
+ M=\begin{pmatrix}C&E\\0&B\end{pmatrix},\qquad
+ \Lambda^{-m}L_m\longrightarrow r,\qquad Mr=\Lambda r,
+\]
+where $r_a>0$ exactly on active letters. Choose
+$\max(1,\operatorname{spr}B)<\eta<\Lambda$. Jordan expansion gives
+\begin{equation}\label{d:tile-growth}
+ c_-\Lambda^m\le L_m(a)\le c_+\Lambda^m\quad(a\hbox{ active}),
+ \qquad L_m(b)=O(\eta^m)\quad(b\hbox{ passive}).
+\end{equation}
+Let $\ell$ be the positive left Perron row of $C$, normalized by
+$\ell r_{\mathcal C}=1$; then
+$\Lambda^{-m}C^m\to r_{\mathcal C}\ell$.
+
+\begin{proposition}[Frequencies and a positive comparison]
+\label{d:tile-frequencies}\label{d:positive-tile}
+The internal sum of every fixed cylinder $F$ in $U_m(a)$,
+divided by $L_m(a)$, tends to $\int F\,d\nu$, uniformly in active
+$a$. There are finitely many ergodic invariant probabilities on $X$.
+Moreover, for every $m$, active $a$, and nonnegative cylinder $F$
+on the full slot shift,
+\begin{equation}\label{d:positive-eq}
+ \int F\,d\nu\ge\ell_a\Lambda^{-m}S(F,U_m(a)),
+\end{equation}
+where $S$ sums only windows wholly internal to the tile. The
+inequality has no dependence on the radius or values of $F$.
+\end{proposition}
+\begin{proof}
+For a cylinder of radius $w$ and modulus at most one, let $S_m(a)$
+be its internal sum in an active tile. Concatenation gives
+$S_{m+1}=CS_m+e_m$ with
+$\|e_m\|_\infty=O(\eta^m+w+1)$: passive tiles cost their total
+length, and crossing windows cost at most $2w$ per cut. Hence
+\[
+ \Lambda^{-m}S_m\longrightarrow r_{\mathcal C}
+ \left(\ell S_0+\sum_{j\ge0}\Lambda^{-j-1}\ell e_j\right),
+\]
+by the absolutely summable majorant and Perron convergence.
+The normalized tile means therefore have a common limit.
+Let $A_l$ be the event of no active slot in $[-l,l]$.
+Ergodicity and positive active mass give $\nu(A_l)\to0$.
+In a long typical interval, outside the selected complete active
+$m$-tiles, a position is either within $l$ of a tile boundary,
+within $B_{m+d_0}+l+2$ of an interval endpoint, or in a translate
+of $A_l$. There are at most $H/(c_-\Lambda^m)$ tiles.
+The uncovered upper density is thus at most
+$\nu(A_l)+2(l+1)/(c_-\Lambda^m)$; internal cylinder windows cost
+another $2w/(c_-\Lambda^m)$. Take $H\to\infty$, then $m\to\infty$,
+then $l\to\infty$. The common limit is $\int F\,d\nu$.
+It determines at most one measure for each eligible component;
+Lemma~\ref{d:bounded-components} supplies the finite remaining list.
+
+In $U_n(b)$, $n>m$, exactly $(C^{n-m})_{ba}$ selected
+$m$-tiles have type $a$. Keep their internal windows and discard
+all other terms by positivity. Divide by $L_n(b)$ and let
+$n\to\infty$ at fixed $m,F$. The ratio of their number to the
+length tends to $\ell_a\Lambda^{-m}$, proving
+\eqref{d:positive-eq}, including when $F$ is chosen anew at each $m$.
+\end{proof}
+
+\begin{lemma}[Interior occurrences and rational primes]
+\label{d:tile-centres}\label{d:rational-primes}
+Let $E_{m,\gamma}$ be the event that the origin lies in an occurrence
+of a complete active $m$-tile with at least
+$\lfloor\gamma\Lambda^m\rfloor$ slots on either side. Then
+\begin{equation}\label{d:centre-bound}
+ \limsup_m\nu(X\setminus E_{m,\gamma})\le2\gamma/c_-.
+\end{equation}
+For each ergodic invariant probability on $X$, only finitely many
+primes divide the orders of its root-of-unity eigenvalues.
+\end{lemma}
+\begin{proof}
+The covering argument just given loses at most
+$2\lfloor\gamma\Lambda^m\rfloor$ extra positions per tile,
+which proves \eqref{d:centre-bound}. The event is a finite union
+of cylinder events and asks only for an occurrence of a tile.
+
+The eigenvalue claim is immediate for periodic measures. Otherwise
+choose two occurrences of the same active $a$ in $\sigma^k(j)$
+with $j$ active; primitivity and $\Lambda>1$ provide them.
+Let $V$ count the letters from the first start to the second,
+and put $d_m=VL_m>0$. For every cylinder $G$ of radius $w$,
+the event $G=G\circ T^{d_m}$ has measure at least
+\[
+       \ell_j\Lambda^{-(m+k)}(L_m(a)-2w),
+\]
+by \eqref{d:positive-eq} on the first copy and its identical
+second copy. At large $m$ this exceeds a constant $c>0$
+independent of $w$. For an eigenfunction $F$ of modulus one
+and eigenvalue $\xi$, approximate by $G$ in $L^1(\nu)$.
+Integration on that event gives
+$c|\xi^{d_m}-1|\le2\|F-G\|_1$, whence $\xi^{d_m}\to1$.
+If $\xi$ has finite order, that order divides every sufficiently
+late $d_m$. Write $\det(XI-M)=X^e f(X)$ with $f(0)\ne0$.
+Cayley--Hamilton gives a recurrence from $d_e$ on whose constant
+coefficient is $f(0)$. Running it backward modulo a prime not
+dividing $f(0)$ shows that every prime dividing such an order
+divides $f(0)d_e$, a fixed nonzero integer.
+\end{proof}
+
+We use Lemma~\ref{d:spectral-transport} from
+Section~\ref{sec:morphic} in the following form. If $\tau\ll\nu$
+is a probability invariant under $T^{Dh}$, and no prime divisor
+of $h$ belongs to the finite set just obtained, then
+\begin{equation}\label{d:density-power}
+                    T^D_*\tau=\tau,\qquad \tau\le D\nu.
+\end{equation}
+Indeed truncate its invariant density. The finite Fourier transform
+of its first $Dh$ translates splits each truncation into eigenvectors
+of orders dividing $Dh$. Such orders divide $D$. Thus the density
+is already $T^D$-invariant. Lemma~\ref{d:spectral-transport},
+with $a=D$, gives the bound; without the prime restriction use
+$a=Dh$ instead.
+
+\subsection{Return lengths and the geometric alternatives}\label{d:returns}
+
+\begin{theorem}[Two speeds on the same component]\label{d:same-component}
+For every ergodic invariant probability $\nu$ of the decorated
+morphic system and fixed $D\ge1$, there is $p_0$ such that, for
+distinct primes $p,q>p_0$, every
+$T^{Dp}\times T^{Dq}$-invariant probability $\tau$ with both
+marginals absolutely continuous with respect to $\nu$ satisfies
+\begin{equation}\label{d:same-component-eq}
+          \int F_{\rm ac}(x)\overline{G(y)}\,d\tau=0
+                 \qquad(F,G\in L^2(\nu)).
+\end{equation}
+The threshold is independent of the observables and of $\tau$.
+\end{theorem}
+
+The periodic case is immediate. Lemma~\ref{d:spectral-transport}
+with $a=Dp,Dq$ bounds the two marginal probabilities by
+$Dp\nu,Dq\nu$ and preserves their spectral types on lifting.
+It suffices to annihilate the absolutely continuous part in the
+slower coordinate: its remaining singular part is orthogonal
+to the faster absolutely continuous part. This covers either
+ordering of $p,q$.
+For an active component as above,
+call a word legal if it occurs in some $\sigma^n(a)$ with $a$
+active, before output. Let $\mathcal R$ be the real span of all
+rows counting a segment from an active letter to a subsequent
+occurrence of the same letter, including the first and excluding
+the second. It has a rational basis.
+
+\begin{lemma}\label{d:return-space}
+The space $\mathcal R$ is stable under right multiplication by $M$.
+For fixed active endpoints $a,b$, any two legal segment rows from
+$a$ to $b$ agree modulo $\mathcal R$. Thus differences of prefixes
+ending at active occurrences lie in finitely many classes modulo
+$\mathcal R$.
+\end{lemma}
+\begin{proof}
+Let $\chi(a)$ be the first active child of $\sigma(a)$ and $Q_a$
+its preceding passive prefix row. Inflating a return row $V$ gives
+the return between the selected $\chi(a)$'s with row
+$VM-Q_a+Q_a=VM$. Any two legal segments with given endpoints
+can be embedded successively and disjointly in one sufficiently
+deep active word: each occurs in an active image, primitivity puts
+both in every sufficiently deep active image, and one further
+large level supplies two disjoint copies. Their difference is the
+difference of a return at $a$ and a return at $b$. There are only
+finitely many endpoint pairs, also allowing reversed segments.
+\end{proof}
+
+On $\mathcal R^*$ consider $U\varphi(V)=\varphi(VM)$ and the
+cyclic space generated by $u|_{\mathcal R}$. Its minimal polynomial,
+the \emph{return-length recurrence}, is rational and divides
+$\det(XI-M)$. It contains the simple Perron root $\Lambda$, since
+some return has $Vr>0$. All its other roots have modulus less
+than $\Lambda$.
+
+Suppose the largest modulus $\rho$ of these other roots is at
+least one, and take their largest occurring Jordan degree $h$.
+For the roots $\alpha_i=\rho\zeta_i$ of modulus $\rho$ that have a Jordan
+block of size $h$, let
+$\varphi_i=\alpha_i^{-h}(U-\alpha_i I)^hu_i/h!$, where $u_i$
+is the generalized eigenprojection. Extend these functionals by
+one fixed real linear extension to columns $v_i$ on all letters.
+On $Z=\overline{\{(\zeta_i^m)_i:m\in\mathbb Z\}}$ put
+$S z=(\zeta_i z_i)_i$ and $g(z)=\sum_i z_i v_i$. Conjugate
+pairs make $g$ real. On $\mathcal R$,
+\begin{align}
+ VL_m&=\Lambda^mVr+m^h\rho^m\{Vg(S^m1)+o(1)\},\label{d:return-asymptotic}\\
+ VMg(S^{-1}z)&=\rho Vg(z).\label{d:return-eigen}
+\end{align}
+The functional $g(z)|_{\mathcal R}$ never vanishes, by independence
+of distinct eigenspaces. Arbitrarily large powers $S^{-k}$ approach
+the identity uniformly on $Z$, by gaps in a convergent subsequence
+of its orbit. Preliminary powering ensures that $\zeta_i/\zeta_j$
+is never a root of unity for $i\ne j$. By
+Lemma~\ref{d:return-space}, for every active-prefix difference $V$,
+\begin{equation}\label{d:prefix-error}
+ |V(Mg(S^{-1}z)-\rho g(z))|\le C_0,
+\end{equation}
+and the difference of this quantity at $z,z'$ is at most
+$C_0\|z-z'\|_\infty$.
+
+\subsubsection{Configurations in Perron subdivisions}
+
+Subdivide $[0,r_a)$ into the depth-$k$ cells
+$\Lambda^{-k}(Pr+[0,r_b))$, where $P$ is the full prefix row
+before an occurrence of $b$ in $\sigma^k(a)$. The cells of passive letters
+are empty, and the cells are disjoint and cover $[0,r_a)$. Put $r_- =\min_{a\in\mathcal C}r_a$ and
+$r_+=\max_{a\in\mathcal C}r_a$.
+Fix $1\le p<q$, active $A,B$, and an open interval $J$ on which
+\[
+       X_1(t)=Dp\,t+b_1\in(0,r_A),\qquad
+       X_2(t)=Dq\,t+b_2\in(0,r_B).
+\]
+Let $P_i(t)$ be the depth-$k$ prefix rows, and set
+$W(t)=qP_1(t)-pP_2(t)$ and
+$X_i^{(k)}(t)=\Lambda^kX_i(t)-P_i(t)r$.
+
+\begin{proposition}\label{d:translation-configurations}
+Let $\rho\ge1$. There is $\delta>0$, depending only on the component,
+$D$, $p$ and $q$, with the following property for all active $A,B$ and
+intervals $J$ as above. Every sequence $m\to\infty$ has a subsequence
+such that, given $K\ge2$, $\epsilon>0$, and $R>0$, there are
+a fixed depth $k$ and $K$ points $t_j\in J$ with the following
+properties. Their intervals of radius $2\delta\Lambda^{-k}$
+lie in $J$ and inside a cell in each coordinate; the two terminal
+active letters are the same for all $j$; each of the two local
+coordinates varies by at most $\epsilon$; and, eventually,
+\begin{equation}\label{d:translation-separation}
+        |(W(t_j)-W(t_i))L_{m-k}|>R\quad(i\ne j).
+\end{equation}
+\end{proposition}
+
+We prove the proposition with $\delta=r_-/(24Dq)$.
+Pass first to a subsequence $S^m1\to z$. Once endpoint letters
+agree, $V=W(t_j)-W(t_i)$ belongs to $\mathcal R$.
+It is enough to arrange
+\begin{equation}\label{d:secondary-separation}
+                         |Vg(S^{-k}z)|>R+1:
+\end{equation}
+if $Vr\ne0$ the Perron term diverges, while otherwise
+\eqref{d:return-asymptotic} gives the assertion after division by
+$(m-k)^h\rho^{m-k}\ge1$. To obtain endpoint and local-coordinate
+agreement, first construct $KB_0$ separated points with margins,
+where $B_0=|\mathcal C|^2(1+\lceil r_+/\epsilon\rceil)^2$,
+then pigeonhole the two letters and bins. Before this last step
+the extended columns $g$ may be evaluated on arbitrary rows.
+
+\begin{lemma}[Prefix graphs with jumps]\label{d:prefix-graphs}
+If $\rho>1$, let $P_k(x)$ be the prefix row of the depth-$k$ cell containing
+$x$, and $Q_a^{[k]}$ the prefix before the first active occurrence in
+$\sigma^k(a)$. For $0\le x<r_a$ the limits
+\[
+ F_{z,a}(x)=\lim_{k\to\infty}\rho^{-k}
+                      (P_k(x)-Q_a^{[k]})g(S^{-k}z)
+\]
+exist, are uniformly bounded, and have uniform error $O(\rho^{-k})$.
+They are continuous on the complement of the set of cuts, the countable set
+of all cell endpoints, in its relative topology. Inside one depth-$l$ cell of type $b$,
+\begin{equation}\label{d:graph-self}
+ F_{z,a}(x)-F_{z,a}(x')=\rho^{-l}
+       \{F_{S^{-l}z,b}(y)-F_{S^{-l}z,b}(y')\}.
+\end{equation}
+At equal local coordinates in two occurrences of the same type,
+their difference is $\rho^{-l}Vg(S^{-l}z)$, where $V$ is the
+difference of the two prefix rows.
+\end{lemma}
+\begin{proof}
+Writing $V_k=P_k-Q_a^{[k]}$, one has
+$V_{k+1}=V_kM+Q-Q'$ for two one-step prefix rows. The passive
+prefix cannot produce an active descendant. Equation
+\eqref{d:prefix-error} therefore bounds consecutive normalized
+differences by $O(\rho^{-k-1})$. Summation proves uniform
+convergence and continuity off the cuts. Common leading rows
+cancel inside one cell, giving \eqref{d:graph-self}. For two
+equal-type cells the deeper difference is $VM^{k-l}$ with
+$V\in\mathcal R$; iterate \eqref{d:return-eigen}.
+\end{proof}
+
+\begin{lemma}[The local integral modulus]\label{d:local-modulus}
+Put $\theta=\log\rho/\log\Lambda\in(0,1)$ and
+\[
+ H_{z,a}(t;J')=t^{-\theta}
+       \int_{x,x+t\in J'}|F_{z,a}(x+t)-F_{z,a}(x)|\,dx.
+\]
+For every $z$ there is $A(z)>0$ such that, for every open
+subinterval $J'\subseteq(0,r_a)$ and for the full interval,
+\begin{equation}\label{d:local-modulus-eq}
+                  \limsup_{t\downarrow0}H_{z,a}(t;J')=|J'|A(z).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose $\Lambda^{-k-1}<t\le\Lambda^{-k}$. Pairs remaining in
+one depth-$k$ cell have increment $O(\rho^{-k})$. Pairs first
+separated at depth $j\le k$ occupy length $O(t\Lambda^j)$,
+and have increment $O(\rho^{1-j})$. Thus their integral is
+\[
+ O\left(\rho^{-k}+t\sum_{j\le k}(\Lambda/\rho)^j\right)
+                                             =O(t^\theta).
+\]
+For the column $H_z(t)$ of full-interval values, splitting at a
+fixed depth $l$ and using \eqref{d:graph-self} gives
+\begin{equation}\label{d:modulus-recursion}
+ H_z(t)=\Lambda^{-l}C^lH_{S^{-l}z}(\Lambda^lt)
+                                           +O_l(t^{1-\theta}).
+\end{equation}
+The discarded crossing terms are nonnegative. Applying
+$I-r\ell$, first letting $t\downarrow0$ and then $l\to\infty$,
+shows $H_z(t)-r\ell H_z(t)\to0$, uniformly in $z$.
+Therefore $A(z)=\limsup_{t\downarrow0}\ell H_z(t)$ gives the
+full-domain assertion, and \eqref{d:modulus-recursion} gives
+$A(S^{-l}z)=A(z)$.
+
+Choose a return $V$ with $Vg(z)\ne0$. At an arbitrarily large
+level $s$ with $S^{-s}z$ close to $z$, its defining pair occurs
+in an active image, by primitivity. At displacement
+$u=\Lambda^{-s}Vr>0$, Lemma~\ref{d:prefix-graphs} makes
+$H_{z',a}(u)$ bounded below for $z'$ in a neighborhood of $z$,
+by integrating over the first of these equal-type cells.
+Along $l\to\infty$ with $S^{-l}z\to z$, positivity in
+\eqref{d:modulus-recursion} yields
+$\ell H_z(\Lambda^{-l}u)\ge\ell H_{S^{-l}z}(u)\gg1$.
+Thus $A(z)>0$.
+
+Approximate $J'$ from inside and outside by its depth-$l$ cells.
+Their lengths differ by at most $2r_+\Lambda^{-l}$. At fixed $l$,
+all cell integrals have the same scalar
+$\ell H_{S^{-l}z}(\Lambda^lt)$ times their lengths, up to $o(1)$,
+by the vector convergence above; hence this argument does not add
+unrelated upper limits. Positivity and $l\to\infty$ give
+\eqref{d:local-modulus-eq}.
+\end{proof}
+
+\begin{proof}[Proposition~\ref{d:translation-configurations} when $\rho>1$]
+On every compactly contained open subinterval of $J$, the function
+$\Phi(t)=qF_{z,A}(X_1(t))-pF_{z,B}(X_2(t))$ cannot be constant
+almost everywhere. Otherwise its two absolute increments agree;
+Lemma~\ref{d:local-modulus}, after affine changes of variable, gives
+equal quantities $q(Dp)^\theta|J'|A(z)$ and
+$p(Dq)^\theta|J'|A(z)$, contrary to $p<q$ and $\theta<1$.
+It assumes arbitrarily many values off the cuts: a finite range,
+with relative continuity there, would make it constant off the
+cuts in some nonempty interval. Choose $KB_0$ points with distinct
+values. At depth $k$ replace each by the midpoint of the longest
+cut-free piece in the interval of length $24\delta\Lambda^{-k}$
+centered there. Each stream has consecutive cuts separated by
+at least that length, so there are at most two interior cuts in
+the combined streams, and the new point has the required margins.
+At every fixed shallower level it eventually lies in the same
+cell as the old point; the graph tail is $O(\rho^{-l})$.
+Thus its normalized prefix value tends to the chosen value of
+$\Phi$. Reference rows cancel in differences, so multiplying by
+$\rho^k$ proves \eqref{d:secondary-separation} for large fixed $k$.
+Apply the pigeonhole step stated above.
+\end{proof}
+
+\begin{lemma}[Neutral prefix diameters]\label{d:neutral-diameters}
+If $\rho=1$, let
+\[
+ D_k(z)=\max_{a\in\mathcal C}\max_{P,P'\in\operatorname{Pref}_k(a)}
+                     |(P-P')g(S^{-k}z)|.
+\]
+There are $c>0,C_1<\infty$ such that, uniformly in $z$,
+\begin{align}
+ ck\le D_k(z)&\le C_1k\quad(k\hbox{ sufficiently large}),\label{d:neutral-size}\\
+ |D_k(z)-D_k(z')|&\le C_1k\|z-z'\|_\infty,\label{d:neutral-lip}\\
+ D_k(z)&\le D_{k-L}(z)+C_1L\quad(1\le L\le k).\label{d:neutral-level}
+\end{align}
+\end{lemma}
+\begin{proof}
+A depth-$k$ prefix difference is $VM+Q-Q'$ with $V$ a
+depth-$(k-1)$ difference and $Q,Q'$ from a fixed finite set.
+Equation~\eqref{d:prefix-error}, including its Lipschitz version,
+proves the upper, Lipschitz, and level bounds by iteration.
+Choose a return row $V$ on which one of the functionals $\varphi_i$ is nonzero.
+Its pair of occurrences of an active $a$ can be placed in
+$\sigma^s(a)$ for fixed $s$. Descending through
+$\lfloor k/s\rfloor$ groups, choose either occurrence independently,
+then a fixed terminal path. The range of the resulting real values
+is $\sum_{t\le k/s}|Vg(S^{-ts}z)|$. Distinct
+$\zeta_i^{-s}$ have bounded mixed geometric sums, so
+\[
+ \sum_{t=1}^J|Vg(S^{-ts}z)|^2
+                       =J\sum_i|Vv_i|^2+O(1)
+\]
+uniformly in $z$. Its coefficient is positive; divide by the fixed
+bound $\sum_i|Vv_i|$ to get the required linear lower bound.
+\end{proof}
+
+\begin{lemma}[Many depths in the neutral case]\label{d:neutral-multidepth}
+For $\Psi_k(t)=W(t)g(S^{-k}z)$ there are constants
+$c_1,c_2>0$ and $h_0,l_0\ge1$ such that, whenever
+$h_0\le h\le k-l_0$, there are two points $t,t'\in J$ with the
+required depth-$k$ margins and
+\[
+                       c_1h\le|\Psi_k(t)-\Psi_k(t')|\le c_2h.
+\]
+\end{lemma}
+\begin{proof}
+Set $l=k-h$. For sufficiently large fixed $l_0$, $J$ contains
+an interval of length $24\delta\Lambda^{-l}$. Removing at most
+two cuts leaves a joint cell interval of length at least
+$8\delta\Lambda^{-l}$. Its first-stream length in letter units
+is at least $8Dp\delta$. Choose a fixed $L$ so large that every
+such interval contains complete depth-$L$ cells of all active
+types, by the mesh bound and primitivity, and also
+\[
+             qC_1\|S^{-L}z-z\|_\infty<(q-p)c/2.
+\]
+Arbitrarily large recurrent powers permit both requirements.
+Inside the joint cell write $z'=S^{-l}z$. In the first stream a
+complete depth-$L$ cell of the maximizing type has oscillation
+$D_{h-L}(S^{-L}z')$. Choose endpoints in its depth-$k$ cells with
+joint margins; these exist by the same two-cut argument and do
+not alter the first prefix. The second-stream oscillation is at
+most $D_h(z')$. Lemma~\ref{d:neutral-diameters} therefore gives a
+difference at least
+$(q-p)c(h-L)/2-pC_1L$, and at most $(p+q)C_1h$.
+Increase $h_0$ to absorb the fixed losses.
+\end{proof}
+
+\begin{proof}[Proposition~\ref{d:translation-configurations} when $\rho=1$]
+Let $M_*=KB_0$. Choose $M_*^2$ increasing integers $h_i\ge h_0$
+with $c_1h_{i+1}>c_2h_i+4(R+1)$, and fix
+$k=l_0+h_{M_*^2}$. Lemma~\ref{d:neutral-multidepth} gives that many absolute
+differences at this same level, pairwise separated by more than
+$4(R+1)$. Choose a maximal set of their endpoint values with
+pairwise distances $>R+1$. Every endpoint is within $R+1$ of
+this set, so every absolute difference is within $2(R+1)$ of
+the modulus of a difference of two selected values. Distinct
+differences need distinct pairs. Hence at least $M_*$ endpoint
+values were selected. Their points have the margins and
+\eqref{d:secondary-separation}. Pigeonhole as before.
+\end{proof}
+
+\subsubsection{From configurations to invariant pairings}
+
+For $\rho\ge1$ we prove, for all cylinders $F,G$ and with $\delta$ as in
+Proposition~\ref{d:translation-configurations},
+\begin{equation}\label{d:geometric-pair-bound}
+ \left|\int F(x)\overline{G(y)}\,d\tau\right|
+             \le(\delta\ell_-)^{-1}\|F_{\rm s}\|_2\|G\|_2,
+ \qquad \ell_- =\min_{a\in\mathcal C}\ell_a.
+\end{equation}
+The proof is by contradiction. A pair of typical points that violates the bound
+lies deep inside complete tiles at infinitely many levels.
+Proposition~\ref{d:translation-configurations} gives $K$ places at which both
+orbits see identical child words, with separated relative shifts. The positive
+comparison \eqref{d:positive-eq} and the Cauchy--Schwarz inequality then bound
+the pairing by the singular part of $F$, up to errors that vanish as $R$ and
+$K$ tend to infinity.
+
+The marginal bounds are $Dp\nu,Dq\nu$, by
+Lemma~\ref{d:spectral-transport} with $a=Dp,Dq$.
+Under $\tau$, the ergodic theorem makes
+$a_n=F(T^{Dpn}x)\overline{G(T^{Dqn}y)}$ have a limiting mean
+$Z(x,y)$. If a positive-measure set violates the bound in
+\eqref{d:geometric-pair-bound} pointwise for $|Z|$, choose $\gamma$
+so small that $2\gamma(Dp+Dq)/c_-$ is smaller than its measure.
+Lemma~\ref{d:tile-centres} then supplies one violating pair
+belonging to $E_{m,\gamma}^2$ at infinitely many levels.
+For this pair every interval $I_m\subset[0,\Lambda^m)$ of
+length at least a fixed positive multiple of $\Lambda^m$ has
+mean tending to $Z$, by subtraction of prefix sums.
+
+Pass to fixed parent types $A,B$ and convergent parent origins
+divided by $\Lambda^m$, with negatives $b_1,b_2$ in their
+$\gamma$-interiors. Use Proposition~\ref{d:translation-configurations}
+on $J=(0,\gamma/(2Dq))$. At its fixed depth $k$ let $l=m-k$,
+let $I$ be the integers within $\delta\Lambda^l/2$ of
+$\Lambda^mt_1$, and choose $\Delta_j$ nearest to
+$\Lambda^m(t_j-t_1)$. Then $H=|I|=\delta\Lambda^l+O(1)$.
+The child starts are $P_i(t_j)L_l$, including passive lengths.
+Their normalized limits are the Perron cell starts, so all
+windows used below are internal at large $m$. Put
+\[
+ r_j=Dp\Delta_j-(P_1(t_j)-P_1(t_1))L_l,
+ \qquad s_j=Dq\Delta_j-(P_2(t_j)-P_2(t_1))L_l.
+\]
+The local-coordinate condition gives
+$|r_j|,|s_j|\le2\epsilon\Lambda^l$, and separation gives
+$|q(r_j-r_i)-p(s_j-s_i)|>R$. Identical child words give exactly
+\[
+ a_{n+\Delta_j}
+       =F(T^{Dpn+r_j}x)\overline{G(T^{Dqn+s_j}y)}\quad(n\in I).
+\]
+Write $s_j=Dqh_j+b'_j$, $0\le b'_j<Dq$, and
+$t'_j=r_j-Dph_j$. Then $|h_j|+|t'_j|\le C_2\epsilon\Lambda^l$.
+With the standard basis of $\mathbb C^{Dq}$, set
+\[
+ F_m(v)=K^{-1}\sum_j e_{b'_j}F(T^{v+t'_j}x),\qquad
+ G_m(n)=(G(T^{Dqn+b}y))_{0\le b<Dq}.
+\]
+Reindex by $h_j$; the lost endpoints cost $O(\epsilon)$.
+The long-interval means just established yield
+\begin{equation}\label{d:reindexed-pair}
+ H^{-1}\sum_{n\in I}\langle F_m(Dpn),G_m(n)\rangle
+                                      =Z+O(\epsilon)+o(1).
+\end{equation}
+Take $\epsilon<\delta/(4(C_2+1))$ and put
+$\Phi_m=K^{-1}\sum_j e_{b'_j}F\circ T^{t'_j}$.
+The windows of $G_m$ are internal to the second reference subtile,
+with each position used at most once; those of $\Phi_m$ are internal to
+the first. Apply \eqref{d:positive-eq} to their squared norms.
+Its independence of the cylinder radius permits the shifts $t'_j$
+to depend on $l$. With $c_m=\Lambda^l/(H\ell_-)$, this gives
+simultaneously
+\[
+ \frac1H\sum_{n\in I}\|G_m(n)\|^2\le c_m\|G\|_2^2,
+ \qquad
+ \frac1H\sum_{n\in I}\|F_m(Dpn)\|^2\le c_m\|\Phi_m\|_2^2.
+\]
+Different residues have no cross terms; equal residues satisfy
+$q|t'_j-t'_i|>R$. Splitting into spectral types bounds $\|\Phi_m\|_2^2$ by
+\[
+ \|F\|_2^2/K+\|F_{\rm s}\|_2^2+
+ \sup_{|d|>R/q}|\langle F_{\rm ac}\circ T^d,F_{\rm ac}\rangle|.
+\]
+The last term tends to zero by the Riemann--Lebesgue lemma.
+Apply Cauchy--Schwarz in \eqref{d:reindexed-pair}, take
+$m\to\infty$ with the geometry fixed, then $\epsilon\downarrow0$,
+$R\to\infty$, and $K\to\infty$. This contradicts the choice
+of the pair and proves \eqref{d:geometric-pair-bound}.
+Marginal domination makes the pairing continuous in $L^2(\nu)$.
+Approximate by cylinders and insert $F_{\rm ac}$; this proves
+Theorem~\ref{d:same-component} when $\rho\ge1$, in fact for
+all positive integers $p<q$ in that case.
+
+\subsubsection{The residual Pisot case and return-word recoding}
+
+Suppose all non-Perron roots of the return-length recurrence
+have modulus less than one. Its rational monic polynomial divides
+an integral monic characteristic polynomial, so its irreducible
+factors are integral by Gauss's lemma. The factor of $\Lambda$
+shows that $\Lambda$ is Pisot, integers included. Every other
+factor can only be $X$: a nonzero algebraic integer cannot have
+all conjugates strictly inside the unit disk, by its nonzero
+integer norm. Hence for some $i_0$,
+\begin{equation}\label{d:return-trace}
+ VL_m=\operatorname{Tr}_{\mathbb Q(\Lambda)/\mathbb Q}
+                 (\Lambda^mVr)
+       \quad(m\ge i_0,\ V\in\mathcal R\cap\mathbb Q^{|\mathcal A|}).
+\end{equation}
+Indeed the Perron projection is defined over $\mathbb Q(\Lambda)$;
+rationality supplies its conjugate coefficients, and the zero-mode
+part vanishes after $i_0$. In particular
+$d=L_{i_0}-\operatorname{Tr}(\Lambda^{i_0}r)$ annihilates
+$\mathcal R$, since that space is spanned by integer rows.
+
+\begin{lemma}\label{d:active-gaps}
+The distance between consecutive active occurrences in a legal
+word is bounded by a fixed constant.
+\end{lemma}
+\begin{proof}
+Their segment row $V$ has $Vr=r_a$, where $a$ is the first
+active letter. By Lemma~\ref{d:return-space}, $Vd$ belongs to
+a finite set. Thus
+$VL_{i_0}=\operatorname{Tr}(\Lambda^{i_0}r_a)+Vd$ is bounded.
+Every entry of $L_{i_0}$ is at least one, so the segment length
+is bounded as well.
+\end{proof}
+
+\begin{proposition}[A primitive realization of the measure]
+\label{d:return-recoding}
+There are a primitive substitution $\tau_0$ with a nonerasing output $\pi'$
+and an integer $e\ge1$ with the following properties. The substitution
+$\tau_0^e$ is prolongable at a letter; the output system of $(\tau_0,\pi')$ is
+uniquely ergodic with invariant probability $\nu$; and the incidence matrix
+$M'$ of $\tau_0^e$ and the output-length column $u'$ satisfy
+\begin{equation}\label{d:recoded-length}
+                         (M')^{i_0}f_{\Lambda^e}(M')u'=0,
+\end{equation}
+where $f_{\Lambda^e}$ is the minimal polynomial of $\Lambda^e$.
+\end{proposition}
+\begin{proof}
+Choose active $a$ with $\chi(a)=a$, possible by idempotence.
+List all legal words between successive occurrences of $a$,
+including the first and excluding the second. The list is finite:
+deleting passive letters gives a primitive active substitution;
+at a fixed depth every active image contains $a$, bounding the
+number of active letters between successive $a$'s, and
+Lemma~\ref{d:active-gaps} bounds their full gaps. Growth makes
+the list nonempty. Give its words distinct names and let $\iota$
+expand the names. Let $Q$ be the passive prefix before the first
+$a$ in $\sigma(a)$. For a name $b$, delete the initial $Q$ from
+$\sigma(\iota(b))Q$ and split at its $a$'s. The resulting pieces
+are legal return words, because this is the segment between the
+corresponding selected $a$'s in $\sigma(\iota(b)a)$.
+This defines $\tau_0$ and, with $Q_m$ the initial passive prefix
+of $\sigma^m(a)$, gives by induction
+\begin{equation}\label{d:return-conjugacy}
+ \sigma^m(\iota(b))Q_m=Q_m\iota(\tau_0^m(b)),\qquad
+ Q_{m+1}=\sigma(Q_m)Q.
+\end{equation}
+Splitting is unique because a return word contains just its
+initial $a$. Every fixed $\iota(b')a$ occurs in all sufficiently
+deep $\sigma^m(a)$, by the active primitivity and legality.
+It occurs in the part $Q_m\iota(\tau_0^m(b))$ of \eqref{d:return-conjugacy}
+that follows $Q_m$,
+so every sufficiently high $\tau_0^m(b)$ contains $b'$.
+Thus $\tau_0$ is primitive, and its image lengths tend to infinity.
+
+Take $\pi'=\pi\iota$, and let $M_0'$ be the incidence matrix of $\tau_0$.
+Equal end prefixes in \eqref{d:return-conjugacy} give
+$((M_0')^mu')_b=P(\iota(b))L_m$; the row is a return row.
+Equation~\eqref{d:return-trace} gives $(M_0')^{i_0}f_\Lambda(M_0')u'=0$
+with a positive Perron coefficient, so the Perron root of $M_0'$
+is $\Lambda$. Choose $e$ such that $\tau_0^e$ is prolongable at a letter. Since
+$f_\Lambda(X)$ divides $f_{\Lambda^e}(X^e)$, we obtain \eqref{d:recoded-length}
+for $M'=(M_0')^e$. Moreover $|\pi(Q_m)|=O(\eta^m)$ by its recursion.
+Each output name image differs at its two ends by $O(\eta^m)$
+from a fixed concatenation of original $m$-tiles. Passive tiles
+also total $O(\eta^m)$, whereas active ones have length
+$\asymp\Lambda^m$ and the cylinder means of
+Proposition~\ref{d:tile-frequencies}. Therefore the new name-image
+means tend to $\nu$ on every cylinder. A primitive nonerasing
+output system is uniquely ergodic: the same summable boundary
+recursion used in Proposition~\ref{d:tile-frequencies}, with
+no passive block, gives common tile limits, and long factors are
+covered by fixed-level tiles with two end errors, proving uniform
+convergence. Hence its invariant measure is exactly $\nu$.
+\end{proof}
+
+The two prime-speed lemmas in the next subsection finish this case,
+applied to $\tau_0^e$ and $\pi'$. If $\Lambda$ is an integer, use
+Lemma~\ref{d:integral-pair}; otherwise use Theorem~\ref{d:pisot-pair} with
+$\beta=\Lambda^e$, which is not an integer, since the other conjugates of a
+nonintegral Pisot number have modulus less than one. The marginals
+of the original joining are carried by the recoded primitive
+system because they are absolutely continuous with respect to
+$\nu$. The resulting pair estimates, extended by marginal
+domination in $L^2$, kill $F_{\rm ac}$ and complete
+Theorem~\ref{d:same-component}.
+
+\subsection{The primitive pair estimates}\label{d:primitive-pairs}
+
+These estimates use the finite-machine constructions of Appendices
+\ref{app:integer} and \ref{app:pisot}; the particular statements
+are cited where they are used. They concern two independently translated
+words, as invariant joinings require.
+
+\subsubsection{Integral length recurrences}
+
+\begin{lemma}\label{d:integral-pair}
+Let $M$ be the primitive incidence matrix of a substitution
+$\sigma$, let $\pi$ be a nonerasing output with output-length column $u$, and
+suppose $M^{i_0}(M-kI)u=0$ for an integer $k\ge2$. On its
+two-sided output system with invariant probability $\nu$, there
+is a threshold $p_0$, independent of $D,F,G$, such that, for
+primes $p_0<p<q$ and continuous $F,G$,
+\begin{equation}\label{d:integral-pair-eq}
+ \limsup_{N\to\infty}\sup_{x,y}
+ \left|\frac1N\sum_{n<N}F(T^{Dpn}x)\overline{G(T^{Dqn}y)}\right|
+             \le D\sqrt{pq}\,\|F_{\rm s}\|_2\|G\|_2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The positive vector $M^{i_0}u$ is a $k$-eigenvector.
+Pairing with the positive left Perron vector shows that $k$ is
+the Perron root. A power is prolongable and has the same language,
+by primitivity. Its exact eventual length ratio gives, by the
+address conversion of Theorem~\ref{c:trace-address} in degree one
+and Lemma~\ref{b:integer-conversion}, a fixed padded high-first
+machine for its output word $w$, in a base $K=k^b$.
+Converting to low-first reading stores the composed transition
+map; the output is any bounded row evaluated at the high-first
+initial state. Thus a single graph serves every future cylinder.
+For a row $A$ write $V_A$ for its orbit average and
+$C_A=A-V_A$, as in \S\ref{b:automatic-structure}.
+
+We first record its centered comparison. For this fixed graph,
+fixed $D,p,q,C'$ and an integer interval $J$ of length at most
+$L$, with both arguments in $[0,C'L]$,
+\begin{equation}\label{d:integral-centering}
+ \sum_{m\in J}C_A(Dqm+r)\overline{A'(Dpm+r')}
+                                           =O(L^{1-\gamma})
+\end{equation}
+for some $\gamma>0$, uniformly in both shifts and bounded rows.
+To verify it, let $Q=K^W$ be the least power greater than
+$(C'+D+1)L$. Expand the two readouts into the finite matrix
+entries of the fixed low-first graph. At minimal exits the
+complement of the orbit projection gives the centered entry;
+at nonminimal exits use the terminal difference row. Normality
+makes this true with all prescribed zero padding. Apply
+Lemma~\ref{b:two-slopes} in cube dimension two with one factor
+of slope $q$, centered, and one of slope $p$. Translation of
+the circle puts the sole centered offset at zero; the other
+offset is unrestricted. Primes above the graph threshold and
+the prime factors of $K$ satisfy all its coprimality hypotheses.
+For the resulting step function
+$B(t)=F_1(qt+r/Q)\overline{F_2(pt+r'/Q)}$ it gives
+\[
+ \int_{\mathbb T}\left|\int_{\mathbb T}B(t)\overline{B(t+h)}\,dt
+                         \right|dh\ll Q^{-\zeta}.
+\]
+Every Fourier coefficient of $B$ is $O(Q^{-\zeta/2})$.
+It is constant on $R=pqQ$ cells; for centered frequencies
+$|k|\le R/2$ the continuous-to-discrete factor has modulus
+at least $2/\pi$. Apply the completion argument in the proof of
+Corollary~\ref{b:aut-progressions} with $v=Dpq$ and
+$H=|J|<Q/D\le R/\gcd(v,R)$, incorporating the start of $J$
+into the progression origin. It bounds the sum by
+$O(Q^{1-\zeta/2}(1+\log Q))$, since $p,q,D$ are fixed.
+This proves \eqref{d:integral-centering} with a smaller exponent;
+the threshold precedes either row and its cylinder width.
+
+We also need the following spectral observation, which uses only
+unique ergodicity. Partition $[0,N)$ into at most $B_1$ intervals,
+then into residues modulo $B_2$, with $B_1,B_2$ fixed. If $E_N$
+is conditional expectation onto this partition, then
+\begin{equation}\label{d:progression-projection}
+ \limsup_N\sup_{x,\,\mathcal P_N}
+ \|E_N(F(T^{an}x))\|_{L^2([0,N))}\le\sqrt a\,\|F_{\rm s}\|_2.
+\end{equation}
+Without $E_N$ the corresponding bound is $\sqrt a\|F\|_2$.
+Indeed pass to limits of interval proportions; negligible intervals
+cost zero. On each other interval the class limits $\xi_r$ are
+$T^{aB_2}$-invariant. Their equal mixture $\xi$ is
+$T^a$-invariant. Lemma~\ref{d:spectral-transport} with powers
+$a$ and $aB_2$ gives $\xi\le a\nu$, $\xi_r\le aB_2\nu$.
+Each density $d\xi_r/d\nu$ is fixed by $T^{aB_2}$, hence has
+spectral support on its roots of unity and pairs only with
+$F_{\rm s}$. Cauchy--Schwarz gives
+$B_2^{-1}\sum_r|\int F\,d\xi_r|^2\le a\|F_{\rm s}\|_2^2$.
+Multiply by the interval proportions and sum. This proves
+\eqref{d:progression-projection} and the assertion without $E_N$.
+
+Take forward cylinders $F,G$ of width $H$ and modulus at most one,
+and put $a=Dp$, $a'=Dq$. Their sampled segments occur in $w$
+with separate shifts $r_x,r_y=O_w(a'N+H)$, by the linear
+occurrence bound in Lemma~\ref{b:integer-conversion}.
+Fix $l$ with $L_0=K^l\ge H$ and split $n=L_0m+j$.
+If either low residue is above $L_0-H$, discard that class.
+The upper density discarded is at most $(a+a')H/L_0$.
+Otherwise the cylinder is a bounded row at the high-first state
+after reading the high argument
+$am+\lfloor(aj+r_x)/L_0\rfloor$, or its counterpart for $G$.
+Write these readouts, zero on omitted classes, as $F',G'$, and
+let $V$ be the orbit average of the row in $G'$.
+Equation~\eqref{d:integral-centering} gives
+$\langle F',G'-V\rangle=o(1)$ uniformly, for fixed $l$.
+
+For fixed $t$, use the two-ends construction of
+\S\ref{b:two-ends} on the high argument of
+$G'$, with a common input length $W$ chosen by $K^W\asymp N$.
+Except when its first or last $t$ digits lack the fixed reset,
+$V$ is determined by the high argument modulo $D_1K^t$, its
+top $t$ digits, and $W-t\bmod D_2$, for graph constants $D_1,D_2$.
+Set its approximation $V'$ to zero on those exceptions. If the
+reset has length $d$, their $L^2$ cost is at most
+$C_{l,a,a',w}\sqrt{\rho_t}$ in the upper limit, where
+$\rho_t=(1-K^{-d})^{\lfloor t/d\rfloor}$. At the low end this
+follows by counting residues; at the top end, the bad cylinders
+total $O(K^W\rho_t)$ integers. The constants do not depend on $t$.
+The function $V'$ is constant on a partition of the type in
+\eqref{d:progression-projection}, with at most $2+2L_0K^t$
+intervals and modulus $L_0D_1K^t$.
+
+For this partition, $E_N(G'-V)\to0$ in $L^2$. On a part its
+sum is a finite sum of progression sums of $A-V_A$, bounded
+by $O(N^{1-\eta_1})$ in Corollary~\ref{b:aut-progressions}.
+For a part of size $H'$ its contribution to the normalized
+squared norm is at most twice its sum's modulus divided by $N$,
+since the summand is bounded by two. This includes parts of
+vanishing relative size. Consequently
+$\limsup\|E_NG'-V\|_2\le2C_{l,a,a',w}\sqrt{\rho_t}$.
+Let $\Delta_l=((a+a')H/L_0)^{1/2}$. The changes from $F,G$
+to $F',G'$ have upper $L^2$ cost at most $\Delta_l$. Orthogonal
+projection and \eqref{d:progression-projection} give
+\[
+ \limsup_N\sup_{x,y}|\langle F(T^{an}x),G(T^{a'n}y)\rangle|
+ \le 2\Delta_l+2C_{l,a,a',w}\sqrt{\rho_t}
+       +(\sqrt a\|F_{\rm s}\|_2+\Delta_l)
+        (\sqrt{a'}\|G\|_2+\Delta_l).
+\]
+Take $t\to\infty$ at fixed $l$, then $l\to\infty$.
+Shift cylinder origins, scale their norms, and approximate continuous
+functions uniformly. This proves \eqref{d:integral-pair-eq}.
+\end{proof}
+
+\subsubsection{Nonintegral Pisot length recurrences}
+
+\begin{theorem}\label{d:pisot-pair}
+Let $M$ be primitive with nonintegral Pisot Perron root $\beta$,
+and let $u$ be the output-length column of a nonerasing output with
+$M^{i_0}f_\beta(M)u=0$. On its two-sided output system
+$(X,T,\nu)$ there is $p_0$, independent of $D$, such that
+every $T^{Dp}\times T^{Dq}$-invariant probability $\tau$, for
+distinct primes $p,q>p_0$, satisfies
+\begin{equation}\label{d:pisot-joining}
+ \int F(x)\overline{G(y)}\,d\tau
+        =\int F_{\rm pp}(x)\overline{G_{\rm pp}(y)}\,d\tau
+                    \quad(F,G\in L^2(\nu)).
+\end{equation}
+In particular,
+\begin{equation}\label{d:pisot-pair-bound}
+ \limsup_N\sup_{x,y}\left|\frac1N\sum_{n<N}
+              F(T^{Dpn}x)\overline{G(T^{Dqn}y)}\right|
+      \le D\sqrt{pq}\|F_{\rm pp}\|_2\|G_{\rm pp}\|_2
+\end{equation}
+for continuous $F,G$.
+\end{theorem}
+
+Use the solenoid $\mathcal S$ and coding of Lemma~\ref{c:solenoid-code},
+with $d=\deg\beta$, $\mathcal O=\mathbb Z[\beta]$,
+$\mathcal O_\infty=\mathcal O[\beta^{-1}]$, and
+$\rho_0=\max_{i\ge2}|\beta_i|<1$.
+Write $\mathfrak p(t)_j=(-\beta^{-j}t,0)\bmod\mathcal L$.
+Every point has a legal code, unique Haar-almost everywhere;
+real inputs use their greedy code. The cut lift $(-r_j,y_j)$ satisfies
+\begin{equation}\label{d:coding-difference}
+          \sum_{a\le i<b}e_i\beta^i=\beta^br_b-\beta^ar_a.
+\end{equation}
+
+Use the cap minimum $c_{\min}$ and a common zero separator
+$0^g$ from Lemma~\ref{c:cap-reset}, with the minimal-image frames
+of Section~\ref{c:frames}. Their common reset $0^gz$ enters $V_0$
+at the full type, with $z$ a padded identity return.
+Write $\mathcal G$ for the frame group, $w_\sigma$ for a padded
+loop representing $\sigma$, and $\mathcal K$ for its normal
+subgroup in Lemma~\ref{c:frame-quotient}. By
+Lemma~\ref{c:frame-projection}, at a minimal exit the centered
+terminal output is a matrix coefficient on
+\[
+              \mathcal H=((\mathbb C^{V_0})^{\mathcal K})^\perp
+\]
+from every earlier minimal cut, since the projection commutes
+with the frame group.
+
+For each contact edge from the proof of Lemma~\ref{c:contact-edges}, use
+its data $(l,\Delta,y_e,R_e^0,R_e^1,\sigma)$, where
+$\Delta\in\mathcal O$ and
+$y_e\in(0,\beta^{l-g})\cap(-\Delta,\beta^{l-g}-\Delta)$.
+The two color intervals approach $y_e$. Their padded certificates
+prescribe the words of $t,t+\Delta$ down to a common negative cut
+with a common lower reset; their left frame quotient is the color.
+The elements
+\begin{equation}\label{d:contact-generators}
+                   \sigma R_e^1(R_e^0)^{-1}\sigma^{-1}
+\end{equation}
+generate a group containing $\mathcal K$.
+
+A protected cut for the second coordinate is an open box at height
+$j+B_0$ fixing $r_j$ in a compact subinterval of $(0,c_{\min})$
+and forcing a fixed reset immediately below $j$. Under a small
+displacement its reset persists and the change in $r_j$ is minus
+the physical displacement times $\beta^{B_0}$. To obtain it from
+Lemma~\ref{c:marker}, take an interior whole cylinder in its
+horizontal remainder range, descend to its end, append $g$ zeros,
+then require the remainder to lie in a small cylinder within
+$(0,c_{\min})$ whose initial digits force the reversed reset.
+All continuations are finite and interior. Choose two nested boxes,
+the larger having this property and the smaller separated from
+its boundary by $\varepsilon_0>0$. A stable displacement alone
+therefore leaves $r_j$ unchanged. We call entrance into the smaller
+box a hit.
+
+\begin{lemma}[A successful finite class]\label{d:pisot-trial}
+For the fixed machine, used in both coordinates, and $p>p_0$, with $p$ prime,
+$1\le q<p$, $(p,q)=1$, there are a band size $C_0$, a coordinate
+$B\ge0$, a gap $\epsilon_1>0$, and finitely many open boxes of one
+positive radius in the torus $V$ with the following property. For every
+real $z$ and every center $k\ge C_0$, one of these boxes forces the
+following property of the pair of greedy words of $px$ and $qx+z$ on
+$[k-C_0,k+C_0)$, for every real $x\ge0$ with $qx+z\ge0$ whose point
+$\mathfrak p(x)_{k+B}$ lies in the box.
+
+Partition the pairs of words of length $2C_0$ into classes by:
+agreement on both outer thirds, each containing a run of $g$ zeros;
+value changes $p\delta,q\delta$ with common
+$\delta\in\mathcal O_\infty$; and equal exit image and type from
+every compatible minimal entrance. Ineligible pairs are singletons.
+In its class the mean of
+\begin{equation}\label{d:trial-unitaries}
+ \e(\theta\operatorname{Tr}(\beta^j\delta))
+           g(U_1,w_1)|_{\mathcal H}\otimes g(U_2,w_2)
+\end{equation}
+has norm at most $1-\epsilon_1$, for every real $\theta$, every
+integer $j\ge0$, and all minimal entrances $U_1,U_2$. The change is measured from any
+fixed member of the class. The prime threshold depends only on
+the machine and $\beta$.
+\end{lemma}
+\begin{proof}
+The assertion is trivial if $\mathcal H=0$. First fix a finite
+spaced list of protected-cut tests whose failure set has Haar
+volume less than $\eta$, by Lemma~\ref{c:separated-trials}.
+Its boundary is null. On every translated mesh
+$p^{-1}\mathbb Z^d/\mathbb Z^d$ its failure proportion is at
+most $2\eta$ for large $p$, uniformly in the translate: the mesh
+cells meeting the boundary have total volume tending to zero.
+If $p\nmid|\operatorname{Norm}\beta|$, multiplication by $p$
+on $\mathcal S$ has $p^d$ points in every fiber. Surjectivity
+follows on finite coordinate intervals and then by compactness;
+its kernel projects bijectively to this mesh because $A$ is
+invertible modulo $p$. Multiplication by $q$ permutes it.
+Thus in any such fiber each translated test list fails on at
+most $2\eta$ of the points.
+
+\emph{Residue controls.} For $i=0,1$ the loops
+$(i0^gz)^{|\mathcal G|}$ have identity action and common length
+$r$. Their value difference is the nonzero element
+$D_* =\sum_{j<|\mathcal G|}\beta^{j(1+g+|z|)}$.
+The $d$ columns $D_*\beta^{ri}$, $0\le i<d$, are independent
+over $\mathbb Q$. Indeed $\beta^r$ has degree $d$: if two
+conjugates had a root-of-unity ratio, a Galois conjugation taking
+one to the unique conjugate outside the unit disk would force
+the other to be that same conjugate. Exclude the finitely many
+prime factors of this column determinant and of
+$\operatorname{Norm}\beta$. The columns then span
+$\mathcal O/p\mathcal O=\mathcal O_\infty/p\mathcal O_\infty$.
+Let $o$ be the order of $\beta^r$ modulo $p$. In a string of
+$(p-1)o$ such loops, independently switching the loops at
+$i+jo$, $0\le i<d$, $0\le j<p-1$, realizes every residue
+without changing length or permutation. Denote the fixed control
+length by $B_1$.
+
+\emph{Four reference words at each contact.} Put
+$b_e=-l-|z|-|w_\sigma|$ and
+\[
+ u_e(t)=\beta^{b_e}t+\beta^{b_e+l}\operatorname{val}(zw_\sigma),
+ \qquad d_e=\beta^{b_e}\Delta.
+\]
+Choose $t_e^0,t_e^1$ in the two color intervals, as close to
+$y_e$ as needed, with finite expansions for them and their
+$\Delta$-translates and with $t_e^1-t_e^0\in p\mathcal O_\infty$.
+To do this first choose both points in the dense set
+$p\mathcal O_\infty$ and apply the simultaneous-finiteness
+Lemma~\ref{c:simultaneous-finiteness}; its sufficiently small
+common positive addition preserves certificates and the congruence.
+At index zero append identity controls $H_{e,\tau}$, of length
+$B_1$, so that
+\[
+ v_{e,a,\tau}=u_e(t_e^a)+\tau d_e+\operatorname{val}(H_{e,\tau})
+                                  \in p\mathcal O_\infty
+                 \quad(a,\tau\in\{0,1\}).
+\]
+The control is independent of $a$. The change in $\tau$ is
+$d'_e=d_e+\operatorname{val}(H_{e,1})-\operatorname{val}(H_{e,0})$,
+independent of $a$. Its nonphysical conjugates have a bound
+independent of $p,q$, by a geometric series for nonnegative
+digit positions. Moreover $\beta^{-b_e}d'_e$ is integral and
+belongs to $p\mathcal O_\infty$. Since $\beta$ is a unit
+modulo $p\mathcal O$, this implies
+$\beta^{-b_e}d'_e/p\in\mathcal O$.
+
+\emph{Protecting the other input.} Write
+$s_{e,a,\tau}=(q/p)v_{e,a,\tau}\in\mathcal O_\infty$.
+Choose $\eta<1/(100(2+\#\{e\}))$ in the fixed mesh test.
+This fixes $p_0$, before the lengths of any controls. For each
+$e$, take a sufficiently negative list of cuts $-2U\le j\le-U$
+so that $\mathfrak p((q/p)d'_e)$ at $j+B_0$ has zero physical
+lift and stable norm below $\varepsilon_0/4$. The integrality
+just proved supplies this lift, whose stable size is
+$O(\rho_0^{-j-B_0})$, uniformly since $q/p<1$.
+Now choose the two color points close enough that their difference
+has physical lift below $\varepsilon_0/4$ at every cut of that
+list; this does not change $U$. A hit for
+$x_2+\mathfrak p(s_{e,0,0})$ protects all four choices. Changing
+$\tau$ leaves $r_j$ unchanged; changing $a$ changes it by the
+same physical amount for either $\tau$. The reset below $j$
+is common to all four words.
+
+Choose two further lists at cuts near $-C_0/2,C_0/2$, after all
+reference words are fixed and $C_0$ is large. The first gives
+zero physical change in the lower remainder under every $s_\alpha$;
+the second gives physical change $\beta^{-j_+}s_\alpha$.
+Equation~\eqref{d:coding-difference} therefore gives exactly
+$s_\alpha-s_{\alpha'}$ as the value change between these cuts.
+Outside them the words agree: below the first cut their remainders
+are equal, and above the second the unchanged high word and the
+new remainder are compatible by the cap rule. These assertions
+hold on the full Haar set of unique codings; discard the finitely
+many translated endpoint null sets. At the inner cut, the same
+reasoning shows that changing $a$ leaves the upper word unchanged
+and changing $\tau$ leaves the lower word unchanged. Two additional
+hit lists near $\pm5C_0/6$ force common zero runs in the outer
+thirds. All reference supports and inner resets lie in the middle
+third; the outer resets lie strictly between it and the outer
+thirds. There are $\#\{e\}+4$ lists, within the union bound.
+
+\emph{Making the words occur together.} There is an open condition
+on $x_1$ forcing $x_1+\mathfrak p(v_\alpha)$ to have all the
+prescribed reference words on $[-C_0,C_0)$. Indeed, increase $C_0$ so $v_\alpha+1<c_{\min}\beta^{C_0}$.
+In an open marker at height $L>C_0$, take an interior whole
+cylinder of depth $L-C_0$ with left endpoint $a$ and width at
+least $c_{\min}\beta^{C_0-L}$. Use remainder
+$a+\beta^{-L}\varepsilon$, with a fixed sufficiently small
+positive $\varepsilon$ below the lowest prescribed digit.
+Adding $\beta^{-L}v_\alpha$ stays in that cylinder and produces
+remainder $\beta^{-C_0}(\varepsilon+v_\alpha)$ at $C_0$.
+The finite digits down to $-C_0$ are the prescribed ones; all
+conditions are interior. For any $z$, choose $x$ in the fiber
+$px=x_1$. By the mesh estimate and the union bound a member
+satisfies every test on $x_2=qx+z$. The conditions remain open.
+Inside them choose a point at which all finitely many translated
+codings are unique and locally force the specified finite words.
+These finite conditions persist also for nearby $z$.
+Compactness in $z$ gives a finite list of neighborhoods; each
+contains a box at a single sufficiently high coordinate, by
+pulling finite intersections to their highest coordinate.
+Use a common height $B$ and subboxes.
+
+The inputs based at $x+\mathfrak p(v_\alpha/p)$ now lie in one
+class: their value changes have ratio $p:q$, their outer words
+agree, and their exits agree from every compatible minimal
+entrance. In the first word the post-certificate reset, loop
+$w_\sigma$, identity control, and common high suffix give the
+last assertion; in the second its upper protected reset and
+common suffix do so.
+
+\emph{Strict contraction.} Denote their unitaries in
+\eqref{d:trial-unitaries} by $T_{e,a,\tau}$ and put
+$L_{e,a}=T_{e,a,1}T_{e,a,0}^{-1}$.
+The second tensor factor is independent of $a$: its lower
+prefix cancels, its reset fixes the entrance, and its upper
+words are individually independent of $a$. Its scalar phase
+is likewise independent of $a$, since the change is $d'_e/p$.
+Thus $L_{e,1}L_{e,0}^{-1}$ acts on the first factor alone by
+\eqref{d:contact-generators}, conjugated by the same common
+suffix permutation for every $e$. These actions generate a
+group containing $\mathcal K$, by normality. If the class
+average had norm one, equality in the triangle inequality for
+unitary images would force a common unit image fixed by all
+these quotients, impossible on $\mathcal H$. There are finitely
+many classes and entrances; allow all scalar phases subject
+only to the equal ratios just used. This is a compact set and
+the norm is continuously strictly below one on it. Its maximum
+gives $1-\epsilon_1$, uniformly in $\theta,j$.
+
+\emph{Real points.} The construction above gives the assertion on
+$\mathcal S$: for every $z\in\mathcal S$ one of the boxes, tested at
+coordinate $B$ of $x\in\mathcal S$, forces the property for the words
+of $px$ and $qx+z$ on $[-C_0,C_0)$, for every compatible coding. Shrink
+the boxes to a common radius about their centers. For real $x\ge0$ and
+a center $k$, apply this to the images of $\beta^{-k}x$ and
+$\beta^{-k}z$ in $\mathcal S$. By Lemma~\ref{c:solenoid-code} the
+greedy expansion of a real input $t\ge0$ codes $\mathfrak p(t)$, and that of
+$\beta^{-k}t$ is the expansion of $t$ moved down by $k$ places. Thus the
+words at cut zero are the greedy words of $px$ and $qx+z$ on
+$[k-C_0,k+C_0)$, and coordinate $B$ of the image of $\beta^{-k}x$ is
+$\mathfrak p(x)_{k+B}$.
+\end{proof}
+
+We next transfer these algebraic changes to integers. Fix a low
+cut $L$, two bounded terminal tables, and finitely many fixed
+nonnegative increments, including zero, whose lower words may
+select these tables. Run the fixed machine above $L$ from the
+full type and the prescribed initial states, with a common padded
+terminal height. Let $F_L,G_L$ be the resulting outputs and $V_L$
+the reference orbit output. For $u_1(n)=pn+b_1$,
+$u_2(n)=qn+b_2$, the shifts $b_1,b_2\ge0$ are unrestricted.
+
+\begin{lemma}[A vanishing lower-boundary proportion]\label{d:low-boundary}
+For a fixed positive integer $a$ and finite set of cuts
+$\mathcal D\subset[0,1]$,
+\[
+ \lim_{\epsilon\downarrow0}\limsup_{N\to\infty}\sup_{b\ge0}
+ \frac1N\#\{n<N:\operatorname{dist}(r_0(an+b),\mathcal D)<\epsilon\}
+                                                      =0.
+\]
+\end{lemma}
+\begin{proof}
+At a fixed large size $w$, the positive low marker of
+Lemma~\ref{c:marker-failure} misses on proportion
+$O(\beta^{-cw})+o(1)$ uniformly in $b$. At its highest coordinate
+$R$, Lemma~\ref{c:ray-tori} writes the ray direction in lattice
+coordinates as $(c+U(\beta,\ldots,\beta^{d-1})^t)/M_0$ with
+integral data. The matrix $U$ has a nonzero column: a rational
+lattice vector with zero nonphysical embeddings would represent
+the zero field element, whereas this ray direction is nonzero.
+Each nonzero integral column has nonzero physical projection.
+On each class modulo $M_0$, the parameters
+$(\beta,\ldots,\beta^{d-1})^tn/M_0\bmod1$ are equidistributed,
+by geometric sums and the power basis, uniformly under translation.
+Every candidate marker and its finite greedy continuation to cut
+zero makes $r_0$ affine on finitely many pieces, with nonzero
+slope in that column. The inverse images of $\epsilon$-strips
+therefore have volume $O_{R,a,\mathcal D}(\epsilon)$ uniformly
+in their translates. Cover by a fixed fine grid; take the discrepancy
+limit first, then its mesh to zero. Finally let $\epsilon\downarrow0$
+and $w\to\infty$.
+\end{proof}
+
+We also use the common-upper-word event. For
+$L=A_3w+\lfloor w/3\rfloor$, with $A_3$ as in
+Lemma~\ref{c:marker-failure} for linear sampling, all the fixed
+increments have the same digits as the base input above $L$,
+except on proportion $O(\beta^{-cw})+o(1)$. Require a low marker
+at $\ell\in[A_3w,A_3w+w/5]$: its compact remainder margin
+absorbs each fixed increment times $\beta^{-\ell}$ and preserves
+the upper word. The failure estimate holds for each fixed slope
+and the whole finite list. This does not change the machine.
+
+\begin{proposition}[Exact changes in the integer sample]
+\label{d:pisot-integer-change}
+For fixed $L,p,q$ as in Lemma~\ref{d:pisot-trial}, and any fixed
+increment lists and terminal tables,
+\begin{equation}\label{d:pisot-centered}
+ \limsup_N\sup_{b_1,b_2\ge0,\,\theta\in\mathbb R}
+ \left|\frac1N\sum_{n<N}(F_L(u_1(n))-V_L(u_1(n)))
+                      \overline{G_L(u_2(n))}\e(\theta n)\right|=0.
+\end{equation}
+The prime threshold is independent of the lists, cut, and tables.
+\end{proposition}
+\begin{proof}
+The proof has three steps. For most $n$, many centers of a fixed band pass
+the test of Lemma~\ref{d:pisot-trial}. Changes of the words at these centers
+define injective maps $n\mapsto n'$ of the integers. Averaging over these
+changes contracts the centered part by Lemma~\ref{d:pisot-trial}.
+
+Fix $m$ and choose $m$ centers $k$ in
+$[\frac13\log_\beta N,\frac12\log_\beta N]$ with all mutual
+gaps tending to infinity. At each center apply
+Lemma~\ref{d:pisot-trial} with $x=n+b_1/p$ and $z=b_2-qb_1/p$, so
+that $px=u_1(n)$ and $qx+z=u_2(n)$.
+The selected box depends only on the shifts and center, and its
+volume is bounded below by a fixed $c_0>0$. These tests have
+individual and pairwise Haar limits uniformly in the shifts.
+Indeed a nonzero fixed character at coordinate $k+B$ has
+frequency $-\xi\beta^{-k-B}$ with $\xi\ne0$; its modulus tends
+to zero and its product with $N$ tends to infinity. In a pair
+of distinct centers the lower-height frequency dominates, by
+their diverging separation. Geometric sums vanish uniformly in
+the additive constants. Approximate boxes by the finite Fourier
+bounds in Lemma~\ref{c:separated-trials}, first at fixed resolution.
+The success count has mean at least $c_0m-o_m(1)$ and variance
+at most $m+o_m(1)$. Outside proportion $O(1/(c_0^2m))+o_m(1)$
+there are at least $c_0m/2$ successes. In the lower band
+$[\frac16\log_\beta N,\frac14\log_\beta N]$, use $m$ additional
+reset trials on each input. The identical argument gives
+proportion $O(1/m)+o_m(1)$ failing to reach a minimal image
+before all center bands.
+
+Give every finite class a cyclic order. Choose a power of its
+cycle independently at every center. If $\delta_k$ is the
+change from the old pair, put
+\begin{equation}\label{d:integer-trace-change}
+                       n'=n+\sum_k\operatorname{Tr}(\beta^k\delta_k).
+\end{equation}
+Measured on the words of length $2C_0$ of Lemma~\ref{d:pisot-trial},
+indexed from zero, the change at center $k$ is $\beta^{C_0}\delta_k$, so the
+phase of \eqref{d:trial-unitaries} occurs with $j=k-C_0\ge0$.
+The $\delta_k$ belong to a fixed finite subset of
+$\mathcal O_\infty$, so at large $N$ these traces are integers,
+$|n'-n|=O_m(N^{1/2})$, and their discrepancy from the physical
+change $\sum_k\beta^k\delta_k$ is $O_m(\rho_0^{k_{\min}})$.
+Discard the corresponding endpoint margin. Fix a further large
+auxiliary $w'$ and its common-upper-word cut $L'>L$ below every
+center band. Require the common-upper-word event there for all
+increments, and require every lower remainder at cut zero to
+stay $\epsilon$ away from zero, one, and every cap.
+Lemma~\ref{d:low-boundary} makes the latter cost tend to zero
+with $\epsilon$. The proposed band substitutions are now legal
+with the old exterior by their outer zero runs, and they fit
+in each increment word by its common upper word. Their physical
+increments are $p\sum\beta^k\delta_k$ and
+$q\sum\beta^k\delta_k$. The remaining error tending to zero is
+absorbed into the lower remainder at zero, preserving its cap.
+They are therefore exactly the greedy words at the integer
+arguments $u_i(n')$ and their prescribed increments. All low
+tables and all intervening words remain unchanged.
+
+Let $\mathcal G_N$ be the set satisfying these guards and the
+two prior resets; do not impose a success-count condition on it.
+For any fixed vector of cycle powers the map $n\mapsto n'$ is
+injective on $\mathcal G_N$: the new greedy words determine
+their classes, the inverse cycles recover the old words and
+all $\delta_k$, and subtracting the traces recovers $n$.
+Thus for a summand bounded by two, its full sum differs from
+its sum at these image points by at most $2(N-|\mathcal G_N|)$.
+Average independently over uniform cycle powers, using a common
+multiple of all class sizes. At a fixed $n$, entrance and exit
+images and types are unchanged across choices, so the resulting
+matrix coefficient on $\mathcal H\otimes\mathbb C^{V_2}$ is
+a product of independent class averages, with fixed intermediate
+permutations. The phase at $n'$ supplies precisely the scalars
+in \eqref{d:trial-unitaries}, by \eqref{d:integer-trace-change}.
+On $c_0m/2$ successes its norm is
+$O((1-\epsilon_1)^{c_0m/2})$; the remaining inputs have the
+proportion bounded above. Take $N\to\infty$, then
+$\epsilon\downarrow0$ and $m\to\infty$, and finally $w'\to\infty$
+to remove its $O(\beta^{-cw'})$ failure cost. This proves
+\eqref{d:pisot-centered}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{d:pisot-pair}]
+Pass to a prolongable power, preserving the language and length
+test. The output lengths have exact eventual traces
+$|\pi\sigma^j(a)|=\operatorname{Tr}(c_a\beta^j)$, by the
+simple conjugate roots and nilpotence at zero. The powered
+$\beta$ remains nonintegral of the same degree. Theorem~\ref{c:trace-address}
+gives one padded high-first machine reading the nonnegative
+digits of $mv$, for a fixed integer $m>0$, whose output is $w(v)$.
+Its initial state ignores high zero padding. Use the low-first
+machine storing the composed transition map, with output state
+its evaluation at the high-first initial state.
+
+For a future cylinder on $H$ letters, record below a cut $L$
+the words of $mv+mj$, $0\le j<H$. From the common upper state
+run these lower words separately, then apply the cylinder. This
+is a bounded terminal table on the same machine. The machine,
+contacts, and prime threshold therefore precede both $H$ and $D$.
+Assume first $p>q$ and $|F|,|G|\le1$. Sample
+$v_1(n)=m(Dpn+b_1)$, $v_2(n)=m(Dqn+b_2)$, with arbitrary
+nonnegative shifts. At $L=A_3w+\lfloor w/3\rfloor$, the
+common-upper-word estimate replaces the cylinder readouts
+$f(n),g(n)$ by $F_L(v_1),G_L(v_2)$ at cost
+$O(\beta^{-cw})+o_w(1)$ in mean absolute value, uniformly in
+the shifts. Proposition~\ref{d:pisot-integer-change} implies
+\begin{align}
+ \mathbb E_{n<N}(F_L(v_1)-V_L(v_1))\overline{G_L(v_2)}&=o_w(1),
+                                                        \label{d:pisot-cross}\\
+ \mathbb E_{n<N}\mathbf1_I(n)(F_L(v_1)-V_L(v_1))
+                                        \e(\theta n)&=o_w(1).
+                                                        \label{d:pisot-one}
+\end{align}
+To include the common factor $mD$, use the new index $n'=mDn$
+and expand $mD\mathbf1_{mD\mid n'}$ in its finite Fourier series.
+The proposition allows its resulting linear phases. In
+\eqref{d:pisot-one} use the constant second output; intervals
+follow by subtracting prefixes, treating prefixes of length
+$o(N)$ by boundedness. Thus the residue controls never have to
+invert the integer $D$.
+
+We now approximate $V(n)=V_L(v_1(n))$. For fixed $w$, it has, up to mean absolute
+error $O(\beta^{-cw})+o_w(1)$, an approximation $Z(n)$ of modulus
+at most one that is on $O_w(1)$ intervals a trigonometric
+polynomial with frequencies in one fixed finite set $\Theta_w$
+and coefficients $O_w(1)$, uniformly in $b_1$. Let
+$D_0=\operatorname{ord}\Xi(1)$ be the quotient modulus in
+Lemma~\ref{c:frame-quotient}; it is not inverted modulo
+$\beta$. At $R=(A_3+1)w$ use the point
+$x_v=\mathfrak p(v/D_0)_R$. The two low markers and intervening
+reset of Lemma~\ref{c:marker-failure} determine the lower words
+for all increments, the state at the reset, and the upper word
+value modulo $D_0\mathcal O$ by Lemma~\ref{c:quotient-lift}.
+Lemma~\ref{c:finite-tail} then gives the quotient action, with
+the common terminal height in one fixed residue class. All
+failures cost $O(\beta^{-cw})+o_w(1)$ at the fixed slope.
+
+At $k=\lfloor\log_\beta N\rfloor$ require a terminal reset
+between $k-w$ and $k$. The high words are constant on
+$O(\beta^w)$ intervals of $n$: the input range has length
+$O(N)$ and every whole cylinder at $k-w$ has length at least
+$c_{\min}\beta^{k-w}$. On each of the $O(1)$ cylinders at
+$k$ meeting that range, the absence of a reset has relative
+length $O(\beta^{-cw})$, since each next fixed block permits
+its reversed reset with uniformly positive conditional length.
+Counting integer preimages adds $O(\beta^w)$ endpoints. This
+works for arbitrarily large translated input ranges.
+
+On each resulting interval the candidate orbit table is a bounded
+function of $x_v$. Lemma~\ref{c:ray-tori} expresses it, on
+finitely many fixed residue classes, as a translated function of
+$t=(\beta,\ldots,\beta^{d-1})^tn/M\bmod1$ on
+$\mathbb T^{d-1}$. Its boundaries lie in $O_w(1)$ hyperplanes
+whose normals belong to a fixed finite list: there are finitely
+many lattice corrections, affine marker lifts, and greedy
+comparisons at this fixed level. A comparison constant on the
+parameter cube, including equality, is decided there and removed.
+Neighborhoods of the remaining hyperplanes have volume
+$O_w(\delta)$ uniformly in their translations and the same upper
+sample density, by the fixed-grid discrepancy argument of
+Lemma~\ref{d:low-boundary}. Choose $\delta$ so their total cost
+is at most $\beta^{-cw}$, then convolve with product Fej\'er
+kernels of a fixed sufficiently large degree. The result remains
+bounded by one and differs by at most $2\beta^{-cw}$ away from
+these neighborhoods. Expanding it and the residue indicators
+gives the fixed frequencies $(h\cdot(\beta,\ldots,\beta^{d-1})+a)/M$.
+We have proved the asserted approximation $Z$.
+
+Every sampled finite segment of an arbitrary $x_N,y_N\in X$
+occurs in $w$, so choose $b_1,b_2$ realizing both cylinder samples.
+Equations~\eqref{d:pisot-one} on the finite frequency list and
+the approximation give
+\begin{equation}\label{d:orbit-table-norm}
+ \mathbb E|V|^2=\mathbb E f\overline Z+O(\beta^{-cw})+o_w(1),
+ \qquad
+ \mathbb E|Z|^2=\mathbb E|V|^2+O(\beta^{-cw})+o_w(1).
+\end{equation}
+Extend $Z$ by zero outside the sample and take a joint empirical
+limit of $(T^{Dpn}x_N,S^nZ)$ along which $\mathbb E|V|^2$
+tends to its upper limit $a_w$. Lemma~\ref{d:spectral-transport}
+with $a=Dp$ bounds its first marginal by $Dp\nu$.
+In this joint system the coordinate $z_0$ satisfies
+\[
+                      \prod_{\theta\in\Theta_w}(U-\e(\theta))z_0=0.
+\]
+The finite recurrence fails at only $O_w(1)$ boundary sites
+before passage to the limit. Hence $z_0$ has pure point spectrum.
+The same lemma preserves the continuous type of
+$F-F_{\rm pp}$ and the pure point type of $F_{\rm pp}$ under
+this power and pullback. Hence $F-F_{\rm pp}\perp z_0$, and
+\eqref{d:orbit-table-norm} gives
+\[
+ a_w\le\sqrt{Dp}\|F_{\rm pp}\|_2
+                   \sqrt{a_w+O(\beta^{-cw})}+O(\beta^{-cw}).
+\]
+Thus $\limsup_w a_w\le Dp\|F_{\rm pp}\|_2^2$.
+Equation~\eqref{d:pisot-cross} and Cauchy--Schwarz now bound the
+original pairing by $\sqrt{a_w}\sqrt{Dq}\|G\|_2+
+O(\beta^{-cw})$ in the upper limit. Let $w\to\infty$.
+Scaling, shifting origins, and uniform cylinder approximation
+give this bound for all continuous functions, uniformly in $x,y$.
+
+Integrate under an invariant joining. The marginal bounds
+$Dp\nu,Dq\nu$ from Lemma~\ref{d:spectral-transport} extend the
+estimate in $L^2$ and kill the first continuous part. The same
+lemma, with $a=Dp,Dq$, makes $F_{\rm pp}(x)$ orthogonal to
+$(G-G_{\rm pp})(y)$.
+This proves \eqref{d:pisot-joining}; interchange the coordinates
+for $q>p$. Every empirical limit of the original pair averages
+is invariant, and the two marginal bounds then give
+\eqref{d:pisot-pair-bound}.
+\end{proof}
+
+\subsection{Empirical mixtures, multiplicative arrays, and blocks}
+\label{d:transfer-section}
+
+For $|b_N|\le C$, extend $b_N$ by zero to nonpositive integers,
+let $S$ be the two-sided shift on the compact disk shift, and
+write $B(y)=y_0$. Suppose $x_{N,n}\in X_w$, $1\le n\le N$,
+satisfy
+\begin{equation}\label{d:resets}
+             x_{N,n+1}=T^Dx_{N,n}
+                 \quad\hbox{outside }o(N)\hbox{ indices}.
+\end{equation}
+For intervals $I_N\subseteq[1,N]$ of positive lower relative
+length, every subsequential limit
+\begin{equation}\label{d:joint-limit}
+ \xi=\lim_N\frac1{|I_N|}\sum_{n\in I_N}
+                         \delta_{(x_{N,n},S^nb_N)}
+\end{equation}
+is $T^D\times S$-invariant, by telescoping between the exceptions.
+On a one-sided system spectral measures are defined in its
+invertible extension; their nonnegative autocorrelations already
+determine them uniquely.
+
+\begin{theorem}[The absolutely continuous part]\label{d:ac-transfer}
+For arbitrary uniformly bounded multiplicative arrays $b_N$,
+every limit \eqref{d:joint-limit} satisfies
+\begin{equation}\label{d:ac-transfer-eq}
+                   \int F(x)\overline{B(y)}\,d\xi=0
+\end{equation}
+whenever $F\in L^2(\xi_X)$ has absolutely continuous spectral
+measure for $T^D$. The conclusion holds on continuous factors
+and with an additional finite tag kept constant between resets.
+\end{theorem}
+
+We first prove this on the full two-sided slot shift, assuming
+every full empirical limit is carried by $X$. Pass to a subsequence
+with $|I_N|/N\to c>0$ and
+\[
+ \rho=\lim_NN^{-1}\sum_{n\le N}\delta_{x_{N,n}},
+ \qquad \nu=D^{-1}\sum_{r=0}^{D-1}T^r_*\rho.
+\]
+The first is $T^D$-invariant and the second $T$-invariant; positivity
+gives
+\begin{equation}\label{d:empirical-domination}
+                          \xi_X\le c^{-1}\rho\le(D/c)\nu.
+\end{equation}
+Write $\nu=\sum_i a_i\nu_i$ for the finite ergodic list. Choose
+disjoint invariant Borel sets $X_i$ of generic points for a
+countable dense family of continuous functions, so
+$\nu_i(X_i)=1$.
+
+\begin{lemma}\label{d:multiples-marginal}
+There is a finite set $E$ of primes such that, if no prime divisor of $h$
+belongs to $E$, then
+\begin{equation}\label{d:multiples-eq}
+                  \frac hN\sum_{m\le N/h}\delta_{x_{N,hm}}
+                                  \longrightarrow\rho.
+\end{equation}
+\end{lemma}
+\begin{proof}
+A limit $\rho_h$ is at most $h\rho\le hD\nu$, and is
+$T^{Dh}$-invariant: at most $o(N)$ fixed-length progression
+segments contain a reset. Its first $h$ translates under $T^D$
+average to $\rho$, by partitioning the indices into consecutive
+blocks of length $h$ and dropping blocks containing a reset.
+Let $E$ be the union of the finite sets of Lemma~\ref{d:rational-primes} for
+the measures $\nu_i$. On $X_i$ the density of $\rho_h$ is $T^{Dh}$-invariant.
+Truncate it and use the finite Fourier decomposition and the prime restriction
+as in \eqref{d:density-power}. Each density is already
+$T^D$-invariant. Thus its translate average equals itself,
+and $\rho_h=\rho$.
+\end{proof}
+
+\begin{proof}[The transfer on an invertible model]
+We first treat $F\in L^2(\nu)$ with absolutely continuous spectrum for $T$,
+and then general $F$. In the first case the pairs of primes from a finite set
+$\mathcal P$ are compared by Theorem~\ref{d:same-component}, the variance
+inequality of Lemma~\ref{a:prime-transfer} bounds the pairing, and at the end
+$\mathcal P$ grows.
+
+The spectral measure of $F$ is the positive weighted sum of
+its measures on the $X_i$, so it suffices to take $F$ supported
+on one $X_i$ with $a_i>0$. Choose continuous functions $F_j$
+on the full shift tending to $F$ in $L^2(\nu)$.
+Fix a finite set $\mathcal P$ of primes above all thresholds
+in Theorem~\ref{d:same-component} and outside the set $E$ of
+Lemma~\ref{d:multiples-marginal}. Put $V=\sum_{p\in\mathcal P}p^{-1}$.
+Along a further subsequence the finitely many measures
+\begin{equation}\label{d:pair-limit}
+ \tau_{p,q}=\lim_N\frac1N
+       \sum_{\substack{m\ge1\\pm,qm\in I_N}}
+                     \delta_{(x_{N,pm},x_{N,qm})}\qquad(p<q)
+\end{equation}
+exist. They are invariant under $T^{Dp}\times T^{Dq}$ by
+telescoping on the interval of eligible $m$, and their marginals
+are at most $\rho/p,\rho/q$, by \eqref{d:multiples-eq}.
+Restrict to $X_i\times X_i$ and normalize if the mass is positive.
+Theorem~\ref{d:same-component} gives zero pairing there. Since
+$F$ vanishes off $X_i$, marginal domination and Cauchy--Schwarz
+therefore give
+\begin{equation}\label{d:pair-approximation}
+       \lim_j\int F_j(x)\overline{F_j(y)}\,d\tau_{p,q}=0.
+\end{equation}
+
+Apply Lemma~\ref{a:prime-transfer} to
+$w_n=\mathbf1_{I_N}(n)F_j(x_{N,n})$ on $[1,N]$, zero elsewhere,
+and $b(n)=\overline{b_N(n)}$, enlarging $C$ to at least one.
+Put $A_j=\|F_j\|_{L^2(\rho)}$.
+Its four quantities satisfy
+\[
+ \limsup_N A_N\le A_j,\qquad
+ \limsup_N R_N\le A_j\sum_{p\in\mathcal P}p^{-2},\qquad
+ \limsup_N D_N\le VA_j^2,
+\]
+by full empirical convergence and Lemma~\ref{d:multiples-marginal}
+for $p^2$ and $p$. Positivity discards the interval restriction
+only in these three bounds. In the off-diagonal quantity,
+\[
+ E_N\longrightarrow\sum_{p<q\in\mathcal P}
+       \left|\int F_j(x)\overline{F_j(y)}\,d\tau_{p,q}\right|,
+\]
+with the cutoff of \eqref{d:pair-limit}. Consequently
+\begin{align}
+ cV\left|\int F_j\overline B\,d\xi\right|
+ &\le CA_j\sqrt V+(C+C^2)A_j\sum_{p\in\mathcal P}p^{-2}\notag\\*
+ &\quad+C^2\left(VA_j^2+2\sum_{p<q\in\mathcal P}
+       \left|\int F_j(x)\overline{F_j(y)}\,d\tau_{p,q}\right|
+                  \right)^{1/2}.\label{d:prime-variance}
+\end{align}
+First let $j\to\infty$,
+using \eqref{d:empirical-domination} and
+\eqref{d:pair-approximation}. This gives
+\[
+ cV\left|\int F\overline B\,d\xi\right|
+       \le(C+C^2)\|F\|_{L^2(\rho)}
+                         \left(\sqrt V+\sum_{p\in\mathcal P}p^{-2}\right).
+\]
+Passing to subsequences did not change $\xi$ and $\rho$. Now enlarge
+$\mathcal P$, using $\sum_p1/p=\infty$ and
+$\sum_p1/p^2<\infty$, to obtain zero.
+
+For the stated $F\in L^2(\xi_X)$, apply
+Lemma~\ref{d:spectral-transport} with $a=D$, $K=D/c$ from
+\eqref{d:empirical-domination}, and $r=d\xi_X/d\nu$.
+Each $F\mathbf1_{r\ge1/m}$ belongs to $L^2(\nu)$ and has
+absolutely continuous $T$-spectrum. Apply the result just proved
+and let $m\to\infty$ in $L^2(\xi_X)$. This proves
+\eqref{d:ac-transfer-eq}.
+\end{proof}
+
+\paragraph{One-sided points, factors, and tags.}
+At the start of each piece between resets, lift the one-sided
+point to the decorated one-sided closure and fill its negative
+coordinates arbitrarily. On that piece take consecutive $T^D$
+iterates of the lift. The exact projection to nonnegative
+coordinates recovers the array. For each fixed radius $l$, a
+forbidden central word can occur only during the first
+$1+\lceil l/D\rceil$ sites of a piece; their total is $o(N)$.
+Thus every full limit is carried by the two-sided language space,
+as required above. For two-sided points take occurrences of their
+growing central words in $w$, retain the slot decorations, and
+pass to a diagonal limit; this gives a two-sided lift. For a
+continuous factor lift the initial point of each piece through
+the factor map first. All pushforwards are on compact domains
+and preserve correlations of lifted functions.
+
+The spectral projections themselves remain functions on a one-sided
+factor. To see this in an invertible extension, let $H$ be its
+closed lifted $L^2$ space and $U$ its unitary shift; $UH\subseteq H$.
+The subspaces $U^j(H\ominus UH)$, $j\ge0$, are mutually
+orthogonal, and each of their vectors has constant spectral
+density. Their closed sum is absolutely continuous. Its complement
+in $H$ is $\bigcap_{j\ge0}U^jH$, a reducing subspace for $U$,
+so all spectral projections remain in it. The absolutely
+continuous projection of every vector in $H$ is therefore still
+in $H$. This proves the claimed projection convention and
+Theorem~\ref{d:ac-transfer} for the one-sided factor as well.
+Finally, adding a finite tag with identity action replaces every
+ergodic measure by one with a single fixed tag. The same-component
+pair theorem still compares that identical tag in both marginals.
+All preceding arguments are unchanged.
+
+\subsection{The spectrum of a bounded multiplicative coordinate}
+\label{d:weight-section}
+
+\begin{theorem}\label{d:weight-spectrum}
+Let $N_j\to\infty$ and let $u_j$ be multiplicative with
+$\sup_{j,n}|u_j(n)|\le C$. In every ordinary empirical limit of
+the shifts $S^nu_j$, averaged over $1\le n\le N_j$, the
+coordinate spectral measure is the sum of an absolutely
+continuous measure and a measure supported on $\mathbb Q/\mathbb Z$.
+The assertion also holds on intervals $I_j\subseteq[1,N_j]$
+with $\liminf|I_j|/N_j>0$, normalized by their lengths.
+\end{theorem}
+
+The results from the literature used in this subsection are listed in
+Section~\ref{intro:external}.
+
+\subsubsection{A common model and removal of a moving twist}
+
+Begin with $C=1$, and discard a subsequence of identically zero
+functions if necessary, so $u_j(1)=1$. Take pointwise limits at
+every positive integer. Write
+\[
+ \mathbb D_X(f,\chi n^{\mathrm it})^2
+   =\sum_{p\le X}\frac{1-\Re(f(p)\overline{\chi(p)}p^{-\mathrm it})}{p}.
+\]
+After a subsequence, either there are a fixed character $\chi$,
+a fixed $C_1$, and $|t_j|\le C_1N_j$ for which
+$\mathbb D_{N_j}(u_j,\chi n^{\mathrm it_j})$ stays bounded, or
+the corresponding infimum tends to infinity for every fixed
+$\chi,C_1$; in the latter case set $t_j=0$. Arrange
+$t_j/N_j\to\tau$, and put $a_j(n)=u_j(n)n^{-\mathrm it_j}$.
+Take its pointwise limit $a(n)$ as well.
+
+For every fixed $c,C_2>0$ and every fixed one-bounded multiplicative
+$b$ agreeing outside finitely many primes with a Dirichlet
+character, one has
+\begin{equation}\label{d:unique-twist}
+ \inf_{1\le|t|\le C_2N_j}\mathbb D_{cN_j}(a_jb,n^{\mathrm it})
+                                                      \longrightarrow\infty.
+\end{equation}
+In the nonpretending case this is the defining alternative, since
+finite prime changes cost a bounded amount. In the other case,
+a bounded second distance and the squared triangle inequality
+would give a bounded distance between $1$ and a fixed character
+times $n^{\mathrm it}$. Here for $|z|\le1$, $|v|=1$,
+$|z-v|^2\le2(1-\Re(z\bar v))$; apply this to the two unit
+targets at each prime. This contradicts
+\cite[Lemma~C.1]{MRT}, applied to the real function $1$ at height
+$\max(1,c,C_2)N_j$. Changing a cutoff by a fixed factor costs
+$o(1)$ in the squared distance, by Mertens' estimate, and fixed
+character-modulus primes cost only a constant.
+
+For every $c>0$ take simultaneous limits of normalized samples
+$1\le n\le cN_j$, recording height $x=n/N_j$, all residues of
+$n$, and all two-sided affine-array coordinates
+$a_j(dn+r),u_j(dn+r),z_j(dn+r)$, where
+$z_j(n)=n^{\mathrm it_j}$, $d\ge1$, $r\in\mathbb Z$.
+Use zero at nonpositive arguments. Compactness on each bounded
+height range and diagonal selection first give these limits
+$\eta_c$ for rational $c$. Height is uniform on $[0,c]$, and
+$\eta_{c'}$ is the normalized restriction of $\eta_c$ to
+$x\le c'$. Approximation therefore gives every real $c>0$.
+The shift $S$ increments the affine argument by $d$ and residues
+by one, leaving height fixed. It is invertible and preserves
+$\eta_c$; before the limit height changes by $1/N_j$ and only
+endpoints are lost. Residue coordinates have their usual uniform
+distribution on every height interval, by elementary counting.
+Let $A,Z$ be the coordinates of $a_j(n),z_j(n)$.
+
+Write $\mathcal R_c$ for projection onto all rational
+eigenspaces of this entire model. It is the strong limit of
+the projections onto $\operatorname{Fix}(S^{l!})$; each such
+projection is the strong limit of its Ces\`aro powers.
+Thus $\mathcal R_c$ contracts the essential supremum, commutes
+with height restriction, complex conjugation, and multiplication
+by every fixed periodic function. Put $A^\circ=(1-\mathcal R)A$,
+so $|A^\circ|\le2$.
+Evaluation on multiples defines a pullback $J_d$ from the model
+at $c$ to that at $c/d$, and counting gives
+\[
+ \mathbb E_{c/d}J_dF=d\,\mathbb E_c(\mathbf1_{d\mid n}F),
+ \qquad J_dS^d=SJ_d,\qquad \|J_d\|_{2\to2}\le\sqrt d.
+\]
+These identities extend from continuous to bounded measurable
+functions by equality of measures. In the projection limits
+one may use $dl!$ on the domain and $l!$ on the target, so
+$J_d\mathcal R_c=\mathcal R_{c/d}J_d$. Multiplicativity before
+the limit, and commutation with the coprimality indicator, imply
+\begin{equation}\label{d:projected-multiplicativity}
+                    J_dA^\circ=a(d)A^\circ\quad\hbox{on }(n,d)=1.
+\end{equation}
+The function $A^\circ$ itself need not be multiplicative.
+
+\subsubsection{Short averages and small arc masses}
+
+In this subsection
+\[
+ b(n)=G(n)\,\e(\vartheta\,\omega_{\mathcal P}(n)),
+\]
+where $G$ is periodic with period $Q$ and $|G|\le1$, $\mathcal P$ is a finite
+set of primes, $\omega_{\mathcal P}(n)$ is the number of primes in $\mathcal P$
+that divide $n$, and $\vartheta\in\mathbb R$. We call $b$
+\emph{character-like} if $G$ is multiplicative and agrees with a Dirichlet
+character at all but finitely many primes; then $b$ is multiplicative. The
+implied constants below do not depend on $G$, $Q$, $\mathcal P$, $\vartheta$,
+the height $c$ or the frequency $\alpha$. Set
+$L_{H,\alpha}=H^{-1}\sum_{h=1}^H\e(h\alpha)S^h$.
+
+\begin{lemma}\label{d:short-projected}
+Uniformly in $\alpha\in\mathbb T$,
+\begin{equation}\label{d:short-projected-eq}
+       \|L_{H,\alpha}(bA^\circ)\|_{L^2(\eta_c)}^2
+                                      \ll Q^2(\log H)^{-1/100}.
+\end{equation}
+If $b$ is character-like, then $L_{H,0}(bA)$ has distance
+$O((\log H)^{-1/4})$ in $L^2(\eta_c)$ from the space of functions of the
+height alone.
+\end{lemma}
+\begin{proof}
+The proof has four steps: the second assertion, a reduction of the first to
+$G=1$, frequencies near rationals with small denominators, and the remaining
+frequencies. In the first step \cite[Theorem~1.7]{MR} enters only through the
+resulting mean-square bound on each band.
+
+\emph{Frequency zero.} Let $b$ be character-like. On every band $[X,2X)$ with
+$X=c'N_j$, apply \cite[Theorem~1.7]{MR} to $f_j=a_jb$,
+$\rho=1/20$, $h=H$, and $\delta=(\log H)^{-1/4}$.
+For sufficiently large fixed $H$, $\delta<1/1000$, and for
+large $j$, $H\le\sqrt X$. If $t=t_{f_j,X}$ minimizes the
+distance on $|t|\le X$ as in \cite[Definition~1.6]{MR}, its
+approximant to the short average is
+\[
+ \left(H^{-1}\int_n^{n+H}v^{\mathrm it}\,dv\right)
+       X^{-1}\sum_{X<m\le2X}f_j(m)m^{-\mathrm it}.
+\]
+Outside proportion
+$O(H^{-\delta/15}+X^{-\delta^4/10^{16}})$ the error is at most
+$\delta+C'\log\log H/\log H+(\log X)^{-\rho/36}$.
+Both expressions are bounded, so the limiting mean square error
+is $O((\log H)^{-1/2})$.
+
+If $|t|\ge1$, the second factor tends to zero. Otherwise a
+nonvanishing twisted mean up to either $X$ or $2X$, by the
+Hal\'asz theorem \cite[p.~2, (1.2)]{Halasz}, gives bounded
+distance of $f_j$ to $n^{\mathrm i(t+v)}$ for some
+$|v|\le\log(2X)$. Equation~\eqref{d:unique-twist} forces
+$|t+v|<1$. This is an admissible candidate for the minimizing
+distance at $X$, contradicting the same equation at the
+minimizer $|t|\ge1$. On a subsequence with $|t|<1$, the first
+factor is $n^{\mathrm it}+O(H/X)$. Pass to limits of $t$ and
+of the second factor times $N_j^{\mathrm it}$; the approximant
+is then a fixed continuous function of $x$ on this closed band.
+Cover $(0,c]$ by disjoint dyadic bands and sum their normalized
+errors. The limiting distance to functions of height is therefore
+$O((\log H)^{-1/4})$. Rational projection fixes those functions
+and commutes with $b$ and $S$, giving the bound $O((\log H)^{-1/4})$ for the
+norm of $L_{H,0}(bA^\circ)$.
+
+\emph{Reduction to $G=1$.} Write $G(n)=\sum_{k<Q}\widehat G(k)\e(kn/Q)$ with
+$|\widehat G(k)|\le1$. The function $\e(kn/Q)$ of the residue coordinate
+satisfies $L_{H,\alpha}(\e(kn/Q)F)=\e(kn/Q)L_{H,\alpha+k/Q}(F)$. Hence
+\eqref{d:short-projected-eq} follows, with the factor $Q^2$, from the case
+$G=1$ at the frequencies $\alpha+k/Q$. From now on $G=1$, so $b$ is
+character-like.
+
+\emph{Major arcs.} Put $W=(\log H)^{1/10}$.
+For $q\le W$, expand $\e(an/q)$ over its $q$ residue
+classes. For a class $r$, put $d=(r,q)$; the character expansion
+in \cite[Lemmas~18.2--18.3]{OAI}, with modulus $q/d$ and
+dilation $d$, has absolute coefficient mass at most
+$2^{\omega(d)}\le q$. Its normalized multiplicative summands
+are one-bounded and agree with a character outside the primes
+of $q$. They are periodic modulo $q^2$: at a prime of $d$,
+the displayed local factors in \cite[(18.3)--(18.5)]{OAI}
+only impose zero, exact, or lower-bounded valuations, with the
+remaining character, on each of the finitely many valuation
+classes, evaluated after removal of a fixed divisor of $d$.
+Thus the total coefficient mass is at most $q^2$, and every summand times $b$
+is character-like. Use the bound at frequency zero with
+$H'=\lfloor H/W^2\rfloor$; since $q^2\le W^2=(\log H)^{1/5}$, it gives the
+norm bound $O((\log H)^{-1/20})$ at the frequency $a/q$.
+For $|\alpha-a/q|\le W/H$ the replacement of $a/q$ by $\alpha$
+costs $O(WH'/H)$ in norm. Split the length-$H$ mean into
+length-$H'$ blocks and a remainder. Invariance makes block
+norms equal, and the remainder costs $O(H'/H)$. This proves
+\eqref{d:short-projected-eq} on those arcs.
+
+\emph{Minor arcs.} On the complement we use the following estimate. For every
+one-bounded multiplicative $f$, even
+varying with $Y$,
+\begin{equation}\label{d:minor-short}
+ \limsup_{Y\to\infty}\frac1Y\sum_{x\le Y}
+ \left|H^{-1}\sum_{h=1}^Hf(x+h)\e(\alpha(x+h))\right|
+                                                   \ll W^{-1/6}
+\end{equation}
+if $\|\alpha-a/q\|>W/H$ for all $q\le W$.
+Dualize the absolute values. Up to $O(H/Y)$ the expression is
+$Y^{-1}\sum_{n\le Y}f(n)\e(\alpha n)\theta(n)$ with
+$|\theta|\le1$ and $|\theta(n+1)-\theta(n)|\le2/H$.
+Take primes in dyadic bands $P<p\le2P$ between
+$\exp(\sqrt{\log H})$ and $H^{1/4}$. Integers with no such
+prime divisor have limiting density $O((\log H)^{-1/2})$ by
+the Chinese remainder theorem and Mertens' estimate. Otherwise
+insert the identity $\sum_{p\mid n}1/\omega(n)=1$, where
+$\omega$ counts these distinct primes. Replace the term at
+$n=pm$ by $f(p)f(m)/(1+\omega(m))$, at cost
+$2\sum_p p^{-2}$. In one dyadic band, Cauchy--Schwarz in
+$m\le Y/P$, followed by summation by parts using variation
+$O(Y/H)$, bounds the squared contribution by
+\begin{equation}\label{d:minor-pair-sum}
+ O\left(P^{-2}\sum_{P<p,p'\le2P}
+       \min\left(1,\frac{P}{H\|(p-p')\alpha\|_{\mathbb T}}\right)
+                                                  \right)+o_Y(1).
+\end{equation}
+Use a reduced Dirichlet approximation
+$\alpha=a/q+\beta_0$, $q\le\lfloor\sqrt H\rfloor$,
+$|\beta_0|\le1/(q\lfloor\sqrt H\rfloor)$.
+For $q\nmid(p-p')$, the distance is at least $1/(2q)$, giving
+$O(H^{-1/4}/\log^2P)$ in \eqref{d:minor-pair-sum}.
+If $q>W$ and $q\le\sqrt P$, the Brun--Titchmarsh interval
+bound \cite[Lemma~14]{RV}, with interval length $P$ and modulus
+$q$, gives $O(P/(\varphi(q)\log P))$ congruent partners per
+prime; use $\varphi(q)\gg\sqrt q$. If $q>\sqrt P$, the
+trivial bound $1+P/q$ is still smaller than
+$O(PW^{-1/2}/\log P)$ in this range. These cases cost
+$O(W^{-1/2}/\log^2P)$.
+If $q\le W$, then $|\beta_0|>W/H$. For multiples of $q$
+with $|p-p'|\ge P/\sqrt W$, the distance is exactly
+$|(p-p')\beta_0|$ and the minimum is at most $W^{-1/2}$.
+There are $O(P/(\sqrt W\log P))$ closer partners per prime,
+by the same interval prime bound at modulus one on an interval
+of length $2P/\sqrt W$. Its left endpoint exceeds its length
+for large $W$, as required by that form of the bound. Thus the
+same estimate holds. Take square roots and sum $1/\log P$
+over the dyadic bands, costing $O(\log\log H)$; this proves
+\eqref{d:minor-short}. Apply it to $a_jb$, $Y=cN_j$.
+The squared mean is at most the absolute mean, and projection
+onto the rational complement can only reduce its norm. Since
+$W^{-1/6}=(\log H)^{-1/60}$, it implies
+\eqref{d:short-projected-eq} on the remaining arcs.
+\end{proof}
+
+\begin{corollary}\label{d:short-arcs}
+Let $V=\sum_ic_ib_iA^\circ$ be a finite combination, where the $b_i$ are as
+above with periods $Q_i$, or the complex conjugate of such a combination. For
+every arc $I$ of length $1/M$, $M\ge3$,
+\begin{equation}\label{d:arc-mass}
+ \sigma_V(I)\ll\Bigl(\sum_i|c_i|Q_i\Bigr)^2(\log M)^{-1/100}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+For $3\le M<8$, use $\sigma_V(\mathbb T)\le4(\sum_i|c_i|)^2$. For $M\ge8$, let
+$m$ be the midpoint of $I$ and $H=\lfloor M/4\rfloor$. For $t\in I$ every term
+of $H^{-1}\sum_{h\le H}\e(h(t-m))$ has real part at least $\cos(\pi/4)$, so
+$\sigma_F(I)\le2\|L_{H,-m}F\|^2$ for every $F$. Apply this to $F=b_iA^\circ$,
+use Lemma~\ref{d:short-projected}, and combine the terms by the triangle
+inequality for the spectral projection of $I$. Conjugation reflects the
+spectral measure.
+\end{proof}
+
+\subsubsection{The divisor graph on the projected coordinate}
+
+\begin{proposition}\label{d:projected-flatness}
+For every $c>0$ and every fixed $h\ge1$,
+\begin{equation}\label{d:flat-eq}
+                    \mathbb E_c(\overline{A^\circ}S^hA^\circ)=0.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The proof has four steps. We reduce to convergent prime defects, state the
+divisor graph estimate \eqref{d:graph-input} of \cite{OAI}, bound the
+uncentered graph sum from below in \eqref{d:raw-lower}, and show with
+Corollary~\ref{d:short-arcs} that the centering terms are smaller.
+
+If $\sum_p(1-|a(p)|)/p=\infty$, then $A=0$ almost surely.
+For a finite prime set, multiplicativity bounds $|a_j(n)|$
+by the product of $|a_j(p)|$ over its primes dividing $n$
+exactly once. Its limiting mean is at most
+$\prod_p(1-(1-|a(p)|)(1-1/p)/p)$ on that set. Increasing the
+set makes this zero. We may therefore assume that the defect
+sum converges.
+
+Fix $h$, $1<\xi<2$ and $T_0>0$. For a graph scale $B_0\to\infty$ we use the
+parameters of \cite[(10.1)--(10.6)]{OAI}:
+\[
+ \varepsilon=10^{-4},\quad\eta=\varepsilon/100,\quad
+ \kappa=400/\eta,\quad A_0=\exp(2\kappa),\quad
+ c_* =\varepsilon/100,\quad\vartheta=1/4,
+\]
+\[
+ \mathcal C=\{p:B_0^{1-\eta}<\log p\le B_0\},\quad
+ \mathcal Z=\{p:B_0^{1-\varepsilon}<\log p\le B_0^{1-\eta}\},
+ \quad P_0=\exp(B_0^{1-\varepsilon}).
+\]
+Put $v=\sum_{p\in\mathcal C}1/p$ and
+$L_0=\prod_{p\in\mathcal C}(1+A_0/p)
+       \prod_{p\in\mathcal Z}(1+1/p)$.
+An admissible family $\mathcal D$ consists of squarefree products
+of primes in $\mathcal C\cup\mathcal Z$ with
+\begin{equation}\label{d:admissible-divisors}
+ d>1,\quad H<d\le\xi H,\quad1\le H\le e^{C_0B_0},\quad
+                         \omega(d)\le J=\lceil C_0\log B_0\rceil.
+\end{equation}
+The ceiling here is the one in \cite[(10.3)]{OAI}.
+For a smooth $0\le\phi\le1$ supported in $[-T_0,T_0]$ and
+equal to one on $[-T_0/2,T_0/2]$, define
+\[
+ k_d(n)=\sum_{p\in\mathcal C,\,p\nmid d}\mathbf1_{p\mid n},\quad
+ w_d(n)=\phi((k_d(n)-v)/\sqrt v),\quad
+ \Gamma_d(n)=\mathbf1_{d_{\mathcal C}\mid n}
+       \prod_{p\mid d,\,p\in\mathcal Z}(\mathbf1_{p\mid n}-\vartheta/p).
+\]
+The cutoff has the residue dependence and the lower support
+condition of \cite[(10.4)]{OAI}. Proposition~10.1 of \cite{OAI} says that, for
+arbitrary one-bounded sequences $F,G$ and coefficients
+$|a_d|\le1$, with every graph parameter fixed before the long
+average, the centered sum is $O(L_0B_0^{-1-c_*/2})$.
+Consequently, on our limit model, for bounded $|F|,|G|\le2$,
+\begin{equation}\label{d:graph-input}
+ \left|\sum_{d\in\mathcal D}A_0^{\omega_{\mathcal C}(d)}
+   \mathbb E_{c'}[\Gamma_dw_dF\,S^{hd}(w_dG)]\right|
+                                      \ll L_0B_0^{-1-c_*/2}.
+\end{equation}
+Divide $F,G$ by two to match its stated bounds. The proposition is stated
+for fixed sequences; for tests that vary with $j$, pass to cutoffs $X_j=\lfloor c'N_j\rfloor$ with
+$X_{j-1}/X_j\to0$ and splice the $j$-th pair of tests into
+two fixed sequences on $(X_{j-1},X_j]$. At cutoff $X_j$, the
+earlier part and the final $h\max\mathcal D$ sites cost $o(1)$.
+Thus the estimate for fixed sequences implies the estimate for varying
+continuous tests. Approximate bounded measurable tests
+in $L^2$ with the same bound; invariance and the finite divisor
+sum then prove \eqref{d:graph-input} as stated.
+
+Suppose the left side of \eqref{d:flat-eq} has modulus
+$\gamma>0$. Choose $\xi$ close enough to one that
+$8(\xi-1)<\gamma/8$, then $T_0$ with
+$128/T_0^2<\gamma/8$. Apply \cite[Lemma~11.2]{OAI} to the
+pointwise limits $\bar a,a$. They are one-bounded,
+multiplicative, equal one at $1$, and have convergent prime
+defects. It supplies fixed $C_0,c_0>0$ and, for all large
+$B_0$, an admissible family with
+\begin{equation}\label{d:divisor-mass}
+ |a(d)|^2\ge1/2,\qquad
+ \sum_{d\in\mathcal D}A_0^{\omega_{\mathcal C}(d)}/d
+                                                   \ge c_0L_0/B_0.
+\end{equation}
+Use $c'=Hc$, $F=\overline{A^\circ}$, $G=A^\circ$ in
+\eqref{d:graph-input}. Let $\mathcal U$ be its sum with
+$\Gamma_d$ replaced by $\mathbf1_{d\mid n}$.
+On multiples of $d$ its summand, before the divisor weight,
+is
+\[
+ d^{-1}\mathbb E_{Hc/d}
+       [(J_dw_d)\overline{J_dA^\circ}\,
+                           S^h((J_dw_d)J_dA^\circ)].
+\]
+Here $J_dw_d=w_d$. Equation~\eqref{d:projected-multiplicativity}
+replaces $J_dA^\circ$ by $a(d)A^\circ$ except on
+$(n(n+h),d)>1$, costing at most $16J/P_0$ inside the expectation.
+Residue counting gives mean $v+O(J/P_0)$ and variance at most
+$v$ for $k_d$. Since $v\to\infty$, Chebyshev bounds each
+failure of $w_d=1$ by $16/T_0^2$. Removing both cutoffs costs
+at most $128|a(d)|^2/T_0^2$. Finally the correlation at height
+$Hc/d\in[c/\xi,c]$ differs from that at $c$ by at most
+$8(\xi-1)$, by normalized restriction. Rotate by the conjugate
+direction of the correlation. For large $B_0$ each resulting
+real part before $1/d$ is at least $\gamma/4$. Thus
+\begin{equation}\label{d:raw-lower}
+                              |\mathcal U|\ge(\gamma c_0/4)L_0/B_0.
+\end{equation}
+
+Expand the centering product and remove its leading term. Each
+remaining term has $d=uw$, $w>1$ a product of a nonempty
+subset of its $\mathcal Z$-primes, coefficient
+$(-\vartheta)^{\omega(w)}/w$, and divisibility condition
+$u\mid n$. Its cutoff is $w_d=w_u$. Restrict to multiples of
+$u$ and use \eqref{d:projected-multiplicativity}, with total
+replacement error $O(L_0J/P_0)$. For fixed $u$ put $M=H/u$;
+the remaining expression is bounded by the modulus of
+\begin{equation}\label{d:centering-inner}
+     \sum_{M<w\le\xi M}\frac{c_w}{w}
+          \langle S^{hw}V,V\rangle,
+      \qquad V=w_uA^\circ\hbox{ in }\eta_{Hc/u},
+\end{equation}
+where $|c_w|\le1$ and only $P_0$-rough integers occur.
+Any nonempty inner sum has
+$P_0/\xi\le M\le e^{C_0B_0}$; also $\sum_w1/w=O(1)$ and
+$\sum_uA_0^{\omega_{\mathcal C}(u)}/u\le L_0$.
+Fourier inversion of $\phi$ writes
+\[
+ w_u(n)=\int_{\mathbb R}\widehat\phi(s)\,\e(-s\sqrt v)\,
+               \e\bigl(s\,k_u(n)/\sqrt v\bigr)\,ds .
+\]
+The integrand is a function $b$ as in Lemma~\ref{d:short-projected} with
+$Q=1$, since $k_u=\omega_{\mathcal P}$ for the primes $\mathcal P$ of
+$\mathcal C$ that do not divide $u$. The proof of Corollary~\ref{d:short-arcs},
+with the triangle inequality for this integral, gives \eqref{d:arc-mass} for
+$V$ with the factor $\|\widehat\phi\|_1^2$, uniformly in $B_0$ and $u$.
+
+For $Q_M(\alpha)=\sum(c_w/w)\e(hw\alpha)$,
+\cite[Lemma~12.3, (12.10)]{OAI} gives
+\[
+                   \int_{\mathbb T}|Q_M|^4
+                 \ll M^{-1}B_0^{-4+4\varepsilon}(\log B_0)^6.
+\]
+To transfer this integral to $\sigma_V$, convolve $|Q_M|^4$
+with $2F_{2L}-F_L$, where $F_L$ is the Fej\'er kernel and
+$L=\lceil10hM\rceil$. Its Fourier coefficients are one on
+the support of this polynomial, and its modulus is
+$O_h(M(1+M\|t\|)^{-2})$. Partition into arcs of length
+$1/M$ and use \eqref{d:arc-mass} to get
+\[
+ \int|Q_M|^4\,d\sigma_V
+           \ll M(\log M)^{-1/100}\int_{\mathbb T}|Q_M|^4.
+\]
+The spectral theorem and H\"older, with $\sigma_V$ of mass at
+most four, bound \eqref{d:centering-inner} by
+\[
+ B_0^{-1+\varepsilon-(1-\varepsilon)/400}
+                         (\log B_0)^{3/2}=o(B_0^{-1}).
+\]
+The exponent is negative beyond $-1$ because
+$(1-10^{-4})/400>10^{-4}$. Summing the $u$ weights gives
+$o(L_0/B_0)$ for all centering terms. Together with
+\eqref{d:graph-input} this contradicts \eqref{d:raw-lower} and
+proves \eqref{d:flat-eq}.
+\end{proof}
+
+\subsubsection{Restoring the twist and allowing general bounds}
+
+In the common model at $c=1$,
+\begin{equation}\label{d:phase-coordinate}
+                         SZ=\exp(\mathrm i\tau/x)Z,
+                         \qquad |Z|=1.
+\end{equation}
+For $n\ge\delta N_j$, this follows from
+$t_j\log(1+1/n)=t_j/n+O_\delta(N_j^{-1})$; let $\delta\downarrow0$.
+The original coordinate is $ZA$. The conditional expectation
+of $\overline{A^\circ}S^hA^\circ$ given $x$ is zero, because
+its integrals over every initial height interval vanish by
+Proposition~\ref{d:projected-flatness}. Multiplying by
+$\exp(\mathrm ih\tau/x)$ proves that $ZA^\circ$ has zero
+nonzero Fourier coefficients and thus constant spectral density.
+Write $\mathcal RA=\sum_{\alpha\in\mathbb Q/\mathbb Z}A_\alpha$
+orthogonally. The spectral measure of $ZA_\alpha$ is the image
+of $|A_\alpha|^2d\eta_1$ by
+\[
+                         (x,\ldots)\mapsto\alpha+\tau/(2\pi x)\pmod1.
+\]
+If $\tau=0$ it is an atom at $\alpha$. If $\tau\ne0$ it is
+absolutely continuous: the weighted height marginal is absolutely
+continuous, and on $[\delta,1]$ the map before reduction has a
+Lipschitz inverse; null sets remain null after countably many
+integer translates and $\delta\downarrow0$. Let $\kappa$ be Haar measure plus a finite measure with an atom at every
+rational point. The vectors whose spectral measures are absolutely continuous
+with respect to $\kappa$ form a closed subspace: it is the intersection of the
+kernels of the spectral projections of $\kappa$-null sets. It contains $ZA^\circ$ and every $ZA_\alpha$,
+hence $ZA$. This proves Theorem~\ref{d:weight-spectrum} for
+one-bounded weights on initial intervals.
+
+For a general bound $C\ge1$, define
+$c_{j,p}=\max(1,\sup_{l\ge1}|u_j(p^l)|)$ and the multiplicative
+one-bounded $u'_j$ by $u'_j(p^l)=u_j(p^l)/c_{j,p}$ for $l\ge1$.
+Products of the $c_{j,p}$ over finite prime sets are at most
+$C$, by choosing one prime power at each and using
+multiplicativity; hence $\sum_p(c_{j,p}-1)\le C-1$.
+Take pointwise limits $c_{j,p}\to c_p$. In
+\[
+                 u_j(n)=u'_j(n)\prod_{p\mid n}c_{j,p},
+\]
+truncating to $p\le R$ has mean error at most
+$C\sum_{p>R}(c_{j,p}-1)/p\le C(C-1)/R$, by telescoping and
+counting multiples. Its pointwise bound $2C$ gives a vanishing
+mean-square error too. Thus in a common model the original
+coordinate is the $L^2$ limit of the reduced coordinate times
+$\prod_{p\le R,\,p\mid n}c_p$. These are bounded periodic
+multipliers; their finite Fourier series translate spectra by
+rational points and preserve the closed subspace just described.
+This proves the assertion for bounded multiplicative weights
+without dividing a multiplicative function by a global constant.
+
+For intervals of limiting relative length $c>0$, positivity
+bounds their probability by $c^{-1}$ times a full initial-interval
+limit. Lemma~\ref{d:spectral-transport} with transformation $S$,
+$a=1$, and $K=1/c$ gives the same spectral domination, proving
+the last clause of Theorem~\ref{d:weight-spectrum}.
+
+\begin{lemma}[The height and residue projection]\label{d:height-projection}
+In the model at $c=1$ let $\mathcal H_0$ be the closed subspace of functions
+of the height alone, and $\mathcal H$ that of functions of the height and the
+residues. Then $\mathcal RA\in\mathcal H$. Suppose now that $u_j=g$ for all
+$j$, where $g$ is a fixed bounded multiplicative function, and let $B$ be the
+coordinate of $g$. Then
+\[
+ \mathcal RB=0\quad(\tau\ne0),\qquad
+                         \mathcal RB\in Z\mathcal H\quad(\tau=0).
+\]
+The same holds in every stationary extension of the model and after
+restriction to a height interval of positive length.
+\end{lemma}
+\begin{proof}
+The second assertion of Lemma~\ref{d:short-projected} says that
+the distance of the unprojected mean $L_{H,0}(bA)$ to
+$\mathcal H_0$ tends to zero. The same holds for
+$b(n)=\e(-an/q)$ by its finite multiplicative
+decomposition, at each fixed $q$. The mean ergodic theorem
+therefore puts the invariant projection of
+$\e(-an/q)A$ in $\mathcal H_0$. Multiplication by
+$\e(an/q)$ maps the invariant space unitarily onto
+the $\e(a/q)$ eigenspace. Hence every rational
+eigenprojection of $A$ belongs to $\mathcal H$, and so does
+their orthogonal sum. The twist restoration above shows that
+$ZA^\circ$ and, if $\tau\ne0$, also $Z\mathcal RA$ are
+absolutely continuous. If $\tau=0$, $Z$ is invariant and
+$\mathcal R(ZA)=Z\mathcal RA$. The periodic multipliers in
+the bounded reduction commute with $\mathcal R$ and preserve
+$\mathcal H$; $Z\mathcal H$ is closed because $|Z|=1$.
+Finally the strong-limit description of $\mathcal R$ commutes
+with pullback to an extension and with restriction to an
+invariant subset of positive measure. Moving endpoints cause
+no additional issue because height has a continuous marginal.
+\end{proof}
+
+\subsection{Slow logarithmic phases on arbitrary morphic factors}
+\label{d:logarithmic-section}
+
+\begin{theorem}\label{d:logphase}
+For every morphic word, every fixed $D\ge1$, fixed periodic
+sequence $b$, and fixed $F\in C(X_w)$, if $|t|\to\infty$
+and $|t|/N\to0$, then
+\begin{equation}\label{d:logphase-eq}
+ \sup_{y\in X_w,\ I\subseteq[1,N]}
+       \left|\sum_{n\in I}n^{\mathrm it}b(n)F(T^{Dn}y)\right|=o(N).
+\end{equation}
+This also holds on continuous factors and with arbitrary
+admissible shifts of the initial point.
+\end{theorem}
+
+Apply the fixed recodings of Lemmas~\ref{d:erasure} and
+\ref{d:cylinder-recoding}, proved in Section~\ref{sec:morphic}.
+Translate an arbitrary two-sided cylinder first, and use
+uniform approximation for continuous functions.
+Take $q=D$ times a period of $b$. An occurrence of the sampled
+factor uses positions $r=Dn+h$ with arbitrary $h$. Encode the
+condition $D\mid r-h$ and the multiplier $b((r-h)/D)$ in the
+numerical letters, using the finitely many $h\bmod q$.
+On these positions the phase is $D^{-\mathrm it}(r-h)^{\mathrm it}$.
+Thus it suffices to prove the following claim, after increasing
+the scale by the fixed factor $D$ and discarding an initial
+interval of relative length $\delta$.
+
+\begin{proposition}\label{d:log-factors}
+Let $0<\delta<1$ be fixed, $s=N/|t|\to\infty$, and $s/N\to0$.
+Give the output letters fixed complex values of modulus at most
+one. For every factor of length $H$, placed consecutively at
+real positions $A,A+1,\ldots,A+H-1$ in $[\delta N,N]$,
+\begin{equation}\label{d:factor-phase}
+                  \sum_{r<H}v_r(A+r)^{\mathrm it}=o(N)
+\end{equation}
+uniformly over factors and placements.
+\end{proposition}
+
+Call such a placement admissible. We use repeatedly
+\begin{equation}\label{d:phase-derivative}
+ |(x^{\mathrm it})'|\le(\delta s)^{-1},\qquad
+ \left|\sum_{r<H}(A+r)^{\mathrm it}\right|
+                                     \ll_\delta s+H/s.
+\end{equation}
+The second bound follows by comparison with the integral, with
+error $O_\delta(H/s)$, and its primitive
+$x^{1+\mathrm it}/(1+\mathrm it)$. A uniform little-oh assertion
+can be checked along arbitrary sequences of placements, passing
+to further subsequences whenever necessary.
+
+\subsubsection{Growth types and limiting profiles of complete words}
+
+Take a power making all recurrent diagonal blocks positive.
+For $U_j(a)=\pi\sigma^j(a)$, the length and letter-sum columns
+are $M^ju$ and $M^jv$, where $u>0$ and $|v_a|\le u_a$.
+For every source letter there are $\lambda_a\ge1$, $d_a\ge0$,
+$c_a>0$, and $m_a\in\mathbb C$ such that
+\begin{equation}\label{d:word-growth-type}
+ L_j(a)\sim c_aj^{d_a}\lambda_a^j,
+ \qquad (M^jv)_a/L_j(a)\longrightarrow m_a.
+\end{equation}
+To see this restrict to reachable components. The maximal Perron
+value is the only eigenvalue of that modulus after powering;
+a connecting path gives a positive lower bound of its
+exponential order. Jordan expansion supplies the leading
+polynomial and its positive coefficient. Domination by $M^ju$
+bounds the degree of the letter-sum polynomial and proves the
+second limit. The same holds for any fixed nonempty word,
+using the largest type $(\lambda,d)$ in lexicographic order.
+
+Call a letter polynomial if $\lambda_a=1$, exponential otherwise.
+A polynomial letter has only polynomial descendants. Every
+reachable recurrent block in that case is $(1)$, since a positive
+integer matrix of larger size has Perron value at least two.
+All remaining eigenvalues are zero, so its lengths and sums are
+eventually exact polynomials. Degree-zero words stabilize after
+another power, since their source tuples range over a finite set.
+A recurrent polynomial letter of positive degree satisfies
+\begin{equation}\label{d:polynomial-word-shape}
+ \sigma(a)=v_a a w_a,\qquad
+ U_j(a)=U_{j-1}(v_a)\cdots U_0(v_a)\pi(a)
+                              U_0(w_a)\cdots U_{j-1}(w_a),
+\end{equation}
+where both side words consist of strict descendants. The difference
+$L_{j+1}(a)-L_j(a)=L_j(v_a)+L_j(w_a)$ shows that their
+degrees are at most $d_a-1$, with equality for at least one
+nonempty side.
+A transient polynomial letter reduces to a fixed finite list
+$U_{j-e}(b)$ of recurrent polynomial letters: follow each branch
+until its first recurrent letter, in at most $|\mathcal A|$
+steps, since a transient vertex cannot recur.
+
+For a fixed growing word $v$, with length $l_j=L_j(v)$,
+define its profile measure
+\[
+               \rho_{j,v}=l_j^{-1}\sum_{r<l_j}U_j(v)[r]\,
+                                                        \delta_{r/l_j}.
+\]
+These converge weakly to a measure with bounded density.
+For a recurrent polynomial letter of degree $d>0$, each side
+in \eqref{d:polynomial-word-shape} has at most two partial
+pieces in any subinterval. Its longest constituent is
+$O(j^{d-1})$. Replace complete constituents by their limiting
+means from \eqref{d:word-growth-type}; discard a fixed finite
+set of small indices and use a uniform bound on the remaining
+mean errors. This gives error $o(j^d)$ uniformly over subintervals.
+The side proportions have limits by polynomial summation, so
+the profile is constant on each of at most two limiting intervals.
+Transient letters and fixed concatenations follow by their
+limiting length proportions.
+For an exponential letter, decompose into words of level $j-r$
+with fixed $r$. Every piece's relative length and relative sum has a limit.
+Only pieces of the same growth type can have nonzero limiting
+proportion, and their maximum is at most $C_a\lambda_a^{-r}$,
+with $C_a$ independent of $r$. Replacing a continuous test by
+its left-endpoint value on each piece costs its modulus of
+continuity at $2C_a\lambda_a^{-r}$ in the upper limit.
+Let $r\to\infty$ to obtain a Cauchy limit. Finally
+$|\int f\,d\rho|\le\int|f|$ follows from the unit-spaced
+Riemann sums, proving a density bounded by one.
+Profile convergence is uniform on the family
+$\exp(\mathrm iyx)$ for $y$ in a fixed compact interval, by a
+finite net and the uniform total-variation bound.
+
+\subsubsection{Ordered lists of polynomial words}
+
+\begin{lemma}\label{d:ordered-lists}
+Let $v$ be a fixed polynomial word of degree $d$, with
+$l_i=L_i(v)\sim ci^d$. Suppose that every fixed complete word
+of degree at most $d$ has phase sum $o(L_i)$ whenever
+$L_i/s\to\infty$, uniformly in admissible placements.
+Let $V$ concatenate $U_i(v)$ for successive indices from $a$
+to $b$ or from $b$ to $a$, and let $H=|V|$.
+Its phase sum is $o(H)$ if either $a=0$ and $H/s\to\infty$,
+or $H\ge\epsilon N$ for a fixed $\epsilon>0$.
+\end{lemma}
+\begin{proof}
+For $d=0$, all but a fixed initial list are repetitions of the
+same bounded word. On each residue modulo its length use
+\eqref{d:phase-derivative}, after scaling by that length, to
+get $O(1+s+H/s)=o(H)$. Suppose $d>0$. Necessarily $b\to\infty$.
+If $K=b-a+1$ is bounded, pass to a fixed $K$; each piece has
+length comparable to $H\gg s$, and the hypothesis applies.
+Otherwise take $K\to\infty$ and limits
+$a/b\to\alpha\in[0,1]$, $b^d/s\to L\in[0,\infty]$.
+Uniformly $H\asymp Kb^d$, since at least half the indices
+are at least $b/2$, or all are.
+
+If $L=0$, all pieces have length $o(s)$. Replacing their letters
+by their piece means costs at most
+$2\sum_i l_i^2/(\delta s)=o(H)$, by the zero sum of the
+differences and the derivative bound. Replace these means by
+their common limit, discarding finitely many small indices;
+then apply \eqref{d:phase-derivative} to the whole interval.
+If $L=\infty$, indices $i\ge\xi b$ have $l_i/s\to\infty$
+uniformly for fixed $\xi>0$. The hypothesis applies there.
+The lower indices total $O(\xi^{d+1}b^{d+1}+1)$; if present,
+$K\ge b/2$, so their relative cost is $O(\xi^{d+1})+o(1)$.
+Let $\xi\downarrow0$.
+
+For $0<L<\infty$, number pieces in their concatenation order by
+$k<K$, write their indices $i_k$ and starts $A_k$, and take
+$A_0/N\to X\in[\delta,1]$, $H/N\to Y$. For $u\in[0,1]$ set
+\[
+ z(u)=\alpha+(1-\alpha)u\quad\hbox{or}\quad1-(1-\alpha)u,
+ \quad B(u)=cLz(u)^d,
+ \quad E(u)=X+Y\frac{\int_0^uB}{\int_0^1B}.
+\]
+The eventual polynomial formula and uniform partial Riemann
+sums give $l_{i_k}/s=B(k/K)+o(1)$ and
+$A_k/N=E(k/K)+o(1)$ uniformly, with
+$H/(Ks)\to\int_0^1B$. Fix the sign $\varepsilon$ of $t$.
+For $\Theta_k=t\log A_k$, Taylor's formula gives
+\[
+       \Theta_{k+1}-\Theta_k
+                =\varepsilon B(k/K)/E(k/K)+o(1)=:\omega(k/K)+o(1).
+\]
+The Taylor remainder is $O_\delta(s/N)$. On a piece the relative phase at
+offset $r$ is $\exp(\mathrm i\omega(k/K)r/l_{i_k})+o(1)$.
+Using the limiting profile $\rho$ of $v$, the full sum divided
+by $Ks$ is
+\begin{equation}\label{d:ordered-phase-average}
+ K^{-1}\sum_{k<K}\exp(\mathrm i\Theta_k)F(k/K)+o(1),
+ \qquad F(u)=B(u)\int_0^1\exp(\mathrm i\omega(u)x)\,d\rho(x).
+\end{equation}
+The convergence is uniform on the compact frequency range;
+the finitely many small-index pieces have vanishing relative
+weight, and $F$ is continuous.
+
+The resonance equation $\omega(u)\in2\pi\mathbb Z$ holds on
+only a finite set. If $\alpha<1$, $B$ has positive degree $d$;
+$E$ has degree $d+1$ when $Y>0$ and is a positive constant
+when $Y=0$, so $B/E$ is nonconstant. If $\alpha=1$, the
+alternative $a=0$ is impossible, hence $Y\ge\epsilon$;
+$B$ is a positive constant and $E$ is nonconstant linear.
+Since $\omega$ is bounded, only finitely many integers can
+occur, and each level equation is a nonzero polynomial equation.
+Average \eqref{d:ordered-phase-average} over its first $J$
+translates. Endpoints cost $O(J/K)$; the increment formula and
+uniform continuity give upper limit at most
+\[
+ \int_0^1|F(u)|\left|J^{-1}\sum_{j=0}^{J-1}
+                                      e^{\mathrm ij\omega(u)}\right|du.
+\]
+Take $J\to\infty$ and use dominated convergence away from the
+finite resonance set. This proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{d:polynomial-phase}
+For every polynomial word $v$, its complete $U_i(v)$ has phase
+sum $o(L_i(v))$ when $L_i(v)/s\to\infty$. Every contiguous
+factor of these words has phase sum $o(N)$ uniformly in its
+level, factor, and admissible placement.
+\end{proposition}
+\begin{proof}
+Induct on degree. Bounded words are immediate. For a recurrent
+letter of degree $d>0$, each side of full order $i^d$ in
+\eqref{d:polynomial-word-shape} is an initial ordered list
+of lower-degree words. Lemma~\ref{d:ordered-lists}, by induction,
+gives $o(i^d)$ if $i^d/s\to\infty$; smaller sides and the
+central word cost $o(i^d)$. Transient letters and fixed words
+are finite concatenations and follow by retaining their
+maximal-order pieces.
+For a factor in a recurrent letter there are at most two
+partial side lists and a bounded middle. Each partial list
+contains consecutive full pieces and at most two cut pieces.
+The cut pieces are factors of lower-degree words and are
+covered by induction. Pass to a limit of the total length of
+the full list divided by $N$. At zero use the trivial bound;
+at a positive limit use the second clause of
+Lemma~\ref{d:ordered-lists}, by induction. Transient letters
+and fixed words need only finitely many such estimates.
+\end{proof}
+
+\subsubsection{Exponential words and arbitrarily high boundary paths}
+
+\begin{lemma}\label{d:exponential-phase}
+For each exponential letter $a$, if $L_j(a)/s\to\infty$,
+its complete word has phase sum $o(L_j(a))$, uniformly in
+admissible placements.
+\end{lemma}
+\begin{proof}
+Choose $K>1$ so that for every edge of equal exponential type
+$a\to b$, $L_k(a)/L_{k-1}(b)<K$ at all large $k$.
+Fix $R>1$. Split each exponential tile longer than $KRs$;
+keep exponential children of length in $[Rs,KRs]$, split
+larger ones, and discard all others, including polynomial
+children of any length. At large $s$ this stops above level zero.
+The discarded relative length tends to zero at fixed $R$.
+At level $k$ the number of parents of type $a$ is at most the
+original length divided by $L_k(a)$, by disjointness. An edge
+to a smaller exponential rate or a polynomial child therefore
+costs a tail of the convergent series
+\[
+                  \sum_{k:L_k(a)>KRs}L_{k-1}(b)/L_k(a)=o(1).
+\]
+Equal-type children cannot be discarded by the choice of $K$.
+For equal exponential rate but lower polynomial degree, discard
+only when $L_k(a)>KRs$ and $L_{k-1}(b)<Rs$. These conditions
+give $k=\log_\lambda s+O_R(\log\log s)$, with upper error
+$O_R(1)$, and the length ratio is $O(1/k)$. Their total is
+$O_R(\log\log s/\log s)$. There are finitely many edges.
+
+A kept tile of length $l$ and start $A$ has
+\[
+ (A+r)^{\mathrm it}=A^{\mathrm it}
+         \exp(\mathrm i(tl/A)r/l)+O_{R,K,\delta}(s/N).
+\]
+Its frequency has modulus between $R$ and $KR/\delta$, and
+all kept levels tend to infinity uniformly. The profile
+convergence therefore bounds the upper normalized sum by
+\[
+ \max_{b\ {\rm exponential}}\sup_{|y|\ge R}
+                           \left|\int_0^1e^{\mathrm iyx}\,d\rho_b(x)\right|.
+\]
+This tends to zero with $R$ by the Riemann--Lebesgue lemma,
+since the profiles have bounded densities and form a finite list.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{d:log-factors}]
+Take one more power so the maps to first and last exponential
+children are idempotent. Every exponential letter has such a
+child; polynomial letters have none, so the maps for a power
+are their powers. Finite self-maps have a common idempotent power.
+Embed the factor in an arbitrarily high substituted word and
+descend while a single child contains it. A polynomial child
+is handled by Proposition~\ref{d:polynomial-phase}, and level
+zero is bounded. At the first split there are boundedly many
+complete children and at most a prefix and suffix. Complete
+polynomial children are already handled; complete exponential
+ones of positive relative length use
+Lemma~\ref{d:exponential-phase}, and those of vanishing relative
+length use the trivial bound.
+
+For a prefix, descend along the child containing its last
+position, keeping all preceding siblings in full. For a suffix
+use the first position and later siblings. Stop at a polynomial
+path child and use Proposition~\ref{d:polynomial-phase}, or
+at level zero. Choose $k_0=\lceil C\log N\rceil$ so that
+every exponential tile of level at least $k_0$ has length
+greater than $N$. At these high levels no complete exponential
+sibling can be kept. The exponential path therefore follows
+the first exponential child for a prefix, and the last for a
+suffix. After at most one step its letter is fixed by
+idempotence. Apart from one initial and one possible final
+step, the full siblings shed along this arbitrarily long path
+are $U_i(v)$ for consecutive levels $i$, with one fixed
+polynomial word $v$, in their increasing or decreasing order.
+If this list has positive limiting proportion of $N$, use
+Lemma~\ref{d:ordered-lists} and
+Proposition~\ref{d:polynomial-phase}; otherwise its cost is
+trivial. The finitely many exceptional polynomial siblings
+are covered by the same proposition.
+
+Below level $k_0$, the total length of all complete polynomial
+siblings is $O((1+\log N)^{d+1})=o(N)$ for the maximal
+polynomial degree. For each exponential type, successive
+length ratios tend to a number greater than one. Thus all
+complete exponential siblings of length at most $\epsilon N$
+total $O(\epsilon N+1)$, by a geometric sum, with bounded
+multiplicity per level. The others number at most $1/\epsilon$
+per path, since they are disjoint, and each gives $o(N)$
+uniformly at fixed $\epsilon$ by
+Lemma~\ref{d:exponential-phase}. Let $\epsilon\downarrow0$.
+This proves the proposition for both boundary paths and hence
+the factor. The reduction before the proposition, followed by
+$\delta\downarrow0$, proves Theorem~\ref{d:logphase}.
+\end{proof}
+
+\subsection{The rational pairing and completion of the fixed-weight theorem}
+\label{d:completion}
+
+\begin{proposition}\label{d:rational-pairing}
+Let $g$ be fixed, bounded, multiplicative, and satisfy
+\eqref{eq:main-aperiodicity}. For joint empirical limits on intervals
+$I_j\subseteq[1,N_j]$ of positive lower relative length of
+\[
+                         (T^{Dn}y_j,S^n\bar g),\qquad y_j\in X_w,
+\]
+the rational spectral projection $\mathcal RB$ of the weight
+coordinate is orthogonal to every $L^2$ function of the system
+variable.
+\end{proposition}
+\begin{proof}
+Pass to limiting interval endpoints divided by $N_j$ and to
+a common extension of the joint model and the model of
+Lemma~\ref{d:height-projection}. The given limit is a factor
+of its restriction to the resulting height interval.
+If $\tau\ne0$, Lemma~\ref{d:height-projection} gives
+$\mathcal RB=0$. Otherwise pass to a further subsequence with
+either $|t_j|\to\infty$ or $t_j\to t\in\mathbb R$.
+
+In the first case $|t_j|/N_j\to0$. The span of
+$Z\mathbf1_{x\in J}\mathbf1_{n\equiv a\pmod q}$ is dense in
+$Z\mathcal H$. For a cylinder $F$ of the system variable,
+its pairing with this vector is the limit of
+\[
+ |I_j|^{-1}\sum_{\substack{n\in I_j,\ n/N_j\in J\\n\equiv a\pmod q}}
+                         n^{-\mathrm it_j}F(T^{Dn}y_j).
+\]
+It vanishes by Theorem~\ref{d:logphase}. The height indicators have null
+boundaries and residue tests are clopen. Uniform approximation
+then gives the result for continuous $F$, and density in its
+marginal $L^2$ gives all functions. Since
+$\mathcal RB\in Z\mathcal H$, this proves the required pairing.
+
+In the other case take also $N_j^{\mathrm it_j}\to z$.
+Uniformly away from height zero, $Z=zx^{\mathrm it}$ in the
+limit, so $\mathcal RB\in\mathcal H$. But $B$ is orthogonal
+to every $\mathbf1_{x\in J}\mathbf1_{n\equiv a\pmod q}$,
+by \eqref{eq:main-aperiodicity} and subtraction of prefixes; prefixes
+of length $o(N_j)$ are harmless by boundedness.
+Thus $B\perp\mathcal H$. Since
+$\mathcal H\subseteq\operatorname{ran}\mathcal R$, its
+rational projection is also orthogonal to $\mathcal H$ and
+lies in it, hence is zero. This proves the proposition.
+\end{proof}
+
+The scope of the two conclusions is recorded in
+Remark~\ref{d:scope}.
+
+
+
+
+
+

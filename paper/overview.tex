@@ -1,0 +1,373 @@
+\documentclass[10pt]{amsart}
+\input{preamble}
+\geometry{margin=24mm}
+\hypersetup{pdftitle={Gelfond's problem for polynomials and Sarnak's conjecture for morphic sequences: an overview},pdfcreator={}}
+\externaldocument[L-]{gelfond_sarnak_morphic}
+\newcommand{\formalizationlabel}{L-app:formalization}
+\input{author-note}
+\title[Overview: Gelfond's problem and Sarnak's conjecture]{Gelfond's problem for polynomials and Sarnak's\\ conjecture for morphic sequences: an overview}
+\date{}
+\begin{document}
+\begin{abstract}
+For distinct bases $q_1,\ldots,q_r$ and moduli $m_i$ coprime to $q_i-1$, the
+sums of digits $s_{q_i}(\lfloor F(n+j)\rfloor)\bmod m_i$ are jointly
+equidistributed with a power saving, over the integers and over the primes,
+for every real polynomial $F$ of degree at least two with positive leading
+coefficient. This and a one-position version for rational affine $F$ answer the three
+questions of Gelfond from 1968 for these moduli. The method extends to
+automatic sequences, where it proves two conjectures of Drmota and Rivat, and
+to Zeckendorf, Ostrowski and Pisot numeration. Every morphic sequence
+satisfies Sarnak's conjecture, uniformly on its orbit closure and with changing
+points. Every primitive substitution on two letters has purely singular
+spectrum. This overview states the main results, explains the proofs on four
+examples and lists open questions. All theorems are formally verified in
+Lean~4.
+\end{abstract}
+\maketitle
+
+\section{The questions}
+
+A finite automaton that reads the binary digits of $n$ produces the
+Thue--Morse sequence $t(n)=(-1)^{s_2(n)}$, where $s_q(n)$ is the sum of the
+base-$q$ digits of $n$. The rule $a\mapsto ab$, $b\mapsto a$ produces the
+Fibonacci word. Sequences of this kind have very little complexity. We ask
+how they behave along sequences from arithmetic:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item How are the digit sums of $P(n)$ distributed, for a polynomial $P$, and
+those of $P(p)$ for primes $p$?
+\item Are the sequences orthogonal to the M\"obius function $\mu$?
+\item What is the spectrum of the dynamical systems they generate?
+\end{enumerate}
+The full paper answers these questions in Theorems~\ref{L-master:B}
+to~\ref{L-master:E}. We state them here in slightly simplified form as
+Theorems~B to~E, with the same letters. References of the form
+``Theorem~3.4'' and all section and appendix numbers refer to the full paper.
+Theorem~A of the full paper is a technical transfer theorem, described in
+\S\ref{sec:method}.
+
+We write $\Liou$ for the Liouville function and $\e(t)=e^{2\pi it}$. For a
+sequence $a$, $X_a$ is its orbit closure under the shift $T$. A bounded
+multiplicative function $u$ is called \emph{aperiodic} if
+$\sum_{n\le N,\,n\equiv a\,(q)}u(n)=o(N)$ for all $a,q$. The functions $\mu$
+and $\Liou$ are aperiodic.
+
+\section{Digit sums along polynomials}
+
+Gelfond \cite{gelfond1968} asked in 1968 for the joint distribution of
+$s_{q_1}(n)\bmod m_1$ and $s_{q_2}(n)\bmod m_2$, for the distribution of
+$s_q(p)\bmod m$ over the primes, and for that of $s_q(P(n))\bmod m$ for
+polynomials $P$. B\'esineau and Kim answered the first question
+\cite{besineau1972,kim1999}, and Mauduit and Rivat answered the second
+\cite{mrprimes} and the third for squares \cite{mrsquares}. For higher degree
+the third question was known for large prime bases \cite{dmrpolynomial} and,
+without a rate, for cubic polynomials \cite{chen2026c}.
+
+\setcounter{maintheorem}{1}
+\begin{maintheorem}[Joint digit words]
+Let $q_1,\ldots,q_r\ge2$ be distinct and let $m_i\ge2$ with
+$(m_i,q_i-1)=1$. Let $F$ be a real polynomial of degree at least two with
+positive leading coefficient, or $F(x)=\lambda x^c$ with $\lambda>0$ and
+nonintegral $c>1$. For every $\ell\ge1$ there is $\eta>0$ such that for all
+residues $a_{i,j}$
+\[
+ \#\{n\le N:s_{q_i}(\lfloor F(n+j)\rfloor)\equiv a_{i,j}\ (m_i),\
+     1\le i\le r,\ 0\le j<\ell\}
+     =N\prod_{i=1}^r m_i^{-\ell}+O(N^{1-\eta}).
+\]
+For primes in place of integers $n$ the count is
+$\pi(N)\prod_im_i^{-\ell}+O(N^{1-\eta}/\log N)$. For $F(x)=\alpha x+\beta$
+with rational $\alpha>0$ the same holds with $\ell=1$.
+\end{maintheorem}
+
+\paragraph{Example 1: Thue--Morse.}
+Every word $\varepsilon\in\{-1,1\}^\ell$ occurs in $t(n^2),t((n+1)^2),\ldots$
+with frequency $2^{-\ell}$ \cite{dmrnormal}. Theorem~B gives this for all
+polynomials of degree at least two, for the values at primes, and jointly
+with other bases. For instance, the triple
+\[
+ \bigl(s_2(n^3)\bmod2,\ s_3(n^3)\bmod5,\ s_4(n^3)\bmod2\bigr)
+\]
+is normal, although the bases $2$ and $4$ are dependent. In degree one a
+single position is the most one can expect: from $t(2n)=t(n)$ and
+$t(2n+1)=-t(n)$ one gets
+$\frac1N\sum_{n\le N}t(n)t(n+1)\to-\frac13$.
+
+\smallskip
+The condition $(m,q-1)=1$ is needed because $s_q(n)\equiv n\pmod{q-1}$. If
+$d=(m,q-1)>1$, the residue of $s_q(\lfloor F(n)\rfloor)$ modulo $d$ is that of
+$\lfloor F(n)\rfloor$, and the residue modulo $m$ is uniform given this one
+(Theorem~\ref{L-b:thm-all-moduli}). The moduli may grow with $N$, and there is a
+local limit theorem for the value of $s_q(P(n))$ itself.
+
+\subsection{Automatic sequences}
+For an automatic sequence $a$ the full paper proves
+\[
+ \sup_{x\in X_a}\ \sup_{I\subseteq[1,N]}
+ \left|\sum_{n\in I}u(n)f(T^{P(n)}x)\right|=o(N)
+\]
+for every continuous $f$, every polynomial $P:\N\to\N_0$ and every bounded
+aperiodic multiplicative $u$ (Theorems~\ref{L-thm:automatic-orbit}
+and~\ref{L-b:aperiodic-orbit}). If $a$ is primitive,
+$\sum_{n\le N}\Lambda(n)a(P(n))\sim cN$ for some $c$
+(Theorem~\ref{L-thm:automatic-prime}). For $u=\mu$ and $f(x)=x_0$ these are two
+conjectures of Drmota and Rivat \cite[pp.~2--3]{drmotaRivat2025}. The letters of
+$a$ have the same densities along $\lfloor n^c\rfloor$, $c>1$ nonintegral, as
+along $n$, which was conjectured in \cite{adm2022}
+(Corollary~\ref{L-cor:adm-densities}). For $P(n)=n$ and $u=\mu$ the first
+statement is M\"ullner's theorem \cite{muellner2017}.
+
+\section{Pisot numeration}\label{sec:pisot}
+
+Every positive integer is a unique sum of nonconsecutive Fibonacci numbers.
+Let $z(n)$ be the number of summands. This Zeckendorf digit sum is one case of
+the numeration systems treated in Section~\ref{L-sec:pisot}: expansions in
+powers of a real Pisot number, digit systems with place values
+$G_i=\operatorname{Tr}(c\beta^i)$, and Ostrowski expansions.
+
+\begin{maintheorem}[Pisot numeration, simplified]
+Let $z$ be one of the digit sums in Table~\ref{L-tab:numeration-scores} and
+let $D_z$ be the integer given there. Let $P$ be an integer-valued
+polynomial with positive leading coefficient, and let
+$h\in\{1,\mu,\Liou,\Lambda\}$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item There is $c>0$ with
+\[
+ \sum_{n\le N}h(n)\e(\theta z(P(n)))
+   \ll N^{1-c\|D_z\theta\|^2}\log^6(2N)
+\]
+uniformly in $\theta\in\R$.
+\item If $a$ is the output of a finite automaton reading these digits, then
+$\sum_{n\in I}\mu(n)f(T^{P(n)}x)=o(N)$ uniformly for $x\in X_a$ and
+intervals $I\subseteq[1,N]$, for every $f\in C(X_a)$.
+\item If in addition the means of $a$ along all arithmetic progressions
+exist, then $\frac1N\sum_{n\le N}\Lambda(n)a(P(n))$ converges, for
+nonconstant $P$.
+\end{enumerate}
+\end{maintheorem}
+
+The full theorem allows several shifted arguments, polynomial phases,
+arithmetic progressions, and general aperiodic multiplicative functions in most
+of the systems. The exponent in (i) vanishes exactly when
+$D_z\theta\in\Z$. These resonances are genuine: for such $\theta$ the sum
+over $n$ has a main term, which the paper determines. For the Zeckendorf digit
+sum $D_z=1$, so $z(P(n))$ is uniformly distributed modulo every $m$.
+
+\paragraph{Example 2: a local law and its consequence for primes.}
+Let $\varphi=(1+\sqrt5)/2$, let $P$ have degree $s$, and put
+$L=s\log_\varphi N$. The Zeckendorf digits behave like a Markov chain with
+transition matrix
+\[
+ \begin{pmatrix}\varphi^{-1}&\varphi^{-2}\\1&0\end{pmatrix},
+ \qquad\text{mean }\mu_z=\frac1{\varphi^2+1},\quad
+ \text{variance }v_z=\frac{\varphi^3}{(\varphi^2+1)^3}.
+\]
+Uniformly in $k\in\Z$,
+\[
+ \frac1{\pi(N)}\#\{p\le N:z(P(p))=k\}
+ =\frac1{\sqrt{2\pi v_zL}}\,
+   \exp\left(-\frac{(k-\mu_zL)^2}{2v_zL}\right)
+   +O\left(\frac{(\log L)^{12}}{L}\right).
+\]
+The main term at $k=\mu_zL+O(1)$ is of order $L^{-1/2}$ and exceeds the error.
+Hence every sufficiently large integer is of the form $z(P(p))$ with a prime
+$p$. For $P(n)=n$ this was proved by Drmota, M\"ullner and Spiegelhofer
+\cite{DMS}.
+
+\smallskip
+Their work ends with ten open problems \cite[Chapter~9]{DMS}. The full paper
+answers Problems~3, 4, 7, 8 and~10. It proves the requested analogues for a class
+of systems in Problems~5, 6 and~9, among them eventually periodic continued
+fractions in Problem~5 and the complete golden-ratio expansion in Problem~6; the
+exact scope is in Table~\ref{L-tab:dms}. Problems~1 and~2 on small digit sums
+remain open.
+
+\section{Morphic sequences and Sarnak's conjecture}
+
+A morphic sequence is the image, under a map from letters to words, of a
+fixed point of a substitution. Images of letters may have different
+lengths, and they may be empty. Automatic sequences are the case of constant
+length.
+
+\begin{maintheorem}[Morphic sequences]
+Let $w$ be a morphic sequence, let $D\ge1$, and let $F\in C(X_w)$. For every
+bounded aperiodic multiplicative function $u$,
+\[
+ \sup_{x\in X_w}\ \sup_{I\subseteq[1,N]}
+ \left|\sum_{n\in I}u(n)F(T^{Dn}x)\right|=o(N).
+\]
+If $u=\mu$ or $u=\Liou$ and $[1,N]$ is divided into $o(N)$ intervals $I$ with
+left endpoints $a_I$, then
+\[
+ \sum_I\ \sup_{x\in X_w}
+ \left|\sum_{n\in I}u(n)F(T^{D(n-a_I)}x)\right|=o(N).
+\]
+\end{maintheorem}
+
+The first statement contains Sarnak's conjecture for the orbit closure of every
+morphic sequence, and Problem~7 of \cite[Chapter~9]{DMS}. The second statement
+contains the strong MOMO property of \cite{aklr2018}. By the main theorem of
+\cite{aklr2018} it implies that every uniquely ergodic model of an ergodic
+measure on $X_w$ is M\"obius disjoint (Corollary~\ref{L-cor:momo-models}). For
+constant length the first statement for $\mu$ is due to M\"ullner
+\cite{muellner2017}, and the second for primitive substitutions to Lema\'nczyk
+and M\"ullner \cite{lemanczykmuellner2020}. For nonconstant length only a few
+cases were known \cite[\S5.2.3]{fkl2018}. A recent preprint of Vojdanovski
+\cite{Vojdanovski} announces a proof, based on Dirichlet GRH, of Chowla's
+conjecture for all orders. This would imply both statements for $\mu$ and
+$\Liou$, but not the first one for general $u$. Our proof uses only two-point
+correlations.
+
+\section{Spectra of substitutions}
+
+Let $\sigma$ be a primitive substitution on $d$ letters with incidence matrix
+$M$ and Perron root $\theta$. The Fourier transforms of the words
+$\sigma^n(a)$ are the entries of a matrix product
+$B_n(z)=B(M^{n-1}z)\cdots B(Mz)B(z)$, $z\in\T^d$. Parseval's identity gives
+square-root size $\theta^{n/2}$ in mean square. The question is whether the
+typical size is smaller.
+
+\begin{maintheorem}[Substitution spectra, simplified]
+Every primitive substitution on two letters has purely singular spectrum. More
+precisely, let $\sigma$ be a primitive substitution on two letters or an
+irreducible Pisot substitution. Then there is $\epsilon>0$ with
+\[
+ \int_{\T^d}\|B_n(z)\|\,dz\ll\theta^{(1/2-\epsilon)n}.
+\]
+For $H\ge2$ there is a set $E_H\subset\T$ of measure $O(H^{-\epsilon})$ such
+that for all $l\ge1$ and $t\notin E_H$
+\[
+ \sup_{x,\,|F|\le1}\left|\sum_{j<H}F(x_{[j,j+l)})\e(jt)\right|
+      \ll_l H^{1/2-\epsilon},
+\]
+where $x$ runs through the subshift of $\sigma$ and $F$ through the functions of
+$l$ letters. All spectral measures are carried by one set of Hausdorff
+dimension less than one.
+\end{maintheorem}
+
+The first sentence answers a question of Solomyak \cite[p.~8]{S}. The bounds also
+hold for images of the subshift under word maps, and for all primitive
+substitutions whose incidence polynomial is irreducible with
+$|\det M|\ge2$ (Corollary~\ref{L-e:irreducible-nonunit}); this answers a question
+of Berlinkov and Solomyak \cite[\S6.1(iii)]{BerlinkovSolomyak} for this class.
+In the irreducible Pisot case Best and Peres \cite{BestPeres} and Liu and Liu
+\cite{LiuLiu} announce pure point spectrum.
+
+\paragraph{Example 3: a non-Pisot rule.}
+For $a\mapsto abbb$, $b\mapsto a$ the eigenvalues of $M$ are
+$(1\pm\sqrt{13})/2$, and both are larger than one in modulus. Here
+\[
+ \det B(z)=-\e(z_a)\bigl(1+\e(z_b)+\e(2z_b)\bigr).
+\]
+For every substitution the column $R(z)=(1-\e(z_i))_i$ satisfies
+$B(z)R(z)=R(Mz)$ \cite{RajabzadehSafaee}, so $B_n(z)R(z)=R(M^nz)$ stays bounded. For two letters the
+remaining growth of $B_n(z)$ is therefore that of its determinant, whose mean
+exponential rate is
+\[
+ \int_\T\log|1+\e(t)+\e(2t)|\,dt
+   =\int_\T\log|1-\e(3t)|\,dt-\int_\T\log|1-\e(t)|\,dt=0.
+\]
+This is smaller than $\frac12\log\theta$, the rate that corresponds to
+square-root size. For a general primitive substitution on two letters the mean
+of $\log|\det B|$ is also strictly smaller than $\frac12\log\theta$, and
+the proof turns this into a power saving. Absence of absolutely continuous
+diffraction for this rule was proved in \cite{BaakeFrankGrimmRobinson}.
+
+\section{The method}\label{sec:method}
+
+\paragraph{One window.}
+Consider $\e(\theta s_q(\lfloor F(n)\rfloor))$. We fix all digits of the argument
+except those in a short window of positions and average over the window. The
+contents of the window can be exchanged for others by a carry. If two contents
+lead to different phases, the average over the window has modulus at most
+$1-\delta$. For the sum of digits such a pair exists unless
+$(q-1)\theta\in\Z$. Example: $0111+1=1000$ in base two changes $s_2$ from $3$ to
+$1$, whereas $0000+1=0001$ changes it from $0$ to $1$.
+
+\paragraph{Many windows.}
+Products of the function at several shifted arguments, produced by repeated use
+of the Cauchy--Schwarz inequality, remove the digits above the window. The digits
+below it are controlled by choosing two shifts for which the lower digits agree;
+see Figure~\ref{fig:window}. For $F$ of degree at least two, windows at different
+heights see almost independent parts of the leading coefficients. With
+$\asymp\log N$ windows the contraction becomes
+$(1-\delta)^{c\log N}=N^{-\eta}$.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/window}
+\caption{One window in the digits of $\lfloor F(n)\rfloor$. In base two, replacing
+$01110$ by $10000$ in the window changes the digit sum by two.}
+\label{fig:window}
+\end{figure}
+
+\paragraph{From integers to primes.}
+Theorem~A of the full paper turns such estimates for sums over products $mn$
+into estimates with the weights $\mu$, $\Liou$, $\Lambda$ and the indicator of
+the primes. It is a form of Vaughan's method in which the saving is not lost to
+divisor sums. This is important for the local limit theorems, where $\theta$ is
+close to a resonance and the saving is only slightly better than trivial.
+
+\paragraph{Automata.}
+For automatic sequences the phase is replaced by a permutation of the states of
+the automaton.
+
+\noindent\emph{Example 4: Rudin--Shapiro.} Let $r(n)$ be the parity of the
+number of blocks $11$ in the binary expansion of $n$. An automaton with states
+$(p,c)$ and transitions $(p,c)\mapsto(p,0)$ for the digit $0$ and
+$(p,c)\mapsto(p+c,1)$ for the digit $1$ computes it. The two contents $00$ and
+$11$ of a window between zeros differ by the exchange of the two values of $p$.
+The average over a window therefore contracts on the functions of mean zero in
+$p$, and $r(\lfloor F(n)\rfloor)$ is normal
+(Corollary~\ref{L-b:rudin-shapiro}). In general the functions invariant under all
+these permutations remain. They depend only on residue classes and on the first
+and last digits, and they produce the main terms.
+
+\paragraph{Morphic sequences.}
+For general morphic sequences and linear times the substitution replaces the
+digit windows. By K\'atai's criterion it suffices to compare $F(T^{pn}x)$ with
+$F(T^{qn}x)$ for two primes $p\ne q$. For lengths with a Pisot growth rate this
+is done by the method above, for other growth rates by the
+drift between the two orbits at return times. What remains is a statement about
+the spectra of $u$ and of the subshift. A multiplicative function has only a
+rational and an absolutely continuous part. The absolutely continuous part is
+orthogonal to the observables that remain, and the rational part vanishes for
+aperiodic $u$. The block statement uses the two-point estimate
+\[
+ \frac1N\sum_{n\le N}\mu(n)\mu(n+h)\to0\qquad(h\ne0),
+\]
+proved with a rate in \cite[Theorem~E.1]{Ringer1} on the basis of \cite{OAI}.
+
+\paragraph{Spectra.}
+Two letters are treated by the determinant, as in Example~3. For irreducible
+Pisot substitutions, suppose that the saving in Theorem~E failed. A limit
+argument then gives a nonzero matrix function on the torus that is invariant
+under the products $B_n$. Its Taylor expansion at a periodic point of
+$z\mapsto Mz$ yields an equality between products of moduli of algebraic numbers
+and a power of $\theta^{1/2}$, and a degree argument shows that this equality is
+impossible. So there is a saving for one $n$, and it improves to a power saving
+under iteration.
+
+\section{Formal verification}
+
+The theorems of the full paper are verified in Lean~4 with Mathlib. This includes
+the results from the literature on which they depend: the two-point estimate, the
+short-interval theorems for multiplicative functions, Barge's theorem on weak
+finiteness of Pisot bases, the subspace theorem, and the generalized Riemann
+hypothesis for Dirichlet characters, for which the formal proof of
+\cite{OpenAIERH} is used. The Riemann hypothesis enters only in power savings
+that are marked in the paper. The formal proofs use no axioms beyond the three
+standard ones of Lean. Appendix~\ref{L-app:formalization} lists the formal name of
+every theorem. Sources and instructions are at
+\url{https://github.com/StefanRinger/gelfond-sarnak}.
+
+\section{Open questions}
+
+Is $\sum_{n\le N}\mu(n)w_{n^2}=o(N)$ for every morphic sequence $w$? Is there a
+rate in Theorem~D? Does Theorem~B hold with one position and a power saving for
+$F(x)=\alpha x$ with irrational $\alpha$? Which results of
+\S\ref{sec:pisot} hold for growth rates that are not Pisot numbers? Is the
+spectrum of a primitive substitution singular whenever $M$ has no eigenvalue of
+modulus $\sqrt\theta$ \cite{BerlinkovSolomyak}?
+
+\input{overview-references}
+\end{document}

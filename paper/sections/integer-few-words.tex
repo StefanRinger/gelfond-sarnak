@@ -1,0 +1,35 @@
+\begin{lemma}[Few polynomial residue words]\label{b:cons-few-words}
+Let \(d\ge2\), \(g\ge1\), and \(\ell\ge1\) be integers. Let
+\(\mathcal W_g(\ell)\) be the words
+\((\lfloor G(j)\rfloor\bmod d)_{0\le j<\ell}\), as \(G\) ranges
+over all real polynomials of degree at most \(g\). Then
+\[
+       |\mathcal W_g(\ell)|
+                   \le\bigl(7d\ell(\ell+1)^g\bigr)^{g+1}.
+\]
+\end{lemma}
+\begin{proof}
+Write \(G(x)=\sum_{i=0}^g c_i\binom xi\). At integer \(j\ge0\),
+reducing any \(c_i\) modulo \(d\) changes \(G(j)\) by a multiple
+of \(d\). We may therefore take \(c_i\in[0,d)\). Since
+\(\sum_{i=0}^g\binom ji\le(j+1)^g\) for \(g\ge1\), all values
+under consideration lie in \([0,d(\ell+1)^g]\). The word is
+determined by the signs, including zero, of at most
+\[
+                        M=\ell\bigl(2d(\ell+1)^g+1\bigr)
+\]
+affine functions \(G_c(j)-k\), with integral \(k\).
+
+The number $H(M,a)$ of sign vectors of $M$ affine hyperplanes
+in $\R^a$, including lower-dimensional faces, satisfies
+\[
+ H(M,a)\le H(M-1,a)+2H(M-1,a-1),\qquad H(0,a)=H(M,0)=1.
+\]
+Indeed a new hyperplane replaces each crossed face by two pieces
+and its intersection, adding two; the intersections belong to its
+induced arrangement. Induction therefore gives
+$H(M,a)\le\sum_{i=0}^a2^i\binom Mi\le(2M+1)^a$,
+also for degenerate arrangements.
+Taking \(a=g+1\) and using
+\(2M+1\le7d\ell(\ell+1)^g\) proves the lemma.
+\end{proof}

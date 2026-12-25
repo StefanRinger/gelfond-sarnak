@@ -1,0 +1,63 @@
+\begin{corollary}[Maximal second moment]
+\label{e:maximal-second-sharp}\label{e:maximal-second}\label{main:maximal-sharp}
+For every primitive substitution and every nontrivial word output
+$\pi$,
+\begin{equation}\label{e:maximal-second-no-log}
+       \int_{\mathbb T} A_{H,l}(t)^2\,dt\le C_{\pi,l}H
+       \qquad(H\ge2,\ l\ge1),
+\end{equation}
+with a computable constant $C_{\pi,l}$.
+\end{corollary}
+This estimate needs no strict moment. The lengths of the words $W_{j,c}$ grow
+geometrically with $j$, so it suffices to apply the triangle inequality to the
+levels, and no logarithm is lost.
+\begin{proof}
+Replacing $\pi$ by $\pi\sigma^b$ with $M^b$ positive does not change
+$X_\pi$, so we may assume that all output lengths are positive. We use
+$W_{j,c}$, $q$ and $K$ from Lemma~\ref{e:two-tile-cover} and
+$c_\pi,C_\pi$ from \eqref{e:word-lengths}.
+
+\emph{A majorant at each level.} For a finite word $V$ over
+$\mathcal B$ and $v\in\mathcal B^l$ let
+\[
+ S_v(V;t)=\sum_{\substack{0\le r\le|V|-l\\V_{[r,r+l)}=v}}\e(rt),
+ \qquad
+ G_j(t)=\sum_{c\in\mathcal A}\sum_{v\in\mathcal B^l}
+                     |S_v(W_{j,c};t)|.
+\]
+If $|F|\le1$, then
+\begin{equation}\label{e:level-majorant}
+ \left|\sum_{0\le r\le|W_{j,c}|-l}F\bigl((W_{j,c})_{[r,r+l)}\bigr)
+                       \e(rt)\right|
+ =\left|\sum_{v\in\mathcal B^l}F(v)S_v(W_{j,c};t)\right|\le G_j(t).
+\end{equation}
+The function $G_j$ depends neither on the table nor on a point of $X_\pi$.
+
+\emph{Summation over the pieces.} Let $x\in X_\pi$, and decompose $x_{[0,H)}$
+by Lemma~\ref{e:two-tile-cover}. Each start $r\in[0,H)$ lies in exactly one
+piece. In each piece at most $l-1$ starts have a window that leaves the piece.
+A piece that begins at $r_0$ contributes its internal sum times $\e(r_0t)$.
+With \eqref{e:level-majorant} this gives
+\begin{equation}\label{e:level-sum}
+ A_{H,l}(t)\le2q\sum_{0\le j<K}G_j(t)+C'_{\pi,l}(K+1),
+ \qquad C'_{\pi,l}=2q(l-1)+2\max_c|\pi(c)|.
+\end{equation}
+
+\emph{Integration.} Parseval's identity gives
+\[
+ \sum_{v\in\mathcal B^l}\int_{\mathbb T}|S_v(W_{j,c};t)|^2\,dt
+ =\#\{r:0\le r\le|W_{j,c}|-l\}\le C_\pi\theta^j.
+\]
+The sum defining $G_j$ has $d|\mathcal B|^l$ terms, so Cauchy--Schwarz
+gives $\|G_j\|_2^2\le d^2|\mathcal B|^lC_\pi\theta^j$.
+Since $\theta>1$, Minkowski's inequality in \eqref{e:level-sum} yields
+\[
+ \|A_{H,l}\|_2
+ \le2qd\,(|\mathcal B|^lC_\pi)^{1/2}\sum_{0\le j<K}\theta^{j/2}
+       +C'_{\pi,l}(K+1)
+ \ll_{\pi,l}\theta^{K/2}.
+\]
+If $K\ge1$, the choice of $K$ gives a letter $c$ with
+$c_\pi\theta^{K-1}\le|W_{K-1,c}|\le H$. Hence $\theta^K\ll_\pi H$ in all
+cases.
+\end{proof}

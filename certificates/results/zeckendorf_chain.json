@@ -1,0 +1,45 @@
+{
+  "field_relation": "phi^2=phi+1",
+  "transition_matrix": [
+    [
+      {
+        "rational": "-1",
+        "phi_coefficient": "1"
+      },
+      {
+        "rational": "2",
+        "phi_coefficient": "-1"
+      }
+    ],
+    [
+      {
+        "rational": "1",
+        "phi_coefficient": "0"
+      },
+      {
+        "rational": "0",
+        "phi_coefficient": "0"
+      }
+    ]
+  ],
+  "stationary_row": [
+    {
+      "rational": "2/5",
+      "phi_coefficient": "1/5"
+    },
+    {
+      "rational": "3/5",
+      "phi_coefficient": "-1/5"
+    }
+  ],
+  "mean": {
+    "rational": "3/5",
+    "phi_coefficient": "-1/5"
+  },
+  "variance": {
+    "rational": "-1/25",
+    "phi_coefficient": "2/25"
+  },
+  "two_identity": "2=phi+phi^(-2)",
+  "scope": "exact finite chain identities; the arithmetic local law is proved in the paper"
+}

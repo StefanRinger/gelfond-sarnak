@@ -1,0 +1,716 @@
+\subsection{The local contraction}\label{b:sec-local}\label{b:digital}
+
+This subsection proves a contraction for a finite positive measure of
+polynomial models satisfying four tests. The models themselves are
+constructed in Section~\ref{b:sec-global}.
+
+\subsubsection{Notation and digit windows}
+
+Haar measure on $\T=\R/\Z$ has mass one.
+For a positive integer $L$, put $[L]=\{0,\ldots,L-1\}$.
+The symbol $\E$ means integration under the specified law, uniform
+if none is specified; an outer data measure need not have
+mass one. The local scale is $N$. In the applications it is a small power
+of the length of the inner variable.
+
+The digit weights $w$, the function $\chi_w$, the carry defect $D(w)$ and
+the contraction parameter $\Gamma(w)$ are defined in
+\eqref{b:def-digit-weights} and \eqref{b:mb-defect}. For a power \(Q\) of
+\(q\) put \(F_{Q,w}(x)=\chi_w(\lfloor Q\{x\}\rfloor)\), a function with
+\(Q\) cells on the circle. For every real \(y\),
+\begin{equation}\label{b:def-window-product}
+ \prod_{h=1}^{m}F_{Q,w}(y/Q^h)
+       =\chi_w(\lfloor y\rfloor\bmod Q^m).
+\end{equation}
+This follows by reading the \(m\) consecutive base-\(Q\) digits; within
+each such digit, \(f_w\) reads its base-\(q\) digits. Leading zeros
+contribute zero. On \(0\le y<Q^m\) this is the original character;
+outside that range we always use the periodic product. Conjugation
+negates all weights and preserves the defect.
+
+\subsubsection{The four local tests}\label{b:sp-local}
+
+\begin{theorem}[The local window theorem]\label{b:local-window}
+Fix integers $s\ge1$, $d_0\ge0$, $g\in\{1,2\}$, and a finite nonempty
+list of bases $q_a\ge2$ with finite nonempty index sets $S_a$.
+Fix positive real numbers $h_{b,a}$, a number
+$L_*>\max_a h_{b,a}+1$, and $0<\upsilon\le1/10$.
+Choose a distinguished base $q_*$, a position $j_*\in S_*$, the
+reference label $\alpha_*=(g,*,j_*)$ and a set
+\[
+  \alpha_*\in\mathcal L\subseteq\{(g,*,j):j\in S_*\}.
+\]
+There is $\epsilon_*>0$, depending only on these data and given explicitly
+in \S\ref{b:window-tree}, such that the following holds for each fixed
+$0<\epsilon_0\le\epsilon_*$ and all sufficiently large $N$.
+
+At each position let $w_{a,j}$ be a real vector of $q_a$ digit weights
+with zero initial entry. In group $i$ use the signed vector
+$(-1)^{i-1}w_{a,j}$. Put
+\[
+ \begin{gathered}
+ Q=q_*^{\lfloor\epsilon_0\log_{q_*}N\rfloor},\qquad
+ Q_a=q_a^{\lfloor\log_{q_a}Q\rfloor},\qquad Q_*=Q,\\
+ m_a'=\lceil L_*\log_{Q_a}N\rceil,\qquad
+ |H_a-h_{b,a}\log_{Q_a}N|\le s+5,\qquad
+ Z=\lfloor N^2\rfloor,\quad T=Q^{300}.
+ \end{gathered}
+\]
+The $H_a$ are positive integers. Choose an integer $1\le h_*\le H_*$
+and put $T_*=Q^{h_*}$. Let $M_0$ be a positive integer divisible by
+every $Q_a^{H_a}$.
+
+The data, endowed with a finitely supported nonnegative measure of
+bounded mass, consist of real polynomials
+$P_\alpha$, $\alpha=(i,a,j)$, of degree $s$ whose leading coefficient
+is $C_i$, independent of $a,j$; positive integers $d,R_0$ with
+$R_0\le N^{0.76}$; and a real polynomial $D$ of degree at most $d_0$.
+There is no bound on $d$, on the lower coefficients of the $P_\alpha$,
+or on the coefficients of $D$.
+Write $\mathbb E_{\rm data}$ for integration against that measure, and
+let $x\in[Z]$, $t\in[T]$ be independent uniform integers.
+The data, their measure, the digit weights and the integers
+$H_a,h_*,M_0$ may vary with $N$, but these integers are the same for all
+data points. The bounds for the data mass and for the constants in
+conditions (iii) and (iv) are fixed. Conditions (i) and (ii) hold at every
+point of the support.
+Assume the following four conditions.
+
+\begin{enumerate}
+\item If $s\ge2$, for every group $i$, every base $a$, every upper height
+$H_a<h\le m_a'$ and all integers
+$|k|\le N^\upsilon$, $1\le|l|\le N^\upsilon$,
+\begin{equation}\label{b:sp-root}
+ \left\|R_0^s\left(kC_i/Q_a^h+lC_g/T_*\right)\right\|
+                                                    \ge N^{-1/2}.
+\end{equation}
+If $s=1$, take $R_0=1$ and require the analogous test for
+$|k|\le Q^{30}$, $1\le|l|\le Q^{30}$ with lower bound $Q^{-100}$.
+
+\item For every $x\in[Z]$ there are real numbers $\Omega_\alpha(x)$, equal
+to $\Omega_{\alpha_*}(x)$ for $\alpha\in\mathcal L$. For every integer
+$z$ with $|z|\le2N^2$ and $z\equiv x\pmod{R_0}$,
+\begin{equation}\label{b:sp-lowform}
+ P_\alpha(z+dt)\equiv
+ P_\alpha(z)+\Omega_\alpha(x)t+g_{\alpha,x,z}(t)\pmod{M_0}
+\end{equation}
+for all integers $|t|\le3T$, where $g_{\alpha,x,z}$ is a real
+polynomial of degree at most $s$ satisfying
+$|g_{\alpha,x,z}(t)|\le Q^{-10}$ for every real $|t|\le3T$.
+
+\item Set $v_{\alpha,h}=\Omega_\alpha(x)/Q_a^h$ and
+$v_0=\Omega_{\alpha_*}(x)/T_*$. A lower pair $(\alpha,h)$ is called
+near if $\alpha\in\mathcal L$ and $|h-h_*|\le8$.
+Outside an event of mass $O(Q^{-1})$ in the data and $x$, require
+\begin{align}
+ \|k v_{\alpha,h}\|&\ge Q^{-40}
+       &&\bigl(\text{near},\ 1\le|k|\le Q^{30}\bigr),\label{b:sp-marg}\\
+ \|k v_{\alpha,h}+l v_0\|&\ge Q^{-50}
+       &&\bigl(\text{all other lower pairs},\
+                         1\le|k|,|l|\le Q^8\bigr).\label{b:sp-mix}
+\end{align}
+All test indices are integers, and $1\le h\le H_a$.
+
+\item For every $\alpha\in\mathcal L\setminus\{\alpha_*\}$ and every
+half-open arc $I\subseteq\mathbb R/\mathbb Z$,
+\begin{equation}\label{b:sp-base}
+ \mathbb E_{\rm data,x}\,
+ \boldsymbol1_{\{(P_\alpha(x)-P_{\alpha_*}(x))/T_*\bmod1\in I\}}
+                                          \ll |I|+Q^{-3}.
+\end{equation}
+\end{enumerate}
+
+Then, with the contraction parameter $\Gamma$ of \eqref{b:mb-defect}, there are constants
+$c,C>0$ depending only on the fixed parameters, the bound for the
+data mass and the constants in the hypotheses, such that
+\begin{equation}\label{b:sp-loc}
+ \mathbb E_{\rm data}\left|
+ \mathbb E_{x,t}\e(D(x+dt))
+  \prod_{i=1}^g\prod_a\prod_{j\in S_a}\prod_{h=1}^{m_a'}
+ F_{Q_a,\,(-1)^{i-1}w_{a,j}}
+       \bigl(P_{i,a,j}(x+dt)/Q_a^h\bigr)\right|
+                    \le C Q^{-c\Gamma(w_{*,j_*})}.
+\end{equation}
+These constants and the lower bound for $N$
+are independent of all digit weights.
+The assertion remains valid with any factor of modulus at most one
+that is measurable in the data and constant in the inner variables.
+\end{theorem}
+
+The proof fills the rest of this subsection. The upper windows, at the
+heights $h>H_a$, are removed first. A finite tree of substitutions writes
+$x$ in terms of independent variables $y_e$ such that each upper window is
+affine in one of them (\S\ref{b:window-tree}), and differencing in $y_e$
+cancels it. The lower windows are affine in $t$ by \eqref{b:sp-lowform};
+all but those of $\mathcal L$ at height $h_*$ are canceled by differencing
+in $t$. The displacements in both steps are drawn from laws for which a
+paired readout rarely changes (Lemmas~\ref{b:sp-upperdraw}
+and~\ref{b:sp-lowerdraw}). There remains a cube product of digit
+characters at height $h_*$, and Lemma~\ref{b:lem-randomoffsets} bounds it
+from the individual laws of its offsets.
+
+\paragraph{Laws for the auxiliary shifts.}
+We use the tent $K_\rho$ of Lemma~\ref{a:tent}. We first give the law for
+an upper window.
+
+\begin{lemma}\label{b:sp-upperdraw}
+Let $v(\boldsymbol z)=\sum_{\alpha} c_\alpha\boldsymbol z^\alpha$
+have $m$ listed monomials of degree at most $s-1$ and real
+coefficients. Let $B$ be a positive integer and $U\ge1$.
+There is a law on $p\in[B]$, independent of the values of
+$\boldsymbol z$, such that for all points $p,p'$ of its support,
+\[
+ \|(p-p')v(\boldsymbol z)\|\le 2m Q^{-2}
+ \qquad (z_i\in\Z,\ |z_i|\le U).
+\]
+With $\rho=Q^{-2}U^{-(s-1)}$, every function $H:[B]\to\mathbb C$
+satisfies
+\[
+ \left|\mathbb E H(p)\right|
+ \le\rho^{-m}\sup_{\xi\in\R}
+ \left|\frac1B\sum_{p\in[B]}H(p)\exp(2\pi i\xi p)\right|.
+\]
+\end{lemma}
+\begin{proof}
+Weight uniform $p$ by $\prod_\alpha K_\rho(pc_\alpha-u_\alpha)$.
+Averaging over independent uniform centers $u_\alpha$ modulo one
+gives mean weight $\rho^m$. Fix centers attaining at least this
+mean and normalize. Then $\|(p-p')c_\alpha\|\le2\rho$ on the
+support. Multiplying by the integer monomials and summing proves
+the first assertion. The product expansion has sum of absolute
+coefficients at most one and contributes only linear phases in
+$p$, proving the second assertion.
+\end{proof}
+
+In particular for fixed $m$ the change bound of
+Lemma~\ref{a:grid-stability} applies with $\sigma=(2m+1)Q^{-1}$ for all
+sufficiently large $Q$, separately at each future tuple.
+
+\begin{lemma}\label{b:sp-lowerdraw}
+Suppose $Q^{-1/10}\le\sigma\le1$ and put $\Delta=\sigma/Q$.
+Let $v_0$ be the retained
+slope and $v$ a discarded slope.
+Take $A\ge50$ and an integer $W\ge Q^{A+50}$. Assume
+\[
+  \|l v_0\|\ge Q^{-A}\qquad(1\le |l|\le Q^{30}).
+\]
+Assume also one of the following alternatives, with all test
+frequencies integral.
+\begin{enumerate}
+\item For some integer $1\le d\le8$ one has $v\equiv Q^d v_0$
+or $v_0\equiv Q^d v$ modulo one, and
+$\|k v\|\ge Q^{-A}$ for $1\le |k|\le Q^{30}$.
+\item $\|k v+l v_0\|\ge Q^{-A}$ for $1\le |k|,|l|\le Q^8$.
+\end{enumerate}
+There is a law on $p\in[W]$ such that all points $p,p'$ of its
+support satisfy $\|(p-p')v\|\le\Delta$, and for every circle
+arc $I$ of length $\Delta$,
+\[
+     \Pr(pv_0\bmod1\in I)\ll \Delta/\sigma .
+\]
+The arc bound holds also for $(p-p')v_0$ with $p'$ an independent
+copy. For uniform $t\in[T]$, $T\ge W$, the discrepancy of
+$tv_0$ modulo one is $O(Q^{-15})$.
+\end{lemma}
+\begin{proof}
+Take $\rho=\Delta/2$. Weight uniform $p$ by $K_\rho(pv-u)$,
+choosing a center $u$ for which the mean weight $\mu$ is at
+least $\rho$, and normalize. This gives the support condition.
+The normalized geometric sum of $\exp(2\pi i p x)$ on $[L]$
+is at most $1/(2L\|x\|)$ in modulus for $x\notin\Z$, by
+$|\sin(\pi x)|\ge2\|x\|$.
+For the unweighted samples $pv_0$, $tv_0$ and, in the first
+alternative, $pv$, the geometric bound at nonzero frequencies
+through $Q^{30}$ is $O(Q^A/W)=O(Q^{-50})$. The one-dimensional
+Fej\'er bound at $Q^{30}$ gives discrepancy $O(Q^{-15})$.
+
+In the first alternative the support requires $pv$ in an arc
+of length $\Delta$. One of $pv,pv_0$ is $R=Q^d$ times the
+other modulo one. On an arc of length $\Delta$ the inverse image
+of another such arc under multiplication by $R$ consists of at
+most $R\Delta+2$ pieces of length at most $\Delta/R$, by lifting
+the first arc to the line. The two conditions therefore have
+unweighted probability at most
+\[
+    (\Delta+2/R)\Delta+O(Q^8 Q^{-15})\ll\Delta^2/\sigma.
+\]
+The weight is bounded by one, so division by $\mu$ suffices.
+
+In the second alternative expand the tent against
+$\exp(2\pi i l p v_0)$ for $1\le|l|\le Q^4$. Each mode with
+$|k|\le Q^8$ gives an unweighted geometric mean of modulus
+$O(Q^{-50})$, including $k=0$ by the retained slope test.
+The normalized mean is therefore bounded by
+\[
+   O\big(Q^{-50}/\rho+Q^{-8}/\rho^2\big)=O(Q^{-29/5}).
+\]
+The one-dimensional Fej\'er bound at $Q^4$ gives discrepancy
+$O(Q^{-2}+Q^{4-29/5})=O(Q^{-9/5})$, which is $O(\Delta)$.
+The arc bound for the difference follows by fixing the independent
+copy and translating the arc.
+\end{proof}
+
+For the lower windows one may take $A=50$, $W=Q^{100}$,
+$T=Q^{300}$ and apply Lemma~\ref{a:grid-stability} with $B=W$,
+$L=T$. The second alternative requires no separate test on $v$
+alone.
+
+\subsubsection{A carry estimate using one offset at a time}
+
+Two explicit block inputs have the same continuation and a nontrivial
+phase ratio. We combine them before taking absolute values. An
+exponential moment then averages over the bad blocks, using only the
+marginal law of each offset.
+
+Let $a\ge2$ and $s\ge1$ be integers and let $Q$ be a power of an integer
+$q\ge2$. Use either $G=\R/\Z$ or $G=Q^{-1}\Z/\Z$
+with probability Haar measure. Write $\mathcal C$ for conjugation.
+For $c_0=0,c_1,\ldots,c_{s-1}\in G$ and digit-weight vectors $w^{(j)}$ put
+\begin{gather*}
+ B_{\boldsymbol c}(x)=\prod_{j=0}^{s-1}
+   F_{Q,w^{(j)}}(x+c_j),\\
+ \mathcal A(\boldsymbol c)=\int_{G^{a-1}}\left|
+    \int_G\prod_{\omega\in\{0,1\}^{a-1}}
+    \mathcal C^{|\omega|} B_{\boldsymbol c}(x+\omega\cdot z)
+        \,\ds x\right|\,\ds z .
+\end{gather*}
+
+\begin{lemma}\label{b:lem-randomoffsets}
+Suppose $w^{(0)}$ is active. Let the offsets $c_j$ be random, put
+$D_j=\floor{Q\{c_j\}}$, and let $E$ be an event with
+$\Pr(E,\,D_j=v)\ll1/Q$ for $j>0$ and $0\le v<Q$; this holds if
+$\Pr(E,\,c_j\in I)\ll |I|+Q^{-3}$ on half-open arcs $I$.
+Let $P=a+2$, and let $Z,H$ be the least powers of $q$ with
+$Z\ge32sP^2$, $H\ge16sq$. Set $R=ZH=q^b$ and
+$g=\Gamma(w^{(0)})R^{-a-1}$. Then
+\begin{equation}\label{b:randombound}
+     \E[\ind_E\mathcal A(\boldsymbol c)]
+       \ll Q^{-\zeta(a,s,w^{(0)})},\qquad
+     \zeta(a,s,w^{(0)})=\frac{3g}{8b\log q}>0 .
+\end{equation}
+The bound is uniform in the other digit weights and in all
+joint laws satisfying the marginal bounds with a fixed constant.
+\end{lemma}
+
+\begin{proof}
+Fix the offsets. By Cauchy--Schwarz in $z$ and writing the
+second base point as $x+z_a$, $\mathcal A^2$ is at most the
+integral over $G^{a+1}$ of the same cube product with $a$
+increments. Write its independent inputs as $(u_i+v_i)/Q$
+for $0\le i\le a$, with $u_i$ uniform integers in $[0,Q)$.
+In the circle case the $v_i$ are independent uniforms on $[0,1)$
+independent of the $u_i$. On the grid take $v_i=0$.
+Conditional on the $v_i$, the integer at $(j,\omega)$ is
+\[
+   u_0+\omega\cdot(u_1,\ldots,u_a)+D_j+r_{j,\omega}\pmod Q,
+   \qquad r_{j,\omega}=\floor{v_0+\sum_i\omega_i v_i+\{Qc_j\}} .
+\]
+Indeed taking the fractional part before scaling subtracts
+a multiple of $Q$ from the floor.
+
+Read from the low end in $m=\floor{\log_R Q}$ blocks of
+radix $R$, then a final block of radix $Q/R^m$ if needed.
+At any radix $M$ use the current portions $x_i,d_j\in[0,M)$
+of $u_i,D_j$. Divide $x_0+\sum_i\omega_i x_i+d_j+r_{j,\omega}$
+by $M$. The remainder contributes $(-1)^{|\omega|}f_{w^{(j)}}$ of
+that remainder to the phase. The quotient is the next
+carry, still at most $a+1$ since $(a+2)(M-1)+a+1<(a+2)M$.
+Discard the final carries. The input portions are independent
+uniform integers across blocks and coordinates.
+
+Among the first $m$ blocks call a block good if for all $j>0$,
+\[
+          P^2\le d_j\bmod Z< Z-P^2,\qquad d_j<R-qZ .
+\]
+Choose $v\in\{1,\ldots,q-1\}$ attaining the defect of $w^{(0)}$.
+For arbitrary incoming carries compare the two inputs with
+$x_i=P$ for $i>0$ and
+\[
+                    x_0=Z-aP\quad\hbox{or}\quad Z-aP+vZ.
+\]
+Both inputs lie in $[0,R)$ and have identical lower parts modulo $Z$.
+For $j>0$ the lower sum
+$Z-(a-|\omega|)P+(d_j\bmod Z)+r_{j,\omega}$ lies in $[Z,2Z)$.
+The upper parts are therefore $\lfloor d_j/Z\rfloor+1$ and
+$\lfloor d_j/Z\rfloor+1+v$, independent of $\omega$ and less than $H$.
+Their changes cancel in the alternating sum. For $j=0$ the lower
+sum crosses $Z$ exactly at the all-ones vertex, since
+$0\le r_{0,\omega}\le a+1<P$. The upper parts change from $0$ to $v$
+off that vertex and from $1$ to $v+1$ at it. If $v=q-1$, the
+identity $f_w(q)=w_1$ is precisely the convention $w_q=w_1$.
+All outgoing carries are zero. The change in the alternating phase is
+\[
+            (-1)^a(w^{(0)}_{v+1}-w^{(0)}_v-w^{(0)}_1).
+\]
+Thus the norm loss from this pair is $\Gamma(w^{(0)})R^{-a-1}=g$.
+
+Average a block phase times the conditional mean over the
+remaining blocks. The two inputs just exhibited have the same
+continuation and each has mass $R^{-a-1}$. Combining them before
+the triangle inequality bounds the result by $1-g$ times the
+maximum modulus of the continuation over carry arrays. In other
+blocks use factor one. Let $V_j$ count failures for $j>0$ among
+the first $m$ blocks and set $V_0=0$. At least $m-\sum_jV_j$
+blocks are good. Iterating from the end and taking square roots gives
+\[
+ \mathcal A\le\exp\big(-g(m-\textstyle\sum_j V_j)/2\big)
+     \le e^{-gm/2}\,\frac1s\sum_{j=0}^{s-1}e^{sgV_j/2}
+\]
+by the arithmetic--geometric mean inequality.
+For each $j>0$ the quantity $\E[\ind_E e^{sgV_j/2}]$
+is bounded by a constant times the average for uniform
+$D_j\in[Q]$. There the blocks are independent with failure
+probability at most $2P^2/Z+q/H\le1/(8s)$. As $sg\le1$,
+this average is at most
+$(1+(e^{sg/2}-1)/(8s))^m\le e^{gm/8}$.
+Thus the bound is $O(e^{-3gm/8})$, as claimed.
+\end{proof}
+
+\subsubsection{Making the upper windows affine}\label{b:window-tree}
+
+For $s=1$ put
+$\epsilon_*=\min(10^{-6},\min_a h_{b,a}/(100(s+10)))$
+and use one stage in $x$. For $s\ge2$ each descent in the following tree
+removes one Taylor coefficient. Its monomial count uses only nodes that
+are already pending, so the choices are not circular.
+Start with a root $o$ of order $s$.
+Children have order one less, and order
+one means a leaf. Process internal nodes in order of creation.
+At $u$ of order $k$ let $\mathcal B_u$ be the processed nodes
+and $\mathcal W_u$ the pending nodes other than $u$, including
+all leaves so far. Set
+\[
+ \lambda_*=\upsilon/(100s),\quad \kappa=\lambda_*/2^s,\quad
+ b_o=1,\quad b_u=|S_{a(u)}|\binom{1+|\mathcal W_u|+s-k}{s-k}\ (u\ne o).
+\]
+Put $\nu_o=1$. For each subsequent internal node $u$ put
+$\nu_u=\gamma_{u^-}/(1000s^2)$ with $u^-$ the immediately
+preceding processed node. Use
+\[
+        \gamma_u=\kappa\nu_u/(1000(R_{b_u,k}+1))
+\]
+with the exponent of \eqref{a:polynomial-return}. At the root divide
+$(h_{b,a},L_*]$ separately for each pair $(i,a)$. Elsewhere divide
+the node's own interval, retaining its group and base $a(u)$. In each division
+of width $w$ create $\lceil20w/\gamma_u\rceil$ children of
+equal width. All widths obtained lie in $[\gamma_u/21,\gamma_u/20]$
+since $w\ge\gamma_u$. Everything is finite by bounded depth
+and finite branching. In particular the coefficient count
+$b_u$ does not require knowing how many children $u$ will have.
+
+Number the leaves $1,\ldots,K$ in creation order. Put
+\[
+ E_{K+1}=300,\quad
+ F_e=10^6 s^2 2^s(K+s+5)^s(E_{e+1}+10),\quad E_e=10 F_e
+       \qquad(e=K,\ldots,1).
+\]
+Put
+\[
+ \epsilon_*=\min\left(
+ \frac{\min_{u\text{ internal}}\gamma_u}{10^5s^2 E_1},
+ \frac{\min_a h_{b,a}}{100(s+10)}\right).
+\]
+For $0<\epsilon_0\le\epsilon_*$ set
+\[
+ Y_e=Q^{E_e},\quad B_e=Q^{2F_e},\quad
+ \nu_e=\log_N B_e,\quad Y_{K+1}=T .
+\]
+Thus $Y_1\le N^{\gamma_u/(10^5s^2)}$ for all internal nodes.
+In a branch of base $a$, replace an endpoint $u$ by
+$\lceil u\log_{Q_a}N\rceil$, except $h_{b,a}$ by $H_a$,
+retaining half-open intervals. Every resulting
+range $\mathcal H_v$ is nonempty. For a child $v$ of $u$ put
+$P_v^+=Q_{a(v)}^{\max\mathcal H_v}$. For $h\in\mathcal H_v$,
+\begin{equation}\label{b:sp-width}
+    Q_{a(v)}^h\mid P_v^+,\qquad P_v^+/Q_{a(v)}^h
+            \le Q^{s+7}N^{\gamma_u/20}\le N^{\gamma_u/10}.
+\end{equation}
+
+Use independent uniform $x_u\in[\lfloor N^{2\nu_u}\rfloor]$
+at internal nodes ($x_o=x$) and $y_e\in[Y_e]$ at leaves.
+We choose steps $D_o=1$ and
+\[
+    D_v=A_u l_v,\qquad A_o=R_0,\quad A_u=D_u\ (u\ne o),
+    \qquad 1\le l_v\le N^{\nu_u}
+\]
+for every child $v$ of $u$. Only the data and $x_z$ with
+$z\in\mathcal B_u$ may be used in this choice. Require
+\begin{equation}\label{b:sp-inherit}
+   \|h C_g D_v^s/T_*\|\ge N^{-\nu_v/2}
+                         \qquad(1\le |h|\le N^{\nu_v/10}).
+\end{equation}
+With $\Phi_{\alpha,k}=P_\alpha^{(k)}/k!$ form the list of
+coefficients $a_i$ in the indeterminates $T',Z'_w$ of
+\begin{equation}\label{b:sp-formal}
+ A_u^k\Phi_{\alpha,k}\left(
+     \sum_{z\in\mathcal B_u} D_z x_z+dT'
+                                 +\sum_{w\in\mathcal W_u}D_w Z'_w\right)
+\end{equation}
+for all original labels in the group and base of $v$. At the root
+there is just $R_0^s C_{i(v)}$, with repetitions suppressed.
+Otherwise include zeros, giving exactly $b_u$ entries.
+We also require
+\begin{equation}\label{b:sp-step}
+          \|a_i l_v^k/P_v^+\|\le N^{-\gamma_u}\qquad(i\le b_u).
+\end{equation}
+
+To see existence put $J=N^{\nu_u}$, $U=N^{\gamma_u}$ and
+weight $1\le z\le J$ by $\prod_i K_{1/U}(a_i z^k/P_v^+)$.
+Its mean is $\gg J^{-\kappa/500}$ by \eqref{a:polynomial-return}
+since $\lfloor J\rfloor\ge2U^{R_{b_u,k}}$. For each $h$ of
+\eqref{b:sp-inherit} test $h C_g A_u^s z^s/T_*$ under this
+normalized weight at Fourier frequencies $1\le|l|\le J^{\kappa/100}$.
+At nonroot nodes the tent phases have degree $<s$. At the
+root truncate the one tent at $J^{\kappa/20}$, at cost
+$O(UJ^{-\kappa/20})$ before normalization.
+Use \eqref{a:weyl} at difference length $\lfloor J^{\lambda_*}\rfloor$.
+At the root its leading-coefficient test has indices
+$s!h_1\cdots h_{s-1}(i,lh)$ in \eqref{b:sp-root}, with $i$ the
+tent mode and $Q_{a(v)}^{h'}=P_v^+$ for the height argument.
+Elsewhere use the second index in \eqref{b:sp-inherit} at $u$.
+At the root all indices are at most $N^{\upsilon}$; at a
+nonroot node they are at most $J^{1/10}$. This follows because
+$\nu_v\le\gamma_u/(1000s^2)$, and the second is nonzero.
+The distance bound $J^{-1/2}$ gives means $O(J^{-\kappa})$.
+Since the absolute Fourier sums of the tents are one,
+normalization gives $O(J^{-\kappa/25})$ including truncation.
+By \eqref{a:fejer} the total probability of a failed test is
+\[
+ O\left(N^{\nu_v/10}
+           (N^{-\nu_v/2}+J^{-\kappa/200})\right)=o(1).
+\]
+Take the first successful integer of positive weight. This
+choice has exactly the allowed dependence.
+
+In the inner mean of \eqref{b:sp-loc} replace $x$ by
+\begin{equation}\label{b:sp-subs}
+         X'=\sum_{u\text{ internal}}D_u x_u+\sum_e D_e y_e .
+\end{equation}
+For any bounded function of $x$ of modulus at most one, this
+changes its mean by $O(Q^{-4})$. Indeed insert the children of
+each $u$ in order of processing, before introducing later steps.
+This translates $x_u$ by $\sum_v l_v z_v$ times $R_0$ at the root,
+by $\sum_v l_v z_v$ elsewhere, where $z_v$ is $x_v$ or $y_v$.
+All coefficients already present, and the new ones, are independent
+of $x_u$. Dividing by the length of its interval costs
+$O(N^{-\nu_u+2\gamma_u/(1000s^2)})$ per substitution times
+$R_0$ only at the root, giving the bound. It applies in reverse
+as well, before taking any absolute value inside this mean.
+
+For a leaf $e$, an assigned label $\alpha=(i,a,j)$, with
+$a=a(e)$ when $s\ge2$, and a height $h\in\mathcal H_e$, let $z$ be $X'+dt$ with $D_e y_e$ removed,
+allowing integer arguments $|y_b|\le2Y_b$ at the other leaves.
+For integer $y$ we have
+\begin{equation}\label{b:sp-aff}
+ P_\alpha(z+D_e y)/Q_a^h\equiv P_\alpha(z)/Q_a^h+
+       D_e\Phi_{\alpha,1}(z)y/Q_a^h+g_e(y)\pmod1,\quad
+ \max_{|y|\le3Y_e}|g_e(y)|\le Q^{-10},
+\end{equation}
+with $g_e$ a real polynomial of degree $\le s$.
+To prove this, the contribution of each nonroot subtree is
+$D_u R_u$ with $R_e=y_e$ at leaves and
+$R_u=x_u+\sum_v l_v R_v$ at internal nodes. As in the substitution
+bound, induction gives $|R_u|\le 2N^{2\nu_u}$ at internal nodes,
+even omitting a child. Write $z(u)$ for the part outside the
+subtree of $u$, including $dt$. For internal nodes it equals the argument in
+\eqref{b:sp-formal} with $T'=t$, $Z'_w=R_w$. These integers are
+$\le N^{\gamma_u/(100s)}$ in modulus since pending internal nodes
+come later and the leaf sizes obey the same bound.
+
+For every edge $u\to v$ on the path to $e$, with $u$ of
+order $k$, we claim
+\[
+     \|D_v^i\Phi_{\alpha,i}(z(v))/Q_a^h\|
+                 \le N^{-\gamma_u/2}\qquad (k\le i\le s).
+\]
+At the root only $i=s$ is needed, by \eqref{b:sp-step} and
+\eqref{b:sp-width}. Elsewhere $z(v)=z(u)+D_u R$ with
+$|R|\le 2N^{2\nu_u}$. Expand
+\[
+ D_v^i\Phi_{\alpha,i}(z(v))
+      = l_v^i\sum_{r=i}^s\binom ri
+             D_u^r\Phi_{\alpha,r}(z(u)) R^{r-i}.
+\]
+After division by $Q_a^h$ the term $r=i=k$ has error modulo
+one at most $b_u N^{-\gamma_u+\gamma_u/10+\gamma_u/100}$
+by \eqref{b:sp-step}, \eqref{b:sp-width} and the monomial bound.
+For $r>k$ use the preceding edge, from the parent $u'$ of $u$,
+at cost $O(N^{-\gamma_{u'}/2+3s\nu_u})$. This proves the claim.
+At the last edge subtract nearest integers from coefficients
+of orders $\ge2$. The residual polynomial on the real interval
+in \eqref{b:sp-aff} has size at most
+$sN^{-\gamma_u/2}(3Y_1)^s\le Q^{-10}$.
+
+In all cases $X'$ with the enlarged leaf ranges has modulus
+at most $2N^2$ and is congruent to $x$ modulo $R_0$ by the
+root size bound and divisibility. For $s=1$ use instead $X'=x$,
+$K=1$, $y_1=x$, $D_1=1$, $Y_1=Z$, $B_1=Q^{200}$ and assign
+all groups, bases and all upper heights to this leaf. Formula
+\eqref{b:sp-aff} is exact with $g_e=0$. Here each occurrence of $Q_a$
+uses the base of the assigned label; the single affine leaf serves all bases.
+
+\subsubsection{Removing windows and testing the remaining offsets}
+
+\begin{proof}[Proof of Theorem~\ref{b:local-window}]
+If $\Gamma(w_{*,j_*})=0$, the result is the trivial bound for the
+data mass. Assume it is positive. Insert \eqref{b:sp-subs} and take the absolute value inside the
+average over internal variables. At stage $e$ fix these variables
+and all earlier draws and leaf variables. The remaining average
+is over $y_e,\ldots,y_K,t$. For every current copy of an assigned
+label and every height of this leaf allocate one independent
+direction of \eqref{a:vd} in $y_e$. Give the first stage $d_0$
+extra directions using the first ordinary law. The total at
+stage $e$ is denoted by $a_e$. The surviving factors acquire
+$2^{a_e}$ copies, with an additional displacement
+$D_e r_{e,\omega}$, $r_{e,\omega}=\sum_i\omega_i(p_i-p_i')$,
+and conjugation at odd vertices. Starting with $U_1=g\sum_a|S_a|$,
+bounds for these counts are
+\[
+  m_*=\lceil 2L_*/\epsilon_0\rceil+2,\quad
+  A_e=m_*U_e+d_0,\qquad U_{e+1}=U_e2^{A_e}.
+\]
+Indeed $m_a'\le m_*$ for every base and all sufficiently large $N$, so $a_e\le A_e$ and $U_{e+1}$ bounds the
+total number of labels after this stage.
+
+For each ordinary direction, with all earlier displacements
+included, the slope in \eqref{b:sp-aff} is a polynomial $v$ in
+$y_{e+1},\ldots,y_K,t$ of degree at most $s-1$. Use
+Lemma~\ref{b:sp-upperdraw} with $B=B_e$, $U=Y_{e+1}$, and
+$m\le(K+s+5)^s$ monomials. For $s=1$ use $m=1$, $U=T$.
+All laws at a stage are fixed from the prefix of earlier stages
+before any draw at that stage is made. The draws within the stage
+are then independent, and their laws do not use the present or
+future uniform variables. By Lemma~\ref{a:grid-stability}, the
+paired readout in its own grid changes on $O(Q^{-1})$ of the $y_e$, even with
+the other shifts fixed. Indeed $(a_e+1)B_e\le Y_e$,
+$Q^6B_e\le Y_e$, and \eqref{b:sp-aff} allows these translations.
+For a readout of size $Q_a$, use the stability lemma with
+\[
+        \sigma_a=\max(2mQ_aQ^{-2},Q_a^{-1}).
+\]
+Then $\sigma_a/Q_a\ge2mQ^{-2}$ and
+$\sigma_a=O_{q_a,m}(Q^{-1})$. Moreover
+$Q_a^6B_e\le Q^6B_e\le Y_e$ and $Q^{-10}\le Q_a^{-10}$.
+Thus its hypotheses hold on the assigned grid.
+The two equal digit factors across this direction occur with
+opposite conjugations and cancel. All assigned factors thus
+disappear at cost $O(Q^{-1})$, by the union bound over the
+bounded cube. The twist disappears too since $a_1>d_0$.
+
+We also need the following feature of any of these draws $p$. A polynomial of $p$ with leading term $(C_g D_e^s/T_*)p^s$
+has discrepancy $O(Q^{-4})$ modulo one, uniformly in its other
+coefficients. For $s\ge2$, test frequencies through $Q^8$
+in Lemma~\ref{b:sp-upperdraw}. The added linear phase leaves the
+leading coefficient unchanged. Use \eqref{a:weyl} with
+$H'=\lfloor Q^{F_e/(100s)}\rfloor$. The multipliers are
+$\le s! Q^{8+(s-1)F_e/(100s)}\le Q^{F_e/10}$. Thus
+\eqref{b:sp-inherit} gives distance $\ge Q^{-F_e}$ and the bound
+for each normalized Fourier coefficient is
+\[
+ \ll Q^{m(2+(s-1)E_{e+1})-F_e/(100s2^{s-1})}\le Q^{-20}.
+\]
+For $s=1$ the slope $v=C_i/Q_a^h$ is constant. Truncate the
+single tent of radius $Q^{-2}$ at $Q^{30}$. The affine version
+of \eqref{b:sp-root} gives the geometric bound $O(Q^{100}/B_1)$
+at each mode for nonzero target frequencies through $Q^8$.
+After normalization the bound is $O(Q^2(Q^{-100}+Q^{-28}))$.
+Apply \eqref{a:fejer} at $Q^8$ in either case.
+
+After each use of \eqref{a:vd} move the modulus inside the
+average over draws and $y_e$. The interval errors $O(B_e/Y_e)$
+are $O(Q^{-1})$. Successive uses of Jensen give, for each
+data point with inner modulus $\mathcal D$ in \eqref{b:sp-loc},
+\begin{equation}\label{b:sp-iteration}
+       \mathcal D^{\,2^{\sum a_e}}\le
+                  \E_{\rm steps}\mathcal D_{\rm low}+O(Q^{-1}).
+\end{equation}
+Here the sampling order is internal variables, then at each leaf
+its draws followed by its uniform variable. Only $t$ remains in
+the modulus $\mathcal D_{\rm low}$. The argument at a final
+copy $\sigma$ of $\alpha$ is $P_\alpha(z_\sigma+dt)$ where
+\[
+        z_\sigma=X'+\sum_e D_e r_{e,\omega_e}.
+\]
+Thus \eqref{b:sp-lowform} applies, since each enlarged coordinate
+is within $2Y_e$ and $R_0$ divides every leaf step.
+
+Retain all copies of $\mathcal L$ at height $h_*$ only.
+Write $\sigma_*$ for the all-zero copy of $\alpha_*$. Form the
+offsets of the retained copies
+\[
+       c_\sigma=(P_\alpha(z_\sigma)-P_{\alpha_*}(X'))/T_*
+                      \pmod1 .
+\]
+
+Every offset other than the reference has mass
+$O(|I|+Q^{-3})$ on any arc $I$, including the data average.
+For any nonzero bit pattern take the last stage having a one.
+First integrate out the later draws, whose conditional laws
+sum to one since neither input involves them. Fix the prefix,
+the current and future uniform variables and all other draws
+at this stage except a single $p_i$ at a one bit. Its law has
+not changed. The offset is exactly a polynomial in this draw
+with the leading term just tested. For an all-zero pattern at
+a different position, integrate out all draws and undo
+\eqref{b:sp-subs} at cost $O(Q^{-4})$. Use \eqref{b:sp-base}.
+Both bounds stay valid on restriction to the event of
+\eqref{b:sp-marg}--\eqref{b:sp-mix}, since these are upper bounds.
+
+Let $r$ be the number of retained copies and $J$ the number of
+discarded low factors. Thus $1\le J\le J_*=m_* U_{K+1}$ and
+$r\le U_{K+1}$. Put
+\[
+ \xi=\min\left(\tfrac1{10},
+   \min_{\substack{1\le j\le J_*\\1\le l\le U_{K+1}}}
+     \frac{\zeta(j+1,l,w_{*,j_*})}{2(J_*+1)}\right),
+       \qquad \sigma'=Q^{-\xi},\qquad \Delta=\sigma'/Q .
+\]
+Outside the exceptional set of measure $O(Q^{-1})$, use
+\eqref{a:vd} with one direction in $t$ per discarded factor,
+taking Lemma~\ref{b:sp-lowerdraw} with $A=50$, $W=Q^{100}$ and
+$\sigma=\sigma'$. A close discarded height differs by
+$1,\ldots,8$ from $h_*$ and has the required power-of-$Q$ relation.
+The other pairs use \eqref{b:sp-mix}. The change bound is
+$O(\sigma')$ per pair by \eqref{b:sp-lowform} and
+Lemma~\ref{a:grid-stability}. For a factor in base $a$, divide the perturbation by $Q_a^h$;
+this is legitimate because $Q_a^h\mid M_0$. Its grid has at most
+$Q_a\le Q$ boundaries. Only the retained base occurs in the near case;
+all foreign grids use the mixed case of the lower-draw lemma.
+More explicitly, on the grid $Q_a$ use
+\[
+             \sigma_a=\max(Q_a\Delta,Q_a^{-1}).
+\]
+Since $\Delta=\sigma'/Q$, $Q/q_a<Q_a\le Q$ and
+$\sigma'\ge Q^{-1/10}$, we have $\sigma_a=O_{q_a}(\sigma')$
+and $\Delta\le\sigma_a/Q_a$. The residual bound
+$Q^{-10}/Q_a^h\le Q_a^{-10}$ has the required strength.
+
+For each fixed set of these draws, omit the residual polynomials
+at the retained factors. The base point
+$P_{\alpha_*}(X')/T_*+t v_0$ has discrepancy $O(Q^{-15})$
+by Lemma~\ref{b:sp-lowerdraw}. The omitted terms affect a proportion
+$O(Q(Q^{-10}+Q^{-15}))$ per translated factor by its $Q$ boundaries.
+Replace the base point by Haar measure at cost $O(Q^{-14})$,
+using the $O(r2^J Q)$ jumps. The increments are
+$(p_i-p_i')v_0$. Add independent uniform noise in $[0,\Delta)$
+to each. Under Haar measure the boundary cost is $O(Q\Delta)$
+and each resulting density is $O(1/\sigma')$ by the arc bound
+of Lemma~\ref{b:sp-lowerdraw}. Consequently
+\[
+  \mathcal D_{\rm low}^{2^J}\ll
+             \sigma'+(\sigma')^{-J}\mathcal A(\boldsymbol c).
+\]
+Use Lemma~\ref{b:lem-randomoffsets} on the circle with
+$a=J+1$, and the signed digit-weight vectors of the copies. Its expectation
+bound applies also to our bounded measures by scaling and adding
+missing mass off the event. Thus the integral of the left side
+is $O(Q^{-\xi})$, including the exceptions by the trivial bound.
+Taking roots using Jensen and \eqref{b:sp-iteration} proves
+\eqref{b:sp-loc} with $\delta=\xi\,2^{-J_*-\sum_e A_e}$.
+By \eqref{b:randombound}, each $\zeta$ in the finite minimum is a
+fixed positive constant times $\Gamma(w_{*,j_*})$. Since
+$0<\Gamma\le2$, the cap $1/10$ still gives
+$\delta\ge c\Gamma(w_{*,j_*})$ for a fixed $c>0$.
+All other exponents and all constants are independent of the digit
+weights, so this proves the theorem.
+\end{proof}

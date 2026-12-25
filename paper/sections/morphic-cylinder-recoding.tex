@@ -1,0 +1,46 @@
+Let $(\sigma,\pi)$ be the nonerasing presentation of
+Lemma~\ref{d:erasure}, with row incidence matrix $M$ and output-length column
+$u=(|\pi(a)|)_a$. The next lemma lets the output letters record the values of
+a cylinder function and the position modulo a fixed integer.
+
+\begin{lemma}[Cylinders and position residues]\label{d:cylinder-recoding}
+Let $f$ be a function of $l\ge1$ consecutive letters of $w$. The sequence
+$(f(w_{[n,n+l)}))_{n\ge0}$ is a morphic word with a nonerasing presentation
+$(\widehat\sigma,\widehat\pi)$ on the legal words $v=a_0\cdots a_{l-1}$ of
+$\sigma$, and $|\widehat\pi\widehat\sigma^j(v)|=|\pi\sigma^j(a_0)|$ for all
+$v$ and $j\ge0$. The position modulo a fixed integer can also be recorded in
+the output letters, by a nonerasing presentation with the same lengths, after
+replacing $\pi$ by $\pi\sigma^b$ and $\sigma$ by a power $\sigma^e$. If
+$|\pi\sigma^j(a)|\le C(1+j)^d$ for all letters $a$ and all $j\ge0$, then both
+new presentations satisfy such a bound with the same $d$.
+\end{lemma}
+\begin{proof}
+On legal words $v=a_0\cdots a_{l-1}$ define
+\[
+ \widehat\sigma(v)=
+       \bigl(\sigma(v)_{[r,r+l)}\bigr)_{0\le r<|\sigma(a_0)|},
+ \qquad
+ \widehat\pi(v)=
+       \bigl(f(\pi(v)_{[r,r+l)})\bigr)_{0\le r<|\pi(a_0)|}.
+\]
+Every window exists because both original morphisms are nonerasing.
+Partitioning starting positions by their first-level parent proves
+inductively that $\widehat\pi\widehat\sigma^j(v)$ is the word of values of
+$f$ on the windows of $\pi\sigma^j(v)$ that start in $\pi\sigma^j(a_0)$.
+Its length is therefore exactly $|\pi\sigma^j(a_0)|$, and the
+two new morphisms are nonerasing.
+
+Since $M^ju$ is eventually periodic modulo $q$, replace the
+output by $\pi\sigma^b$ and the substitution by a period power
+so that $Mu\equiv u\pmod q$. For $\sigma(a)=a_1\cdots a_k$
+define, with residues computed modulo $q$,
+\[
+ \widetilde\sigma(a,r)=
+        \bigl(a_i,r+\sum_{h<i}u_{a_h}\bigr)_{1\le i\le k}.
+\]
+In $\widetilde\pi(a,r)$ decorate output slot $j$ by $r+j$.
+The congruence $Mu\equiv u$ makes all concatenation boundaries
+consistent at every level. Underlying words and lengths are
+unchanged; the level change $j\mapsto b+ej$ preserves each
+polynomial upper bound and its degree.
+\end{proof}

@@ -1,0 +1,213 @@
+\section{Arithmetic transfer and local cancellation}\label{sec:framework}
+
+The digital theorems of Sections~\ref{sec:integer} and~\ref{sec:pisot}
+are proved in two steps. A local estimate gives the Type~I and Type~II
+bounds \eqref{eq:main-type-I} and \eqref{eq:main-type-II} below for a
+digital phase $f$. Theorem~\ref{master:A} turns these bounds into
+cancellation against the M\"obius, Liouville and von Mangoldt
+functions and the primes. It also gives power savings for these
+functions in progressions, and for the M\"obius and Liouville
+functions against polynomial phases. These are used where the proof
+replaces the digital phase by a finite model, that is, by a function
+of a residue class or by a polynomial phase. Section~\ref{main:local-windows} describes the local
+estimate, and Section~\ref{main:multiplicative} the transfer used for
+general multiplicative functions.
+
+We write $\mathcal H=\{1,\mu,\Liou,\Lambda,\mathbf1_{\rm prime}\}$.
+Here $\Liou(n)=(-1)^{\Omega(n)}$, where $\Omega(n)$ is the number of
+prime factors of $n$ counted with multiplicity, and $\Lambda(n)=\log p$
+if $n$ is a power of a prime $p$ and $\Lambda(n)=0$ otherwise. Every
+implied constant depends only on the fixed data and on the constants in
+the hypotheses.
+
+\begin{maintheorem}[Arithmetic transfer and rational modes]
+\label{master:A}
+The following three statements hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Let $X\ge3$, $1\le U\le X^{1/4}$, $X^{-1/4}\le E\le1$ and
+$C\ge1$, and let $f$ be a function on the positive integers with
+$|f|\le1$. Suppose that for every interval $I\subseteq[X,2X)$
+\begin{equation}\label{eq:main-type-I}
+ \left|\sum_{n:\,mn\in I}f(mn)\right|
+                  \le C(X/m)E\qquad(1\le m\le U^2).
+\end{equation}
+Suppose also that for every interval $I\subseteq[X,2X)$ and on each
+product box $M,Y>U/2$, $X/4<MY<2X$, in both variable orders,
+\begin{equation}\label{eq:main-type-II}
+ \sum_{M\le m_1,m_2<2M}
+ \left|\sum_{n\in J(m_1,m_2)}f(m_1n)\overline{f(m_2n)}\right|
+                      \le CM^2YE^2,
+\end{equation}
+where $J(m_1,m_2)=\{n\in[Y,2Y):m_1n\in I,\ m_2n\in I\}$. Then, for
+every interval $I\subseteq[X,2X)$,
+\begin{equation}\label{eq:main-transfer}
+ \left|\sum_{n\in I}h(n)f(n)\right|
+       \ll_C XE\log^6(2X)\qquad
+        (h=\mu,\Liou,\Lambda,\mathbf1_{\rm prime}).
+\end{equation}
+For $h=1$ the bound is $CXE$. If the hypotheses hold uniformly after
+multiplication of $f(n)$ by every linear phase $\e(\alpha n)$, the
+conclusion holds on the intersection of $I$ with any arithmetic
+progression, with the same constants.
+
+\item Let $\gamma=1/20000$. Using Dirichlet GRH, for all $N\ge2$,
+integers $1\le R\le N^\gamma$ and $a$, intervals $I\subseteq[1,N]$,
+and $h\in\{\mu,\Liou,\Lambda\}$,
+\begin{equation}\label{eq:main-grh}
+ \sum_{\substack{n\in I\\n\equiv a\ (R)}}h(n)
+ =\mathbf1_{h=\Lambda}\mathbf1_{(a,R)=1}
+       \frac{|I|}{\varphi(R)}+O(N^{1-\gamma}).
+\end{equation}
+Here $|I|$ is the number of integers in $I$, the class $a$ need not be
+coprime to $R$, and the implied constant is absolute.
+
+\item Let $\epsilon_0=1/20000$ and
+$\epsilon_k=\epsilon_{k-1}/(1024k^2 4^k)$ for $k\ge1$. Using Dirichlet
+GRH, for every $k\ge0$ there is $C_k$ such that, for all $N\ge2$, all
+real polynomials $Q$ of degree at most $k$, all progressions
+$a+d\mathbb Z$ with $d\ge1$, all intervals $I\subseteq[1,N]$, and
+$h\in\{\mu,\Liou\}$,
+\begin{equation}\label{eq:main-polynomial-twist}
+ \left|\sum_{n\in I\cap(a+d\mathbb Z)}h(n)\e(Q(n))\right|
+                 \le C_kN^{1-\epsilon_k}.
+\end{equation}
+The constant $C_k$ does not depend on $Q$, $a$, $d$ or $I$.
+\end{enumerate}
+\end{maintheorem}
+
+Part~(i) consists of Lemma~\ref{a:l2-bilinear} and
+Proposition~\ref{a:weight-transfer}. It is the method of Type~I and
+Type~II sums that Mauduit and Rivat used for the sum of digits of
+primes \cite{mrprimes}. An identity of Vaughan type writes $h$ as a sum
+of convolutions. In the resulting Type~II sums, Cauchy--Schwarz is
+applied in the variable that carries a divisor-type coefficient, so
+that this coefficient enters only through its mean square. The
+transfer therefore loses only the factor $\log^6(2X)$, and not a power
+of $X$ from a pointwise divisor bound. This keeps the estimates uniform
+as the digital frequency approaches a frequency without cancellation.
+
+Part~(ii) is Lemma~\ref{a:grh-progression}. Its proof integrates the
+twisted Dirichlet series against the kernel $T^{s+1}/(s(s+1))$, moves
+the line of integration to $\Re s=63/64$, and reduces the residue
+classes not coprime to $R$ to coprime ones. Part~(iii) is
+Theorem~\ref{a:polynomial-twist} for $k\ge1$, which is proved by
+induction on $k$. On $[X,2X)$, suppose that the leading coefficient
+$\alpha$ of $Q$ lies within $RX^{-k}$ of a fraction $a/b$ with
+$b\le R$, where $R$ is a small power of $X$. Then $\e(an^k/b)$ is constant on the classes modulo $b$, the
+factor $\e((\alpha-a/b)n^k)$ has total variation $O(R)$, and part~(ii)
+or the case $k-1$ applies on each class. Otherwise a minor-arc
+estimate applies (Lemmas~\ref{a:linear-minor}
+and~\ref{a:classical-prime-minor-leading}). For $k=0$, part~(iii) is
+part~(ii) when $d\le N^{\gamma}$; when $d>N^{\gamma}$ the sum has at
+most $N/d+1\le2N^{1-\epsilon_0}$ terms. Part~(iii) is stated for $\mu$
+and $\Liou$ only, since for $\Lambda$ already the constant phase gives a
+main term. The constants in Theorem~\ref{master:A} are chosen so that
+all later parameter choices are possible; they are not optimized.
+
+\paragraph{Dirichlet GRH}
+In this paper, Dirichlet GRH is the statement that for every Dirichlet
+character $\chi$ the function $L(s,\chi)$ has no zeros in $\Re s>1/2$.
+It is a theorem. OpenAI proved the extended Riemann hypothesis for
+Dedekind zeta functions and formalized the proof in Lean
+\cite{OpenAIERH,RubinsteinERH}. Applied to cyclotomic fields, it gives the
+Riemann hypothesis for $L(s,\chi^*)$ for every primitive character
+$\chi^*$. If $\chi\bmod R$ is induced by $\chi^*$, then
+$L(s,\chi)=L(s,\chi^*)\prod_{p\mid R}(1-\chi^*(p)p^{-s})$, and these
+finitely many factors have no zeros in $\Re s>0$. Alp\"oge has
+announced another proof, with a Lean verification report
+\cite{Alpoge,Rubinstein}. The results that use Dirichlet GRH say so.
+
+\subsection{Local windows}\label{main:local-windows}
+
+For an integer base $q$, real digit weights $w_0=0,w_1,\ldots,w_{q-1}$
+define the digital phase $\chi_w(n)=\e(\sum_a w_{d_a})$ of an integer
+$n$ with base-$q$ digits $d_a$. Its carry defect $D(w)$, defined in
+\eqref{b:mb-defect}, measures how far the relations
+$w_{v+1}\equiv w_v+w_1\pmod 1$, with $w_q=w_1$, are from holding. It
+vanishes exactly when $\chi_w(n)=\e(w_1n)$ is a linear character. For
+the digit sum, $w_v=v\theta$, the defect is $\|(q-1)\theta\|$. This is
+the source of the condition $(m,q-1)=1$ in the integer-base theorems.
+
+Theorem~\ref{b:local-window} averages the digital phase at polynomial
+arguments $P(x+dt)$ over $x$ and over a short range of $t$. It bounds
+the average by $O(Q^{-cD(w)^2})$, where $Q$ is a large power of $q$
+that serves as the radix of the digit windows and $w$ is the digit
+table at a distinguished position. The constants do not depend on the
+digit tables. The theorem applies to a finite positive measure on
+polynomial models that pass the four tests
+\eqref{b:sp-root}--\eqref{b:sp-base}.
+\begin{center}\small
+\begin{tabular}{@{}p{.20\linewidth}p{.74\linewidth}@{}}
+\toprule
+Test & Content\\
+\midrule
+Upper separation & Integer combinations of the leading coefficient,
+scaled to an upper window and to the retained lower window, are not
+close to integers. Hence no upper window follows the phase of the
+retained lower window.\\
+Lower affine form & On each residue class, the polynomial argument is
+affine in the averaging variable modulo a common multiple of the
+window moduli, up to a real polynomial of size at most $Q^{-10}$.\\
+Lower frequencies & The slopes of the lower windows near the retained
+one are far from rationals with small denominators. For the other lower
+windows, small integer combinations with the retained slope are far
+from integers.\\
+Offset law & For each position, the offset relative to the reference
+position, reduced modulo one, lies in each arc $I$ with probability
+$O(|I|+Q^{-3})$. No joint law of the offsets is needed.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The bound is for the average over the models of the modulus of the
+window average. A bound for the average over the models without the
+modulus would not suffice for the Type~II estimate.
+Figure~\ref{fig:lower-window} shows how one pair of random shifts acts
+on a discarded lower window and on the retained one.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/lower-window}
+\caption{One pair of shifts in Lemma~\ref{b:sp-lowerdraw}. Here $Q$ is
+the window radix, $Q^{-1}\le\sigma\le1$ and $\Delta=\sigma/Q$; the
+shifts $p,p'$ are independent with the law $\mathcal L$ of that lemma.
+Left: on a discarded window with slope $v$, the readings
+$z_p=y+pv$ and $z_{p'}=y+p'v$ are within $\Delta$ of each other modulo
+one. They give the same base-$Q$ digit unless they lie in the shaded
+strips of width $\Delta$ around the points of $Q^{-1}\Z$
+(Lemma~\ref{a:grid-stability}). Right: on the retained window with
+slope $v_0$, the difference $\eta=(p-p')v_0$ lies in each arc $I$ of
+length $\Delta$ with probability $O(\Delta/\sigma)$.}
+\label{fig:lower-window}
+\end{figure}
+
+In Pisot numeration a marker on a compact group plays the role of the
+digit grid. It gives the digits exactly outside small neighborhoods of
+its boundary. The finite change of digits that a carry produces in base
+$q$ is replaced by a carry ideal for real Pisot digits, by the difference of two return loops for finite
+automata, and by the defining recurrence for rank and Ostrowski
+representations. Appendix~\ref{app:pisot} eliminates the upper windows
+once for all these systems and checks the lower-window tests for each
+of them.
+
+\subsection{General multiplicative functions}\label{main:multiplicative}
+
+For a fixed bounded aperiodic multiplicative function $u$ there is no
+rate of cancellation, and Theorem~\ref{master:A} does not apply. We use
+instead K\'atai's criterion, in the finite form of
+Lemmas~\ref{a:prime-transfer} and~\ref{a:katai}. If, for all large
+fixed primes $p\ne p'$, the correlation
+$\sum_{m\le N/\max(p,p')}b(pm)\overline{b(p'm)}$ of a bounded sequence
+$b$ is $o(N)$, then $\sum_{n\le N}u(n)b(n)=o(N)$ for every bounded
+multiplicative function $u$. The primes are fixed first, then
+$N\to\infty$, and only then is the set of primes enlarged.
+Lemma~\ref{a:prime-transfer} bounds the sum for one finite set of
+primes, before any limit is taken. It allows approximants of $b$ that
+are bounded only in mean square, as Section~\ref{sec:morphic} needs.
+Lemma~\ref{ccost:pair-transfer} is a variant without logarithmic loss
+for correlations that tend to zero without a rate.
+
+The order of the limits explains the two kinds of conclusions. For
+$\mu$ and $\Liou$ the finite models can be taken of size a small power
+of $N$, by \eqref{eq:main-grh} and \eqref{eq:main-polynomial-twist};
+this gives power savings. For a general aperiodic $u$ the models are
+fixed while $N\to\infty$ and refined afterward; this gives $o(N)$.

@@ -1,0 +1,18 @@
+{
+  "status": "PASS: static source-command scan",
+  "source_modules": 4622,
+  "source_manifest_sha256": "533fe0ef71b47f2eae4d1b842409e2eb5f1698e3a7e411cd10493eeb0766bc0c",
+  "risky_occurrences": 0,
+  "unknown_options": 0,
+  "trust_sensitive_options": 0,
+  "closure_issues": {
+    "ambiguous_imports": 0,
+    "import_cycles": 0,
+    "metadata_path_issues": 0,
+    "missing_local_imports": 0,
+    "parse_issues": 0,
+    "path_issues": 0
+  },
+  "scope": "validated local literal-import closure; nested comments and strings stripped; not a full Lean parser",
+  "disclaimer": "NOT kernel, type, freshness, semantic-assumption, mathematical-coverage, or release acceptance"
+}

@@ -1,0 +1,35 @@
+\begin{tikzpicture}[font=\small,>=Latex,
+ box/.style={draw=black!55,rounded corners=2pt,align=center,
+             text width=35mm,minimum height=13mm,inner sep=5pt},
+ inputbox/.style={box,fill=black!4},
+ resultbox/.style={box,fill=teal!6},
+ edge/.style={->,line width=.55pt}]
+ \node[inputbox] (a) at (-2.2,3.7)
+       {App.~A: arithmetic\\tools};
+ \node[resultbox] (b) at (-4.4,1.5)
+       {App.~B: integer windows,\\automatic systems};
+ \node[resultbox] (c) at (0,1.5)
+       {App.~C: Pisot windows\\and finite readings};
+ \node[resultbox] (e) at (-2.2,-.7)
+       {App.~D: local laws\\and mixed numeration};
+ \node[resultbox] (g) at (-2.2,-3.0)
+       {App.~E: all morphic\\words at linear times};
+ \node[inputbox] (p) at (4.4,1.5)
+       {Periodic matrix tests\\and determinant gap};
+ \node[resultbox] (h) at (4.4,-.7)
+       {App.~F: strict moments\\and singular spectra};
+ \node[inputbox] (o) at (4.4,-3.0)
+       {Ordinary correlations\\and divisor estimates};
+ \draw[edge] (a)--(b);
+ \draw[edge] (a)--(c);
+ \draw[edge] (b)--(e);
+ \draw[edge] (c)--(e);
+ \draw[edge] (b.west) -- ++(-.45,0) |- (g.west);
+ \node[font=\scriptsize,rotate=90,fill=white,inner sep=2pt]
+       at (-6.7,-.8) {integer pairs};
+ \draw[edge] (c.east) -- ++(.35,0) -- (2.35,-1.7) -- (g.north east);
+ \node[font=\scriptsize,fill=white,inner sep=2pt]
+       at (1.55,-1.8) {Pisot pairs};
+ \draw[edge] (o)--(g);
+ \draw[edge] (p)--(h);
+\end{tikzpicture}

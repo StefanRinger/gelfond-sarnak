@@ -1,0 +1,2292 @@
+{
+  "arithmetic": "Exact integers, Z[t,x], and Q(sqrt(5)); no floating point",
+  "reachable_state_count": 4053,
+  "trimmed_state_count": 46,
+  "trimmed_edge_count": 69,
+  "state_coordinate_order": [
+    "parity",
+    "old_z",
+    "old_p",
+    "old_r",
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "states_lexicographic": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      -1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      -2,
+      1,
+      -2
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      -1,
+      1,
+      -1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      2,
+      -1,
+      2,
+      -1
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      -1,
+      0,
+      2,
+      -1
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      -1,
+      1,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      -1,
+      3,
+      -2
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      3,
+      -1
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      -2,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      -1,
+      0,
+      2,
+      -1
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      -1,
+      1,
+      2,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      -1,
+      0,
+      -1,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      -1
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      1,
+      -2,
+      0,
+      1,
+      -1
+    ],
+    [
+      0,
+      1,
+      0,
+      1,
+      -2,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      1,
+      -1,
+      0,
+      2,
+      -1
+    ],
+    [
+      0,
+      1,
+      1,
+      0,
+      -3,
+      2,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      1,
+      0,
+      -2,
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      -1,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      -1,
+      1,
+      -1,
+      1
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      -1,
+      1
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      2
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      1,
+      -1,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      2,
+      -1,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      -1,
+      0,
+      -2,
+      2
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      0,
+      -1,
+      -1,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      0,
+      -2,
+      1,
+      -2,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      0,
+      -1,
+      0,
+      -1,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      0,
+      -1,
+      1,
+      -1,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      1,
+      -3,
+      1,
+      -3,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      1,
+      -2,
+      1,
+      -2,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      1,
+      -1,
+      1,
+      -1,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      0,
+      -2,
+      1,
+      -2,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      0,
+      -1,
+      0,
+      -2,
+      2
+    ],
+    [
+      1,
+      1,
+      0,
+      0,
+      -1,
+      0,
+      -1,
+      0
+    ],
+    [
+      1,
+      1,
+      0,
+      0,
+      0,
+      -1,
+      -1,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      2
+    ],
+    [
+      1,
+      1,
+      0,
+      1,
+      -2,
+      0,
+      -3,
+      2
+    ],
+    [
+      1,
+      1,
+      0,
+      1,
+      -1,
+      0,
+      -2,
+      2
+    ],
+    [
+      1,
+      1,
+      1,
+      0,
+      -3,
+      1,
+      -3,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      0,
+      -2,
+      1,
+      -2,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      -3,
+      1,
+      -3,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      -3,
+      2,
+      -3,
+      2
+    ]
+  ],
+  "edges": [
+    {
+      "source": 0,
+      "target": 33,
+      "triple": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "source": 0,
+      "target": 44,
+      "triple": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "source": 1,
+      "target": 24,
+      "triple": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 1,
+      "target": 37,
+      "triple": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 1,
+      "target": 41,
+      "triple": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "source": 2,
+      "target": 32,
+      "triple": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "source": 3,
+      "target": 20,
+      "triple": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 3,
+      "target": 27,
+      "triple": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "source": 3,
+      "target": 40,
+      "triple": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "source": 3,
+      "target": 45,
+      "triple": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "source": 4,
+      "target": 21,
+      "triple": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 4,
+      "target": 35,
+      "triple": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 5,
+      "target": 22,
+      "triple": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 5,
+      "target": 31,
+      "triple": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "source": 5,
+      "target": 43,
+      "triple": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "source": 6,
+      "target": 39,
+      "triple": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 7,
+      "target": 29,
+      "triple": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "source": 7,
+      "target": 42,
+      "triple": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "source": 8,
+      "target": 23,
+      "triple": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 8,
+      "target": 36,
+      "triple": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 9,
+      "target": 25,
+      "triple": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 9,
+      "target": 38,
+      "triple": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 10,
+      "target": 22,
+      "triple": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 11,
+      "target": 39,
+      "triple": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 12,
+      "target": 28,
+      "triple": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "source": 12,
+      "target": 34,
+      "triple": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "source": 13,
+      "target": 33,
+      "triple": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "source": 14,
+      "target": 24,
+      "triple": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 15,
+      "target": 30,
+      "triple": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "source": 16,
+      "target": 25,
+      "triple": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 17,
+      "target": 22,
+      "triple": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 17,
+      "target": 31,
+      "triple": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "source": 18,
+      "target": 26,
+      "triple": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 19,
+      "target": 25,
+      "triple": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 20,
+      "target": 0,
+      "triple": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 21,
+      "target": 14,
+      "triple": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 22,
+      "target": 9,
+      "triple": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "source": 23,
+      "target": 8,
+      "triple": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "source": 23,
+      "target": 17,
+      "triple": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "source": 24,
+      "target": 1,
+      "triple": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 24,
+      "target": 12,
+      "triple": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 25,
+      "target": 5,
+      "triple": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "source": 25,
+      "target": 15,
+      "triple": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "source": 25,
+      "target": 18,
+      "triple": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "source": 26,
+      "target": 6,
+      "triple": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "source": 26,
+      "target": 16,
+      "triple": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "source": 27,
+      "target": 11,
+      "triple": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "source": 27,
+      "target": 19,
+      "triple": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "source": 28,
+      "target": 9,
+      "triple": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "source": 29,
+      "target": 3,
+      "triple": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 29,
+      "target": 13,
+      "triple": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 30,
+      "target": 0,
+      "triple": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 31,
+      "target": 14,
+      "triple": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 32,
+      "target": 2,
+      "triple": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 33,
+      "target": 3,
+      "triple": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 33,
+      "target": 13,
+      "triple": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 34,
+      "target": 14,
+      "triple": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 35,
+      "target": 3,
+      "triple": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 36,
+      "target": 7,
+      "triple": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "source": 36,
+      "target": 11,
+      "triple": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "source": 37,
+      "target": 0,
+      "triple": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 38,
+      "target": 9,
+      "triple": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "source": 39,
+      "target": 8,
+      "triple": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "source": 40,
+      "target": 10,
+      "triple": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "source": 41,
+      "target": 11,
+      "triple": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "source": 42,
+      "target": 2,
+      "triple": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 43,
+      "target": 3,
+      "triple": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 44,
+      "target": 2,
+      "triple": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": 45,
+      "target": 4,
+      "triple": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "terminal_digits": {
+    "0": [
+      1
+    ],
+    "1": [
+      0
+    ],
+    "2": [
+      1
+    ],
+    "3": [
+      0
+    ],
+    "5": [
+      0
+    ],
+    "7": [
+      0
+    ],
+    "9": [
+      0
+    ],
+    "10": [
+      0
+    ]
+  },
+  "marker_images": [
+    {
+      "word": "",
+      "states": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "word": "0",
+      "states": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ]
+    },
+    {
+      "word": "01",
+      "states": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "word": "010",
+      "states": [
+        22,
+        24,
+        25,
+        26,
+        28,
+        30,
+        31,
+        33,
+        34
+      ]
+    },
+    {
+      "word": "0100",
+      "states": [
+        0,
+        1,
+        3,
+        5,
+        6,
+        9
+      ]
+    }
+  ],
+  "marked_states_by_sheet": [
+    1,
+    9,
+    0,
+    3,
+    5
+  ],
+  "short_word_tables": {
+    "0000": {
+      "final_sheets": [
+        1,
+        0,
+        4,
+        3,
+        2
+      ],
+      "costs": [
+        2,
+        4,
+        7,
+        6,
+        5
+      ]
+    },
+    "0101": {
+      "final_sheets": [
+        1,
+        0,
+        4,
+        3,
+        2
+      ],
+      "costs": [
+        5,
+        4,
+        7,
+        7,
+        5
+      ]
+    },
+    "0010": {
+      "final_sheets": [
+        2,
+        1,
+        0,
+        4,
+        3
+      ],
+      "costs": [
+        4,
+        4,
+        6,
+        7,
+        7
+      ]
+    },
+    "1001": {
+      "final_sheets": [
+        2,
+        1,
+        0,
+        4,
+        3
+      ],
+      "costs": [
+        5,
+        5,
+        6,
+        7,
+        5
+      ]
+    }
+  },
+  "pair_vertices": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "pair_edges": [
+    {
+      "source": 0,
+      "intermediate": 33,
+      "target": 3,
+      "triples": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "cost": 2
+    },
+    {
+      "source": 0,
+      "intermediate": 33,
+      "target": 13,
+      "triples": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "cost": 2
+    },
+    {
+      "source": 1,
+      "intermediate": 24,
+      "target": 1,
+      "triples": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "cost": 0
+    },
+    {
+      "source": 1,
+      "intermediate": 24,
+      "target": 12,
+      "triples": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "cost": 0
+    },
+    {
+      "source": 1,
+      "intermediate": 37,
+      "target": 0,
+      "triples": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "cost": 0
+    },
+    {
+      "source": 1,
+      "intermediate": 41,
+      "target": 11,
+      "triples": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "cost": 2
+    },
+    {
+      "source": 3,
+      "intermediate": 20,
+      "target": 0,
+      "triples": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "cost": 0
+    },
+    {
+      "source": 3,
+      "intermediate": 27,
+      "target": 11,
+      "triples": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "cost": 2
+    },
+    {
+      "source": 3,
+      "intermediate": 27,
+      "target": 19,
+      "triples": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "cost": 2
+    },
+    {
+      "source": 3,
+      "intermediate": 40,
+      "target": 10,
+      "triples": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "cost": 2
+    },
+    {
+      "source": 3,
+      "intermediate": 45,
+      "target": 4,
+      "triples": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "cost": 2
+    },
+    {
+      "source": 4,
+      "intermediate": 21,
+      "target": 14,
+      "triples": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "cost": 0
+    },
+    {
+      "source": 4,
+      "intermediate": 35,
+      "target": 3,
+      "triples": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "cost": 0
+    },
+    {
+      "source": 5,
+      "intermediate": 22,
+      "target": 9,
+      "triples": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "cost": 1
+    },
+    {
+      "source": 5,
+      "intermediate": 31,
+      "target": 14,
+      "triples": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "cost": 1
+    },
+    {
+      "source": 5,
+      "intermediate": 43,
+      "target": 3,
+      "triples": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "cost": 1
+    },
+    {
+      "source": 6,
+      "intermediate": 39,
+      "target": 8,
+      "triples": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "cost": 1
+    },
+    {
+      "source": 7,
+      "intermediate": 29,
+      "target": 3,
+      "triples": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "cost": 1
+    },
+    {
+      "source": 7,
+      "intermediate": 29,
+      "target": 13,
+      "triples": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "cost": 1
+    },
+    {
+      "source": 8,
+      "intermediate": 23,
+      "target": 8,
+      "triples": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "cost": 1
+    },
+    {
+      "source": 8,
+      "intermediate": 23,
+      "target": 17,
+      "triples": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "cost": 1
+    },
+    {
+      "source": 8,
+      "intermediate": 36,
+      "target": 7,
+      "triples": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "cost": 1
+    },
+    {
+      "source": 8,
+      "intermediate": 36,
+      "target": 11,
+      "triples": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "cost": 1
+    },
+    {
+      "source": 9,
+      "intermediate": 25,
+      "target": 5,
+      "triples": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "cost": 1
+    },
+    {
+      "source": 9,
+      "intermediate": 25,
+      "target": 15,
+      "triples": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "cost": 1
+    },
+    {
+      "source": 9,
+      "intermediate": 25,
+      "target": 18,
+      "triples": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "cost": 1
+    },
+    {
+      "source": 9,
+      "intermediate": 38,
+      "target": 9,
+      "triples": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "cost": 1
+    },
+    {
+      "source": 10,
+      "intermediate": 22,
+      "target": 9,
+      "triples": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "cost": 1
+    },
+    {
+      "source": 11,
+      "intermediate": 39,
+      "target": 8,
+      "triples": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "cost": 1
+    },
+    {
+      "source": 12,
+      "intermediate": 28,
+      "target": 9,
+      "triples": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "cost": 2
+    },
+    {
+      "source": 12,
+      "intermediate": 34,
+      "target": 14,
+      "triples": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "cost": 2
+    },
+    {
+      "source": 13,
+      "intermediate": 33,
+      "target": 3,
+      "triples": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "cost": 2
+    },
+    {
+      "source": 13,
+      "intermediate": 33,
+      "target": 13,
+      "triples": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "cost": 2
+    },
+    {
+      "source": 14,
+      "intermediate": 24,
+      "target": 1,
+      "triples": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "cost": 0
+    },
+    {
+      "source": 14,
+      "intermediate": 24,
+      "target": 12,
+      "triples": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "cost": 0
+    },
+    {
+      "source": 15,
+      "intermediate": 30,
+      "target": 0,
+      "triples": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "cost": 1
+    },
+    {
+      "source": 16,
+      "intermediate": 25,
+      "target": 5,
+      "triples": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "cost": 1
+    },
+    {
+      "source": 16,
+      "intermediate": 25,
+      "target": 15,
+      "triples": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "cost": 1
+    },
+    {
+      "source": 16,
+      "intermediate": 25,
+      "target": 18,
+      "triples": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "cost": 1
+    },
+    {
+      "source": 17,
+      "intermediate": 22,
+      "target": 9,
+      "triples": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "cost": 1
+    },
+    {
+      "source": 17,
+      "intermediate": 31,
+      "target": 14,
+      "triples": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "cost": 1
+    },
+    {
+      "source": 18,
+      "intermediate": 26,
+      "target": 6,
+      "triples": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "cost": 1
+    },
+    {
+      "source": 18,
+      "intermediate": 26,
+      "target": 16,
+      "triples": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "cost": 1
+    },
+    {
+      "source": 19,
+      "intermediate": 25,
+      "target": 5,
+      "triples": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "cost": 1
+    },
+    {
+      "source": 19,
+      "intermediate": 25,
+      "target": 15,
+      "triples": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "cost": 1
+    },
+    {
+      "source": 19,
+      "intermediate": 25,
+      "target": 18,
+      "triples": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "cost": 1
+    }
+  ],
+  "pair_adjacency": [
+    {
+      "source": 0,
+      "targets": {
+        "3": "t**2",
+        "13": "t**2"
+      }
+    },
+    {
+      "source": 1,
+      "targets": {
+        "0": "1",
+        "1": "1",
+        "11": "t**2",
+        "12": "1"
+      }
+    },
+    {
+      "source": 3,
+      "targets": {
+        "0": "1",
+        "4": "t**2",
+        "10": "t**2",
+        "11": "t**2",
+        "19": "t**2"
+      }
+    },
+    {
+      "source": 4,
+      "targets": {
+        "3": "1",
+        "14": "1"
+      }
+    },
+    {
+      "source": 5,
+      "targets": {
+        "3": "t",
+        "9": "t",
+        "14": "t"
+      }
+    },
+    {
+      "source": 6,
+      "targets": {
+        "8": "t"
+      }
+    },
+    {
+      "source": 7,
+      "targets": {
+        "3": "t",
+        "13": "t"
+      }
+    },
+    {
+      "source": 8,
+      "targets": {
+        "7": "t",
+        "8": "t",
+        "11": "t",
+        "17": "t"
+      }
+    },
+    {
+      "source": 9,
+      "targets": {
+        "5": "t",
+        "9": "t",
+        "15": "t",
+        "18": "t"
+      }
+    },
+    {
+      "source": 10,
+      "targets": {
+        "9": "t"
+      }
+    },
+    {
+      "source": 11,
+      "targets": {
+        "8": "t"
+      }
+    },
+    {
+      "source": 12,
+      "targets": {
+        "9": "t**2",
+        "14": "t**2"
+      }
+    },
+    {
+      "source": 13,
+      "targets": {
+        "3": "t**2",
+        "13": "t**2"
+      }
+    },
+    {
+      "source": 14,
+      "targets": {
+        "1": "1",
+        "12": "1"
+      }
+    },
+    {
+      "source": 15,
+      "targets": {
+        "0": "t"
+      }
+    },
+    {
+      "source": 16,
+      "targets": {
+        "5": "t",
+        "15": "t",
+        "18": "t"
+      }
+    },
+    {
+      "source": 17,
+      "targets": {
+        "9": "t",
+        "14": "t"
+      }
+    },
+    {
+      "source": 18,
+      "targets": {
+        "6": "t",
+        "16": "t"
+      }
+    },
+    {
+      "source": 19,
+      "targets": {
+        "5": "t",
+        "15": "t",
+        "18": "t"
+      }
+    }
+  ],
+  "excluded_even_state_pair_paths": [
+    [
+      2,
+      2
+    ]
+  ],
+  "pair_fifth_power_positive": true,
+  "pair_fifth_power_minimum_entry": 1,
+  "characteristic_polynomial_identity": "x**8*(-t**2 + x**2)**4*(-t**4 + x**3 - x**2*(t + 1)**2 + x*(2*t**3 + 2*t))",
+  "characteristic_polynomial_verified": true,
+  "mean_per_input_digit": "1 - sqrt(5)/5",
+  "variance_per_input_digit": "1/2 - 7*sqrt(5)/50",
+  "all_assertions_passed": true
+}

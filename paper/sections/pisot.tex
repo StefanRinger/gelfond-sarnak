@@ -1,0 +1,436 @@
+\section{Pisot numeration, finite readings, and local laws}\label{sec:pisot}
+
+\subsection{The systems and their scores}\label{main:pisot-systems}
+
+Let $\beta>1$ be a nonintegral Pisot number: an algebraic integer whose
+other conjugates have modulus less than one. Write $f_\beta$ for its
+monic minimal polynomial, $d$ for its degree, and put
+\[
+       D_\beta=|f_\beta(1)|,\qquad
+       N_\beta=|\operatorname{Norm}(\beta)|.
+\]
+The greedy digits of a real $t\ge0$ are denoted by $e_i(t)$, $i\in\Z$, and
+the remainder at height $l$ by $r_l(t)=\sum_{i<l}e_i(t)\beta^{i-l}\in[0,1)$.
+For an integer $v\ge0$ the digits at $i\ge0$ form a finite word, and the
+digits at $i<0$ are eventually periodic. Write $j(v)\ge0$ for the least
+depth at which $r_{-j(v)}(v)$ is periodic under the greedy map, and
+$C(v)=r_{-j(v)}(v)$ for this entry state. The entry states form a finite
+set (Lemma~\ref{c:preperiod-entry}). We use six systems.
+
+\begin{description}[leftmargin=\parindent]
+\item[(P) Positive digits] The word $(e_i(v))_{i\ge0}$, with score
+$z_+(v)=\sum_{i\ge0}e_i(v)$.
+
+\item[(V) Preperiod] The word $(e_i(v))_{i\ge-j(v)}$ with a radix marker
+and the entry state $C(v)$ as a terminal symbol. Its score is
+\begin{equation}\label{eq:main-preperiod-score}
+       z_\lambda(v)=\sum_{i\ge-j(v)}e_i(v)+\lambda(C(v)),
+\end{equation}
+where $\lambda$ is a fixed integer table on the entry states. The digit at
+the entry depth is included. A terminating expansion has entry state
+zero, so $\lambda(0)=0$ gives its entire digit sum.
+
+\item[(Q) Quadratic units] Here $\beta^2=a\beta+1$ with $a\ge1$, or
+$\beta^2=a\beta-1$ with $a\ge3$. Every integer $v\ge0$ has a finite greedy
+expansion (Lemma~\ref{c:quadratic-finiteness}). The system is this
+complete finite word, and its score $S(v)$ is the sum of all its digits.
+
+\item[(R) Trace ranks] Order the legal words of the expansion in base
+$\beta$ lexicographically, with fixed positive integral multiplicities at
+the terminal states, and give each integer $v\ge0$ the word of rank $v$.
+Its place values $G_i$ must satisfy the exact eventual identity
+\begin{equation}\label{eq:main-trace-ranks}
+           G_i=\operatorname{Tr}(c\beta^i)
+                    \quad(i\ge i_0),\qquad c\in\Q(\beta)_{>0}.
+\end{equation}
+An asymptotic formula $G_i\sim c\beta^i$ does not suffice. The score $z_G$
+is the sum of the rank digits plus a fixed integral table of the terminal
+state.
+
+\item[(O) Ostrowski] For $\alpha=[0;a_1,a_2,\ldots]\in(0,1)$ with
+$a_i\le A$ for a fixed $A$, the digits satisfy
+\[
+ v=\sum_{i\ge0}d_i(v)q_i,\qquad
+ 0\le d_0<a_1,\quad 0\le d_i\le a_{i+1},\quad
+ d_i=a_{i+1}\Longrightarrow d_{i-1}=0,
+\]
+where $q_i$ are the convergent denominators. The score is
+$z_\alpha(v)=\sum_id_i(v)$. Put
+$d_\alpha=\gcd\{a:a_i=a\text{ infinitely often}\}$. The character estimate
+for $z_\alpha$ also requires
+\begin{equation}\label{eq:main-ostrowski-density}
+ \gcd\{a:a_i=a\text{ with positive lower density}\}=d_\alpha,
+\end{equation}
+which holds, for example, for every eventually periodic continued fraction.
+
+\item[(M) Morphic words] Let $\tau$ be a substitution and $\pi$ a word
+morphism, possibly erasing, such that the nested prefixes defining
+$w=\pi\tau^\infty(a_*)$ have unbounded length. The word $w$ belongs to (M)
+if there are a Pisot number $\beta$, which may here be an integer $k\ge2$,
+an index $i_0$ and numbers $c_b\in\Q(\beta)$ with
+$|\pi\tau^i(b)|=\operatorname{Tr}(c_b\beta^i)$ for all $i\ge i_0$ and all
+letters $b$ reachable from $a_*$.
+\end{description}
+
+A \emph{finite-state output} on one of the systems (P), (V), (Q), (R), (O)
+is a sequence $a(v)$ obtained by reading the word of $v$ with a fixed
+deterministic finite automaton with output, in either direction. Leading
+zeros are ignored, and the value $a(0)$ may be prescribed. In (R) the
+automaton also reads the terminal state and copy. We write $X_a$ for the
+one-sided orbit closure of $a$ under the shift $T$. A cylinder is a
+function of finitely many coordinates. In part (i) of the following
+theorem, a score whose argument $P(n+j)+b_j$ is negative is set to zero;
+this concerns finitely many $n$.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}p{.39\linewidth}p{.36\linewidth}p{.16\linewidth}@{}}
+\toprule
+System and hypothesis & Score $z$ & $D_z$\\
+\midrule
+(P), every nonintegral Pisot $\beta$ & $z_+$ & $D_\beta$\\
+(V), $d\ge3$ or $N_\beta>1$ & $z_\lambda$, \eqref{eq:main-preperiod-score} & $D_\beta$\\
+(Q), $\beta^2=a\beta+1$, $a\ge1$ & $S$ & $a$\\
+(Q), $\beta^2=a\beta-1$, $a\ge3$ & $S$ & $2(a-2)$\\
+(R), \eqref{eq:main-trace-ranks} & $z_G$ & $D_\beta$\\
+(O), \eqref{eq:main-ostrowski-density} & $z_\alpha$ & $d_\alpha$\\
+\bottomrule
+\end{tabular}
+\caption{The scores of Theorem~\ref{master:C}(i). Frequencies $\theta$
+with $D_z\theta\in\Z$ need a separate main term
+(Section~\ref{main:pisot-resonances}), which may vanish.}
+\label{tab:numeration-scores}
+\end{table}
+
+\begin{maintheorem}[Numeration, polynomial orbits, and prime means]
+\label{master:C}
+The following assertions hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Let $(z,D_z)$ be a row of Table~\ref{tab:numeration-scores}. Fix an
+integer-valued polynomial $P$ of degree $s\ge1$ with positive leading
+coefficient, a finite nonempty set $S\subset\Z_{\ge0}$ with $|S|=1$ when
+$s=1$, and a maximum twist degree $k$. Then for some $c>0$,
+\begin{equation}\label{eq:main-pisot-character}
+ \begin{split}
+ &\left|\sum_{n\in I\cap\mathcal P}h(n)
+  \e\!\left(Q(n)+\sum_{j\in S}\theta_jz(P(n+j)+b_j)\right)\right|\\
+ &\hspace{20mm}\ll X\log^6(2X)
+                   X^{-c\max_j\|D_z\theta_j\|_{\T}^{2}} ,
+ \end{split}
+\end{equation}
+uniformly over $I\subseteq[1,X]$, all arithmetic progressions
+$\mathcal P$, all integer shifts $b_j\ge0$, all real $\theta_j$, all real
+polynomials $Q$ of degree at most $k$, and $h\in\mathcal H$. This estimate
+does not use Dirichlet GRH.
+
+\item Let $a$ be a finite-state output on (P), (V), (Q), (R), or on (O)
+with eventually periodic partial quotients, or let $a$ be a word in (M).
+For every cylinder $F$ on $X_a$, every integer-valued polynomial $P$
+nonnegative on the positive integers and every $k\ge1$ there is $\eta>0$
+such that, using Dirichlet GRH,
+\begin{equation}\label{eq:main-pisot-orbit}
+ \sup_{x,I,\mathcal P,Q}
+ \left|\sum_{n\in I\cap\mathcal P}u(n)\e(Q(n))F(T^{P(n)}x)\right|
+                    \ll_F X^{1-\eta},\qquad u\in\{\mu,\Liou\}.
+\end{equation}
+The supremum is over $x\in X_a$, intervals $I\subseteq[1,X]$, arithmetic
+progressions $\mathcal P$, and real polynomials $Q$ of degree at most $k$.
+Moreover, for every continuous $F$ on $X_a$,
+\[
+ \sup_{x\in X_a,\ I\subseteq[1,X]}
+ \left|\sum_{n\in I}u(n)F(T^{P(n)}x)\right|=o(X)
+\]
+for every bounded multiplicative $u$ with mean zero on every fixed
+arithmetic progression; for (V) this is asserted for $u\in\{\mu,\Liou\}$.
+Both assertions also hold on the two-sided language system of $a$,
+uniformly in its points, and on its continuous factors, the first one
+for cylinders of subshift factors.
+
+\item Let $a$ be a finite-state output on (P), (Q), (R), or on (O) with
+eventually periodic partial quotients. Suppose that the ordinary mean of
+each cylinder on every fixed arithmetic progression exists; this holds
+for every word-morphism image of a point in a primitive substitution
+subshift, including erasing morphisms with infinite output. For
+nonconstant $P$, every continuous observable has a prime mean at
+polynomial times, uniformly over $X_a$. For fixed cylinders the von
+Mangoldt error saves a power using Dirichlet GRH, and the prime mean is
+the reduced-class limit \eqref{eq:main-pisot-prime-constant} below.
+\end{enumerate}
+\end{maintheorem}
+
+The constants depend on the fixed data. Part (ii) needs no progression
+means. For a constant $P$ the prime limit in (iii) is $F(T^Px)$, by the
+prime number theorem; the reduced-class formula is asserted only for
+nonconstant $P$. All rates in \eqref{eq:main-pisot-orbit} concern fixed
+cylinders: unlike Corollary~\ref{cor:automatic-rate}, no cylinder width
+growing with $X$ is allowed, and continuous observables come without a
+rate.
+
+Part (i) is proved in Theorems~\ref{c:pisot-character},
+\ref{c:rank-character}, \ref{c:ostrowski-character} and
+\ref{c:quadratic-character}. In part (ii), the systems (P) and (R), and
+more generally every regular trace-address system, are treated in
+Theorem~\ref{c:finite-state-orbit}; (O) in
+Corollary~\ref{c:ostrowski-automata}; (V) and (Q) in
+Theorem~\ref{c:full-automata}; and (M) with a nonintegral $\beta$ in
+Corollary~\ref{c:pisot-morphic}. For an integer $\beta=k\ge2$,
+Theorem~\ref{c:trace-address} with $m=1$ makes the word $w$ $k$-automatic.
+Then \eqref{eq:main-pisot-orbit} is the last assertion of
+Corollary~\ref{cor:automatic-rate}, and the assertion for aperiodic
+weights is Theorem~\ref{b:aperiodic-orbit}.
+For a two-sided point $x$ and a finite sample with $0\le P(n)\le M$, the
+block of $x$ on the support of the cylinder shifted by $[0,M]$ occurs in
+$a$, so the sample is a one-sided sample at a point of $X_a$. The
+one-sided bounds are uniform in that point, and a cylinder of a subshift
+factor pulls back to a cylinder; continuous observables are approximated
+by cylinders. Part (iii) is Theorem~\ref{c:finite-state-primes}, and
+the progression means are Lemma~\ref{c:primitive-means}.
+
+\subsection{Example: Zeckendorf digits}\label{main:zeckendorf-example}
+
+\input{sections/zeckendorf-example}
+
+\subsection{Resonances}\label{main:pisot-resonances}
+
+For a fixed modulus $m$, put $g=(m,D_z)$. Fourier inversion in
+\eqref{eq:main-pisot-character} gives, on integer or prime starts,
+\begin{equation}\label{eq:main-resonant-word}
+ \begin{split}
+ &\#\{n:z(P(n+j)+b_j)\equiv a_j\pmod m\ (j\in S)\}\\
+ &\quad=\left(\frac gm\right)^{|S|}
+    \#\{n:z(P(n+j)+b_j)\equiv a_j\pmod g\ (j\in S)\}
+               +O_m(X^{1-c_m}).
+ \end{split}
+\end{equation}
+The sampling interval and a fixed input progression may be kept. When
+$g=1$, this is the uniform law. Otherwise the law modulo $g$ must be
+evaluated in each system.
+
+For \eqref{eq:main-preperiod-score} there is an exact identity
+\[
+ z_\lambda(v)\equiv v+\lambda(C(v))-\operatorname{ev}(C(v))
+                                        \pmod{D_\beta},
+\]
+where $\operatorname{ev}:\Z[\beta]\to\Z/D_\beta\Z$ sends $\beta$ to one.
+For the complete sum of a quadratic unit with $\beta^2=a\beta+1$, this
+reduces to the input congruence $S(v)\equiv v\pmod a$. Positive digit
+sums and trace ranks instead have finite polyhedral readings on a common
+torus. Their laws modulo $g$ have a uniformly convergent limit over
+moduli formed from powers of the norm; see
+Propositions~\ref{c:pisot-resonance} and \ref{c:rank-resonance}, and
+Corollary~\ref{c:quadratic-resonance} for $\beta^2=a\beta-1$. All
+coordinates use the same torus point.
+
+The Ostrowski formula shows why a finite preperiod matters. Choose $j_0$
+after the last partial quotient not divisible by $d_\alpha$, and choose
+$r_*,s_*\pmod{d_\alpha}$ with $r_*q_j+s_*p_j\equiv1$ at $j=j_0,j_0+1$.
+For a finite arc function $C_0$ formed from the first $j_0$ digits, put
+\[
+ G_c(x)=r_*c+s_*\lfloor d_\alpha\{x\}+\alpha\rfloor
+                         +C_0(d_\alpha x)\pmod{d_\alpha}.
+\]
+Then
+\begin{equation}\label{eq:main-ostrowski-resonance}
+                 z_\alpha(v)\equiv G_v(\alpha v/d_\alpha)
+                                              \pmod{d_\alpha}.
+\end{equation}
+For a polynomial of degree $s$, the joint limiting law is obtained by
+evaluating these functions on the common $s$-torus of its coefficients,
+on input classes modulo $s!d_\alpha$.
+Proposition~\ref{c:ostrowski-resonance} gives the formula and its power
+error for all five weights in $\mathcal H$.
+
+For example, $\alpha=[0;1,2,2,\ldots]$ has odd convergent denominators.
+Consequently $z_\alpha(v)\equiv v\pmod2$, and the digit sum at every odd
+prime is odd. For a purely periodic continued fraction whose partial
+quotients are all divisible by $d_\alpha$, one may take $r_*=s_*=1$ and
+no preperiod term; its one-input residue law is uniform for every
+modulus.
+
+\subsection{Multinacci digits}\label{main:multinacci}
+
+\input{sections/pisot-multinacci}
+
+The local law adds attainment: every sufficiently large integer is the
+Tribonacci digit sum of a polynomial evaluated at a prime
+(Corollary~\ref{cllt:multinacci}). For several positions the law
+modulo $g$ still uses the common torus; uniformity at one input does not
+imply independence.
+
+\subsection{Local laws}\label{main:pisot-local-laws}
+
+Write
+\[
+             G(k;M,V)=\frac{\exp(-(k-M)^2/(2V))}{\sqrt{2\pi V}}.
+\]
+A local law estimates each point probability uniformly in the integer
+target. Unlike a central limit theorem, its main term can force
+attainment at primes.
+
+For (P) and (R), fix $P$ of degree $s\ge1$ and $C_0>0$, and put
+$L=s\log_\beta X$. On the integer or the prime sample, uniformly for
+$0\le b\le C_0X^s$ and $k\in\Z$, Theorem~\ref{cllt:pllt} gives
+\begin{equation}\label{eq:main-pisot-llt}
+ \Pr_X(z(P(n)+b)=k)
+   =D_\beta\Pr_X(z(P(n)+b)\equiv k\pmod{D_\beta})
+             G(k;\mu_+L,\sigma_+^2L)
+          +O\!\left(\frac{(\log L)^{12}}{L}\right).
+\end{equation}
+The sample is normalized by $\lfloor X\rfloor$ or $\pi(X)$; the boundedly
+many negative inputs get the score zero. The constants $\mu_+>0$ and
+$\sigma_+^2>0$ are the mean and asymptotic variance of the finite cap
+chain: if a digit $j$ sends cap $c$ to $c'=\min(1,\beta c-j)$, the
+transition probability is $c'/(\beta c)$, and the Poisson equation for
+this chain gives the variance \eqref{cllt:pvariance}. The residue
+probability in \eqref{eq:main-pisot-llt} may be replaced by its limiting
+common-torus value within the same error, using Dirichlet GRH for the
+prime sample.
+
+For (O) under \eqref{eq:main-ostrowski-density}, take $L$ minimal with
+$q_L\ge X^s$, and let $M_L,V_L$ be the mean and variance of the digit sum
+of a uniform legal word of rank less than $q_L$. Both are of order $L$.
+Theorem~\ref{cllt:o-llt} gives
+\begin{equation}\label{eq:main-ostrowski-llt}
+       \Pr_X(z_\alpha(P(n)+b)=k)
+         =d_\alpha\rho_X(k)G(k;M_L,V_L)
+                         +O((\log L)^9/L),
+\end{equation}
+where $\rho_X$ is the finite arc law from
+\eqref{eq:main-ostrowski-resonance}, averaged with the input-class
+probabilities. Eventually periodic partial quotients give a linear mean
+and variance from the Perron root of the period transfer matrix. For
+eventually periodic partial quotients with $d_\alpha=1$, this gives the
+four analogues asked for in \cite[Problem 5]{DMS}, including the
+small-frequency estimate and attainment of every sufficiently large
+target at primes. The example $\alpha=[0;\overline{2,3}]$ lies outside
+the Zeckendorf system.
+
+For the golden ratio $\varphi=(1+\sqrt5)/2$, let $S_\varphi(v)$ count all
+ones in the finite expansion of $v$, including the negative powers. This
+is the score $S$ of (Q) with $a=1$. Theorem~\ref{cllt:bg} proves the four
+analogues in \cite[Problem 6]{DMS} for this sum and every integer-valued
+polynomial input. Its local law is
+\begin{equation}\label{eq:main-bergman-llt}
+ \Pr_X(S_\varphi(P(n))=k)
+   =G(k;\mu_*L,v_*L)+O((\log L)^8/L),\qquad
+                         L=s\log_\varphi X,
+\end{equation}
+with
+\[
+                 \mu_*=1-\frac{\sqrt5}{5},\qquad
+                 v_*=\frac12-\frac{7\sqrt5}{50}.
+\]
+All residue classes are uniform, and every sufficiently large target
+occurs at a prime polynomial input. The bound for all frequencies is the
+case $a=1$ of Theorem~\ref{c:quadratic-character}, where $D_S=1$. The
+constants $\mu_*,v_*$ come from a folded finite transducer, which also
+gives the finite readings of the two halves of the expansion; its table
+and characteristic polynomial are in Section~\ref{cllt:bergman-certificate},
+and the script \texttt{golden\_ratio\_transducer.py} checks them. The
+recognition of the golden-ratio parity sequence by finite automata is due
+to Dekking and Shallit \cite{DekkingPhi,ShallitPhi}.
+
+None of these local laws uses Dirichlet GRH. The shift range in
+\eqref{eq:main-pisot-llt} and \eqref{eq:main-ostrowski-llt} is part of
+the hypothesis, unlike the unrestricted shifts $b_j\ge0$ in
+Theorem~\ref{master:C}.
+
+\input{sections/local-limit-tools}
+
+\subsection{Block scores and mixed numeration}\label{main:pisot-block-mixed}
+
+For an integer-valued table $F$ on legal binary words of length $m$, sum
+its values over the complete blocks of the Zeckendorf word. Put
+$\beta_0=F(0^m)$ and let $S(w)$ be the sum of $F-\beta_0$ over the word
+$w$ padded by zeros in both directions. The span condition is
+\begin{equation}\label{eq:main-block-span}
+               \gcd\{S(w):w\text{ finite and legal}\}=1.
+\end{equation}
+It is a finite test: take cycle weights in the graph of legal blocks of
+length $m$. The table counting $101$ satisfies it, whereas twice the
+number of ones does not. Theorem~\ref{cllt:blockresult} proves the four
+analogues asked for in \cite[Problem 9]{DMS} under
+\eqref{eq:main-block-span}. The local error is $O((\log L)^6/L)$, the
+Gaussian has positive variance, and its mean and variance are given by
+the Poisson equation of the block chain. For a nonnegative table the mean
+is positive, so every sufficiently large target occurs at a prime
+polynomial input. The value $F(0^m)$ may be nonzero.
+
+For mixed numeration, fix $q\ge2$, put
+$L_z=s\log_\varphi X$, $L_q=s\log_q X$, $L=s\log X$, and
+$R_b(X)=\Pr_X(P(n)\equiv b\pmod{q-1})$. With $\mu_z,v_z$ from
+Table~\ref{tab:zeckendorf-chain}, Theorem~\ref{cllt:jointLLT} gives,
+uniformly in $a,b\in\Z$ and for every $\varepsilon>0$,
+\begin{equation}\label{eq:main-mixed-llt}
+ \begin{split}
+ &\Pr_X(z(P(n))=a,\ s_q(P(n))=b)\\
+ &\quad=(q-1)R_b(X)
+       G(a;\mu_zL_z,v_zL_z)
+       G\!\left(b;\frac{q-1}{2}L_q,\frac{q^2-1}{12}L_q\right)
+                  +O_\varepsilon(L^{-3/2+\varepsilon}).
+ \end{split}
+\end{equation}
+This answers \cite[Problem 4]{DMS} at $P(n)=n$ and extends it to
+integer-valued polynomial and prime inputs. The weak joint central limit
+theorem is due to Drmota and Steiner \cite[Theorem 4(ii)]{DrmotaSteiner}.
+At prime starts the congruence factor in \eqref{eq:main-mixed-llt}
+generally differs from its value at integer starts. The proof combines the
+two window constructions and keeps the exact frequency relations until
+the Fourier inversion.
+
+The same mixed comparison gives independent fixed residue words in
+Zeckendorf and ordinary bases along $P(n+j)$ when $\deg P\ge2$ and the
+ordinary moduli are coprime to their base minus one. In degree one it
+gives one ordinary base and one position in each system. The full
+character statement, with polynomial twists and progressions, is
+Theorem~\ref{cllt:jointlarge}.
+
+\subsection{Finite automata, prime means, and trace addresses}
+\label{main:pisot-automata}
+
+For a fixed cylinder $F$, write $a_0(v)=F(T^va)$ and use the progression
+means
+\[
+ b_{r,M}=\lim_{Y\to\infty}
+   \frac{\sum_{0\le v<Y,\ v\equiv r\ (M)}a_0(v)}
+        {\#\{0\le v<Y:v\equiv r\pmod M\}}.
+\]
+The proof supplies a fixed positive integer $M_0$ and moduli
+$M_R=M_0N_\beta^R$. With $T_R=s!M_R$,
+\begin{equation}\label{eq:main-pisot-prime-constant}
+ C(b)=\lim_{R\to\infty}\frac1{\varphi(T_R)}
+     \sum_{\substack{u\bmod T_R\\(u,T_R)=1}}
+              b_{P(u)+b\bmod M_R,M_R}.
+\end{equation}
+The limit is uniformly Cauchy in $b\ge0$. With $F$ fixed,
+\[
+ \sup_{b\ge0,\ I\subseteq[1,X]}
+ \left|\sum_{n\in I}\Lambda(n)a_0(P(n)+b)-|I|C(b)\right|
+                                  \ll_F X^{1-\eta}.
+\]
+When $\beta$ is a unit, $M_R$ is constant and the finite average in
+\eqref{eq:main-pisot-prime-constant} is already the limit.
+
+\input{sections/pisot-primitive-means}
+
+Consequently \cite[Problem 10]{DMS} holds for every Zeckendorf-automatic
+sequence that codes a point of a primitive substitution subshift, with
+the constant above for each letter (Corollary~\ref{c:zeckendorf-prime-letters}).
+
+For a substitution with row incidence matrix $M$ and output lengths
+$u_a=|\pi(a)|$, the condition in (M) is equivalent to the computable test
+\begin{equation}\label{eq:main-length-criterion}
+                         M^{i_0}f_\beta(M)u=0
+\end{equation}
+on the reachable letters. The exact identity is needed; the dominant
+growth rate alone does not suffice.
+
+\input{sections/pisot-trace-address}
+
+Thus \eqref{eq:main-pisot-orbit} gives the polynomial form of Sarnak's
+conjecture for these systems: for every point and every continuous
+observable, the M\"obius-weighted average along polynomial times tends
+to zero. This is the polynomial extension proposed by Eisner
+\cite{eisner2015}.
+
+\input{sections/pisot-proof-idea}

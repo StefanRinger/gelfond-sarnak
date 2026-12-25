@@ -1,0 +1,30 @@
+Gelfond's problem for polynomials and Sarnak's conjecture for morphic sequences
+Copyright 2026 Stefan Ringer
+
+The original Lean code, scripts and repository documentation are licensed
+under the Apache License, Version 2.0. See LICENSE.
+
+The paper's TeX sources, PDFs, figures and generated tables are separately
+licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+See paper/LICENSE and https://creativecommons.org/licenses/by/4.0/.
+
+The directory lean/GelfondSarnak/Vendor/OAI contains 1,081 modules from
+openai/math, commit 0a7d702ba75db81ba09de7600adeefcd637588c1, under the
+Apache License 2.0. Some of these files carry the copyright notice "The
+Formal Conjectures Authors". Only the import paths were changed.
+
+The directory lean/GelfondSarnak/Subspace/Vendor contains 135 modules from
+Subspace-Theorems (https://github.com/rwst/subspace-theorems), commit
+e345643c2531c6902c38d316c3490f5b55b182cc, Copyright (c) 2026 Ralf Stephan,
+under the Apache License 2.0. The changes are listed in the NOTICE.md in
+that directory.
+
+The Lean package depends on LambertDigits
+(https://github.com/StefanRinger/erdos-borwein-lambert-digits), commit
+c71cbfc0124c4b0a50bb669d94f092af56ac11f6. Its NOTICE describes the
+third-party modules of that package. A few modules here were adapted from it;
+see lean/THIRD_PARTY.md.
+
+Lean, Mathlib and their pinned dependencies retain their upstream licenses
+and attribution. Dependency authorship does not imply authorship or
+endorsement of the results of this paper.

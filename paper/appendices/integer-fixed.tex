@@ -1,0 +1,339 @@
+\subsection{Fixed-dilation correlations}\label{b:z1-fixed}
+Theorem~\ref{b:aperiodic-orbit} is proved with K\'atai's criterion. It
+needs correlations of two fixed prime dilations.
+Let $q_a$ be pairwise multiplicatively independent and fix one
+automatic output per base. Take one distinguished factor in
+the form $C_{A_*}=A_*-V_{A_*}$ of \S\ref{b:automatic-structure};
+the other factors may include finite-state outputs $V_A$. Write
+\[
+ \mathcal B(n)=C_{A_*}(P(n)+b_*)\prod_{a\ne *}A_a(P(n)+b_a),
+\]
+with value zero if an argument is negative. Alternatively let
+$\mathcal B(n)=\chi_w(P(n)+b_*)$ with fixed active digit weights $w$ in one
+base. As before $P$ is a fixed integer-valued polynomial of degree
+$s\ge1$ with positive leading coefficient, and $B=s!$. The shifts
+$b_a\in\Z$ have size at most $X^{B_0}$ with fixed $B_0>0$.
+
+\begin{proposition}\label{b:fixed-dilation-correlation}
+There is a fixed $p_0$ such that for fixed primes $p>p'>p_0$
+and some $\eta_{p,p'}>0$ one has
+\[
+ \sup_{I\subseteq[1,X],\,\theta\in\R}
+ \left|\sum_{n\in I}\mathcal B(pn)\overline{\mathcal B(p'n)}\e(\theta n)\right|
+       \ll_{p,p'} X^{1-\eta_{p,p'}}
+\]
+uniformly over all allowed shifts and output rows.
+\end{proposition}
+
+\begin{proof}
+The argument is that of \S\ref{b:comparison-reduction}, with the two
+fixed multipliers $p,p'$ in place of a Type II pair. If $P$ has at least
+two terms of positive degree, the derivatives of $P(pn)$ and $P(p'n)$ are
+linearly independent and the four tests of Theorem~\ref{b:local-window}
+hold with two groups. If
+$P(n)=An^s+C$, both dilations read multiples of the same model, and
+Lemma~\ref{b:two-slopes} is applied with the slopes $p^s$ and $(p')^s$.
+
+Cut $[1,X]$ at all real roots
+of the input arguments. This creates at most $O(1+st)$ intervals
+where $t$ is the base count. Translate and average as in
+\S\ref{b:comparison-reduction} with $m_i\in\{p,p'\}$ and
+normalization $Y=X$. The cost divided
+by $X$ is $O(L(Z+d_0T)/X)$ for an integer sampling multiplier
+$L$ and step $d_0$ chosen below. The data consist of the origin
+$n$ with mass $1/X$ and, where used, an independent uniform
+integer. The linear phase is a twist of degree at most one.
+The boundary-state expansion is the one in \S\ref{b:comparison-reduction},
+with the centered entry at the selected height in the factor
+with multiplier $p$. All entries in the other group are
+ordinary, also for $C_{A_*}$, with a terminal difference row.
+For $\chi_w$ all windows carry digit characters.
+
+\paragraph{Two or more positive-degree terms.}
+Here $s\ge2$. Use $g=2$, $m_1=p'$, $m_2=p$,
+$L=1$ and the following local parameters. Choose a prime
+$\ell_0\mid q_*$, put $\lambda=\xi_{*,\ell_0}$, and use
+prime-proportion vectors $\xi_{a,\ell}$ from \eqref{b:mb-parameters}.
+Set
+\[
+ \begin{gathered}
+ \Lambda_0=\min\bigl(\{1\}\cup\{\|\xi_a-\xi_*\|_\infty:a\ne *\}\bigr),\quad
+ \rho=\lambda/(10^4s),\quad\alpha=\lambda\rho/8,\\
+ \upsilon=\min\{\alpha/100,\Lambda_0/1000,\rho/(10^5s2^s)\}.
+ \end{gathered}
+\]
+Again $\Lambda_0>0$ by multiplicative independence. Put
+\[
+ \begin{gathered}\tau=1/(1000(t+1)),\quad N=X^\tau,\\
+ h_{b,*}=1/10+\alpha,\quad h_{b,a}=2s\rho\ (a\ne *),
+ \qquad L_*=10(B_0+s+3)/\tau .\end{gathered}
+\]
+Choose $\epsilon_0$ by the tree of \S\ref{b:window-tree} for these two groups, decreased
+to at most $\lambda\upsilon/10^4$. Use
+\[
+ \begin{gathered}
+ Q=q_*^{\lfloor\epsilon_0\log_{q_*}N\rfloor},\quad
+ Q_a=q_a^{\lfloor\log_{q_a}Q\rfloor},\quad
+ H_a=\lceil h_{b,a}\log_{Q_a}N\rceil,\\
+ m_a'=\lceil L_*\log_{Q_a}N\rceil,\quad M_a=Q_a^{H_a},\\
+ h_*=H_*-\lceil\alpha\log_Q N\rceil,\quad T_*=Q^{h_*},\\
+ M_0=\lcm_a M_a,\quad R_0=\ell_0^{\lfloor\rho\log_{\ell_0}N\rfloor},\\
+ Z=\lfloor N^2\rfloor,\quad T=Q^{300}.
+ \end{gathered}
+\]
+Thus $Q_a\ge4$ eventually, $1\le h_*\le H_*$,
+$R_0\le N^{0.76}$, $M_0\le N^t$ and the full ranges
+$Q_a^{m_a'}$ dominate all inputs. Put $D'=M_0/R_0$.
+The $\ell_0$-part of $M_*$ is at least $N^{\lambda/10}$,
+whereas $M_a\le QN^{2s\rho}$ for $a\ne *$. Hence
+$R_0\mid D'$, $\ell_0\nmid M_0/M_*$, $M_a\mid D'$ for $a\ne *$,
+and $M_0\mid(D')^2$. Independently average $u_0\in\{1,\ldots,R_0\}$ and
+use $d_0=B D'u_0\le B M_0$. The cost is $O(N^{t+3}/X)$.
+
+The models are $P_{i,a}(z)=P(m_i(n+z))+b_a$ with
+$C_i=A m_i^s$ and $A=\lc(P)>0$. Retain just $(2,*)$.
+For (i) let $U'=Q_a^h$, $h>H_a$, $|k|\le N^\upsilon$,
+$1\le|l|\le N^\upsilon$. We need
+\[
+ \left\|R_0^s A(k m_i^s/U'+l p^s/T_*)\right\|\ge N^{-1/2}.
+\]
+The argument is $o(1)$ by $U',T_*\ge N^{2s\rho}$
+and fixed $p,p'$. Absorb the fixed powers into the integers
+$k,l$, now of size at most $N^{2\upsilon}$. For the same base,
+$U'/T_*\ge N^\alpha$ precludes cancellation. For a foreign base
+zero would force
+$(\log_N T_*)\Lambda_0\le4\upsilon$ by the prime-exponent
+calculation of \eqref{b:mb-nonzero}, impossible as $\log_N T_*\ge0.099$.
+If $U'>2N^{2\upsilon}T_*$ the target dominates; otherwise
+the numerator has modulus at least one. Thus the unscaled
+rational combination has modulus at least
+$(2N^{2\upsilon}T_*^2)^{-1}$, proving the test.
+
+For (ii) put $F_i(z)=BP(m_i(n+z))$. The exact expansion at
+$z\equiv x\bmod R_0$ has slope $D'u_0 F_i'(x)$ modulo $M_0$
+since $R_0\mid D'$ and $M_0\mid(D')^2$. The residual is zero
+for all real arguments, and the congruence holds on all integer
+arguments. Test (iv) is empty because the retained set is a
+singleton.
+
+For (iii) put $\Delta_*=M_*/T_*$ and
+$\Delta_{a,h}=\ind_{a=*}M_*/Q^h$.
+Up to the unit $M_0/M_*$ modulo $R_0$, the numerator of every
+tested phase is $u_0$ times the integer polynomial
+\[
+             G(x)=k\Delta_{a,h}F_i'(x)+l\Delta_*F_2'(x).
+\]
+In the marginal case $a=*,i=2$, $|h-h_*|\le8$,
+$1\le |k|\le Q^{30}$, $l=0$. In all other lower tests
+$1\le |k|,|l|\le Q^8$. The polynomial has at least one nonzero
+coefficient since the distinct positive-degree terms of $P$
+make the two dilated derivatives linearly independent, and
+for the same dilation the ratio of powers of $Q$ in a far pair
+exceeds $Q^8$ in one direction. We bound the valuation of its
+highest nonzero coefficient independently of the origin.
+
+Indeed expand first in $n+x$. At a positive degree $j$ of $P$
+the corresponding coefficient is
+\[
+ j B [x^j]P\,
+       ( k\Delta_{a,h}m_i^j+l\Delta_*p^j).
+\]
+Translation does not change the highest nonzero one.
+For a marginal or $h\ge h_*$, or for $a\ne *$, its
+$\ell_0$-part is at most $O_{P,p,p'}(\Delta_* Q^{38})$
+by size. For $a=*$ and $h<h_*$ in a mixed test, factor
+$\Delta_*$ and consider $kQ^{h_*-h}m_i^j+l p^j$.
+Take $p,p'$ greater than all prime factors of the bases. If
+the $\ell_0$-part of this power of $Q$ exceeds $Q^8$, only
+the valuation of $l$ remains. Otherwise the power is
+$\le Q^{8/\lambda}$. Thus the highest nonzero coefficient has
+$\ell_0$-part at most
+$O_{P,p,p'}(\Delta_*Q^{40+8/\lambda})\le N^{\rho/5}$.
+
+If $G$ is constant this immediately gives
+$v_{\ell_0}(G)<(\rho/2)\log_{\ell_0}N$. Otherwise the
+count in Lemma~\ref{b:prime-power-root-count} at level
+$\lfloor(\rho/2)\log_{\ell_0} N\rfloor$
+excludes a proportion at most $O_s(N^{-\rho/(4s)})$ of $x\in[Z]$
+per test, uniformly in the origin. For every remaining $x$
+the denominator of $G(x)/R_0$ is at least $N^{\rho/2}/\ell_0$.
+Thus the independent uniform $u_0$ gives mass
+$O(Q^{-40}+N^{-\rho/2})$ to the violation of the marginal
+threshold $Q^{-40}$ or of the mixed threshold $Q^{-50}$.
+The sum over $O(Q^{30})$ tests including the exceptional
+$x$ is $O(Q^{-1})$. Lemma~\ref{b:z1-cells}, or
+Theorem~\ref{b:local-window} for $\chi_w$, proves a power bound in this
+case.
+
+\paragraph{A pure power plus a constant.}
+Here $P(n)=A n^s+C$ with $A,C\in\Z$ by integer values at
+zero and one. Write $c=p^s,d=(p')^s$. We use one model
+$U(z)=A(n+Lz)^s$ common to the two dilations.
+At each window the two readouts have arguments
+\[
+        c\,U(z)/Q_a^h+(C+b_a)/Q_a^h,\qquad
+        d\,U(z)/Q_a^h+(C+b_a)/Q_a^h.
+\]
+The reference at the
+selected height is the $c$ factor. We verify first the tests
+for the model and then give the changes to the proof of
+Theorem~\ref{b:local-window} for these readouts.
+
+For $s\ge2$ take the same displayed parameters as in the
+preceding case with the tree of \S\ref{b:window-tree} for $g=1$, $L=1$ and $d_0=BD'$,
+and a single label per base. Test (i) reduces to
+$R_0^s A(k/U'+l/T_*)$, of modulus between $N^{-0.22}$
+and $1/2$ by the noncancellation and size estimates above
+with multipliers one. Test (ii) holds with slope
+$D'(B U)'(x)$ and zero residual. For (iii) the multiplier
+in $G$ now reduces to $k\Delta_{a,h}+l\Delta_*$
+with the same ranges and the same valuation bound. Average over
+$u_0$ as before, replacing $d_0$ and the slope
+by $u_0$ times these quantities. The root and
+residue counts prove (iii) with mass $O(Q^{-1})$.
+There is one retained model and (iv) is empty.
+
+For $s=1$ take the affine Type I grid of \S\ref{b:affine-models}, with
+$m_1=1$, $\tau_{\rm I}=1/1000$, all
+$h_{b,a}=10$, $h_*=\lceil5\log_Q N\rceil$, and
+$0<\epsilon_0\le10^{-6}\Lambda_0$. Take $d_0=R_0=1$,
+$M_0=\prod M_a$. The slope and leading coefficient both
+equal $A L$ with zero residual, giving (ii).
+Choose $L\in[X^{1/4},2X^{1/4})$ by the counting argument there:
+the coefficients of $L$ for (i), with $|k|\le Q^{30}$,
+$1\le|l|\le Q^{30}$, and the near tests in (iii), with
+$1\le|k|\le Q^{30}$, have modulus between $N^{-6}$ and
+$N^{-4}$. For the remaining lower tests, with
+$1\le|k|,|l|\le Q^8$, they are between $N^{-16}$ and
+$N^{-1/2}$ if $U'\ge N$, and otherwise have reduced denominator
+in $[N^3,N^7]$. This follows by the same prime-proportion
+inequality and integer numerator, with $a_0=A$ there.
+Counting intervals or full periods at thresholds
+$Q^{-100},Q^{-40},Q^{-50}$ respectively removes $O(Q^{-1})$
+of the choices after summing the tests. Test (iv) is empty.
+The translation costs $O(X^{1/4}(N^2+T)/X)$.
+
+\paragraph{Changes to local elimination for two readouts.}
+Use the tree for the single model, making all its
+upper windows affine as in \S\ref{b:window-tree}. All its coefficient choices,
+all moduli and the data weight refer to $U$.
+The term $C+b_a$ only adds a constant at each argument.
+For any discarded label combine the two readouts as a product,
+expanding each nonunit entry into two unit entries before
+differencing as in Proposition~\ref{b:thm-window-transfer}. Use just one
+direction for their product, chosen by Lemma~\ref{b:sp-upperdraw} for the
+model slope
+$v$. For $e\in\{c,d\}$ the affine part of the readout has slope $ev$,
+the perturbation is at most $eQ^{-10}$ in the upper argument
+and the paired difference of slopes times steps has distance
+at most $2em Q^{-2}$, where $m$ counts the monomials of the
+model slope. Lemma~\ref{a:grid-stability} applies to each readout
+with tolerance $\max(2em Q_a Q^{-2},Q_a^{-1})$.
+In the higher-degree tree the perturbation bound from
+\S\ref{b:window-tree} is $sN^{-\gamma_u/2}(3Y_1)^s\le Q^{-20}$ with the
+tree parameters ($Y_1\le N^{\gamma_u/(10^5s^2)}$,
+$\epsilon_0\le\gamma_u/(10^5s^2 E_1)$);
+thus $e$ times it is $\le Q_a^{-10}$ for sufficiently large
+$X$. In degree one it vanishes. Upper pairings therefore cost
+$O_{c,d}(Q^{-1})$; the twist is killed by the same extra direction.
+The laws of the upper draws have not changed. As in the proof of
+Theorem~\ref{b:local-window}, the last nonzero
+draw gives each copied displacement $r_j$ of
+the retained model other than $r_0=0$ mass
+$O(|I|+Q^{-3})$ on every arc $I$.
+
+For lower elimination apply Lemma~\ref{b:sp-lowerdraw} to the model slope
+$v$ and retained slope $v_0$, using the power relation
+at near heights and the mixed tests at the others. The support
+bound for $v$ at tolerance $\Delta=Q^{-1-\xi}$ implies
+the bound $e\Delta$ for $ev$. Lemma~\ref{a:grid-stability} holds for the
+readouts with $\max(eQ_a\Delta,Q_a^{-1})$ since the
+residual vanishes. The paired error is $O_{c,d}(Q^{-\xi})$.
+The retained model base point has discrepancy $O(Q^{-15})$
+as in the local window proof, while each of its two readouts has $O_{c,d}(Q)$
+jumps in that variable. Haar replacement thus costs
+$O_{c,d}(Q^{-14})$ for the fixed product. Add independent
+uniform noise in $[0,\Delta)$ to the model increments,
+costing $O_{c,d}(Q\Delta)$, and bound their densities by
+$O(Q^\xi)$, by the arc bound of Lemma~\ref{b:sp-lowerdraw}.
+
+After translating the Haar base point to make the first
+$c$-offset zero, the other $c$-offsets are $c r_j\bmod1$.
+Their $Q$-cell masses are $O_c(Q^{-1})$ since each cell pulls
+back to $c$ arcs under multiplication by $c$. The $d$-offsets
+need no condition. Lemma~\ref{b:two-slopes} now applies, for automatic
+entries and for digit characters, with
+cube dimension one plus the number $J_0$ of discarded lower
+copies. This number and the counts of offsets are bounded
+independently of $p,p'$ because the model was fixed first.
+Choose the prime threshold larger than the maximum required
+by the lemma for these finitely many counts and selected
+machines. After the primes have been fixed, take
+$\xi=\min(1/10,\zeta/(2(J_0+1)))$ over the finitely many
+positive exponents. The last integral after differencing is
+$O_{c,d}(Q^{-\xi}+Q^{J_0\xi-\zeta})$ as in \eqref{b:sp-iteration}.
+Taking the finitely many roots and including the translation
+errors proves Proposition~\ref{b:fixed-dilation-correlation}.
+\end{proof}
+
+\subsection{Orbit points and aperiodic weights}
+
+\begin{proof}[Proof of Theorem~\ref{b:aperiodic-orbit}]
+For constant $P$ the statement is the zero mean on all
+integers. Fix a nonconstant $P$, and first consider one
+length-$H$ cylinder on the automatic tuple. Group dependent
+bases and choose a realizing shift $b_a\ll_{P,H} X^s$ per
+class as in Lemma~\ref{b:integer-conversion}, for the prefix through
+$\max_{n\le X}P(n)+H$.
+The cylinder is a finite linear combination of products of
+one fixed automatic output per class: expand on the finite
+set of length-$H$ words and read the fixed consecutive positions
+by the simultaneous addition construction in the proof of
+Theorem~\ref{thm:automatic-prime}.
+
+Telescope each product about its orbit means. Every term with
+one $C_{A_*}$ and other ordinary automatic outputs is of the
+form of Proposition~\ref{b:fixed-dilation-correlation}. Multiply this term by
+$\ind_I$ and normalize it by a fixed constant to have modulus
+at most one. For a pair $p>p'$ the new interval restriction
+in Lemma~\ref{a:katai} is the intersection of
+$[1,X/p]$, $I/p$ and $I/p'$, an interval. Thus by
+Proposition~\ref{b:fixed-dilation-correlation} at $\theta=0$, the sum of this
+term against $u$ is $o(X)$ uniformly in the shifts, interval
+and orbit point. This step works for every bounded multiplicative
+function.
+
+For the product of orbit means apply the two-ends approximation
+from \S\ref{b:two-ends} with fixed $l$ in all bases.
+The normalized error has upper limit $O(\|u\|_\infty e^{-\delta l})$
+for some fixed $\delta>0$ by the two pullback estimates.
+The approximate function is constant on boundedly many
+progression intervals with fixed moduli depending on $l$,
+independently of the shifts and scale. Each contributes $o_l(X)$
+by aperiodicity: the uniform estimate on prefixes follows by
+splitting at $\epsilon X$ and taking $\epsilon\downarrow0$,
+and intervals by subtraction. Taking $X$ to infinity first,
+then $l$ to infinity, proves the cylinder claim. Uniform
+approximation proves the continuous result.
+
+For a single strongly $q$-multiplicative function repeat the
+monomial reduction of Theorem~\ref{b:z1-one-a}. If any digit
+contracts, its unweighted absolute bound already suffices.
+In the unimodular case fix the low cutoff $l$ first. Its
+carry exceptions cost $O(\|u\|_\infty(Xq^{-\delta l}+Bq^l))$.
+The inactive piece is a finite sum on progressions of fixed
+modulus and is handled by aperiodicity. The active piece,
+after cutting at the single high carry boundary on the
+increasing tail, is a bounded constant times an active
+digit character at a shift of size $O_P(X^s)$, restricted
+to an interval and a fixed progression. In the two-dilation
+correlation the two progression conditions intersect in an
+empty set or a single progression, since each is a linear
+congruence in the inner variable. Its indicator expands in
+linear phases with coefficient mass one. Apply
+Proposition~\ref{b:fixed-dilation-correlation}, then Lemma~\ref{a:katai}.
+All estimates are uniform in the
+shift of the word. First let $X$ tend to infinity, then $l$.
+Continuity at each fixed $X$ and Stone--Weierstrass finish
+the proof on the closed orbit.
+\end{proof}

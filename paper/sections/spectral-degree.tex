@@ -1,0 +1,44 @@
+\begin{lemma}[Ordered lists]\label{e:ordered}
+On a finite probability space, let each of $U,V$ have the distribution of a
+list of $m$ equally likely real values, with repetitions allowed. The two
+lists may differ, and the joint distribution of $U$ and $V$ is arbitrary. If
+$\mathbb E(U+V)\ge0$, then $\mathbb P(U+V\ge0)\ge1/m$.
+\end{lemma}
+
+\begin{proof}
+Order the lists as $u_1\le\cdots\le u_m$ and $v_1\le\cdots\le v_m$. The sum
+of $u_i+v_{m+1-i}$ over $i$ is $m\mathbb E(U+V)$, so one of these pairs has a
+nonnegative sum. For this $i$ the events $U\ge u_i$ and $V\ge v_{m+1-i}$ have
+probabilities at least $(m+1-i)/m$ and $i/m$. Their intersection has
+probability at least $1/m$ and is contained in $\{U+V\ge0\}$.
+\end{proof}
+
+\begin{proposition}[The Pisot degree obstruction]\label{e:degree}
+Let $\theta$ be a Pisot unit of degree $d$. Let $K\subset\mathbb C$ be a
+number field that is stable under complex conjugation and satisfies
+$[K(\theta):K]=d$. If $\nu$ is algebraic and $\nu\overline\nu=\theta^q$ with
+$q\ge1$, then $[K(\nu):K]\ge d$.
+\end{proposition}
+
+\begin{proof}
+Complex conjugation maps $K(\nu)$ onto $K(\overline\nu)$ and $K$ onto $K$, so
+both extensions have the same degree $m$ over $K$. Take a finite Galois
+extension of $\mathbb Q$ containing $K,\theta,\nu,\overline\nu$, and choose an
+automorphism $\tau$ of it that fixes $K$, uniformly at random. The restriction
+of $\tau$ to each of $K(\nu)$, $K(\overline\nu)$ and $K(\theta)$ is uniformly
+distributed over the embeddings that fix $K$, because the fibers of the
+restriction map are cosets of a subgroup. Hence
+\[
+ U=q^{-1}\log|\tau\nu|,\qquad
+ V=q^{-1}\log|\tau\overline\nu|
+\]
+each have the distribution of a list of $m$ values, as in
+Lemma~\ref{e:ordered}, and $U+V=\log|\tau\theta|$. All $d$ conjugates of
+$\theta$ occur with equal probability. Their product has modulus one, and
+exactly one of them has modulus at least one. Therefore
+\[
+          \mathbb E(U+V)=0,\qquad
+          \mathbb P(U+V\ge0)=1/d ,
+\]
+and Lemma~\ref{e:ordered} gives $m\ge d$.
+\end{proof}

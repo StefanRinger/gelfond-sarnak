@@ -1,0 +1,84 @@
+The multinacci numeration systems are rank systems (R) whose place values
+satisfy an exact trace identity from the start, so all hypotheses of the
+rank and finite-state theorems can be checked directly.
+
+\begin{corollary}[Multinacci ranks and finite-state outputs]
+\label{c:multinacci}
+For $k\ge2$ put $G_0,\ldots,G_{k-1}=1,2,\ldots,2^{k-1}$ and
+$G_i=G_{i-1}+\cdots+G_{i-k}$ for $i\ge k$. The binary words with no $k$
+consecutive ones represent every integer $v\ge0$ uniquely as
+$v=\sum_i e_iG_i$. Let $\beta_k>1$ be the root of
+$f_k(x)=x^k-x^{k-1}-\cdots-x-1$. Then $\beta_k$ is a Pisot unit, and the
+rank character and finite-state theorems apply with $D=k-1$.
+
+Let $P$ be integer-valued of degree at least one with positive leading
+coefficient. On integers
+or primes, every fixed residue of the digit sum at one polynomial input
+has mass
+\[
+           \Pr_X(z_G(P(n)+b)\equiv r\pmod m)
+                           =\frac1m+O_m(X^{-\eta_m}),
+\]
+uniformly in $b\ge0$. For words at several input positions, which
+require $\deg P\ge2$, the law is that of
+Proposition~\ref{c:rank-resonance}; it is uniform when $(m,k-1)=1$. In
+particular both Tribonacci parity classes at one input have mass $1/2$,
+also at polynomial prime inputs. Finite automata on these rank words
+satisfy Theorem~\ref{c:finite-state-orbit}, and
+Theorem~\ref{c:finite-state-primes} when the progression means exist.
+\end{corollary}
+\begin{proof}
+The equation $1=\sum_{j=1}^k x^{-j}$ has a unique solution
+$\beta_k\in(1,2)$.
+For $1<r<\beta_k$ one has $r^k(2-r)>1$:
+the function increases to its unique maximum at $2k/(k+1)$
+and then decreases, taking the value one at $1$ and $\beta_k$.
+On $|x|=r$, therefore,
+$2|x|^k>|x|^{k+1}+1$.
+Rouch\'e's theorem applied to
+\[
+                    (x-1)f_k(x)=x^{k+1}-2x^k+1
+\]
+shows that it has $k$ roots inside that circle.
+Letting $r\downarrow1$, all roots of $f_k$ except $\beta_k$
+have modulus at most one.
+Equality in the triangle inequality at a unit-circle root of the
+displayed polynomial forces $x^{k+1}=x^k=1$, hence $x=1$.
+But $f_k(1)=1-k\ne0$, so all those moduli are strictly below one.
+The polynomial is irreducible: any monic integer factor not containing
+$\beta_k$ would have nonzero integer constant term of modulus less
+than one, the product of its roots.  Its constant term is $-1$,
+so $\beta_k$ is a unit.
+
+The greedy expansion of one is the finite word $1^k$.
+The cap recursion thus forbids exactly $k$ successive ones.
+Equivalently, the maximal infinite permitted fractional word is
+$(1^{k-1}0)^\infty$, of value one; every finite permitted suffix
+has value strictly below one.
+Hence the finite language is exactly the binary no-$k$-ones language.
+Its length-$i$ completion counts are $2^i$ for $i<k$ and satisfy
+the displayed recurrence thereafter, by the length of the initial
+run of ones.  In lexicographic unranking, replacing a chosen digit
+one by zero leaves exactly $G_i$ free lower completions.
+Thus its rank is $\sum_i e_iG_i$, proving uniqueness and the asserted
+integer representation.
+
+Its generating function is
+\[
+             \sum_{i\ge0}G_i z^i
+                       =\frac{1+z+\cdots+z^{k-1}}{1-z-\cdots-z^k}.
+\]
+Irreducibility shows that no denominator factor cancels.
+Partial fractions give $G_i=\operatorname{Tr}(c\beta_k^i)$ for every
+$i\ge0$, with $c\in\mathbb Q(\beta_k)$.
+The coefficient at the positive root is positive, as follows directly
+from the positive numerator and negative derivative of the denominator
+at $\beta_k^{-1}$.
+This verifies the hypothesis \eqref{c:rank-trace}.
+Finally $G_0=1$, $G_1=2$, so
+$H_0=\gcd(D,G_1-1,\ldots,G_{k-1}-1)=1$.
+The norm is one, and \eqref{c:rank-congruence} proves the single-input
+uniformity for every modulus.  The remaining assertions are
+Theorems~\ref{c:rank-character}, \ref{c:finite-state-orbit}
+and~\ref{c:finite-state-primes}.
+\end{proof}

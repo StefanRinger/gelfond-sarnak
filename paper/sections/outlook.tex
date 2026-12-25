@@ -1,0 +1,55 @@
+\section{Open questions}\label{sec:outlook}
+
+\begin{remark}[Changing the point on blocks]\label{d:scope}
+The first part of Theorem~\ref{master:D} concerns one point of the orbit
+closure for the whole interval. For a general aperiodic multiplicative function $u$ the point cannot
+be changed on blocks as in Theorem~\ref{d:block}. Already for constant $F$ this
+would imply $\sum_I|\sum_{n\in I}u(n)|=o(N)$ for all partitions of $[1,N]$ into
+$o(N)$ intervals. Matom\"aki, Radziwi\l\l\ and Tao
+\cite[Theorem~B.1]{MRT} construct a multiplicative function $g$ with $|g|\le1$
+that is aperiodic by Hal\'asz's theorem and satisfies, for a sequence
+$N\to\infty$ and with $s=N^{1/2}$,
+\[
+ g(n)=\mu^2(n)n^{is}+o(1)\qquad(n\le N)
+\]
+uniformly in $n$. On intervals of length $o(N^{1/4})$ in $[N^{3/4},N]$ the
+factor $n^{is}$ is constant up to $o(1)$, so for such intervals the sum above
+is at least $(6/\pi^2+o(1))N$. We do not know whether
+Theorem~\ref{d:block} holds for every aperiodic $u$ that satisfies the
+short-interval condition~(4) of \cite{lemanczykmuellner2020}.
+\end{remark}
+
+\begin{remark}[Numerical constants]\label{e:certificate-status}
+Theorem~\ref{e:effective} gives a terminating algorithm for the exponents of
+Theorem~\ref{master:E}. We have not run it for a particular substitution, so
+no numerical exponent is stated.
+\end{remark}
+
+The following questions are left open.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Morphic words at polynomial times.} Is
+$\sum_{n\le N}\mu(n)w_{n^2}=o(N)$ for every morphic word $w$? The answer is
+yes for automatic words (Theorem~\ref{thm:automatic-orbit}) and for the words
+in Theorem~\ref{master:C}. For other words the substitution gives no control
+of the letters at the times $n^2$.
+\item \emph{Rates.} Is there a power saving, or any rate, in
+Theorem~\ref{master:D} for general morphic words?
+\item \emph{Irrational slopes.} Does the one-position law of
+Theorem~\ref{master:B} hold with a power saving for
+$F(x)=\alpha x+\beta$ with irrational $\alpha$? Our proof uses the common
+denominator of the values. For two positions the law is false already for
+$F(n)=n$; see Remark~\ref{b:thue-morse-affine}.
+\item \emph{Other bases.} Which of the results of Section~\ref{sec:pisot}
+hold for numeration systems whose growth rate is not a Pisot number?
+\item \emph{Small digit sums.} Problems~1 and~2 of \cite[Chapter~9]{DMS}
+concern primes with a prescribed small sum of digits. The local limit
+theorems give no information there, because their error exceeds the main
+term outside the central range.
+\item \emph{Singularity in general.} Berlinkov and Solomyak ask whether
+the spectrum of a primitive substitution is singular whenever its incidence
+matrix has no eigenvalue of modulus $\sqrt\theta$
+\cite[\S6.1(iii)]{BerlinkovSolomyak}. Theorem~\ref{master:E} and
+Corollary~\ref{e:irreducible-nonunit} settle this for two letters, for
+irreducible Pisot substitutions, and for irreducible incidence polynomials
+with determinant of modulus at least two.
+\end{enumerate}

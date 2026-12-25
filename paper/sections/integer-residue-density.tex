@@ -1,0 +1,16 @@
+For integer-valued polynomials the main term is a finite computation.
+Let \(P\) have degree \(g\ge2\) and \(\lc(P)>0\), and let \(P\) be
+integer-valued on the nonnegative integers. The Newton expansion
+\(P(x)=\sum_{i=0}^g\Delta^iP(0)\binom xi\), with
+\(\Delta P(x)=P(x+1)-P(x)\), has integer coefficients. Hence
+\(Q=g!P\in\Z[x]\).
+For \(T=dg!\), the difference \(Q(n+T)-Q(n)\) is divisible by
+\(T\), and division by \(g!\) gives
+\(P(n+T)\equiv P(n)\pmod d\). Thus the simultaneous residue
+conditions at fixed positions have period \(T\), and
+for \(h=1\) the main term in \eqref{b:allmod-formula} is
+\begin{equation}\label{b:cons-periodic-density}
+ \rho_a N+O(1),\qquad
+ \rho_a=\left(\frac dm\right)^\ell\frac1{dg!}
+  \#\{r\bmod dg!:P(r+j_t)\equiv a_t\pmod d\text{ for all }t\}.
+\end{equation}

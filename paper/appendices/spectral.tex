@@ -1,0 +1,1236 @@
+\section{Proofs for substitution spectra}
+\label{e:appendix}
+
+This appendix proves Theorem~\ref{master:E}. Section~\ref{e:analytic} proves
+the periodic test for a strict moment, and Section~\ref{e:pisot-periods} finds
+a point that passes it for every irreducible Pisot matrix.
+Section~\ref{e:quantitative} derives estimates for all levels from the strict
+moment at one level, and Section~\ref{e:factor} applies them to words.
+Section~\ref{e:binary-proof} treats the remaining substitutions on two
+letters, and Section~\ref{e:algorithm} describes the algorithm.
+
+\subsection{Conventions and statements}
+\label{e:conventions}
+
+We use the notation of Section~\ref{sec:spectral} with
+$\mathcal A=\{1,\ldots,d\}$. In \cite{BS,S} the incidence matrix has count
+columns, so it is $M^{\mathsf t}$, and the exponentials have the opposite sign.
+The Fourier matrix there is $B(-z)$, with the same order of the products. The
+substitution $z\mapsto-z$ does not change Haar integrals. If $\chi$ is the
+top Lyapunov exponent of $B_n$, that of the normalized product
+$\theta^{-n/2}B_n$ is $\chi-\tfrac12\log\theta$.
+
+Let $\pi$ be a nontrivial word output with length column
+$u=(|\pi(i)|)_i$. If $M^b$ is positive, then $\pi\sigma^b$ has the positive
+length column $M^bu$. It defines the same system $X_\pi$, because by
+primitivity every word of an earlier iterate occurs in every sufficiently late
+one. Whenever positive output lengths are needed, we replace $\pi$ by
+$\pi\sigma^b$.
+
+\begin{theorem}[Irreducible Pisot substitutions]\label{e:pisot}
+Let $\sigma$ be an irreducible Pisot substitution. Then
+\eqref{eq:main-torus-moment} holds, and for every nontrivial word output $\pi$ the
+assertions \textup{(i)--(iii)} of Theorem~\ref{master:E} hold. In particular,
+every invariant probability on $X_\pi$ has purely singular spectrum.
+\end{theorem}
+
+\begin{theorem}[Every primitive binary substitution]\label{e:binary}
+For every primitive substitution on two letters, including those with
+reducible incidence polynomial, all conclusions of Theorem~\ref{e:pisot} hold.
+Moreover, \eqref{eq:main-binary-line} holds for every positive integral
+column $u$. Consequently
+\[
+ \limsup_{n\to\infty}\frac1n\log\|B_n(z)\|
+       \le\tfrac12\log\theta-\epsilon_T
+       \quad\text{for Haar-almost every }z,
+\]
+and the same bound with $\epsilon_u$ holds on each fixed positive integral line
+$z=tu$, for almost every $t$.
+\end{theorem}
+
+If the characteristic polynomial of a binary substitution is reducible, the
+map $z\mapsto Mz$ on $\mathbb T^2$ can be nonergodic or noninvertible. The upper
+exponent in Theorem~\ref{e:binary} is then a function of $z$.
+
+\subsection{A test at one periodic point}
+\label{e:analytic}
+
+Throughout this subsection the characteristic polynomial of $M$ is irreducible
+over $\mathbb Q$ and has no root of modulus one. Write its roots as
+$\alpha_1=\theta,\alpha_2,\ldots,\alpha_d$, and put
+\[
+ S=\{i:|\alpha_i|<1\},\qquad U=\{i:|\alpha_i|>1\}.
+\]
+The roots are distinct and nonzero. None is a root of unity.
+Nor can a quotient of distinct roots be a root of unity: an
+automorphism taking its denominator to $\theta$ would produce a
+second root of modulus $\theta$, contrary to strict Perron
+dominance. Every nonzero rational column or row is cyclic for
+$M$, because the field $\mathbb Q[M]$ acts irreducibly in
+dimension $d$.
+
+\begin{theorem}[Finite periodic test]\label{e:period-test}
+Suppose $M^qz_*=z_*$ on $\mathbb T^d$, where $q\ge1$, and
+\begin{equation}
+ |\nu|\prod_{i\in S}|\alpha_i|^{qa_i}
+       \prod_{i\in U}|\alpha_i|^{-qb_i}\ne\theta^{q/2}
+ \quad
+ \left(
+ \begin{array}{c}
+ a\in\mathbb N_0^S,\ b\in\mathbb N_0^U,\\[-2pt]
+ \nu\in\operatorname{spec}B_q(z_*)
+ \end{array}\right).
+ \label{e:test}
+\end{equation}
+Then for some integer $h\ge1$,
+\begin{equation}
+             \theta^{-h/2}\int_{\mathbb T^d}
+                       \|B_h(z)\|_{\rm F}\,dz<1.
+ \label{e:finite-gap}
+\end{equation}
+\end{theorem}
+
+The test consists of finitely many comparisons. Set
+\[
+ \rho=\max\bigl(\{|\alpha_i|:i\in S\}
+                     \cup\{|\alpha_i|^{-1}:i\in U\}\bigr)<1.
+\]
+The expression on the left of \eqref{e:test}, at total degree $k$,
+is at most $\theta^q\rho^{qk}$.
+Here $|\nu|\le\theta^q$, because $|B_q|\le M^q$ entrywise; use the maximum norm
+weighted by a positive right Perron vector. For all sufficiently large $k$ the
+expression is smaller than $\theta^{q/2}$.
+
+We prove the theorem by contradiction. Suppose that \eqref{e:finite-gap} fails
+for every $h$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Averages of the matrices $B_nB_n^*$ and $B_n^*B_n$ have limit densities
+$H$ and $K$ with an invariance property, and the overlap
+$\tr(K(M^nz)B_n(z)H(z)B_n(z)^*)$ equals $c\theta^n$ with a constant $c>0$
+(Lemma~\ref{e:overlap-lemma}).
+\item $H$ and $K$ are Gram matrices of functions that are entire along the
+unstable and the stable directions (Lemma~\ref{e:gram}).
+\item Taylor expansion at $z_*$ turns the overlap into the norms
+$\|OL^nI\|_{\rm HS}$ for one bounded operator $L$. By \eqref{e:test} no
+diagonal entry of $L$ has modulus one, and then these norms cannot be constant
+(Lemma~\ref{e:operator}).
+\end{enumerate}
+
+\paragraph{Limits of the Gram matrices.}
+Let $P$ be the average over the fibers of $M$:
+\[
+ PF(z)=|\det M|^{-1}\sum_{Mw=z}F(w).
+\]
+It preserves Haar integrals. On the character with integral row
+frequency $k$, it returns the character with frequency $kM^{-1}$
+if this row is integral, and returns zero otherwise.
+Every frequency in $B_n$ has the form
+\begin{equation}
+                k=\sum_{j=0}^{n-1}p_jM^j,
+ \label{e:prefix}
+\end{equation}
+where $p_j$ belongs to one fixed finite set of prefix count rows.
+Different prefixes of the same word $\sigma^n(i)$ have different frequencies,
+because they have different lengths. Parseval therefore gives
+\begin{equation}
+ \theta^{-n}\int_{\mathbb T^d}\|B_n\|_{\rm F}^2
+ =\theta^{-n}\sum_i|\sigma^n(i)|\le C_0.
+ \label{e:parseval}
+\end{equation}
+Define the positive matrix functions
+\[
+ H_n=\theta^{-n}P^n(B_nB_n^*),\qquad
+ K_n=\theta^{-n}B_n^*B_n.
+\]
+They have uniformly bounded trace integrals, and
+\[
+ H_{n+1}=\theta^{-1}P(BH_nB^*),\qquad
+ K_{n+1}=\theta^{-1}B^*(K_n\circ M)B.
+\]
+Choose one common weakly convergent subsequence of their Ces\`aro
+mean measures. Let $H,K$ be the densities of the absolutely
+continuous parts of the two limits.
+The two transformations are weakly continuous on matrix measures, so the limits
+are fixed points. The transformations also preserve absolute continuity and
+singularity, because images and preimages of null sets under the finite
+covering $z\mapsto Mz$ are null sets and multiplication by a continuous matrix
+function preserves both properties. Taking absolutely continuous parts
+gives
+\begin{equation}
+           \theta H=P(BHB^*),\qquad
+           \theta K=B^*(K\circ M)B
+           \quad\text{almost everywhere}.
+ \label{e:invariant}
+\end{equation}
+
+\begin{lemma}[Nonzero overlap]\label{e:overlap-lemma}
+If \eqref{e:finite-gap} fails at every length, there is $c>0$ such
+that, outside one null set, for every $n\ge1$,
+\begin{equation}
+ \tr\!\left(K(M^nz)B_n(z)H(z)B_n(z)^*\right)=c\theta^n .
+ \label{e:overlap}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Concavity of the square root on the fibers and
+$B_{n+j}(w)=B_j(M^nw)B_n(w)$ give
+\[
+ \int\sqrt{\tr(H_nK_j)}
+ \ge \theta^{-(n+j)/2}\int\|B_{n+j}\|_{\rm F}\ge1.
+\]
+To pass to the limit in $n$ and $j$ we use the following fact. If nonnegative
+densities $g_m$ converge as measures to
+$\mu$, whose absolutely continuous density is $g$, then
+\begin{equation}
+                  \limsup_m\int\sqrt{g_m}\le\int\sqrt g .
+ \label{e:hellinger}
+\end{equation}
+Choose translated dyadic partitions with $\mu$-null boundaries.
+At a fixed mesh, Cauchy--Schwarz bounds the upper limit by
+$\sum_Q\sqrt{|Q|\mu(Q)}$.
+The absolutely continuous contribution tends to $\int\sqrt g$:
+cube averages converge in $L^1$, and
+$|\sqrt x-\sqrt y|\le\sqrt{|x-y|}$.
+For the singular part choose a compact null set carrying all but
+mass $\eta$. Cubes meeting that compact set have total volume
+tending to zero, while the remaining mass contributes at most
+$\sqrt\eta$. Let the mesh and then $\eta$ tend to zero.
+
+For fixed $j$, average in $n$, use concavity, and apply
+\eqref{e:hellinger} to the scalar measures obtained by pairing
+with the continuous function $K_j$. This gives
+$\int\sqrt{\tr(HK_j)}\ge1$.
+Average next in $j$. To pass this second limit, approximate $H$
+in $L^1$ by a continuous positive matrix function $H'$, for example its
+Fej\'er convolution. For every positive integrable $D$,
+the error is bounded by
+\[
+ \int\sqrt{\|H-H'\|\,\tr D}
+ \le\left(\int\|H-H'\|\int\tr D\right)^{1/2}.
+\]
+The second factor is bounded uniformly for the Ces\`aro means of
+$K_j$ and for $K$. Apply \eqref{e:hellinger} with $H'$, and
+then let $H'\to H$. Hence
+$\int\sqrt{\tr(HK)}\ge1$.
+
+Put $g=\tr(HK)$. Cycling traces in \eqref{e:invariant} gives
+$Pg=g$. Although $g$ need not initially be integrable,
+$\sqrt g$ is integrable by Cauchy--Schwarz on the two traces.
+Jensen gives $P\sqrt g\le\sqrt g$; their integrals are equal.
+Equality on almost every fiber implies
+$g\circ M=g$.
+The torus map is ergodic: if $f\circ M=f$ and $f\in L^2$,
+then $\widehat f(kM^j)=\widehat f(k)$.
+For $k\ne0$ these rows are distinct, since no eigenvalue of
+$M$ is a root of unity. Bessel's inequality makes their
+common coefficient zero. Apply this to $g/(1+g)$.
+Thus $g=c>0$ almost everywhere.
+Iteration of the second identity in \eqref{e:invariant} proves
+\eqref{e:overlap}; a countable union of null sets handles all $n$.
+\end{proof}
+
+\paragraph{Gram factors.}
+Use the real splitting $\mathbb R^d=E_s\oplus E_u$, complexified
+when taking Taylor series. By \eqref{e:prefix}, the stable
+restrictions of all frequencies of $B_n$, and their unstable
+restrictions composed with $M_u^{-n}$, are bounded uniformly in
+$n$. This follows from the two convergent geometric series.
+
+\begin{lemma}[Complementary Gram factors]\label{e:gram}
+In a bounded product chart $z_*+s+x$, with $s\in E_s$ and
+$x\in E_u$, there are a separable Hilbert space $\mathcal V$
+and measurable families of entire functions
+\[
+ A_s(x):\mathcal V\longrightarrow\mathbb C^d,\qquad
+ D_u(y):\mathbb C^d\longrightarrow\mathcal V
+\]
+such that, for almost every pair of real coordinates,
+\[
+ H(z_*+s+x)=A_s(x)A_s(x)^*,\qquad
+ K(z_*+y+u)=D_u(y)^*D_u(y).
+\]
+Their Taylor series converge absolutely in Hilbert--Schmidt norm
+on every bounded complex polydisk.
+\end{lemma}
+
+\begin{proof}
+Expand
+\[
+ B_n(v+M_u^{-n}x)=\sum_bX_{n,b}(v)x^b,\qquad
+ B_n(v+y)=\sum_aY_{n,a}(v)y^a .
+\]
+Choose $R\ge1$ bounding $2\pi$ times each coordinate of the
+two restricted frequency families. Taylor's formula and Parseval
+give
+\[
+ \theta^{-n}\int\|X_{n,b}\|_{\rm F}^2
+ \le C_0R^{2|b|}/(b!)^2,\qquad
+ \theta^{-n}\int\|Y_{n,a}\|_{\rm F}^2
+ \le C_0R^{2|a|}/(a!)^2 .
+\]
+Form the positive block measures with densities
+\[
+ \theta^{-n}P^n(X_{n,b}X_{n,b'}^*),\qquad
+ \theta^{-n}Y_{n,a}^*Y_{n,a'}.
+\]
+Their diagonal masses have the displayed bounds; the total
+variation of an off-diagonal entry is bounded by the geometric
+mean of the corresponding diagonal masses.
+Refine the preceding Ces\`aro subsequence diagonally so that all
+entries converge weakly. Positivity on every finite principal
+block survives. The zero-index blocks are the measures defining
+$H,K$.
+
+For real $x$, the first block series with coefficients
+$x^b x^{b'}$ equals $H_n(z+x)$: translation of an inverse
+point by $M_u^{-n}x$ identifies the two fibers.
+The second series equals $K_n(z+y)$.
+The factorial bounds give absolute summability in total variation
+uniformly on bounded argument sets. Consequently these identities
+pass to the weak limits and to their absolutely continuous
+densities. The singular terms are supported on the countable
+union of the null supports of their coefficient measures.
+Denote the density blocks by $h_{bb'}(z),k_{aa'}(z)$.
+
+A positive semidefinite matrix with countably many rows has a Gram
+factorization in $\ell^2(\mathbb N)$ that depends measurably on the matrix:
+enumerate the indices and perform successive Cholesky steps. Divide a residual column by the positive square
+root of its diagonal; when that diagonal is zero, every entry
+in the residual column is zero by the two-by-two principal
+minors. Each fixed row uses finitely many steps, its squared
+norm is its diagonal, and every operation is measurable.
+Apply this construction to the combined coefficient and matrix
+indices. It gives
+\[
+ h_{bb'}=A_bA_{b'}^*,\qquad k_{aa'}=D_a^*D_{a'} .
+\]
+The $L^1$ norms of $\|A_b\|_{\rm HS}$ and
+$\|D_a\|_{\rm HS}$ are at most
+$\sqrt{C_0}R^{|b|}/b!$ and
+$\sqrt{C_0}R^{|a|}/a!$, respectively.
+Tonelli's theorem at each positive integral radius gives
+absolute entire convergence almost everywhere.
+
+For each fixed real translation, the resulting Gram products
+equal $H(z+x)$ and $K(z+y)$ almost everywhere in $z$.
+Fubini gives these identities for almost every point--translation
+pair. Write $z=z_*+s+x_0$ and make the nonsingular change of
+variables from $(s,x_0,x)$ to $(z,x-x_0)$.
+One may fix a single $x_0$ valid for almost every $(s,x)$ and
+set
+\[
+ A_s(x)=\sum_b A_b(z_*+s+x_0)(x-x_0)^b .
+\]
+The analogous choice in the stable variable gives $D_u$.
+Translation preserves entire convergence on bounded polydisks.
+\end{proof}
+
+\begin{lemma}[A finite expanding part and a contracting complement]
+\label{e:operator}
+Let $\mathcal H=\mathcal X\oplus\mathcal Y$ be an orthogonal
+Hilbert sum, $\dim\mathcal X<\infty$, and
+$L=\left(\begin{smallmatrix}A&B\\ C&D\end{smallmatrix}\right)$.
+Suppose $0<\kappa<1/6$ and
+\[
+ \|Ax\|\ge(1+3\kappa)\|x\|,\qquad
+ \|D\|\le1-3\kappa,\qquad
+ \|B\|,\|C\|\le\kappa .
+\]
+If $I:\mathcal V\to\mathcal H$ is a Hilbert--Schmidt map and
+$O:\mathcal H\to\mathcal V$ is bounded, then
+$\|OL^nI\|_{\rm HS}$ cannot be one fixed positive constant
+for every $n\ge1$.
+\end{lemma}
+
+\begin{proof}
+The two graph transforms
+\[
+ \Phi(P)=(C+DP)(A+BP)^{-1},\qquad
+ \Psi(Q)=(A-QC)^{-1}(QD-B)
+\]
+map the respective closed unit balls into the ball of radius
+$r_0=(1-2\kappa)/(1+2\kappa)<1$.
+Their differences factor as
+\[
+ (D-\Phi(P_2)B)(P_1-P_2)(A+BP_1)^{-1}
+\]
+and
+\[
+ (A-Q_1C)^{-1}(Q_1-Q_2)(D+C\Psi(Q_2)).
+\]
+Both transforms are therefore contractions with constant at most
+$r_0$. Their fixed points give an invertible coordinate map
+$(x,y)\mapsto(x+Qy,Px+y)$, whose difference from the identity
+has norm at most $r_0$. In these coordinates
+\[
+              L=F\oplus G,\qquad
+ \|Fx\|\ge(1+2\kappa)\|x\|,\qquad
+ \|G\|\le1-2\kappa .
+\]
+The contribution through $G^n$ tends to zero in
+Hilbert--Schmidt norm, because $\|OG^nI\|_{\rm HS}\le\|O\|\|G\|^n\|I\|_{\rm HS}$.
+If the total norms stay bounded, the same is true of
+$O_+F^nI_+$. Every scalar input--output coefficient of this
+finite-dimensional contribution is an exponential polynomial
+whose bases have modulus greater than one.
+A bounded such sequence is identically zero: divide by the
+largest modulus to the power $n$ and the largest polynomial
+power of $n$, multiply by the inverse phase of one of the
+remaining bases, and take Ces\`aro means. Distinct unit phases
+average to zero. Repeat to remove every coefficient.
+Thus $O_+F^nI_+=0$ for every $n$, and the total norms tend to
+zero. The case $\mathcal X=\{0\}$ uses only the contracting
+argument.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{e:period-test}]
+Assume that \eqref{e:finite-gap} fails at every length.
+Use eigenvector coordinates for the complexified base spaces,
+respecting their real forms, and write
+\[
+ S_0=M_s^q,\quad U_0=M_u^q,\quad
+ s_a=\prod_{i\in S}\alpha_i^{qa_i},\quad
+ u_b=\prod_{i\in U}\alpha_i^{-qb_i}.
+\]
+For an invertible matrix $J$, expand
+\[
+ \theta^{-q/2}J^{-1}B_q(z_*+rt+rx)J
+                  =\sum_{a,b}B^{[r]}_{ab}t^ax^b.
+\]
+For fixed $J$, the sum of the norms of the positive-degree
+coefficients is $O(r)$, since $B_q$ is a finite sum of
+exponentials. On
+$\mathcal H=\ell^2(\mathbb N_0^S\times\mathbb N_0^U;\mathbb C^d)$
+define
+\begin{equation}
+ (Lg)_{a,b}
+ =s_au_b\sum_{\substack{c\in\mathbb N_0^S\\ e\le b}}
+                     B^{[r]}_{ce}g_{a+c,b-e}.
+ \label{e:transfer}
+\end{equation}
+Every shift in this sum has norm at most one, so $L$ is bounded.
+Its diagonal comparison has entries
+$s_au_b\theta^{-q/2}\nu_i$.
+By \eqref{e:test} none has modulus one, and their moduli tend
+uniformly to zero with $|a|+|b|$.
+Choose $\kappa>0$, with $\kappa<1/6$, so that each modulus
+is at most $1-4\kappa$ or at least $1+4\kappa$, with only
+finitely many in the latter class.
+Scale the Jordan chains to choose $J$ making the constant
+matrix within $\kappa/2$ of its diagonal comparison, and then
+choose $r>0$ making the remaining coefficient sum at most
+$\kappa/2$.
+The finitely many large coordinates and their complement
+satisfy Lemma~\ref{e:operator}.
+
+Choose real $t_0\in E_s,x_0\in E_u$, with coordinate maximum
+norm below $1/2$, and expand the factors from
+Lemma~\ref{e:gram}:
+\[
+ J^{-1}A_{rt_0}(rx)=\sum_bA_bx^b,\qquad
+ D_{rx_0}(rt)J=\sum_aD_at^a.
+\]
+Define
+\[
+ (Iv)_{a,b}=t_0^aA_bv,\qquad
+ Og=\sum_{a,b}D_ax_0^bg_{a,b}.
+\]
+These maps are Hilbert--Schmidt by entire Taylor convergence
+and the geometric sums in $t_0,x_0$.
+For an array $g_{a,b}=t^ah_b$, \eqref{e:transfer} gives
+$(S_0t)^a\widehat h_b$, where
+\[
+ \widehat h(x)=
+ \theta^{-q/2}J^{-1}B_q(z_*+rt+rU_0^{-1}x)J
+                      h(U_0^{-1}x).
+\]
+Induction consequently gives the exact identity
+\[
+ OL^nI=\theta^{-qn/2}D_{rx_0}(rS_0^nt_0)
+ B_{qn}(z_*+rt_0+rU_0^{-n}x_0)
+ A_{rt_0}(rU_0^{-n}x_0).
+\]
+For every $n$, both endpoint maps of $(t_0,x_0)$ are
+nonsingular real affine maps. We may choose one pair for which
+both Gram identities and \eqref{e:overlap} hold simultaneously
+for all $n$, by deleting a countable union of null sets.
+Squaring the Hilbert--Schmidt norm and cycling the finite
+trace now gives
+$\|OL^nI\|_{\rm HS}^2=c>0$ for every $n$.
+This contradicts Lemma~\ref{e:operator}.
+\end{proof}
+
+\subsection{A point that passes the test}
+\label{e:pisot-periods}
+
+For $|\det M|\ge2$ the point $z_*=0$ passes the test by
+Lemma~\ref{e:nonunit-zero-test}. For Pisot units we look for $z_*$ among the
+points of large prime order. The matrix $M$ permutes these points, so an
+average over all of them controls the eigenvalues at one of them.
+
+\begin{lemma}[Spectral radii at torsion points]
+\label{e:radius}\label{e:orbits}
+Suppose that $|\det M|=1$. Let $j\ge1$, put $S_j=\sum_i|\sigma^j(i)|$, and let
+$\ell$ be a prime that is larger than every $|\sigma^j(i)|$. There are a point
+$z_*\ne0$ in $\mathbb T^d$ with $\ell z_*=0$ and an integer $Q\ge1$ such that
+$M^{jQ}z_*=z_*$ and
+\[
+        |\nu|^2\le(1+2S_j)^Q
+        \qquad(\nu\in\operatorname{spec}B_{jQ}(z_*)).
+\]
+\end{lemma}
+\begin{proof}
+Let $Z$ be the set of all $z\ne0$ with $\ell z=0$. It has $\ell^d-1$ elements.
+Since $M$ is invertible modulo $\ell$, it permutes $Z$. Let $Q$ be the order
+of the permutation $z\mapsto M^jz$ of $Z$.
+
+An entry of $B_j$ is a sum of characters $\e(kz)$ over the count rows $k$ of
+certain prefixes of one word $\sigma^j(i)$. The difference of two such rows is
+the count row of a nonempty word of length less than $\ell$, so it is not
+divisible by $\ell$. Orthogonality of characters on the group
+$Z\cup\{0\}$ therefore gives
+\[
+ \sum_{z\in Z}\|B_j(z)\|_{\rm F}^2
+ \le\sum_{z\in Z\cup\{0\}}\|B_j(z)\|_{\rm F}^2=\ell^dS_j\le2|Z|S_j.
+\]
+For $z\in Z$ put $f(z)=\prod_{0\le i<Q}\|B_j(M^{ij}z)\|_{\rm F}^2$. Each
+$M^{ij}$ permutes $Z$. By the inequality between the geometric and the
+arithmetic mean,
+\[
+ \prod_{z\in Z}f(z)=\prod_{z\in Z}\|B_j(z)\|_{\rm F}^{2Q}
+ \le\left(\frac1{|Z|}\sum_{z\in Z}\|B_j(z)\|_{\rm F}^2\right)^{Q|Z|}
+ \le(2S_j)^{Q|Z|}.
+\]
+Hence $f(z_*)\le(2S_j)^Q$ for some $z_*\in Z$. Every eigenvalue of
+$B_{jQ}(z_*)=B_j(M^{(Q-1)j}z_*)\cdots B_j(z_*)$ is at most
+$f(z_*)^{1/2}$ in modulus.
+\end{proof}
+
+\begin{proposition}[A periodic witness for every irreducible Pisot matrix]
+\label{e:pisot-witness}
+Every irreducible Pisot substitution satisfies \eqref{e:finite-gap}.
+\end{proposition}
+
+\begin{proof}
+No root of the characteristic polynomial has modulus one. If $\theta$ is not a
+unit, irreducibility gives $|\det M|\ge2$, and Lemma~\ref{e:nonunit-zero-test}
+and Theorem~\ref{e:period-test} give the assertion.
+
+Let $\theta$ be a unit. We choose $j$ and $\ell$ in Lemma~\ref{e:radius} such
+that the point $z_*$ passes the test with $q=jQ$. With $C_0$ from
+\eqref{e:parseval} and $\rho<1$ from the remark after
+Theorem~\ref{e:period-test}, choose $j$ with $(1+2C_0)\rho^{2j}<1$. Then
+$1+2S_j\le(1+2C_0)\theta^j$, so every eigenvalue $\nu$ of $B_q(z_*)$ satisfies
+\[
+        \rho^{q}|\nu|\le\bigl((1+2C_0)\rho^{2j}\theta^j\bigr)^{Q/2}
+        <\theta^{q/2}.
+\]
+A product in \eqref{e:test} with $(a,b)\ne(0,0)$ is at most $\rho^q|\nu|$.
+Hence the test can fail only if $|\nu|=\theta^{q/2}$ for an eigenvalue $\nu$.
+
+Let $F$ be the splitting field of the minimal polynomial of $\theta$. Choose
+the prime $\ell$ so large that
+$F\cap\mathbb Q(\zeta_\ell)=\mathbb Q$. This excludes only finitely many
+primes: $F$ has finitely many subfields, and
+$\mathbb Q(\zeta_\ell)\cap\mathbb Q(\zeta_{\ell'})=\mathbb Q$ for
+$\ell\ne\ell'$. Put $K=\mathbb Q(\zeta_\ell)$. Both fields are normal over
+$\mathbb Q$, so they are linearly disjoint and $[K(\theta):K]=d$.
+
+The entries of $B_q(z_*)$ lie in $K$. By \eqref{eq:main-telescoping-column} the
+column $R(z_*)$, which is nonzero, is an eigenvector of $B_q(z_*)$ with
+eigenvalue one. The other eigenvalues are roots of a polynomial of degree
+$d-1$ over $K$. An eigenvalue with $|\nu|=\theta^{q/2}$ is different from one
+and satisfies $\nu\overline\nu=\theta^q$, so it has degree at least $d$ over
+$K$ by Proposition~\ref{e:degree}. This is a contradiction. Thus $z_*$ passes
+the test, and Theorem~\ref{e:period-test} gives \eqref{e:finite-gap}.
+\end{proof}
+
+\begin{remark}[The point zero]\label{e:small-tests}
+For the Fibonacci substitution the roots are $\theta$ and $-\theta^{-1}$, so
+every product in the test at $z_*=0$ is an integral power of $\theta$, and the
+test is passed. For the Tribonacci substitution $a\mapsto ab$, $b\mapsto ac$,
+$c\mapsto a$ the test fails at $z_*=0$, because the other two roots have
+modulus $\theta^{-1/2}$ and $\theta\cdot\theta^{-1/2}=\theta^{1/2}$. The fixed
+point $z_*=(1,0,1)^{\mathsf t}/2$ passes: by Table~\ref{e:finite-check-table}
+all eigenvalues of $B(z_*)$ have modulus one, below $\theta^{1/2}$.
+\end{remark}
+
+\input{tables/spectral_tables}
+
+Table~\ref{e:finite-check-table} is computed by the script
+\texttt{spectral\_tables.py}. Its last three rows give examples for the cases
+of Section~\ref{e:binary-proof} in which the second eigenvalue is $1$, $-1$
+or $0$.
+
+\subsection{From one strict moment to all levels}
+\label{e:quantitative}
+
+In this subsection the characteristic polynomial of $M$ is irreducible, and
+\eqref{e:finite-gap} holds for the integer $h$. Choose a real trigonometric
+polynomial $G$ such that
+\begin{equation}
+ G(z)\ge\theta^{-h/2}\|B_h(z)\|_{\rm F},\qquad
+            0<a:=\int G\le a_0<1 .
+ \label{e:majorant}
+\end{equation}
+Such a $G$ exists, because every continuous function is a uniform limit of
+trigonometric polynomials. Let $\Gamma$ be the set of frequencies of $G$. All
+savings below are explicit in terms of $h$, $\Gamma$ and $a_0$.
+
+\begin{proposition}[Amplification on the full torus]
+\label{e:torus-amplification}
+Let $v$ be a positive right Perron column. If $\Gamma\ne\{0\}$,
+put
+\[
+ c=\min_{k\in\Gamma\setminus\{0\}}|kv|>0,\qquad
+ C=\max_{k\in\Gamma}|kv|,
+\]
+and choose $g_T\ge1$ with
+$\theta^{hg_T}>1+C/c$. If $G$ is constant, set $g_T=1$.
+Then
+\begin{equation}
+ \int\|B_n\|_{\rm F}\le
+ C_2\theta^{n/2}e^{-\epsilon_T n},\qquad
+ \epsilon_T=\frac{-\log a_0}{h(2g_T-1)} .
+ \label{e:explicit-torus}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+No nonzero rational row $k$ satisfies $kv=0$, since otherwise all rows $kM^j$
+would annihilate $v$, whereas they span the row space.
+In a sum $\sum_jk_jM^{hg_Tj}$, $k_j\in\Gamma$, evaluation
+on $v$ makes the last nonzero term dominate the sum of all
+earlier terms, since
+\[
+       c>\frac C{\theta^{hg_T}-1}.
+\]
+Thus the sum vanishes only when every $k_j=0$.
+Right multiplication by a fixed nonsingular $M^{hb}$ does
+not change this property. Character orthogonality gives
+\[
+        \int\prod_{j<m}G(M^{h(b+g_Tj)}z)\,dz=a^m .
+\]
+Set $R_n=\theta^{-n/2}\|B_n\|_{\rm F}$.
+The cocycle identity and submultiplicativity give
+$R_{hJ}\le\prod_{j<J}G(M^{hj}z)$.
+H\"older across the $g_T$ residue classes yields
+$\int R_{hJ}^{1/g_T}\le a^{J/g_T}$.
+For $p=1/g_T$, interpolation with \eqref{e:parseval} gives
+\[
+ \int R\le
+ \left(\int R^p\right)^{1/(2-p)}
+ \left(\int R^2\right)^{(1-p)/(2-p)} .
+\]
+Consequently $\int R_{hJ}\le C_1a^{J/(2g_T-1)}$.
+At most $h-1$ remaining matrix factors have a fixed
+uniform norm bound; this proves \eqref{e:explicit-torus}.
+\end{proof}
+
+By Markov's inequality the set where
+$\|B_n\|_{\rm F}>\theta^{n/2}e^{-\eta n}$ has measure
+$O(e^{-(\epsilon_T-\eta)n})$ for each $\eta<\epsilon_T$. The Borel--Cantelli
+lemma, applied to a sequence $\eta\uparrow\epsilon_T$, gives
+\[
+ \limsup_n n^{-1}\log\|B_n(z)\|_{\rm F}
+ \le\tfrac12\log\theta-\epsilon_T
+ \quad\text{for Haar-almost every }z .
+\]
+This says nothing about an individual line, which is a null set. Word outputs
+need the following separate estimate.
+
+\begin{proposition}[Estimates on a positive integral line]
+\label{e:line}
+Let $u$ be a positive integral column. There is an
+integer $g\ge1$ such that, with $p=1/g$,
+\begin{equation}
+ \int_{\mathbb T}
+ \left(\theta^{-(j-i)/2}
+        \|B_{j-i}(tM^iu)\|\right)^p\,dt
+ \le C_3\exp\left(-\frac{-\log a_0}{hg}(j-i)\right)
+ \quad(0\le i\le j).
+ \label{e:line-pmoment}
+\end{equation}
+In particular \eqref{eq:main-binary-line} holds for $u$.
+Define
+\[
+ \gamma=\min\left(\frac{-\log a_0}{2h},
+                         \frac{\log\theta}{4}\right),\qquad
+ \tau=\frac{\gamma}{8},\qquad
+ \delta_0=\frac{\tau}{2g}.
+\]
+For every $K\ge1$, outside a Borel set of measure at most
+$C e^{-\delta_0K}$,
+\begin{equation}
+ \|B_{j-i}(tM^iu)\|
+ \le e^{\tau K}
+       e^{(\frac12\log\theta-\gamma)(j-i)}
+       \qquad(0\le i\le j\le K).
+ \label{e:subproducts}
+\end{equation}
+The constants do not depend on $i,j,K$.
+\end{proposition}
+
+\begin{proof}
+Perron--Frobenius and irreducibility give, for every
+$k\in\Gamma\setminus\{0\}$,
+\[
+ kM^{hj}u=A_u(kv)\theta^{hj}
+               +O_{k,u}(\theta_2^{hj}),\qquad
+ A_u>0,\quad\theta_2<\theta .
+\]
+For the finite set of frequencies, choose $j_0,c_-,c_+>0$
+such that
+\begin{equation}
+ c_-\theta^{hj}\le|kM^{hj}u|\le c_+\theta^{hj}
+                  \qquad(j\ge j_0).
+ \label{e:line-growth}
+\end{equation}
+Choose $g$ with $\theta^{hg}>1+c_+/c_-$.
+Let $J$ be a finite set of levels $j\ge j_0$ in one class modulo $g$. In a sum
+of frequencies from these levels the last nonzero term is larger than the sum
+of the others. Expansion into characters therefore gives
+\begin{equation}
+              \int_{\mathbb T}\prod_{j\in J}
+                      G(tM^{hj}u)\,dt=a^{|J|}.
+ \label{e:line-product}
+\end{equation}
+Divide a level interval $[i,j)$ into blocks of length $h$ that begin at
+multiples of $h$. At most $2h$ factors at the ends and at most $j_0$ early
+blocks are left over; their norms are bounded.
+H\"older's inequality for the $g$ classes and
+\eqref{e:line-product} give \eqref{e:line-pmoment}.
+If $G$ is constant the same argument uses $g=1,j_0=0$.
+
+The frequencies $p(V)u$ of the prefixes $V$ of a word are strictly increasing,
+because $u$ is positive. Thus the bound \eqref{e:parseval} also holds for
+integration over $t$. Interpolation as in the preceding proof with \eqref{e:line-pmoment}, and
+$\|A\|_{\rm F}\le\sqrt d\,\|A\|$, give a first
+moment with saving $(-\log a_0)/(h(2g-1))$.
+
+Finally apply Markov to \eqref{e:line-pmoment} at the threshold
+in \eqref{e:subproducts}.
+For a fixed $[i,j)$ the failure probability is at most
+$C_3e^{-\tau K/g}$, since
+$\gamma\le(-\log a_0)/(2h)$.
+There are at most $(K+1)^2$ level intervals, and the factor $2$ in the
+definition of $\delta_0$ absorbs this number.
+\end{proof}
+
+After increasing $j_0$ one may take $c_-=A_uc/2$ and $c_+=3A_uC/2$, with $c,C$
+from Proposition~\ref{e:torus-amplification}. Then every $g$ with
+$\theta^{hg}>1+3C/c$ works, for all columns $u$; only $j_0$ and the constants
+depend on $u$.
+
+\subsection{Words and maximal moments}
+\label{e:factor}\label{e:maximal-moments}
+
+By \eqref{e:subproducts}, the hypothesis of Proposition~\ref{e:word-transfer}
+holds with $c=\delta_0$, $a=\tau=\gamma/8$ and
+$\omega=\tfrac12\log\theta-\gamma\ge\tfrac14\log\theta$. Since
+$a+\omega=\tfrac12\log\theta-\tfrac78\gamma$, we may choose
+\begin{equation}
+ \epsilon_\pi=\frac{\gamma}{2\log\theta},\qquad
+ \delta_\pi=
+ \min\left(\frac12,\frac{\delta_0}{2\log\theta}\right).
+ \label{e:pisot-savings}
+\end{equation}
+
+\begin{theorem}[Moments below order two]
+\label{e:maximal-strict}
+Suppose that \eqref{eq:main-word-exception} holds with positive $\epsilon_\pi,\delta_\pi$ for
+a word output $\pi$ of a primitive substitution. Then \eqref{eq:main-word-moment}
+holds for every $0<s<2$.
+\end{theorem}
+
+\begin{proof}
+The integral over $\mathbb T\setminus E_H$ is at most
+$C_{\pi,l}^sH^{s/2-s\epsilon_\pi}$. On $E_H$, H\"older's inequality and
+Corollary~\ref{e:maximal-second-sharp} give
+\[
+ \int_{E_H}A_{H,l}^s
+ \le |E_H|^{1-s/2}\left(\int_{\mathbb T} A_{H,l}^2\right)^{s/2}
+ \ll_{\pi,l,s}H^{s/2-(1-s/2)\delta_\pi}. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{e:pisot}]
+Proposition~\ref{e:pisot-witness} gives \eqref{e:finite-gap}. The torus moment
+is Proposition~\ref{e:torus-amplification}. Propositions~\ref{e:line}
+and~\ref{e:word-transfer} give (i), with the exponents
+\eqref{e:pisot-savings}, Theorem~\ref{e:maximal-strict} gives (ii), and
+Proposition~\ref{e:carrier} gives (iii). Since $D_\pi$ has dimension less than
+one, it is a null set, so all spectral measures are singular.
+\end{proof}
+
+\subsection{The remaining substitutions on two letters}
+\label{e:binary-proof}
+
+In this subsection $\sigma$ is a primitive substitution on the alphabet
+$\{a,b\}$. Its incidence matrix has two different real eigenvalues, and the
+second one is smaller in modulus than the Perron root. The proof of
+Theorem~\ref{e:binary} has three steps.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item The mean of $\log|\det B|$ is smaller than one half of the logarithm of
+the Perron root, on the torus or on the circles parallel to the Perron
+direction. The margin is uniform over these circles.
+\item Outside a small set, this bounds all products of consecutive values of
+$\det B$ along the cocycle.
+\item The invariant column $R$ makes the cocycle triangular, so the bounds
+pass from the determinant to the matrices.
+\end{enumerate}
+
+\begin{lemma}[Strict inequality for the logarithmic mean]
+\label{e:scalar}
+Let $A$ be an expanding integral matrix, and let $D,h_0$
+be trigonometric polynomials with $h_0\ge0$ and
+$h_0\not\equiv0$.
+Suppose that $\lambda>1$ and
+\[
+ \int h_0(z)\prod_{j<n}|D(A^jz)|^2\,dz\le C\lambda^n
+                         \qquad(n\ge1).
+\]
+Suppose also that every vertex coefficient of $D$, that is, every coefficient
+at a vertex of the convex hull of its frequencies, has modulus at most
+$\kappa$, where $\kappa^2<\lambda$. Then
+\[
+                    \int\log|D|<\tfrac12\log\lambda ,
+\]
+where the left side may be $-\infty$.
+\end{lemma}
+
+\begin{proof}
+We may assume that $D\not\equiv0$. The logarithm of the modulus of a nonzero
+trigonometric polynomial is integrable; this follows from Jensen's formula by
+integrating one variable at a time.
+
+\emph{A fixed point.} Let $P$ be the average over the fibers of $z\mapsto Az$,
+and define
+\[
+ \mathcal Lh=\lambda^{-1}P(|D|^2h),\qquad
+ h_n=\mathcal L^nh_0
+    =\lambda^{-n}P^n\left(h_0\prod_{j<n}|D\circ A^j|^2\right).
+\]
+The last equality follows from $P((g\circ A)h)=gPh$. By assumption the
+nonnegative functions $h_n$ have bounded integrals. The frequencies of $h_n$
+are integral rows of the form
+\[
+             kA^{-n}+\sum_{j<n}k_jA^{j-n}
+\]
+with $k,k_j$ in fixed finite sets. They are bounded, because
+$\sum_{j\ge1}\|A^{-j}\|<\infty$. Hence all $h_n$ lie in one finite-dimensional
+space of trigonometric polynomials, and their coefficients are bounded by
+their integrals. A subsequence of the Ces\`aro means of $(h_n)$ converges
+uniformly to a trigonometric polynomial $h\ge0$ with $\mathcal Lh=h$.
+
+\emph{The case of equality.} Suppose that the assertion fails. Then Jensen's
+inequality gives
+\[
+ \int h_n\ge
+ \exp\left(\int\log h_0+
+             n\left(2\int\log|D|-\log\lambda\right)\right)
+ \ge \exp\int\log h_0>0 ,
+\]
+so $h\not\equiv0$. From $\lambda h=P(|D|^2h)$ and Jensen's inequality on the
+fibers we get
+\[
+ \log h\ge P(2\log|D|+\log h-\log\lambda).
+\]
+The integral of the right side is at least that of the left side, and both
+are finite, so equality holds almost everywhere. Since the logarithm is
+strictly concave, $|D|^2h$ is constant on almost every fiber. By continuity
+\begin{equation}
+                       |D(z)|^2h(z)=\lambda h(Az)
+                       \quad\text{for all }z.
+ \label{e:scalar-equality}
+\end{equation}
+
+\emph{Contradiction.} Let $\kappa_h>0$ be the largest modulus of a vertex
+coefficient of $h$. The map $k\mapsto kA$ carries the corresponding vertex to a
+vertex of the right side of \eqref{e:scalar-equality}, with a coefficient of
+modulus $\lambda\kappa_h$. Choose a linear functional whose maximum over the
+frequencies of $h(Az)$ is attained only at this vertex. After a small
+perturbation its maximum is also attained at a single frequency of each of
+$D$, $\overline D$ and $h$. The coefficient of the left side at the same
+vertex is then a product of three vertex coefficients. Its modulus is at most
+$\kappa^2\kappa_h<\lambda\kappa_h$, a contradiction.
+\end{proof}
+
+\begin{lemma}[A uniform margin on families of circles]
+\label{e:uniform-fibres}
+Let $\lambda>1$ and $m\ge1$, let $Y$ be a compact space, and fix a
+finite set $\Gamma\subset\mathbb Z^m$. For $y\in Y$ let
+\[
+ D_y(x)=\sum_{k\in\Gamma}c_k(y)\e(kx)
+                       \qquad(x\in\mathbb T^m)
+\]
+with continuous functions $c_k\colon Y\to\mathbb C$. If
+$\int_{\mathbb T^m}\log|D_y|<\tfrac12\log\lambda$ for every
+$y\in Y$, then there are $J\ge1$ and $\gamma>0$ such that
+\[
+ \int_{\mathbb T^m}\log\max(|D_y|,e^{-J})
+          \le\tfrac12\log\lambda-3\gamma
+                         \quad\text{for every }y\in Y .
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\Gamma$ is finite, $(x,y)\mapsto D_y(x)$ is continuous on
+$\mathbb T^m\times Y$. For fixed $J$ the integral on the left is therefore a
+continuous function of $y$. As $J\to\infty$ it decreases to
+$\int\log|D_y|<\tfrac12\log\lambda$. The open sets on which it is smaller than
+$\tfrac12\log\lambda$ increase with $J$ and cover $Y$, so one of them is $Y$.
+For this $J$ the maximum over $Y$ is smaller than $\tfrac12\log\lambda$.
+\end{proof}
+
+\paragraph{Step 1: the mean of the logarithm.}
+We replace $\sigma$ by a power $\sigma^{n_0}$ whose Perron root
+$\lambda=\theta^{n_0}$ is larger than $4$, with $n_0$ even if the second
+eigenvalue is $-1$. Until the proof of Theorem~\ref{e:binary} below,
+$\sigma,M,B$ belong to this power. Let $D=\det B$, and let $\beta$ be the
+second eigenvalue of $M$, so $\beta\ne-1$. To obtain
+\eqref{eq:main-binary-determinant}, take the determinant of the matrix with the
+columns $B_n(z)(1,0)^{\mathsf t}$ and $B_n(z)R(z)=R(M^nz)$, and use
+$P_{UV,a}(z)=P_{U,a}(z)+\e(p(U)z)P_{V,a}(z)$.
+
+\emph{The torus for $|\beta|>1$.} We apply Lemma~\ref{e:scalar} on
+$\mathbb T^2$ with $A=M$ and $h_0=|1-\e(z_b)|^2$. The frequencies in each
+$P_{V,a}$ are distinct, so \eqref{eq:main-binary-determinant} and Parseval's identity bound
+the integral in the lemma by $C\lambda^n$. For $n=1$ the coefficients on the
+right of \eqref{eq:main-binary-determinant} are $0$, $1$ or $-1$. Given a vertex of the
+frequencies of $D$, choose a linear functional that is maximal only there and
+does not vanish at the frequency $(0,1)$ of $\e(z_b)$. The corresponding extreme
+coefficient on the left of \eqref{eq:main-binary-determinant} is the vertex coefficient of
+$D$, up to sign. Hence $\kappa=1$ is admissible, and
+\begin{equation}
+                     \int_{\mathbb T^2}\log|D|
+                            <\tfrac12\log\lambda .
+ \label{e:binary-full-gap}
+\end{equation}
+
+\emph{Circles in the Perron direction.} Suppose that $Mv=\lambda v$ for a
+positive integral column $v$ and that $Mw=w$ for an integral column $w$, which
+may be zero. On the circle $\{vx+wy:x\in\mathbb T\}$ with fixed
+$y\in\mathbb T$ the map $z\mapsto Mz$ is $x\mapsto\lambda x$. We apply
+Lemma~\ref{e:scalar} to $D_y(x)=D(vx+wy)$ and
+$h_0(x)=|1-\e(v_bx+w_by)|^2\not\equiv0$. The frequencies $p(V)v$ of the prefixes
+$V$ of a word are strictly increasing, so Parseval's identity again bounds the
+integral by $C\lambda^n$, uniformly in $y$. For $n=1$ each of the two words
+contributes at most one term to a frequency on the right of
+\eqref{eq:main-binary-determinant}, so the coefficients have modulus at most two. The two
+extreme coefficients of the left side are those of $D_y$, up to factors of
+modulus one. Hence $\kappa=2$ is admissible, since $\lambda>4$. The frequencies
+of $D_y$ lie in a fixed finite set, and its coefficients are trigonometric
+polynomials in $y$. Lemma~\ref{e:uniform-fibres} with $Y=\mathbb T$ gives one
+margin for all $y$.
+
+\emph{The torus in the other cases.} If the characteristic polynomial of $M$ is
+irreducible, then $\beta\notin\{0,1\}$, and $\sigma$ is irreducible Pisot if
+$|\beta|<1$. This case is covered by Theorem~\ref{e:pisot}. If the polynomial is
+reducible, then $\beta$ is an integer. So the cases $\beta=1$ and $\beta=0$
+remain.
+\begin{itemize}
+\item If $\beta=1$, choose integral eigenvectors $v>0$ and $w$. The map
+$(x,y)\mapsto vx+wy$ is a finite covering of $\mathbb T^2$ and maps Haar
+measure to Haar measure. Uniform bounds on the circles give bounds on the
+torus.
+\item If $\beta=0$, write $M=vr$ with a positive integral column $v$ with
+coprime entries and an integral row $r$. The image of Haar measure under $M$ is
+Haar measure on the circle $\{vx\}$. We use this circle, with $w=0$, after one
+step of the cocycle, whose matrix factor is bounded.
+\end{itemize}
+
+\emph{Lines.} Let $u$ be a positive integral column.
+\begin{itemize}
+\item If $|\beta|>1$ and $u$ is not a multiple of a Perron vector, we use
+\eqref{e:binary-full-gap}. No nonzero integral row $k$ satisfies $kM^ju=0$ for
+all large $j$: if $\lambda$ is irrational, then the coordinates of the Perron
+vector $v$ have an irrational ratio and $kv\ne0$, and if both eigenvalues are
+integers, then $k$ does not annihilate both eigenvectors.
+\item If $|\beta|>1$ and $u$ is a multiple of a Perron vector, we use the
+circle $\{vx\}$, with $w=0$.
+\item If $\beta=1$, there are $d',L\in\mathbb N$ and an integral column $w'$
+with
+\begin{equation}
+ d'u=Lv+w',\qquad Mw'=w',
+ \qquad
+ tM^ju=vL\lambda^jt'+w't'\quad(t=d't').
+ \label{e:neutral-line}
+\end{equation}
+Here $L>0$, because $u$ and the left Perron vector are positive. We use the
+circles for $w'$.
+\item If $\beta=0$, then $Mu=Lv$ with $L\in\mathbb N$, and we use the circle
+$\{vx\}$ after one step.
+\end{itemize}
+
+\paragraph{Step 2: products of determinants.}
+Put $z_j=M^jz$ on the torus and $z_j=tM^ju$ on a line. We claim that there is
+$0<\gamma<\tfrac14\log\lambda$ such that for every $\eta>0$ there are constants
+$C_\eta,c_\eta>0$ with the following property. For every $K\ge1$, outside a set
+of measure at most $C_\eta e^{-c_\eta K}$,
+\begin{equation}
+ \prod_{j=i}^{k-1}|D(z_j)|
+ \le C_\eta e^{\eta K}
+             e^{(\frac12\log\lambda-\gamma)(k-i)}
+           \qquad(0\le i\le k\le K).
+ \label{e:binary-scalar-products}
+\end{equation}
+
+\emph{A majorant.} Where Step 1 uses the torus, there is a real trigonometric
+polynomial $Q\ge\log|D|$ with $\int Q\le\tfrac12\log\lambda-2\gamma$. Where it
+uses circles, there is a real trigonometric polynomial $Q$ on $\mathbb T^2$ with
+\[
+ Q(x,y)\ge\log|D(vx+wy)|,\qquad
+ \int_{\mathbb T}Q(x,y)\,dx
+            \le\tfrac12\log\lambda-2\gamma
+                      \quad\text{for every }y .
+\]
+To see this, truncate the logarithm at $-J$ by Lemma~\ref{e:uniform-fibres}, with
+a one-point space $Y$ in the case of the torus. The truncated function is
+continuous. Approximate it uniformly within $\gamma/2$ by a real trigonometric
+polynomial, and add $\gamma/2$.
+
+\emph{Lacunary sums.} Write $Q$ as the sum of its mean, in the variable $x$ in
+the case of circles, and of finitely many pairs of conjugate terms. At level
+$j$ a pair contributes $X_j=2\operatorname{Re}(c\,\e(n_j\,\cdot\,))$ with the
+following frequencies $n_j$.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Base & Function & Frequency\\
+\midrule
+torus, $|\beta|>1$ & $\e(kM^jz)$ & $kM^j$, $k\ne0$\\
+line, $|\beta|>1$ & $\e(kM^ju\,t)$ & $kM^ju$, $k\ne0$\\
+circles, $y$ fixed & $\e(k_1\lambda^jx+k_2y)$ & $k_1\lambda^j$, $k_1\ne0$\\
+line \eqref{e:neutral-line} & $\e((k_1L\lambda^j+k_2)t')$ &
+$k_1L\lambda^j+k_2$, $k_1\ne0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In all cases there are $j_0,g$, independent of $K$, with
+\[
+                  \|n_{j+g}\|\ge3\|n_j\|>0
+                  \qquad(j\ge j_0).
+\]
+For the first two lines, expand $k$ and $u$ in eigenvectors of $M$; the
+largest eigenvalue that occurs has modulus larger than one.
+
+Let $J$ be a set of levels in $[j_0,K]$ in one residue class modulo $g$. The
+largest frequency in a nonempty signed sum of the $n_j$, $j\in J$, has a larger
+norm than the sum of the others. Hence every nonconstant term in a product
+$\prod_{j\in J}(1+\alpha_j+\beta_jX_j)$ with constants $\alpha_j,\beta_j$ has
+integral zero. Let $R\ge1$ be at least the number of pairs, and let
+$U\ge\max(1,2|c|)$ for all coefficients $c$. Given $\eta>0$, put
+\[
+ \nu=\frac{\eta}{Rg},\qquad
+ s=\min\left(U^{-1},\frac{\nu}{eU^2}\right)>0 .
+\]
+Since $e^x\le1+x+\tfrac e2x^2$ for $|x|\le1$, we get
+\[
+ \int\exp\left(s\sum_{j\in J}X_j\right)
+ \le\int\prod_{j\in J}
+              \left(1+sX_j+\tfrac e2 s^2U^2\right)
+ \le \exp(s\nu K/2).
+\]
+Thus the set where the sum of the $X_j$ exceeds $\nu K$ has measure
+at most $e^{-s\nu K/2}$. There are at most $Rg(K+1)^2$ choices of a pair, a
+residue class and an interval of levels, and the levels below $j_0$ cost a
+constant factor. This proves \eqref{e:binary-scalar-products} with
+$c_\eta=s\nu/4$. On circles the bound is uniform in $y$. On the line
+\eqref{e:neutral-line} it holds first for $t'$; the map $t'\mapsto d't'$
+preserves Haar measure, so it also holds for $t$.
+
+\paragraph{Step 3: products of matrices.}
+Remove also the sets
+\[
+            |1-\e((z_j)_a)|<e^{-\eta K}
+                         \qquad(0\le j\le K).
+\]
+Their measures add up to $O((K+1)e^{-\eta K})$, because $(z_j)_a$ is uniformly
+distributed: on a line and on the circles its frequency is a nonzero integer,
+and on the torus with $\beta\ne0$ it is a nonzero integral character. For
+$\beta=0$ we omit the first level.
+
+Let $R_j$ have the columns $R(z_j)$ and $(0,1)^{\mathsf t}$. Outside the removed
+sets $\|R_j\|\le C$, $\|R_j^{-1}\|\le Ce^{\eta K}$, and
+\[
+ R_{j+1}^{-1}B(z_j)R_j
+       =\begin{pmatrix}1&c_j\\0&d_j\end{pmatrix},\qquad
+ |c_j|\le Ce^{\eta K},\qquad
+ d_j=D(z_j)
+       \frac{1-\e((z_j)_a)}{1-\e((z_{j+1})_a)} .
+\]
+The product of the $d_j$ over $[i,k)$ telescopes up to the factors $D(z_j)$. With
+$\omega=\tfrac12\log\lambda-\gamma>0$, it is at most
+$Ce^{2\eta K+\omega(k-i)}$ by \eqref{e:binary-scalar-products}. The upper right
+entry of the product of the triangular matrices is
+\[
+                  \sum_{j=i}^{k-1}
+                       c_j\prod_{l=i}^{j-1}d_l ,
+\]
+which is at most $Ce^{3\eta K+\omega(k-i)}$. Conjugating back we obtain
+\begin{equation}
+ \|B(z_{k-1})\cdots B(z_i)\|
+       \le Ce^{4\eta K+\omega(k-i)}
+                  \qquad(0\le i\le k\le K)
+ \label{e:binary-matrix-products}
+\end{equation}
+outside a set of measure $O(e^{-cK})$ with $c=\min(c_\eta,\eta/2)$.
+
+\begin{proof}[Proof of Theorem~\ref{e:binary}]
+If $\sigma$ is irreducible Pisot, the assertion
+follows from Theorem~\ref{e:pisot} and
+Proposition~\ref{e:line}.
+In every other case we use \eqref{e:binary-matrix-products} with a fixed
+$0<\eta<\gamma/12$.
+
+\emph{Moments for the power.} Take $K=n$. The integral of $\|B_n\|_{\rm F}$
+over the good set is at most $C\lambda^{n/2}e^{-(\gamma-4\eta)n}$. The
+complement has measure $O(e^{-cn})$, and
+$\int\|B_n\|_{\rm F}^2\le C\lambda^n$ by Parseval's identity, on the torus and on
+positive integral lines. By Cauchy--Schwarz the integral over the complement is
+$O(\lambda^{n/2}e^{-cn/2})$. This gives the moment bounds with the saving
+$\min(\gamma-4\eta,c/2)>0$.
+
+\emph{Words.} For a word output with positive length column $u$, the bound
+\eqref{e:binary-matrix-products} on the line $tu$ is the hypothesis of
+Proposition~\ref{e:word-transfer}, with Perron root
+$\lambda$, $a=4\eta$, and the present $c$ and $\omega$. It gives \eqref{eq:main-word-exception},
+for example with
+\[
+ \epsilon_\pi=\frac{\gamma}{2\log\lambda},\qquad
+ \delta_\pi=\min\left(\frac12,\frac c{2\log\lambda}\right).
+\]
+Theorem~\ref{e:maximal-strict} and Proposition~\ref{e:carrier} give the moments
+and the carrier.
+
+\emph{Return to the original substitution.} By primitivity a substitution and
+its power $\sigma^{n_0}$ define the same system $X_\pi$, so the assertions on
+words hold for the original substitution. For the moments write
+$n=n_0m+r$ with $0\le r<n_0$. Then
+\[
+                 B_n(z)=B_r(M^{n_0m}z)B_{n_0m}(z),
+\]
+where $M$ and $B_n$ now belong to the original substitution. The first factor
+is bounded, and the second is the $m$-th product for the power. The
+saving is divided by $n_0$. The bounds for the upper exponents follow from the
+moments by the Borel--Cantelli lemma, as after
+Proposition~\ref{e:torus-amplification}.
+\end{proof}
+
+\subsection{An algorithm for rational savings}
+\label{e:algorithm}
+
+\begin{theorem}[Effective savings]\label{e:effective}
+There is a terminating algorithm with the following property. Given a
+substitution as in Theorem~\ref{e:pisot} or~\ref{e:binary} and a nontrivial word
+output $\pi$, it returns positive rational values of $\epsilon_T$,
+$\epsilon_\pi$ and $\delta_\pi$ in Theorem~\ref{master:E}, computable constants,
+and finite certificates that can be checked by exact rational arithmetic and
+outward interval arithmetic. For
+each positive integral column $u$ it also returns a rational value of
+$\epsilon_u$ in \eqref{eq:main-binary-line}.
+\end{theorem}
+
+We do not bound the running time. The savings in the preceding proofs are
+explicit functions of finitely many data: an integer $h$, a trigonometric
+majorant, and bounds for its frequencies. The data have to satisfy strict
+inequalities, which have been proved to be solvable. So we only have to verify
+such inequalities by finite computations and to search.
+
+\begin{proof}
+\emph{Verification of a majorant.} Let $f$ be a real function on $\mathbb T^m$
+with a known Lipschitz constant $L_f$ for the maximum metric, whose values at
+rational points can be computed with any prescribed accuracy. Let $P$ be a real
+trigonometric polynomial with coefficients in $\mathbb Q(i)$, and let $L_P$ be
+a Lipschitz constant computed from its coefficients. Every point of
+$\mathbb T^m$ has distance at most $1/(2N)$ from the grid of points with
+coordinates in $N^{-1}\mathbb Z/\mathbb Z$. If
+\begin{equation}\label{e:integral-certificate}
+          P(x)-f(x)>\frac{L_P+L_f}{2N}
+\end{equation}
+at all points $x$ of the grid, then $P>f$ on $\mathbb T^m$. Conversely, if
+$P>f$ on $\mathbb T^m$, then \eqref{e:integral-certificate} holds on the grid for
+all large $N$, and rational approximations of $f$ and $P$ of sufficient accuracy
+prove it. The polynomials $P$ are uniformly dense in the real continuous
+functions, and $\int P$ is the constant coefficient. Therefore, if $\int f<c$,
+an enumeration of all pairs $(P,N)$ and all accuracies finds a polynomial $P>f$
+with $\int P<c$.
+
+\emph{Irreducible Pisot substitutions.} The function
+$f_h=\theta^{-h/2}\|B_h\|_{\rm F}$ has the Lipschitz constant
+\[
+ 2\pi\theta^{-h/2}\sum_{i,j}\sum_k|k|_1 ,
+\]
+where $k$ runs through the frequencies of $(B_h)_{ij}$, all of which have
+coefficient one. We search for $h$, a polynomial $G>f_h$ and a rational
+$a_0<1$ with $\int G\le a_0$. The search ends by
+Proposition~\ref{e:pisot-witness}. Let $\Gamma$ be the set of frequencies of
+$G$. Isolate the eigenvalues $\alpha_1=\theta,\alpha_2,\ldots,\alpha_d$ of $M$
+and compute the following numbers.
+\begin{itemize}
+\item Rational numbers $1<\underline\theta<\theta<\overline\theta$.
+\item A positive column $v$ of $\operatorname{adj}(\theta I-M)$, and rational
+$c,C>0$ with $c\le|kv|\le C$ for all $k\in\Gamma\setminus\{0\}$. This is
+possible, because $kv$ is a nonzero algebraic number. If $\Gamma=\{0\}$, take
+$c=C=1$.
+\item Integers $g_T,g\ge1$ with $\underline\theta^{hg_T}>1+C/c$ and
+$\underline\theta^{hg}>1+3C/c$.
+\item With the spectral projections
+$E_i=\prod_{j\ne i}(M-\alpha_jI)/(\alpha_i-\alpha_j)$ and
+$E_1u=A_uv$, rational numbers $0<\underline A_u\le A_u$,
+$\max_{i\ge2}|\alpha_i|<\rho<\underline\theta$ and
+$C_u\ge\max_{k\in\Gamma}\sum_{i\ge2}|kE_iu|$, and an integer $j_0$ with
+$C_u(\rho/\underline\theta)^{hj_0}\le\underline A_uc/2$.
+\end{itemize}
+The last item gives \eqref{e:line-growth} with $c_-=A_uc/2$ and $c_+=3A_uC/2$. We
+use $-\log a_0\ge1-a_0$,
+$\log\theta>(\underline\theta-1)/\underline\theta$ and
+$\log\theta<\overline\theta$ in Propositions~\ref{e:torus-amplification}
+and~\ref{e:line} and in \eqref{e:pisot-savings}. This shows that the following
+rational numbers are admissible:
+\begin{gather*}
+ \epsilon_T=\frac{1-a_0}{h(2g_T-1)},\qquad
+ \epsilon_u=\frac{1-a_0}{h(2g-1)},\qquad
+ \gamma=\min\left(\frac{1-a_0}{2h},
+        \frac{\underline\theta-1}{4\underline\theta}\right),\\
+ \delta_0=\frac{\gamma}{16g},\qquad
+ \epsilon_\pi=\frac{\gamma}{2\overline\theta},\qquad
+ \delta_\pi=\min\left(\frac12,\frac{\delta_0}{2\overline\theta}\right).
+\end{gather*}
+The constants in the estimates are finite sums and maxima of quantities already
+computed. For the word lengths, compare $u$ from above and below with multiples
+of $v$.
+
+\emph{The remaining binary substitutions.} Factor the characteristic polynomial,
+and choose $n_0$ with $\lambda=\theta^{n_0}>4$ as in
+Section~\ref{e:binary-proof}. For integers $J\ge1$ the function
+$f_J=\log\max(|D|,2^{-J})$ has the Lipschitz constant
+$2^J\sum_k2\pi|k|_1|D_k|$, where $D_k$ are the coefficients of $D$. On the
+torus we search for $J$, a rational $0<\gamma<\tfrac14\log\lambda$ and a
+polynomial $Q>f_J$ with $\int Q<\tfrac12\log\lambda-2\gamma$. On circles we search
+for $Q(x,y)>f_J(vx+wy)$ such that
+\[
+ \int_{\mathbb T}Q(x,y)\,dx<\tfrac12\log\lambda-2\gamma
+ \qquad\text{for all }y .
+\]
+The left side is a trigonometric polynomial in $y$, so this inequality can be
+verified on a grid as well. The search ends by Step 2 in
+Section~\ref{e:binary-proof}.
+
+The coefficients of $Q$ give rational numbers $R$ and $U$ as in Step 2.
+Enclosures of the eigenvalues and eigenvectors give $j_0$ and $g$ such that
+the frequencies in the table there grow at least by the factor three. Put
+\[
+ \eta=\frac\gamma{24},\quad \nu=\frac\eta{Rg},\quad
+ s=\min\left(\frac1U,\frac{\nu}{3U^2}\right),\quad
+ c=\min\left(\frac{s\nu}4,\frac\eta2\right).
+\]
+Since $e<3$, these numbers are admissible in
+\eqref{e:binary-scalar-products}--\eqref{e:binary-matrix-products}. The first
+moment for the power has the saving $\min(\gamma-4\eta,c/2)$, which is divided
+by $n_0$ for the original substitution. For $\epsilon_\pi$ and $\delta_\pi$
+replace $\log\lambda$ by a rational upper bound. The constants are computed as
+before.
+\end{proof}

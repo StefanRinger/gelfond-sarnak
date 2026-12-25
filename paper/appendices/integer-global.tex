@@ -1,0 +1,1139 @@
+\subsection{Arithmetic preparation for one or several bases}
+\label{b:sec-global}\label{b:mb-section}
+
+This subsection proves Theorem~\ref{b:digital-estimate}. The estimate is
+first reduced to means over short translations. The four tests of
+Theorem~\ref{b:local-window} are then verified for real polynomials
+(\S\ref{b:sp-pol}) and for nonintegral powers (\S\ref{b:sp-pow}), and
+\S\ref{b:glob-frequency-bookkeeping} collects the bounds uniformly in the
+frequencies.
+
+Dependent bases are first combined by Lemma~\ref{b:mb-class}, inserting
+the frequency zero at missing positions. We may therefore use fixed
+pairwise multiplicatively independent bases $q_1,\ldots,q_t$, $t\ge1$, with
+digit weights \eqref{b:def-digit-weights}. The weights may
+vary with the scale; every choice before the carry estimate is
+independent of them. Write $X$ for the dyadic product scale,
+$Y$ for the inner length and $N=Y^\zeta$ for the local scale; this $N$ is
+not the upper limit in Theorem~\ref{b:digital-estimate}. Put
+\begin{equation}\label{b:global-one-base-function}
+ f(n)=\e(T_{\rm orig}(n))
+       \prod_{a=1}^t\prod_{j\in S_a}
+             \chi_{w_{a,j}}(\lfloor F(n+j)\rfloor).
+\end{equation}
+Set $f(n)=0$ if any digit argument is negative. Select a base and position
+$(*,j_*)$ attaining the largest carry defect. If all defects vanish,
+the bound is trivial. There are finitely many possible
+selections, over which we take a minimum of the structural exponents.
+
+\subsubsection{Type I and Type II configurations}\label{b:sp-bil}
+
+Let $X$ be large, $I\subseteq[X,2X)$ any interval. We establish, for some
+fixed $0<b\le1/4$, $\epsilon,\delta_1,\delta_2>0$ and
+$\max_a\max S_a\le X^\epsilon$, the two estimates below. Here the selected
+defect is positive and the exponents may depend on it; the uniform
+dependence follows in \S\ref{b:glob-frequency-bookkeeping}.
+\begin{align}
+ \left|\sum_{n:\,mn\in I} f(mn)\right|
+     &\ll (X/m) X^{-\delta_1}
+                   &&(1\le m\le X^{2b}),\label{b:sp-I}\\
+ \left|\sum_{\substack{M\le m<2M,\ Y\le n<2Y\\mn\in I}}
+          a_m b_n f(mn)\right|
+     &\ll X^{1-\delta_2}
+                   &&(|a_m|,|b_n|\le1).\label{b:sp-II}
+\end{align}
+In Type II assume $X^b/4\le M,Y\le4X^{1-b}$ and $X/4<MY<2X$.
+Thus $X^{b/2}\le M,Y\le X^{1-b/2}$ eventually. For Type I take
+$g=1$, $m_1=m$ and $Y=X/m$. For Type II take $g=2$ and fix
+$m_i\in[M,2M)$, $i=1,2$. In both cases $m_iY\asymp X$. At an interval
+origin $n$ the polynomial twist is
+$D(z)=\sum_i(-1)^{i-1}T_{\rm orig}(m_i(n+z))$; its coefficients
+are unrestricted.
+
+It suffices to bound, for every interval $J\subseteq[Y,2Y)$,
+\begin{equation}\label{b:sp-inner}
+ \left|Y^{-1}\sum_{n\in J} G(n)\right|,\qquad
+ G(n)=\prod_{i=1}^g\mathcal C^{i-1} f(m_i n),
+\end{equation}
+by $O(Y^{-\rho_g})$, allowing $O(M^2Y^{-\rho_2})$ exceptional
+Type-II pairs. Including those pairs trivially gives the hypothesis
+of Lemma~\ref{a:l2-bilinear} with $E=Y^{-\rho_2/2}$ and
+$|a_m|,|b_n|\le1$. Since $MY\asymp X$ and $Y\ge X^{b/2}$,
+this yields \eqref{b:sp-II} with $\delta_2=b\rho_2/4$;
+in Type I, $Y\ge X^{1/2}$ gives \eqref{b:sp-I} with
+$\delta_1=\rho_1/2$.
+
+\paragraph{A common weight calculation.}
+The interval origins $n$ and an auxiliary variable $u$ are weighted so
+that many polynomial rows are simultaneously close to prescribed targets.
+Let $r\ge s$ bound the local degree and $B\ge r+10$ bound the
+number of weight coordinates. For the $t$ fixed representative bases put
+\begin{equation}\label{b:mb-powerparameters}
+ \begin{gathered}
+ C=10^6r^3 2^r,\qquad C_1=10(t+1)(C+2),\qquad
+ G_0=10^5B^3C_1,\\
+ J_0=10^3G_0 2^r,\qquad F_0=10BJ_0,\qquad H_0=1000C_1.
+ \end{gathered}
+\end{equation}
+Take
+\begin{equation}\label{b:sp-small}
+  0<\tau\le1/(100r),\qquad 0<\zeta\le\tau/(1000BF_0),
+   \qquad N=Y^\zeta,\quad U=\lfloor Y^{2\tau}\rfloor .
+\end{equation}
+For each of a list of real rows $B_a(n)$ of assigned orders
+$1\le j_a\le r$, use coordinates
+\[
+    V_{a,k}(n,u)=c_{a,k}B_a(n)u^k-\beta_{a,k}
+       \qquad (1\le k\le j_a,\quad 1\le u\le U)
+\]
+with integers $1\le c_{a,k}\le N^{(C_1+3)r}$ and arbitrary targets
+$\beta_{a,k}$. For radii $N^{-H_0r}\le r_a\le1/4$ and the tents of
+Lemma~\ref{a:tent} define
+\[
+ W(n,u)=\prod_{a,k} r_a^{-1} K_{r_a}(V_{a,k}(n,u)).
+\]
+The empty weight equals one. In $W_2$ replace each $r_a^{-1}K_{r_a}$ by
+$(2r_a)^{-1}K_{2r_a}$. Both weights are bounded
+by $N^{G_0}$. We will verify for all but $O(Y N^{-10G_0})$
+integers $n\in[Y,2Y)$ that
+\begin{equation}\label{b:sp-adm}
+ \left\|\sum f_a B_a(n)\right\|\ge Y^{-\tau}
+      \qquad(0<\max |f_a|\le N^{F_0},\quad f_a\in\Z).
+\end{equation}
+At any such $n$ both weights have mean $1+O(N^{-10G_0})$ in $u$.
+More generally,
+\begin{equation}\label{b:sp-lin}
+ |\E_{1\le u\le U}W(n,u)\e(\beta u)|\ll N^{-10G_0}
+\end{equation}
+provided
+\begin{equation}\label{b:sp-avoid}
+ \Big\|\beta+\sum f_a c_{a,1} B_a(n)\Big\|\ge Y^{-3\tau/2}
+                   \qquad (|f_a|\le N^{40G_0},\quad f_a\in\Z)
+\end{equation}
+including the zero vector. Indeed expand all tents, truncating
+at $N^{40G_0}$ with uniform error
+$O_B(N^{G_0+H_0r-40G_0})$. For a mode with highest occupied
+power $k\ge2$, use \eqref{a:weyl} at difference length
+$\lfloor N^{J_0}\rfloor$. The leading coefficient is covered by
+\eqref{b:sp-adm}, since $r!N^{40G_0+(C_1+3)r+rJ_0}\le N^{F_0}$
+and the occupied entries correspond to distinct rows.
+The mean has modulus $O(N^{-J_0/2^r})$, by
+$Y^\tau\ge N^{1000BF_0}$. For linear modes the geometric bound
+is $O(Y^{-\tau/2})$ by \eqref{b:sp-avoid}, or $O(Y^{-\tau})$
+by \eqref{b:sp-adm} for a nonzero mode in the mean calculation.
+In the latter calculation the zero mode is one. The normalized
+sum of absolute Fourier coefficients is at most $N^{G_0}$.
+
+Suppose $d=d(u)$, $w=x+dt$, $x\in[Z]$, $t\in[T]$ as in
+Section~\ref{b:sp-local}, $|w|\le Y^{3\tau}$. We will show, on
+the support of either $W(n,u)$ or $W(n+w,u)$,
+\begin{equation}\label{b:sp-move}
+   \|V_{a,k}(n+w,u)-V_{a,k}(n,u)\|\ll N^{-3}r_a .
+\end{equation}
+It suffices to check the forward estimate on the first support
+and the reverse one with $-x,-t$ on the second. In the original
+coordinates each tent of doubled radius then has value at least
+$1/3$. Lipschitz continuity and a telescoping product give
+$|W(n+w,u)-W(n,u)|\ll_B N^{-3} W_2(n,u)$.
+It follows for any $|G|\le1$ that
+\begin{equation}\label{b:sp-trans}
+ \frac1Y\sum_{n\in J}G(n)=
+   \frac1Y\sum_{n\in J}\E_u W(n,u)\E_{x,t}G(n+x+dt)+O(N^{-1}).
+\end{equation}
+First insert the mean weight, bounding exceptional $n$ trivially.
+For fixed $u,x,t$ translate the summation interval in the product
+$WG$, at normalized cost $O(N^{G_0}Y^{3\tau-1})$. Then use
+\eqref{b:sp-move} and the mean bound for $W_2$, again with the
+trivial exceptional estimate. Rows at translated points are
+defined by the same formulas. On the right of \eqref{b:sp-trans}
+we may delete all failures of \eqref{b:sp-adm} at cost $O(N^{-9G_0})$.
+
+\subsubsection{Real polynomial inputs}\label{b:sp-pol}
+
+Let $s=r=\deg P\ge2$ and let $A>0$ be its leading coefficient.
+Write $P_{i,j}(y)=P(m_i y+j)$ and $A_i=A m_i^s$. At $n$ use
+the exact model $P_{i,a,j}(z)=P_{i,j}(n+z)$, whose leading
+coefficient $C_i=A_i$ is independent of the base and position.
+Retain only $\mathcal L=\{(g,*,j_*)\}$, so the offset
+test \eqref{b:sp-base} is empty. Set
+$B=10(s+1)^2(1+t+\sum_a|S_a|)$ in the common weight calculation.
+
+Choose a prime $p\mid q_*$ and put
+\[
+ \xi_{a,\ell}=\frac{v_\ell(q_a)\log\ell}{\log q_a},\qquad
+ \Lambda_0=\min\left(\{1\}\cup
+       \{\max_\ell|\xi_{a,\ell}-\xi_{*,\ell}|:a\ne *\}\right).
+\]
+Equality of the prime-proportion vectors would imply multiplicative
+dependence, so $\Lambda_0>0$, also for a single base. With the constants
+of \eqref{b:mb-powerparameters}, define
+\begin{equation}\label{b:mb-parameters}
+ \begin{gathered}
+ \lambda=\xi_{*,p},\qquad \rho=\frac\lambda{10^4s},\qquad
+ \alpha=\frac{\lambda\rho}{8},\\
+ \upsilon=\min(\alpha/100,\Lambda_0/1000,\rho/(10^4 2^s)),\qquad
+ \omega=\frac{\upsilon}{10^8s^2 4^s}.
+ \end{gathered}
+\end{equation}
+
+\paragraph{Selecting independent rows on the whole interval.}
+List the original rows
+\[
+       T_a(y)=P_{i,j}^{(k)}(y)/k!\quad (2\le k\le s)
+\]
+of order $j_a=k$ and also $A m_i^{s-1}$ of order $s$, one per
+group. The latter constants handle differences of positions. Repeated
+rows from different bases need be listed only once.
+Let $L$ be the total number of rows. Then $\sum_a j_a\le B$.
+Taking a divided derivative of positive order $l$ in this
+list gives either zero or an integer multiple of an original
+row of order $j_a+l$.
+
+Use at most $L+1$ scales indexed by $0\le t\le L$. Set
+\[
+ K_1=2BF_0+20G_0,\quad K=100^{s+1} K_1+F_0+1,\qquad
+ \tau_t=(100s)^{-t-1}.
+\]
+Choose $\zeta_L=\tau_L/(10^4 B K)$ in Type I, and the minimum
+of this and $b/(10^5 C_1)$ in Type II. Set
+$\zeta_{t-1}=\omega^5\zeta_t/(100 K)$ for $t\ge1$.
+Determine $b=\min(1/100,\alpha\zeta_0^{\rm I}/(10^6s))$ from Type I
+first and take $\epsilon=b\omega^4\min_{g,t}\zeta_t/100$.
+At scale $t$ use \eqref{b:sp-small} with $\tau=\tau_t$,
+$\zeta=\zeta_t$. At every possible scale
+\begin{equation}\label{b:mb-scalechecks}
+ A,\max_a\max S_a\le N^{\omega^4},\qquad
+ A m_1^s\le N^{\alpha/1000}\ (g=1),\qquad
+ M\ge N^{5000C_1}\ (g=2).
+\end{equation}
+Indeed $Y\ge X^{1/2}$ in Type I gives
+$m_1^s\le N^{4bs/\zeta}\le N^{\alpha/250000}$, and $A$ is
+fixed. These bounds hold at every stopping scale, before the rows or
+multiplier pairs selecting that scale are known.
+
+Start with all rows present. At stage $t$ if some nonzero integer
+combination of the present rows, of coefficient maximum
+$\le N^{F_0}$, is within $Y^{-\tau}$ of an integer at
+$\ge Y N^{-K_1}$ points $n\in[Y,2Y)$, apply
+Lemma~\ref{a:weyl-inverse} with $\delta=N^{-K_1}$, $\eta=Y^{-\tau}$.
+Its scale conditions hold since $100^{s+1}K_1\zeta<\tau$.
+Choose a participating row of least order and solve for it,
+obtaining
+\[
+ \begin{gathered}
+ aT_{v_0}=\sum_{v\ne v_0}c_v T_v+J+E,\qquad
+ 1\le a\le N^K,\quad |c_v|\le N^K,\\
+ J\in\Z[y],\qquad |[y^i]E|\le Y^{-i-0.99\tau}.
+ \end{gathered}
+\]
+All multipliers are integers, and $c_v=0$ for lower orders.
+Remove only row $v_0$, leaving all other rows unchanged, and go
+to stage $t+1$. If a row belongs to $\Z[y]$, first remove it with unit multiplier
+and zero error. Otherwise break ties lexicographically. At the stopping
+stage the surviving $T_v$ satisfy \eqref{b:sp-adm}, off a set of
+size $O(Y N^{BF_0-K_1})$, by the union bound. The procedure
+stops even if the last row is removed.
+
+Each original row at this stage satisfies
+\begin{equation}\label{b:sp-rows}
+ b_0 T_a=\sum_{v:\,j_v\ge j_a} h_{av} T_v+J_a+E_a,\qquad
+ b_0,|h_{av}|\le N^{\omega^4},\quad
+ |[y^i]E_a|\le Y^{-i-40s\tau}.
+\end{equation}
+Here the sum uses survivors, $J_a\in\Z[y]$, $b_0$ is a positive
+integer and $h_{av}$ are integers. Indeed start with $b_0=1$
+and the identity matrix. At a removal multiply all formulas
+by $a$ and substitute the solved term. The order condition
+persists. The denominator and coefficients grow by at most
+$2Y^{K\zeta_i}$ at stage $i$. Their product for $i<t$ is
+$\le N^{\omega^4}$ by the geometric recursion. Each old error
+is amplified by at most this product, and
+$0.99\tau_{t-1}=99s\tau_t$ suffices after summing the finitely
+many terms. If there were no removals the errors vanish.
+
+\paragraph{Common moduli and the target height.}
+Take the local tree of Theorem~\ref{b:local-window} with
+\[
+ \beta=\begin{cases}1/10&g=1,\\ C&g=2,\end{cases}\qquad
+ h_{b,*}=\beta+\alpha,\quad h_{b,a}=2s\rho\ (a\ne *),\quad
+ L_* =\frac{10(s+3)}{b\zeta}.
+\]
+Impose also $\epsilon_0\le\min(\omega^4,1/1000)$ and put
+$b'=b_0^{s+2}\le N^{\omega^3}$. Set
+\[
+ H_a=\lceil h_{b,a}\log_{Q_a}N\rceil,\quad M_a=Q_a^{H_a},\quad
+ h_*=H_*-\lceil\alpha\log_QN\rceil,\quad T_*=Q^{h_*}.
+\]
+Then, with $\Delta_*=M_*/T_*$,
+\begin{equation}\label{b:mb-targetrange}
+ N^\alpha\le\Delta_*\le QN^\alpha,\qquad
+       N^\beta/Q\le T_*\le QN^\beta.
+\end{equation}
+Define
+\[
+ R_0=p^{\lfloor\rho\log_pN\rfloor},\quad
+ \mathfrak M=\operatorname{lcm}_a M_a,\quad \mathfrak f=\mathfrak M/M_*.
+\]
+The $p$-part of $M_*$ is at least $N^{\lambda/10}$, while that of
+any other $M_a$ is at most $QN^{2s\rho}$. Their ratio exceeds
+$N^{3\rho}$. Hence $p\nmid\mathfrak f$, $R_0^2\mid\mathfrak M$, and
+there is $1\le L\le R_0$ such that $L\mathfrak f\equiv1\pmod{R_0}$.
+Put
+\begin{equation}\label{b:mb-commonmodulus}
+       M_0=L\mathfrak M,\qquad D_0=M_0/R_0,\qquad d=b'D_0u.
+\end{equation}
+We have $R_0\mid D_0$, $M_0\mid D_0^2$, $M_0\le N^{C_1}$, and
+for a bottom modulus $T'=Q_a^h$, $h\le H_a$,
+\begin{equation}\label{b:mb-residue}
+ \frac{D_0}{T'}\equiv\frac{\Delta_{a,h}}{R_0}\pmod1,\qquad
+ \Delta_{a,h}=\begin{cases}M_*/T'&a=*,\\0&a\ne *.\end{cases}
+\end{equation}
+For $a\ne *$ this follows from $M_a\mid D_0$; for $a=*$ it
+follows from $L\mathfrak f\equiv1\pmod{R_0}$.
+Since $Y\ge X^{b/2}$, every top modulus
+$Q_a^{m_a'}\ge N^{L_*}>X^{s+2}$ contains all original and
+translated inputs for fixed $P$ and large $X$.
+
+\paragraph{The upper tests.}
+All pair exclusions are made for every possible stopping scale before
+restricting to pairs of that scale. The following rational separation
+verifies the upper tests with nonzero target frequency.
+
+\begin{lemma}[Upper mixed tests]\label{b:mb-upper}
+The data above satisfy \eqref{b:sp-root} in Type I. In Type II the
+proportion of multiplier pairs failing any of those tests is
+$O(N^{-3\upsilon})$, uniformly at each possible local scale.
+The excluded pairs can be chosen before the interval origin.
+\end{lemma}
+\begin{proof}
+Write $P'=Q_a^h$ for any upper modulus. First,
+\begin{equation}\label{b:mb-nonzero}
+                 kT_*+lP'\ne0
+   \qquad(|k|\le N^\upsilon, 1\le|l|\le N^\upsilon).
+\end{equation}
+For the selected base this follows from
+$P'\ge M_*$ and $N^\upsilon T_*/M_*\le N^{\upsilon-\alpha}=o(1)$.
+For another base suppose an equality holds. Then $k\ne0$ and
+$P'/T_*=-k/l$ has numerator and denominator at most $N^\upsilon$.
+Put $t'=\log_N T_*$ and $p'=\log_N P'$. We have
+$|p'-t'|\le\upsilon$ and, for every prime $\ell$,
+\[
+       |p'\xi_{a,\ell}-t'\xi_{*,\ell}|\le\upsilon.
+\]
+At a prime realizing a difference at least $\Lambda_0$, the left
+side is at least $t'\Lambda_0-\upsilon$. But
+$t'\ge\beta-\epsilon_0\ge0.099$ and
+$\upsilon\le\Lambda_0/1000$, a contradiction.
+
+If $P'>2N^\upsilon T_*$, the term $l/T_*$ dominates and
+$|k/P'+l/T_*|\ge1/(2T_*)$. Otherwise the nonzero integer
+$kT_*+lP'$ has absolute value at least one. Thus in all cases
+\begin{equation}\label{b:mb-rationallower}
+       \left|\frac k{P'}+\frac l{T_*}\right|
+                           \ge\frac1{2N^\upsilon T_*^2}.
+\end{equation}
+
+In Type I the expression before reduction in \eqref{b:sp-root} is
+$A m_1^s R_0^s(k/P'+l/T_*)$. Its absolute value is at most
+\[
+          2N^{\alpha/1000+s\rho+\upsilon-2s\rho}<1/2,
+\]
+since all $P',T_*$ exceed $N^{2s\rho}$ for large $N$.
+By \eqref{b:mb-rationallower} and \eqref{b:mb-targetrange} its absolute
+value is at least a constant times
+$N^{s\rho-\upsilon-1/5-2\epsilon_0}>N^{-1/2}$.
+This proves the root test.
+
+For Type II fix $m_1$ and count in $m_g=m_2$. The tested expression
+is $a'm_g^s+c'$ with
+\[
+ a'=A R_0^s\left(\frac l{T_*}
+                           +\boldsymbol1_{i=g}\frac k{P'}\right).
+\]
+The preceding lower bound, or $|l|/T_*\ge1/T_*$ when $i\ne g$,
+gives
+\begin{equation}\label{b:mb-moderatecoefficient}
+                 N^{-2C}\le|a'|\le N^{-s\rho/2}.
+\end{equation}
+For the lower bound note that $R_0^s\gg N^{s\rho}$ and
+$s\rho>\upsilon+2\epsilon_0$. The upper bound follows from
+$A\le N^{\omega^4}$ and $P'\ge N^{2s\rho}$.
+
+For any coefficient in \eqref{b:mb-moderatecoefficient}, apply the Weyl
+estimate on $[M,2M)$ at frequencies through $N^{10\upsilon}$ and
+with differences through $N^{\rho/10}$. Every nonzero leading
+multiplier is at most
+$s!N^{10\upsilon+(s-1)\rho/10}\le N^{s\rho/4}$.
+Its product with $a'$ is between $N^{-2C}$ and $1/2$ in absolute
+value. Since $M\ge N^{5000C_1}$, the normalized Fourier means are
+\[
+              O_s(N^{-\rho/(10\cdot2^{s-1})}).
+\]
+The exponent is greater than $20\upsilon$ by \eqref{b:mb-parameters}.
+The discrepancy bound then shows that
+$\|a'm_g^s+c'\|<N^{-1/2}$ for at most
+$O(MN^{-5\upsilon})$ values, uniformly in $c'$.
+There are $O(N^{2\upsilon})$ tests and a bounded number of heights.
+This proves the asserted total. No coefficient used in this count
+depends on an interval origin.
+\end{proof}
+
+\paragraph{Translation and the lower affine formula.}
+For each surviving row use $B_v=T_v$, radius $r_v=N^{-H_0j_v}$
+and the coordinates
+\begin{equation}\label{b:mb-weightcoordinates}
+       b'uL_v(n),\qquad d^kL_v(n)/M_0\quad(2\le k\le j_v),
+                \qquad L_v=T_v/b_0^{j_v}.
+\end{equation}
+Its multipliers of $T_v(n)u^k$ are integers because
+$b_0^{j_v}\mid b'$ and $M_0\mid D_0^2$; they are at most
+$(b'D_0)^s$. The bounds in the common weight calculation hold with $C_1$.
+The shift $w=x+dt$ has size at most $Y^{3\tau}$. A divided
+derivative of order $l\ge1$ of $L_v$ is an integer combination
+of $L_a$ with $j_a\ge j_v+l$, plus an integer polynomial divided
+by $b'$ and an error $O(Y^{-40s\tau})$ on $[Y/2,3Y]$.
+To see this, differentiate the original row and apply
+\eqref{b:sp-rows} to the resulting higher row. Including the binomial
+factor, the coefficients $h b_0^{j_a-j_v-1}$ are integers of
+modulus at most $N^{1/10}$. The rational part vanishes modulo one
+after multiplication by either coordinate prefactor. In a term
+$d^it^ix^{l-i}$ of $w^l$, the first coordinate uses $b'u$ for
+$i=0$ and the identity $b'u d^i=R_0d^{i+1}/M_0$ for $i>0$;
+the other coordinates use $d^{k+i}/M_0$, with $k+i\le j_a$.
+Thus the change in either direction of a coordinate of order $j_v$
+is at most
+\[
+ N^{1/10}R_0\sum_{l=1}^s N^{-H_0(j_v+l)+2l}
+                         +Y^{-40s\tau+6s\tau}
+                  \ll N^{-H_0j_v-3},\qquad H_0=1000C_1.
+\]
+This is the support comparison needed for \eqref{b:sp-trans}, including
+its doubled tent weight. On that support, inversion gives for every
+original row $T_a$ of order $j_a$,
+\begin{equation}\label{b:mb-originalrows}
+ \|b'uT_a(n)\|,\quad\|d^kT_a(n)/M_0\|
+                 \le N^{-H_0j_a+1}\quad(2\le k\le j_a).
+\end{equation}
+Here the coefficients on $L_v$ are $h_{av}b_0^{j_v-1}$ and
+$b_0\mid b'$, so the integral parts disappear exactly.
+
+For an integer $z\equiv x\pmod{R_0}$, $|z|\le2N^2$, expand
+$P_{i,j}(n+z+dt)$ at $n$. Terms of degree at least two in $t$
+are close to multiples of $M_0$ by \eqref{b:mb-originalrows}.
+Writing $\Phi_l=P_{i,j}^{(l)}(n)/l!$, the difference between the
+linear term at $z$ and the one at $x$ is
+\[
+       lD_0(b'u\Phi_l)(z^{l-1}-x^{l-1})t.
+\]
+Replacing $b'u\Phi_l$ by a nearest integer makes this an $M_0$
+multiple, since $R_0\mid z^{l-1}-x^{l-1}$. The combined error on
+$|t|\le3T$ is bounded by
+\[
+       O_s\left(M_0\sum_{l=2}^s
+                    N^{-H_0l+1}(2N^2+3T)^l\right)\le Q^{-10}.
+\]
+Thus the required lower formula holds modulo $M_0$, with
+$\Omega_{i,j}(x)=dP'_{i,j}(n+x)$.
+
+\paragraph{The lower slope tests.}
+Set $T'=Q_a^h\le M_a$,
+$v=dP'_{i,j}(n+x)/T'$ and $v_*=dP'_{g,j_*}(n+x)/T_*$.
+A mixed or marginal test has leading coefficient $u\beta'$ at degree
+$s-1$ in $x$, where
+\begin{equation}\label{b:mb-slopeleading}
+       \beta'=sb'\left(kA_iD_0/T'+lA_gD_0/T_*\right).
+\end{equation}
+In a marginal test $l=0$. If $i\ne g$, an exact cancellation costs
+$O(M)$ multiplier pairs per test. If $i=g$ and $a\ne *$, the
+$p$-part of $T_*/T'$ exceeds $Q^8$, so there is no cancellation.
+In the remaining case cancellation implies the same base and nearby
+height and $j\ne j_*$. The next coefficient, at degree $s-2$, is
+\begin{equation}\label{b:mb-slopedifference}
+      \beta'=-s(s-1)b'lA m_g^{s-1}(j-j_*)D_0/T_*.
+\end{equation}
+The next coefficient of $P$ cancels in the difference of the two
+derivatives. For $s=2$ this is the whole, constant-in-$x$, phase
+coefficient.
+
+To exclude resonances with the weight, fix an integer
+$1\le|z_0|\le N^{10\omega}$. The following three choices write
+$wz_0\beta'-\beta_0$ as an integral combination of at most two
+original constant rows multiplied by $b'$:
+\[
+\begin{array}{c|c|c}
+ \text{case}&w&\beta_0\\ \hline
+ \eqref{b:mb-slopedifference}&1&
+   -s(s-1)b'z_0lA m_g^{s-1}(j-j_*)\Delta_*/R_0\\[1mm]
+ \eqref{b:mb-slopeleading},\ \Delta_{a,h}\le N^{\rho/2}&1&
+   sb'z_0(kA_i\Delta_{a,h}+lA_g\Delta_*)/R_0\\[1mm]
+ \eqref{b:mb-slopeleading},\ \Delta_{a,h}>N^{\rho/2}&
+   R_0/\gcd(R_0,\Delta_{a,h})&sb'z_0wlA_g\Delta_*/R_0.
+\end{array}
+\]
+The last case has $a=*$ and $l\ne0$: a marginal test is near and
+has $\Delta_{*,h}\le Q^8\Delta_*\le Q^9N^\alpha<N^{\rho/2}$. Since
+$p^{v_p(\Delta_{a,h})}=\Delta_{a,h}^{\lambda}>N^{4\alpha}$,
+we have $w\Delta_*/R_0\le QN^{-3\alpha}$ there.
+In every case $\beta_0$ is a rational combination of the same
+constant rows $b'T_a$, with denominators dividing $R_0$ and
+coefficient sizes at most $N^{-5\alpha/2}$. The integral
+combination outside $\beta_0$ has size at most $N^{2C_1}$.
+All extra factors $z_0,k,l,j-j_*$ are absorbed by the choice of
+$\omega$.
+
+It suffices for \eqref{b:sp-avoid} at $z_0\beta'$ that
+\begin{equation}\label{b:sp-scalar}
+                         \|\beta_0\|\ge N^{-2}.
+\end{equation}
+If \eqref{b:sp-avoid} failed despite this inequality, multiply the
+failed relation by $w$, use the integral inversion formula on
+$wz_0\beta'-\beta_0$, and obtain
+\[
+       \left\|\beta_0+\sum_v c_vT_v(n)\right\|
+                  \le wY^{-3\tau/2}+O(Y^{-30s\tau}),
+                         \qquad c_v\in\mathbb Z.
+\]
+Here $|c_v|\le N^{50G_0}$, within the surviving-row test range. Substitute the
+inversion formula also in $\beta_0$. Its additional coefficients
+on $T_v$ have absolute values at most
+$2N^{-5\alpha/2+\omega^3}<1/2$. Multiply by $R_0$ to clear
+all denominators. The surviving-row test \eqref{b:sp-adm} forces
+the resulting integer coefficient vector to be zero. Hence the
+original integer coefficients $c_v$ already vanish. Returning to
+the relation before that second substitution contradicts
+\eqref{b:sp-scalar}.
+
+For each possible $b'$, the scalar $\beta_0$ is
+$a'm_g^j+c'$ with $j=s$ or $s-1$ and
+\[
+                      N^{-1}\le|a'|\le N^{-2\alpha}.
+\]
+The lower bound uses the nonzero integer numerator over $R_0$;
+all exact cancellations were dealt with above. In Type I the
+value itself is nonzero and of modulus less than $1/2$, by
+\eqref{b:mb-scalechecks}, so the scalar test holds without exceptions.
+In Type II, use Weyl at frequencies through $N^{100\omega}$ and
+differences through $N^{\alpha/(100s)}$. All leading products
+stay below $1/2$ and have magnitude at least $N^{-1}$.
+The discrepancy is $O(N^{-50\omega})$. Union over
+$O(Q^{30})$ slope tests and $O(N^{\omega^3+10\omega})$
+choices of $b',z_0$, before choosing the actual data, excludes
+$O(M^2N^{-30\omega})$ pairs.
+
+For every remaining pair and admissible $n$, use the weight Fourier
+criterion \eqref{b:sp-lin} and \eqref{a:fejer} at $N^{8\omega}$.
+They give discrepancy $O(N^{-4\omega})$ for $m\beta'u$ at all
+integers $1\le m\le N^\omega$.
+In degree zero this directly gives the test. In positive degree,
+discard mass $O(N^{-3\omega})$ per test so that all those
+leading distances are at least $N^{-1/2}$, then use Weyl in
+$x\in[\lfloor N^2\rfloor]$ at frequencies through $Q^{120}$
+and differences through $N^{\omega/(2s)}$. All leading multipliers
+are at most $s!Q^{120}N^{(s-2)\omega/(2s)}<N^\omega$.
+The Fourier bounds are $O(N^{-\omega/(s2^{s-1})})$, also by the
+geometric estimate at degree one. Since
+$180\omega^4<\omega/(s2^{s-1})$, the discrepancy is $O(Q^{-60})$.
+The total failed mass is
+\[
+          O\big(Q^{30}(Q^{-40}+N^{-3\omega}+Q^{-60})\big)
+                          =O(Q^{-1}).
+\]
+The retained set is the singleton selected above, so
+\eqref{b:sp-base} is empty. Delete inadmissible $n$ and use the
+remaining points $(n,u)$ with masses $W(n,u)/(YU)$. This is a
+positive measure of bounded mass. Theorem~\ref{b:local-window} and
+\eqref{b:sp-trans} prove \eqref{b:sp-inner}. If $\delta$ denotes
+the exponent in \eqref{b:sp-loc}, one may take $\rho_g$ to be
+the minimum over all stopping stages of
+\[
+                 \zeta\min(\epsilon_0\delta,30\omega,1/4).
+\]
+Indeed $3\upsilon>30\omega$, so this includes the upper pair
+exclusions as well.
+
+\subsubsection{Nonintegral powers}\label{b:sp-pow}
+
+Let $F(x)=\lambda x^c$, with $\lambda>0$, $c>1$ and
+$c\notin\Z$, and write $d_c=\lfloor c\rfloor$. The local degree $s$ need not
+equal $d_c$ in Type II. We first give the analytic counting
+estimate used for the weights and for the floors.
+
+\begin{lemma}[Counting near integers]\label{b:sp-analytic}
+Let $r\ge2$ be an integer, $\kappa_0=1/(1000r2^r)$ and $c\notin\Z$.
+The following bounds hold for $Y\ge Y_0$, and the implied constants
+depend only on $c$, $r$ and $\lambda$. In part~1, $Y_0$ depends only on
+$c$ and $r$. In part~2 it depends on $c$, $r$, $\lambda$, $\rho_+$,
+$\varepsilon$ and a number $\tau_0<(\lfloor c\rfloor+1)(1-\varepsilon)-c$
+with $\tau\le\tau_0$, and in part~3 on $c$, $r$, $\lambda$, $\rho_+$,
+$\varepsilon$, $\eta$ and $\tau$.
+\begin{enumerate}
+\item Let $1\le s\le r$, $0<\tau<\kappa_0/100$, and let
+$a_1,\ldots,a_s$ be real with $W=\max_i|a_i|$ and
+$Y^{-\tau/3}\le W\le Y^{r-1}$. For $D(y)=\sum_{i=1}^sa_i(y/Y)^{c-i}$,
+on any interval of integers in $[Y,3Y]$ the number of $n$ with
+$\|D(n)\|\le Y^{-\tau}$, divided by $Y$, is
+\begin{equation}\label{b:sp-count}
+                  O(Y^{-\tau/(4r)}).
+\end{equation}
+\item Let $c>1$, $\lambda>0$, $\rho_+\ge1$ and $\varepsilon<1$ with
+$\lfloor c\rfloor+1\le r$ and $c\rho_+<r-1$, and let
+$0<\tau<\min\big(\kappa_0/100,(\lfloor c\rfloor+1)(1-\varepsilon)-c\big)$.
+Then \eqref{b:sp-count} holds also for $D(y)=\lambda(my+j)^c$, for all
+$X=Y^\rho$ with $1\le\rho\le\rho_+$, all real $m>0$ with
+$1/4\le mY/X\le4$ and all real $j$ with $|j|\le X^\varepsilon$.
+\item Let $c>1$, $\lambda>0$, $\rho_+\ge1$, $0\le\varepsilon<1$ and
+$\eta<c-1$ with $\lfloor c\rfloor\le r$ and
+$(c-1+\varepsilon)\rho_+<r-1$, and let
+$0<\tau\le\min(\kappa_0,1/16,(c-1-\eta)/16)$ with
+$\tau<(\lfloor c\rfloor+1)(1-\varepsilon)-c$. Let $X,m$ be as in part~2,
+let $0\le j,j_*\le X^\varepsilon$ be distinct integers, let $Q\ge1$ and
+$u\ge0$ be integers with $Q^u\le X^\eta$, and put
+\[
+ \Psi(y)=\lambda\big((my+j)^c-(my+j_*)^c\big)/Q^u .
+\]
+For every arc $I$ of $\R/\Z$ and all integers $A,L\ge0$ with $Y\le A$
+and $A+L\le3Y$, the number of $n\in\{A,\ldots,A+L-1\}$ with
+$\Psi(n)\in I$ modulo one,
+divided by $Y$, is at most $(L/Y)|I|+O(Y^{-\tau})$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+All three parts rest on the following assertion. Let $D$ be a real smooth
+function on $[Y,3Y]$ and $W\le Y^{r-1}$. Suppose that for $1\le k\le r$ each
+$D^{(k)}$ is $O(WY^{-k})$ and has $O(1)$ monotonicity intervals, and that
+the region $|D^{(k)}|\le wWY^{-k}$ has length $O(w^{1/r}Y)$ and $O(1)$
+components for $0<w\le1$. If $0<\tau<\kappa_0/100$ and $W\ge Y^{-\tau/3}$,
+then \eqref{b:sp-count} holds for the integers of any subinterval. If
+$W>Y^{1/2}$, then for every arc $I$ the number of integers $n$ of an
+interval of length $L$ in $[Y,3Y]$ with $D(n)\in I$ modulo one is
+$L|I|+O(Y^{1-\kappa_0})$.
+
+For $W\le Y^{1/2}$ remove the exceptional set for $k=1$,
+$w=Y^{-\tau/4}$. The remaining $O(1)$ intervals together
+cost $O((1+W)(Y^{-1}+Y^{-3\tau/4}/W))$ by counting levels,
+which proves \eqref{b:sp-count}.
+
+For $W=Y^v>Y^{1/2}$ take $k=\lceil v+1/4\rceil\le r$
+and $\alpha=k-v\in[1/4,5/4)$. Delete the sublevel set for
+$w=Y^{-1/100}$ and split at monotonicity and sign changes;
+this costs $O(Y^{-1/(100r)})$ of the normalized sum. On each
+remaining interval, for $1\le l\le Y^{4\kappa_0}$ the phase
+$f=lD$ has a constant-sign $k$th derivative between
+$\lambda_1=lY^{-\alpha-1/100}$ and $\Lambda_1=ClY^{-\alpha}$ in modulus.
+Conjugate when its sign is negative. For $k\ge2$, the derivative estimate
+\cite[Lemma~10, Theorem~11 and Remark~14, equation~(19)]{Arias2024}
+gives the normalized bound
+\[
+ \ll \left(\frac{\Lambda_1}{\lambda_1Y}\right)^{2^{1-k}}
+       +\left(\frac{\Lambda_1^2}{\lambda_1}\right)^{1/(2^k-2)}
+       +(\lambda_1Y^k)^{-2^{1-k}}=O(Y^{-10\kappa_0}).
+\]
+To apply it on a shorter interval, multiply its bound by that
+interval's length first: all three resulting powers of the length
+are nonnegative, so replacing it by $2Y$ is valid. Intervals of
+length at most $k$ have the same bound trivially. The three terms
+above use respectively $\Lambda_1/\lambda_1\ll Y^{1/100}$,
+$\Lambda_1^2/\lambda_1\ll Y^{-6/25+4\kappa_0}$, and
+$\lambda_1Y^k\ge Y^{49/100}$. For $k=1$ the derivative is monotone,
+$Y^{-51/100}\ll|f'|\ll Y^{-1/4+4\kappa_0}$; the first-derivative
+bound \cite[Lemma~1]{Arias2024} gives $O(Y^{-49/100})$ after
+normalization. The deletion cost is also $O(Y^{-10\kappa_0})$.
+Apply \eqref{a:fejer} at $Y^{4\kappa_0}$ to these bounded measures,
+using their own mass in the constant mode. The discrepancy is
+$O(Y^{-2\kappa_0})$ after normalization, and the deleted points add
+$O(Y^{-1/(100r)})\le O(Y^{-\kappa_0})$. This proves the arc bound, and
+the arc of length $2Y^{-\tau}$ about $0$ gives \eqref{b:sp-count}.
+
+Part~1. Multiplying $D^{(k)}(Yz)$ by $Y^k z^{k+s-c}$
+gives a polynomial of degree $\le s-1$ with coefficient maximum
+$\asymp W$, since $c$ is nonintegral. The next derivative
+bounds the number of monotonicity intervals. On any sublevel
+interval of length $u$ in $z$, interpolate this polynomial
+at $s$ equally spaced points (one point for $s=1$).
+The Lagrange coefficients in the monomial basis are
+$O_s(u^{1-s})$ on $[1,3]$ by the products of the gaps.
+Thus $1\ll w u^{1-s}$, giving $u\ll w^{1/r}$,
+also for the constant polynomial.
+
+Part~2. Since $|j|\le X^\varepsilon$ with $\varepsilon<1$, one has
+$my+j\asymp X$ on $[Y,3Y]$ for large $Y$. The derivative of order $k$
+is $\lambda c(c-1)\cdots(c-k+1)m^k(my+j)^{c-k}$. It is nonzero, since
+$c$ is nonintegral, has constant sign and magnitude $\asymp X^cY^{-k}$,
+and is monotone. Thus the sublevel regions are empty for small $w$,
+and the assertion applies with $W=X^c$, because $1\le X^c\le
+Y^{c\rho_+}\le Y^{r-1}$.
+
+Part~3. Integrating the derivative in the position between $j_*$
+and $j$ shows that the derivatives of $\Psi$ of each order $k\ge1$ have
+constant sign and modulus $\asymp WY^{-k}$, with
+$W=|j-j_*|X^{c-1}/Q^u$; here nonintegrality of $c$ is used again.
+The next derivative gives monotonicity. Moreover
+$Y^{c-1-\eta}\le X^{c-1-\eta}\le W\le X^{c-1+\varepsilon}\le Y^{r-1}$.
+If $W>Y^{1/2}$, the arc bound of the assertion gives the
+claim, since $\tau\le\kappa_0$. If $W\le Y^{1/2}$, then
+$|h\Psi'|\le1/2$ for $1\le h\le c_1W$ with a small $c_1>0$, and the
+Kusmin--Landau bound gives $\sum_n\e(h\Psi(n))\ll Y/(hW)$ on every
+subinterval. The Erd\H{o}s--Tur\'an inequality with $c_1W$ frequencies
+bounds the normalized discrepancy by $O(W^{-1}\log W)=O(Y^{-\tau})$,
+because $16\tau\le c-1-\eta$. This argument does not use the conditions
+on $\lfloor c\rfloor$, the bound $\tau\le1/16$, or the bound
+$\tau<(\lfloor c\rfloor+1)(1-\varepsilon)-c$.
+\end{proof}
+
+\paragraph{Common moduli and degree selection.}\label{b:sp-powerscales}
+Put
+\[
+ \Omega_0=\min\big(\{1\}\cup
+    \{\|\boldsymbol\xi_a-\boldsymbol\xi_*\|_1:a\ne *\}\big),
+ \qquad D_*=\lceil100/\Omega_0\rceil+20.
+\]
+For $Q=q_*^v$ and every power $V$ of another representative,
+\begin{equation}\label{b:mb-powerseparation}
+                k/V+l/Q^{D_*}\ne0\qquad(1\le|k|,|l|\le Q^8).
+\end{equation}
+Otherwise the reduced numerator and denominator of $Q^{D_*}/V$
+are at most $Q^8$. The sum of absolute logarithmic prime-exponent
+differences is then at most $16\log Q$, and so is
+$|D_*\log Q-\log V|$. The triangle inequality gives
+$D_*\Omega_0\le32$, a contradiction. For a single base the condition is
+empty and $D_*=120$.
+
+For each candidate degree bound $r$, set
+$B=10(r+1)^3(1+t+\sum_a|S_a|)$ and use
+\eqref{b:mb-powerparameters}, with
+$\kappa_0=(1000r2^r)^{-1}$. For $v>0$ put
+\[
+ \tau(v)=\frac{v\kappa_0}{10^5r^3},\qquad
+ \zeta(v)=\frac{\tau(v)}{10^5rBF_0(t+1)},\qquad
+ L_*(v)=\frac{r+3}{\zeta(v)}.
+\]
+For every $1\le s\le r$ first choose $\epsilon_0(v,s)>0$ allowed
+by the local tree with all base labels, $h_{b,a}=10$, target height
+$D_*$ and $\upsilon=1/10$; require also
+$\epsilon_0(v,s)\le1/(10^6D_*)$. With its window radices use
+\[
+ \begin{gathered}
+ R_0=1,\quad H_a=\lceil10\log_{Q_a}N\rceil,\quad
+ M_a=Q_a^{H_a},\quad M_0=\prod_a M_a,\\
+ h_*=D_*,\quad T_*=Q^{D_*},\quad
+ \mathcal L=\{(g,*,j):j\in S_*\}.
+ \end{gathered}
+\]
+In particular $1\le h_*\le H_*$ for large $N$.
+
+Prepare Type I first, with
+\[
+ r=d_c+5,\qquad
+ v=\frac{\min(c-d_c,1+d_c-c,c-1)}{10^4r^2},\qquad s=d_c.
+\]
+After fixing these constants and $\zeta(v)$, set
+\[
+ b=\min\left(\frac1{100},\frac{v}{100r},
+                         \frac{\zeta(v)}{10000r}\right).
+\]
+Write $\varrho=\log X/\log Y$ and $\alpha_h=(c-h)\varrho$.
+In Type I, $1\le\varrho\le(1-2b)^{-1}$ gives
+$s+v\le\alpha_0\le s+1-v$ and $m_1^s\le N^{1/1000}$.
+
+Now prepare Type II anew with $r=\lceil2(c+2)/b\rceil+4$,
+recomputing $B$ and all constants above. Here
+$1+b/2\le\varrho\le2/b$. Set
+\[
+ v_1=\frac{\min(b,c-d_c,1+d_c-c,c-1)}{10^4r^2},\qquad
+ v_{j+1}=\frac1{100}\min_{1\le s\le r}
+       \zeta(v_j)\epsilon_0(v_j,s)\quad(1\le j\le d_c+2).
+\]
+These numbers strictly decrease. One of the $d_c+2$ intervals
+$(v_{j+1},v_j]$ contains none of the $d_c+1$ numbers
+$\lceil\alpha_h\rceil-\alpha_h$, $0\le h\le d_c$.
+Choose the first such $j$, put $v=v_j$, $v'=v_{j+1}$, and round
+$\alpha_h$ up to $s_h$ if its gap to the ceiling is at most $v'$,
+down otherwise. Then
+\begin{equation}\label{b:sp-gap}
+ -v'\le\alpha_h-s_h\le1-v,\qquad
+ s=s_0\in[1,r],\qquad 0\le s_h\le s-h .
+\end{equation}
+Indeed $s_h\le\alpha_0-h\varrho+v'<s-h+1$. In Type I use
+only $h=0$, $s_0=s$ and $v'=0$. Choose the position exponent as
+the minimum of $b\zeta/(100r^2)$ over both types and all prepared
+choices. Thus $(1+\max_a\max S_a)^{d_c+1}\le N^{1/10}$ eventually.
+These choices are made before the multiplier pair.
+
+Set $M'=m_1^sM_0$ in Type I and $M'=M_0$ in Type II. Since
+$N^{10}\le M_a<N^{10}Q_a\le N^{10+\epsilon_0}$,
+\[
+ M'\le N^{11t+1},\qquad v'+(11t+1)\zeta<\tau/10.
+\]
+The tent radii below satisfy
+\[
+ r_a=N^{-10j_a}/M'\ge N^{-(10r+11t+1)}\ge N^{-H_0r},\qquad
+ \|W\|_\infty,\|W_2\|_\infty
+       \le N^{B(10r+11t+1)}\le N^{G_0}.
+\]
+In particular $H_0r\le G_0$ and
+$\zeta(BF_0+10G_0)<\tau/(4r)$, including the Fourier truncation
+and discarded-row margins of the common weight calculation.
+
+Set $\ell_i=m_iY/X\in[1/4,4]$. In Type II discard all pairs
+violating
+\begin{equation}\label{b:sp-sep}
+ |\textstyle\sum_i u_i\ell_i^{c-h}|\ge Y^{-\tau/10}
+ \qquad(0\le h\le d_c,\quad 0<\max|u_i|\le N^{F_0},\quad u_i\in\Z).
+\end{equation}
+For each test vary a multiplier with nonzero coefficient.
+The derivative has constant sign and modulus $\gg_c1/M$.
+There are $O(M(1+MY^{-\tau/10}))$ failures. Since
+$M\ge Y^{b/2}$ and $2F_0\zeta<\tau/100$, the loss in total
+is $O(M^2Y^{-\tau/20})$. In Type I the test is automatic.
+
+Use the real coefficients
+\[
+ C_{i,h,j}(n)=\lambda\binom ch\binom{c-h}j
+     m_i^{c-h} n^{c-h-j},\qquad 0\le j\le s_h .
+\]
+For $j\ge1$ use $B_a=C_{i,h,j}/M'$ as the row of order $j$.
+This is one array of Taylor rows, shared by every base.
+There are at most $B$ coordinates including all powers up to
+the orders. To check \eqref{b:sp-adm}, at $n=Yz$ collect a
+test combination by $l=h+j$. The contribution from $h$ to
+the coefficient of $z^{c-l}$ is
+\[
+   \frac{\lambda}{M'}\binom ch\binom{c-h}j
+            Y^{\alpha_h-j}\sum_i f_{i,h,j}\ell_i^{c-h}.
+\]
+In each occupied column the least $h$ dominates. In Type I
+there is only one term. In Type II each increase in $h$
+loses a factor $Y^{\varrho-1}\ge Y^{b/2}$ since $h+j=l$,
+and \eqref{b:sp-sep} bounds the leading sum from below.
+Now $M'\le N^{11t+1}$, $\alpha_h-j\ge-v'$, and
+$v'+(11t+1)\zeta<\tau/10$. Thus the maximum coefficient modulus
+lies between $Y^{-\tau/3}$ and $Y^{r-1}$, using
+$\alpha_0\le r-3$ for the upper bound. By \eqref{b:sp-count}
+the exceptional count is $O(Y N^{BF_0}Y^{-\tau/(4r)})$,
+which is $O(Y N^{-10G_0})$.
+
+\paragraph{Translation, floor errors and slope tests.}
+Choose constants $\Omega_i\in[0,M_0)$ so that all lower mixed
+and marginal tests hold for slopes $\Omega_i/Q_a^h$ and target
+$\Omega_g/T_*$. For independent uniform real $\Omega_i$, each
+nonzero tested linear form is uniform modulo one: after multiplication
+by $M_0$ all coefficients are integers. Between groups use independence.
+Within a group in the selected base, exact cancellation would require
+near heights, which are omitted from the mixed tests for retained
+labels. For other bases \eqref{b:mb-powerseparation} excludes it.
+The union of failed tests has measure $O(Q^{-10})$, so a
+simultaneous choice exists.
+
+Take $d=u$ and use the weight with $c_{a,k}=1$,
+$r_a=N^{-10j}/M'$ and target $\beta_{a,k}=\Omega_i/M'$
+if $h=0$, $j=k=1$, zero otherwise. Thus on its support
+\begin{equation}\label{b:sp-pbox}
+   C_{i,h,j}(n)d^k\in
+      \ind_{h=0,\,j=k=1}\Omega_i+M'\Z+[-N^{-10j},N^{-10j}]
+                     \qquad(1\le k\le j\le s_h).
+\end{equation}
+For $w=x+dt$, $|w|\le Y^{3\tau}$, the change in the left
+side by translation in $n$ equals
+\[
+   \sum_{l=1}^{s_h-j}\binom{j+l}j
+         C_{i,h,j+l}(n)\sum_{b'=0}^l\binom l{b'}
+                  d^{k+b'}t^{b'}x^{l-b'}
+     +O(Y^{-v+3(r+1)\tau}).
+\]
+Indeed the first omitted divided derivative has order of
+magnitude $Y^{\alpha_h-s_h-1}$ before the powers of the shifts
+and $d$. As $k\le j$, their total order is at most $s_h+1$.
+Every displayed coordinate has zero target and $k+b'\le j+l$.
+Thus the change modulo $M'$ is
+$O(\sum_{l=1}^r N^{-10(j+l)+2l}+Y^{-v/2})=O(N^{-10j-3})$,
+also in reverse. This proves \eqref{b:sp-move} after division by $M'$.
+
+For an original position $j_0$ define
+\[
+ P_{i,j_0}(z)=
+ \begin{cases}
+  \displaystyle\sum_{j=0}^s C_{1,0,j}(n)(z+j_0/m_1)^j &(g=1),\\[2mm]
+  \displaystyle\sum_{h=0}^{d_c}j_0^h
+                \sum_{j=0}^{s_h} C_{i,h,j}(n)z^j &(g=2),
+ \end{cases}
+\]
+with $0^0=1$. For $|z|\le Y^{3\tau}$ these differ from
+$\lambda(m_i(n+z)+j_0)^c$ by $O(Y^{-v/2})$. In Type I expand
+directly in $z+j_0/m_1$ at cost
+$O(Y^{\alpha_0-s-1+3(s+1)\tau})$. In Type II first expand in
+$j_0$ at cost $O(N^{1/10} X^{c-d_c-1})$. For each $h$ expand
+in $z$ at cost $O(N^{1/10}Y^{\alpha_h-s_h-1+3(s_h+1)\tau})$.
+Both bounds follow from Taylor's theorem and \eqref{b:sp-gap}.
+The leading coefficient of each model is $C_i=C_{i,0,s}(n)$
+because $s_h<s$ when $h>0$.
+
+In \eqref{b:sp-trans} replace the digit arguments at $z=x+dt$
+by these models. For fixed $x,d,t$ the points $n+x+dt$
+are distinct integers in $[Y,3Y]$. Apply part~2 of
+Lemma~\ref{b:sp-analytic} to $y\mapsto\lambda(m_iy+j_0)^c$, with the
+upper bound for $\varrho$ as $\rho_+$, a small $\varepsilon>0$ and the
+present $\tau$; the hypotheses hold by the choice of $r$, $b$ and $v$.
+Since $\tau<v/2$, it bounds the normalized number of these points
+within $O(Y^{-v/2})$ of an integer by $O(Y^{-\tau/(4r)})$. Even after
+multiplication by $N^{G_0}$ this is $O(N^{-1})$, because
+$\zeta(BF_0+10G_0)<\tau/(4r)$. This is the cost of replacing the floors,
+simultaneously for all bases. All inputs are positive and below every
+$Q_a^{m_a'}\ge Y^{r+3}$.
+
+For integers $|z|\le2N^2$ expand $P_{i,j_0}(z+dt)$ and use
+\eqref{b:sp-pbox}. In Type I each rational multiplier of a
+term with $d^k$ has denominator dividing $m_1^s$, hence the
+integer parts removed are multiples of $M_0$ at integral $t$.
+In Type II all multipliers at integral $t$ are integral.
+In both cases only $\Omega_i t$ remains apart from the
+constant and a residual of modulus
+\[
+       \ll N^{1/10}\sum_{j=1}^s N^{-10j}(3N^2+3T)^j
+              \le Q^{-10}\qquad(|t|\le3T).
+\]
+This proves \eqref{b:sp-lowform}, including the real range
+for the residual.
+
+\paragraph{The upper and remaining offset tests.}
+Set $V=Y^{\alpha_0-s}$, so that
+$N^{-\epsilon_0/100}\le V\le Y^{1-v}$. Throughout $[Y,2Y]$,
+$|C_i|\asymp V$ and $|C_i'|\asymp V/Y$. All $C_i$ are
+proportional to the same function $n^{c-s}$, with $c-s\ne0$.
+For $s\ge2$ each expression in \eqref{b:sp-root} before reduction
+has modulus comparable to $W'=|l|V/Q^{D_*}$, with derivative of
+modulus $\asymp W'/Y$, since the term with $l\ne0$ dominates
+by $Q_a^h\ge N^{10}$ and $Q^{D_*}\le N^{10^{-6}}$.
+We have $W'\ge N^{-1/1000}$ and
+$W'/Y\le N^{1/10}Y^{-v}\le N^{-1}$. Counting integer levels
+gives failure proportion
+\[
+    \ll(1+W')(Y^{-1}+N^{-1/2}/W')\ll N^{-0.49}.
+\]
+There are $O(N^{1/5})$ tests, giving total loss $O(N^{-1/4})$.
+For $s=1$ use the same comparison
+with $|k|,|l|\le Q^{30}$ and tolerance $Q^{-100}$. Now
+$V\ge Y^{c-1}$, so $W'\gg1$ and $W'/Y\le Q^{-100}$.
+All $O(Q^{60})$ tests together cost $O(Q^{-40})$.
+After deleting inadmissible $n$ the weighted measure of
+the failures is still $O(Q^{-1})$ by the mean weight bound.
+Delete them as well.
+
+For another retained position $j\ne j_*$ in group $g$ the expression
+in \eqref{b:sp-base} is, up to $O(Y^{-v/2}/Q^{D_*})$,
+\[
+        \Psi(n+x),\qquad
+        \Psi(y)=\lambda\big((m_g y+j)^c-(m_g y+j_*)^c\big)/Q^{D_*} ,
+\]
+Apply part~3 of Lemma~\ref{b:sp-analytic} at each fixed $x$, with the
+arc enlarged by the approximation error. Its hypotheses hold for a small
+$\varepsilon>0$ and $\eta=(c-1)/2$: the bound for $\varrho$ and the
+choice of $r$ give the degree conditions, and $Q^{D_*}\le N^{11}\le
+X^\eta$ because $D_*\le H_*$. The weight averages
+to at most two in $u$ on the retained points and the expression
+is independent of $u$. Since $Q^3\le N=Y^\zeta$ and $3\zeta<\tau<v/2$,
+one has $Y^{-\tau}+Y^{-v/2}\le Q^{-3}$ for large $Y$.
+This proves \eqref{b:sp-base}, also when
+$s_1=0$ in Type II and the position correction is constant
+in the local variable.
+
+Equation \eqref{b:sp-trans} and Theorem~\ref{b:local-window}
+now prove \eqref{b:sp-inner} with $\rho_g$ the minimum of
+$\zeta\epsilon_0\delta$ and $\tau/20$ over all prepared choices. Here the
+data measure has mass $W(n,u)/(YU)$ at each remaining point $(n,u)$, and
+the exclusions in \eqref{b:sp-sep}
+are covered by the same exponent.
+
+\begin{remark}[Uniformity in the polynomial coefficients]
+\label{b:glob-coefficient-uniformity}
+Fix $s\ge2$, $C_0\ge s$ and $a_0>0$. The verification in
+\S\ref{b:sp-pol} is uniform when the polynomial varies with
+$X$, its leading coefficient satisfies $a_0\le A\le X^\epsilon$,
+and its other coefficients have modulus at most $X^{C_0}$. The following
+changes are needed. At every stopping scale take
+$L_*=10(s+C_0+3)/(b\zeta)$ and decrease $\epsilon$ so that
+$A\le N^{\omega^4/100}$ at every possible scale. For example,
+$\epsilon\le b\omega^4\min_{g,t}\zeta_t/1000$ suffices.
+All original and translated arguments then have modulus at
+most $X^{C_0+s+2}$, whereas
+$Q_a^{m_a'}\ge N^{L_*}\ge X^{5(s+C_0+3)}$ in every base. Build the local tree
+with this enlarged, still fixed, $L_*$.
+
+Cut the inner summation interval at the real zeros of all
+$P(m_i n+j)$. Their common nonnegativity set is a union of
+$O(sg\sum_a|S_a|+1)$ intervals, including possible singletons. On each
+such interval the original digital factor agrees with its
+periodic product of all the windows. Use this bounded periodic
+product as the extension outside the interval in \eqref{b:sp-trans};
+the local estimate holds for it, so a translated point need
+not remain in the nonnegativity set.
+
+The row reduction allows arbitrary real coefficients, and the integer
+polynomials it produces disappear exactly modulo the common moduli. The
+tests on a highest coefficient use only $A$; we check them.
+Indeed $b\le\alpha\zeta_0^{\rm I}/(10^6s)$ and
+$Y\ge X^{1/2}$ in Type I give
+\[
+ m_1^s\le N^{4bs/\zeta}\le N^{\alpha/250000},\qquad
+ \omega^4/100\le\alpha/10^6.
+\]
+Thus $A m_1^s\le N^{\alpha/1000}$ as required by
+\eqref{b:mb-scalechecks}; the lower Type-I root bound uses
+$A m_1^s\ge a_0$. In Type II the upper-root coefficient
+in \eqref{b:mb-moderatecoefficient} is bounded above by
+$2N^{-s\rho+\upsilon+\omega^4/100}$ and below by
+a positive constant depending on $a_0$ times
+$N^{-2C+s\rho-\upsilon-2\epsilon_0}$. These remain inside
+$[N^{-2C},N^{-s\rho/2}]$ for all sufficiently large $N$,
+uniformly in $P$. The scalar coefficient in
+\eqref{b:mb-slopeleading}--\eqref{b:mb-slopedifference}, after the
+same rational separation, lies between a positive constant
+times $N^{-\rho}$ and
+$O(N^{-5\alpha/2+\omega^3+\omega^4/100})$; hence its wider
+range $[N^{-1},N^{-2\alpha}]$ remains valid. Here
+$\omega^3+\omega^4/100<\alpha/2$ and
+$s\rho>\upsilon+2\epsilon_0$ by the explicit parameter chain.
+The constants depend on $a_0,C_0,s$ and the other
+fixed structural data, but are uniform in the stated class of $P$.
+\end{remark}
+
+\subsubsection{Uniformity in the frequencies}\label{b:glob-frequency-bookkeeping}
+
+\begin{proof}[Proof of Theorem~\ref{b:digital-estimate}]
+All choices through the four local tests depend only on the fixed
+structural data, also in the power case with its finite list of Taylor
+orders and scales. The first frequency-dependent exponent comes from
+Theorem~\ref{b:local-window}, which gives $Q^{-c_0\Gamma}$ at the
+selected table. By \eqref{b:mb-defect}, and by
+Lemma~\ref{b:mb-class} for the original scalar bases,
+$\Gamma\gg D^2$. The finitely many roots, the translation, and the
+final Type-II Cauchy--Schwarz inequality therefore give both bilinear
+estimates with
+\[
+                         E=\exp(-c_1D^2\log X).
+\]
+All exceptional data and multiplier pairs have fixed power savings
+independent of the weights. Decrease $c_1$ to absorb these errors
+uniformly for $0\le D\le1/2$, and further so that \(c_1\le1\). Then
+\(E\ge X^{-1/4}\), as required by Proposition~\ref{a:weight-transfer},
+which gives all five weights.
+For weight one, Type I with multiplier one gives the estimate without
+a logarithmic factor.
+
+To pass from dyadic scales to \([1,N]\), discard \(n\le\sqrt N\)
+at cost \(O(\sqrt N\log(2N))\), and cover the rest by dyadic intervals.
+Use half the smallest shift exponent so that the original positions
+are admissible on every retained interval. Since
+\(1-c_1D^2\ge3/4\), the geometric sum of the dyadic bounds is uniform
+even when \(D\to0\). Insert the exact additive-character expansion of
+a progression; its coefficients have total absolute value one. This
+only changes the polynomial twist, whose coefficients are unrestricted.
+It proves \eqref{b:global-uniform}.
+
+The version with varying polynomials follows from
+Remark~\ref{b:glob-coefficient-uniformity}. On a retained dyadic interval \(X\ge\sqrt N\), use the
+height bound \(\max(s,2B_0)\) and twice the global shift and leading-coefficient
+exponents. Choose the global exponent as half the minimum allowed
+dyadic exponent. The number of intervals of nonnegative inputs is bounded
+uniformly in the coefficients.
+\end{proof}
+
+\subsubsection{Replacing cell values in verified configurations}
+
+\begin{proposition}[Window substitution in the verified configurations]
+\label{b:thm-window-transfer}
+Fix one base \(q\), one of the fixed inputs in \eqref{b:inputs},
+and a fixed finite set of positions. Consider a sequence
+\(f_X\) with \(|f_X|\le1\) on a dyadic interval \([X,2X)\). Suppose,
+uniformly on every subinterval and in every relevant
+multiplier box, its Type I sums and Type II correlations admit the
+weighted translations verified above for one base, with the
+following replacement of cell values.
+
+For each of a bounded number of summands, use one of those verified
+one- or two-group configurations. Keep its polynomial models, scales,
+window labels \((i,j,h)\), retained set \(\mathcal L\), selected
+height \(h_*\), and selected label \(\alpha_*=(g,j_*)\) unchanged.
+The four tests \eqref{b:sp-root}--\eqref{b:sp-base} hold for the same
+positive data measure, with the same exceptional-set bounds. After
+weighted translation and the replacement of the floors,
+the corresponding integrand is exactly a finite sum of terms
+\begin{equation}\label{b:window-substitution}
+ c_\nu(\mathrm{data})\,\e(D(x+dt))
+       \prod_{i,j,h}\Psi_{\nu,i,j,h}
+                         \bigl(P_{i,j}(x+dt)/Q^h\bigr).
+\end{equation}
+There is exactly one factor at each existing label and height. Any
+factors attached to the same label and height must first be multiplied
+into that one factor. No new label or height is added. The coefficients
+are constant in the inner variables and satisfy
+\(\sup_{\mathrm{data}}\sum_\nu|c_\nu(\mathrm{data})|\le C\)
+with \(C\) independent of \(X\). The cell functions have modulus at most
+one and are constant on the cells \([v/Q,(v+1)/Q)\) of the circle;
+they belong to fixed finite families, indexed by \(Q\).
+
+For the functions at the retained labels and height \(h_*\), assume
+the conclusion of Lemma~\ref{b:lem-randomoffsets}, with
+some fixed exponent \(\zeta>0\), whenever its individual offset
+bounds hold. Require this uniformly for the finitely many cube
+sizes and copied functions occurring in the local proof, including
+conjugates. The distinguished function is the one at
+\((\alpha_*,h_*)\), after any products at that label have been taken.
+
+Then, uniformly on intervals and progressions, and with arbitrary
+polynomial twists of the fixed degree bound, \(f_X\) has the Type I
+and norm Type II bounds with a fixed power saving. Consequently the
+associated sums have a power saving for all five arithmetic weights.
+At prime starts the bound is \(O(X^{1-\eta}/\log X)\) for some
+\(\eta>0\), after decreasing the exponent. The same conclusion holds
+after dyadic summation when these hypotheses hold at every scale with
+uniform constants.
+\end{proposition}
+
+\begin{proof}
+At each discarded label expand a cell value $z=r\e(u)$ as
+\[
+ z=\tfrac12\e(u)(r+i\sqrt{1-r^2})+
+   \tfrac12\e(u)(r-i\sqrt{1-r^2}),
+\]
+using $u=0$ at zero. This gives unit cell functions at total
+coefficient mass one. The bounded number of labels makes the full
+expansion finite. Retained entries are left unexpanded.
+
+Apply the proof of Theorem~\ref{b:local-window} with the stated
+models and four tests. Its translation and Taylor
+estimates depend only on these models and the cell
+boundaries. During upper and lower elimination, paired unit entries
+cancel on equal cells; unequal cells cost at most twice their
+indicator. The stability tolerances remain
+$\max(2mQ_aQ^{-2},Q_a^{-1})$ in an upper draw with $m$ monomials
+and $\max(Q_a\Delta,Q_a^{-1})$ in a lower draw with
+$\Delta=Q^{-1-\xi}$. The twist is removed by the same extra
+directions. Thus \eqref{b:sp-iteration} holds unchanged.
+
+The retained functions have the same arguments and $O(Q)$ jumps
+per copy. Their individual offset laws follow from the same last
+nonzero draw and original-offset test \eqref{b:sp-base}, under the
+original positive measure. Haar replacement and smoothing therefore
+give, for $J$ discarded lower copies,
+\[
+ \mathbb E\mathcal D_{\rm low}^{\,2^J}
+       \ll Q^{-\xi}+Q^{J\xi-\zeta}.
+\]
+Here $\zeta$ is the assumed retained-window exponent for that cube.
+Take $\xi$ to be the minimum of $1/10$ and
+$\zeta/(2(J_*+1))$ over all the finitely many copied configurations,
+where $J_*$ bounds their discarded counts. The finite roots in
+\eqref{b:sp-iteration} yield a fixed positive saving.
+
+For the global assertion group equal tuples of cell functions; the
+fixed finite families and bounded label set leave a fixed number of
+terms. Absorb $|c_\nu|$ into the positive data measure and sum, using
+its uniformly bounded coefficient mass. All exceptional sets keep
+their bounds.
+Lemma~\ref{a:l2-bilinear} and
+Proposition~\ref{a:weight-transfer} supply the five weights.
+Absorb logarithmic losses by a smaller positive exponent, remove
+prime powers, and partially sum to obtain the prime bound.
+Progressions use linear twists of coefficient mass one, and dyadic
+summation gives the final assertion.
+\end{proof}

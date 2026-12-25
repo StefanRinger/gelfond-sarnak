@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "status": "PASS: local build and requested transitive axiom outputs",
+  "limits": "Not an independent clean-machine rebuild or a mathematical statement review",
+  "toolchain": {
+    "version": "4.34.1",
+    "runtime": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)"
+  },
+  "mathlib_revision": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "entries": [
+    "GelfondSarnak",
+    "GelfondSarnak.PaperAudit"
+  ],
+  "started_utc": "2026-12-25T11:53:53Z",
+  "finished_utc": "2026-12-25T14:40:36Z",
+  "elapsed_seconds": 10003.0,
+  "build_exit": 0,
+  "freshness": "All targets up-to-date (15485 jobs).",
+  "build_log_sha256": "434f82018ef2af3a3d2bde475aa2c5ea6492a5867e4578217a9f706368b64eed",
+  "build_log_tail": [
+    "info: GelfondSarnak/PaperAudit.lean:658:0: 'GelfondSarnak.Paper.bergmanPerronRoot' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: GelfondSarnak/PaperAudit.lean:880:0: 'GelfondSarnak.PaperAudit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "Build completed successfully (15485 jobs)."
+  ],
+  "source_modules": 4622,
+  "axiom_checks": 217,
+  "paper_audit_entries": 216,
+  "combined_entries": 1,
+  "paper_sha256": {
+    "gelfond_sarnak_morphic.pdf": "7b3ac31effcc168d73dfe745da25b99dd683697e0715468e26fc47114a57bccd",
+    "overview.pdf": "1d28fc8db78afca2e46ba3e66050ca19945e2234207c7c3eb6d92632868788da"
+  }
+}

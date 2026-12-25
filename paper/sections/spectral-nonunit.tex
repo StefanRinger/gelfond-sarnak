@@ -1,0 +1,84 @@
+\subsection{Irreducible nonunit incidence matrices}
+
+\begin{lemma}[The zero point]\label{e:nonunit-zero-test}
+Suppose that the characteristic polynomial $p$ of $M$ is irreducible over
+$\mathbb Q$ and $|\det M|\ge2$. Then $M$ has no eigenvalue of modulus one, and
+the point $z_*=0$ with $q=1$ satisfies the condition \eqref{e:test} of
+Theorem~\ref{e:period-test}.
+\end{lemma}
+\begin{proof}
+If a root $\alpha$ of $p$ had modulus one, then
+$\overline\alpha=\alpha^{-1}$ would also be a root. Hence $p$ and
+$X^dp(1/X)$ would have a common root, and irreducibility would give
+$X^dp(1/X)=p(0)p(X)$. Comparing the constant terms gives $1=p(0)^2$, a
+contradiction.
+
+Since $B(0)=M$, a failure of \eqref{e:test} at $z_*=0$ and $q=1$ has the form
+$|v|=\theta^{1/2}$, where $v$ is a product of integral powers of roots of $p$.
+Then $\theta=v\overline v$. Let $L$ be the splitting field of $p$, and let
+$\mathrm N$ be the absolute value of the field norm from $L$ to $\mathbb Q$.
+All roots $\alpha$ of $p$ have the same value
+$\mathrm N(\alpha)=|\det M|^{[L:\mathbb Q]/d}>1$. Hence
+$\mathrm N(v)=\mathrm N(\overline v)=\mathrm N(\theta)^k$ for an integer $k$,
+and $\mathrm N(\theta)=\mathrm N(\theta)^{2k}$, which is impossible.
+\end{proof}
+
+\begin{corollary}[Irreducible nonunit incidence matrices]
+\label{e:irreducible-nonunit}
+Let $\sigma$ be primitive, and suppose that the
+characteristic polynomial of its incidence matrix $M$ is irreducible
+over $\mathbb Q$ and $|\det M|\ge2$. Then all conclusions of
+Theorem~\ref{master:E} for irreducible Pisot substitutions hold for $\sigma$,
+including the algorithm for rational savings. The estimate
+\eqref{eq:main-binary-line} holds for every positive integral column $u$. In
+particular the spectrum is purely singular.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{e:nonunit-zero-test} and Theorem~\ref{e:period-test} give
+\eqref{e:finite-gap}. After this step the proof of Theorem~\ref{e:pisot} in
+Appendix~\ref{e:appendix} uses only the irreducibility of $p$ and not the
+Pisot property: Propositions~\ref{e:torus-amplification} and~\ref{e:line} give
+the moments on the torus and on lines, Proposition~\ref{e:word-transfer} the
+word estimates with the exponents \eqref{e:pisot-savings},
+Theorem~\ref{e:maximal-strict} the maximal moments, and
+Proposition~\ref{e:carrier} the carrier. The first construction in the proof of
+Theorem~\ref{e:effective} also applies without change, because its search ends
+by \eqref{e:finite-gap} and its line data use only that $\theta$ is larger
+than the modulus of every other root.
+\end{proof}
+
+Qualitative singularity for this class follows from the inequality
+\eqref{e:finite-gap} and known criteria. By Jensen's inequality and
+\cite[Lemma~2.7]{BS}, \eqref{e:finite-gap} gives $\chi<\tfrac12\log\theta$ for
+the top Lyapunov exponent $\chi$ of the Fourier cocycle; the nonstrict
+inequality is known in general \cite[Theorem~3.34]{BaakeGaehlerManibo},
+\cite[Proposition~2.6]{BS}. For irreducible incidence polynomials the strict
+inequality is the hypothesis of the singularity criteria
+\cite[Theorem~2.4]{BS} for the $\mathbb Z$-action, \cite[Theorem~4.5(a)]{Yaari}
+for suspension flows with positive constant letter lengths, and
+\cite[Theorem~3.28]{BaakeGaehlerManibo} for diffraction. New here are the
+strict inequality for the whole class and the quantitative conclusions.
+
+Berlinkov and Solomyak proved singularity for substitutions of constant length
+$q$ whose incidence matrix has no eigenvalue of modulus $\sqrt q$. They asked
+whether the same holds in nonconstant length with $\sqrt\theta$
+\cite[Theorem~1.1, \S6.1(iii)]{BerlinkovSolomyak}. By
+Lemma~\ref{e:nonunit-zero-test}, no root of $p$ has modulus $\sqrt\theta$ in
+the present class, so Corollary~\ref{e:irreducible-nonunit} answers the
+question affirmatively for it.
+
+\paragraph{A three-letter example.}\label{ex:nonunit-three}
+Consider
+\[
+       a\mapsto ab,\qquad b\mapsto ac,\qquad c\mapsto aaa.
+\]
+Table~\ref{ex:nonunit-three-data} is computed by the script
+\texttt{nonunit\_example.py}. The positive third power proves primitivity, and
+$p$ is irreducible because it has no rational root. Both critical values of
+$p$ are negative, so $p$ has a unique real root $\theta\in(2,3)$. The other
+roots are $\alpha,\overline\alpha$ with $|\alpha|^2=3/\theta>1$. Thus all three
+eigenvalues are expanding, and the substitution is covered by
+Corollary~\ref{e:irreducible-nonunit} but not by Theorem~\ref{master:E}.
+Other three-letter examples of this type are in \cite[Example~5.1]{BS}.
+
+\input{tables/nonunit_example}

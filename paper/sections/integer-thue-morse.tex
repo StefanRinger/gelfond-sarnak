@@ -1,0 +1,16 @@
+\begin{remark}[Thue--Morse and the affine boundary]
+\label{b:thue-morse-affine}
+The restriction to one position in the affine clause of
+Theorem~\ref{thm:integer-words} is necessary.
+For $t(n)=(-1)^{s_2(n)}$ put
+$C_k=2^{-k}\sum_{0\le n<2^k}t(n)t(n+1)$. The recursions
+$t(2n)=t(n)$ and $t(2n+1)=-t(n)$ give $C_0=-1$ and
+$C_{k+1}=-(1+C_k)/2$: the even summands are $-1$, while the
+odd summands are $-t(n)t(n+1)$. Hence
+\[
+ \frac1{2^k}\sum_{0\le n<2^k}t(n)t(n+1)
+       =-\frac13-\frac23(-1/2)^k,
+\]
+with limit $-1/3$, whereas uniform frequencies of the two-letter words
+would give zero.
+\end{remark}

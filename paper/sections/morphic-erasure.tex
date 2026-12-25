@@ -1,0 +1,49 @@
+A recurrent component of a directed graph is a strongly connected component
+that contains a directed cycle.
+
+\begin{lemma}[Nonerasing presentation with output slots]\label{d:erasure}
+There are a nonerasing substitution $\sigma$ on a finite alphabet
+$\mathcal A$, a nonerasing output morphism $\pi$, and a prolongable
+letter $a_*$ such that $w=\pi(\sigma^\infty(a_*))$.
+After taking a power, every recurrent component of the incidence graph
+has a positive diagonal incidence block. One may simultaneously arrange that the
+first active-child map in each recurrent component is idempotent and
+that no two distinct nonzero eigenvalues of the incidence matrix have
+a root of unity as ratio.
+\end{lemma}
+\begin{proof}
+Let $M_0$ be the row incidence matrix of $\sigma_0$ and
+$u_0=(|\pi_0(a)|)_a$. The support of $M_0^ju_0$ evolves by the
+map taking a set to the letters with an edge into it. This is a map
+on a finite set of subsets, so its orbit is eventually periodic.
+Choose a level $b$ on the eventual cycle and a multiple $e\ge1$
+of its period; put $\mathcal A=\operatorname{supp}(M_0^bu_0)$.
+Then $|\pi_0\sigma_0^{b+ej}(a)|>0$ exactly for $a\in\mathcal A$,
+for every $j\ge0$. The prolongable letter belongs to this set,
+because its output prefixes grow. Let $\kappa$ erase its complement
+and define
+\[
+ \sigma(a)=\kappa\sigma_0^e(a),\qquad
+ \pi(a)=\pi_0\sigma_0^b(a)\quad(a\in\mathcal A).
+\]
+A letter outside $\mathcal A$ has no descendant in $\mathcal A$
+after $e$ steps, while each letter inside has a surviving child.
+Consequently $\kappa\sigma_0^e=\sigma\kappa$, both new maps
+are nonerasing, and
+\[
+              \pi\sigma^j(a_*)=\pi_0\sigma_0^{b+ej}(a_*).
+\]
+The images still begin with $a_*$ and their lengths tend to infinity.
+
+Take a common multiple of the periods of all recurrent components.
+Their cyclic classes become primitive components of that power, and a
+further power makes each such diagonal block positive. No path can leave a
+component and return to it. Take in addition a
+multiple of the orders of all root-of-unity eigenvalue ratios and all
+root-of-unity eigenvalues. The first occurrence from a recurrent
+component in the image of one of its letters defines a finite self-map.
+For a power of the substitution it becomes the corresponding power
+of that self-map, since descendants cannot return. A sufficiently
+large common multiple of the cycle lengths makes all these maps
+idempotent. These operations do not change the word $w$.
+\end{proof}

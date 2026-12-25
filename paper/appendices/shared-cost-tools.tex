@@ -1,0 +1,183 @@
+\subsection{Prime-pair transfer and fixed polynomial phases}\label{a:qualitative-transfers}
+
+\begin{lemma}[Prime-pair transfer without a logarithmic loss]
+\label{ccost:pair-transfer}
+Let $|F_X|\le1$ on $[X,2X)$ and fix $0<b<1/10$.
+For boxes $M\le m<2M$, $Y\le y<2Y$ with
+$M,Y>X^b/2$ and $X/4<MY<2X$, define
+\[
+ R_X(m,m';Y)=Y^{-1}\sup_J
+  \left|\sum_{y\in J}F_X(my)\overline{F_X(m'y)}\right|,
+\]
+where $J\subseteq[Y,2Y)$ is an interval on which both products
+belong to $[X,2X)$. Suppose uniformly over these boxes and any
+additional parameters that
+\[
+ \left(\frac{\log(2M)}M\right)^2
+       \sum_{\substack{M\le p,p'<2M\\p,p'\ {\rm prime}}}
+                  R_X(p,p';Y)\le E_b(X).
+\]
+For every multiplicative $|u|\le C$, uniformly over intervals
+$I\subseteq[X,2X)$,
+\[
+ X^{-1}\left|\sum_{n\in I}u(n)F_X(n)\right|
+              \ll_C b+(\log X)^{-1}+\sqrt{E_b(X)}.
+\]
+It suffices that $R_X\le\varepsilon_b(X)+D_X$,
+$\varepsilon_b(X)\to0$, $D_X\ge0$, and the average of $D_X$
+over all integer pairs is $o_b((\log X)^{-2})$.
+\end{lemma}
+\begin{proof}
+The elementary prime bounds in Lemma~\ref{a:glob-prime-bounds}
+give $\sum_{p\le T}\log p\ll T$,
+$\pi(T)\ll T/\log(2T)$, and
+$\sum_{p\le T}(\log p)/p\ll\log(2T)$.
+Multiply the sum by $\log X$ and replace this factor by
+$\log n$ at cost $O_C(X)$. Expand
+$\log n=\sum_{p^j\mid n}\log p$. Terms with $j\ge2$ cost
+$O_C(X)$, since $\sum_{p,j\ge2}(\log p)p^{-j}<\infty$.
+The same estimate permits replacing $u(py)$ by $u(p)u(y)$;
+the discrepancy is supported on $p\mid y$.
+Primes $p\le X^b$ contribute $O_C(bX\log X+X)$.
+For $p>X^{1-b}$, sum first over $y\le2X^b$ and use
+$\sum_{p\le2X/y}\log p\ll X/y$; this has the same bound.
+
+Split the remaining two variables into dyadic boxes. There are
+$O(\log X)$ relevant boxes, with a bounded number of $Y$ for
+each $M$, and they satisfy the displayed restrictions. With
+$a_p=u(p)\log p$ and the middle-prime restriction included,
+Cauchy--Schwarz in $y$ bounds a box sum squared by
+\[
+ C^2Y\sum_{Y\le y<2Y}
+       \left|\sum_{\substack{M\le p<2M\\py\in I}}a_pF_X(py)\right|^2
+ \ll_C Y^2\log^2(2M)\sum_{p,p'}R_X(p,p';Y)
+ \ll_C (MY)^2E_b(X).
+\]
+After expansion the permitted interval is
+$[Y,2Y)\cap I/p\cap I/p'$, so the stated supremum covers it.
+Sum the square-root bounds and divide by $X\log X$.
+For the sufficient condition, the prime count bounds the
+$\varepsilon_b$ contribution by a constant times $\varepsilon_b$;
+positivity bounds the remaining prime sum by the full integer
+pair sum. First let $X\to\infty$, then $b\downarrow0$.
+Summing dyadic intervals geometrically gives the corresponding
+uniform assertion on all intervals of $[1,X]$.
+\end{proof}
+
+\begin{lemma}[Fixed polynomial phases]\label{ccost:aperiodic-phase}
+For fixed bounded progression-aperiodic multiplicative $u$ and
+fixed real polynomial $Q$,
+\[
+ \sup_{I\subseteq[1,X]}
+       \left|\sum_{n\in I}u(n)\mathrm e(Q(n))\right|=o(X).
+\]
+The constant term of $Q$ may vary, and a fixed progression may
+be imposed.
+\end{lemma}
+\begin{proof}
+Expand a fixed progression into rational linear characters.
+If all positive-degree coefficients of $Q$ are rational, the
+phase is periodic and the assertion follows by subtracting
+progression prefix sums. Such a prefix error is uniformly $o(X)$
+up to $X$: first discard prefixes below a fixed threshold.
+Otherwise let $j$ be the highest irrational degree. For fixed
+distinct primes $p,p'$, the corresponding coefficient in
+$Q(pn)-Q(p'n)$ is irrational. Split into a fixed number of
+residue classes to remove all higher rational-degree phases.
+On each class, iterating the estimate~\eqref{a:weyl} with a fixed
+differencing range and then letting that range grow proves
+uniform $o(X)$ interval sums: every final nonzero linear
+coefficient is irrational, so its geometric mean vanishes.
+Apply Lemma~\ref{a:katai} to
+$\mathbf1_I(n)\mathrm e(Q(n))$; its pair interval is exactly
+$I/p\cap I/p'\cap[1,X/\max(p,p')]$. The bounds for every
+fixed pair are uniform in $I$. Constant phases have modulus one.
+\end{proof}
+
+\subsection{A folded digit identity}\label{ccost:fold-section}
+In this subsection $\beta^2=a\beta+1$, $a\ge1$, and $\gamma=-\beta^{-1}$. Let $\mathcal O=\mathbb Z[\beta]$. For $t\in\mathcal O$ with $t,t'\ge0$
+both expansions are finite, and a word is greedy exactly when each $a$ is
+followed by zero toward lower powers, by
+Lemma~\ref{c:quadratic-finiteness}. Put
+\[
+ d_i=e_i(t),\quad D_i=e_{-i}(t'),\qquad
+ (u_k,v_k)=(d_{2k},d_{2k+1}),\quad
+ (U_k,V_k)=(D_{2k},D_{2k+1}).
+\]
+\begin{lemma}[Folded digit identity]\label{ccost:fold}
+There is a finitely supported binary sequence $h_k$
+such that
+\begin{equation}\label{ccost:fold-form}
+ u_k-U_k=h_k-h_{k-1},\qquad v_k+V_k=a h_k .
+\end{equation}
+Conversely, two finite legal words satisfying these
+relations represent conjugate values. Reading $(u_k,v_{k-1})$
+in decreasing $k$, starting with $h_k=0$ above the support,
+gives
+\begin{equation}\label{ccost:fold-transition}
+ h_{k-1}=\mathbf1_{\{v_{k-1}>0\}\ \cup\
+                   \{u_k=0,\ h_k=1\}},\quad
+ U_k=u_k+h_{k-1}-h_k,\quad V_{k-1}=a h_{k-1}-v_{k-1}.
+\end{equation}
+For a positive integer $v$ the terminal depth is
+\begin{equation}\label{ccost:fold-depth}
+ j(v)=2\left\lceil\tfrac12\lfloor\log_\beta v\rfloor
+                                                     \right\rceil .
+\end{equation}
+\end{lemma}
+\begin{proof}
+At each cut use
+\[
+ r_i(t)=\sum_{j<i}d_j\beta^{j-i},\qquad
+ y_i(t)=\sum_{j\ge i}d_j\gamma^{j-i}.
+\]
+Thus $0\le r_i<1$, $-1<y_i<\beta$ by the strict finite
+geometric sums, and $y_i\ge\beta-1$ implies $d_i=a$ and
+$r_i<1/\beta$. Indeed $d_i<a$ gives
+$y_i=d_i-\beta^{-1} y_{i+1}<a-1+\beta^{-1}=\beta-1$.
+The same bounds hold for $t'$.
+
+Since $\sum_i(d_i-(-1)^i D_i)\beta^i=0$, put
+\[
+ C_i=\sum_{j<i}(d_j-(-1)^j D_j)\beta^{j-i}
+       =-\sum_{j\ge i}(d_j-(-1)^j D_j)\beta^{j-i}\in\mathcal O .
+\]
+The two expressions give
+\[
+ C_i=r_i(t)+(-1)^i\beta^{-1} y_{1-i}(t'),\qquad
+ C_i'=(-1)^i\beta r_{1-i}(t')-y_i(t).
+\]
+Starting far below the words with $C_{2k}=0$,
+suppose $C_{2k}\in\{0,1\}$. Then
+$C_{2k+1}=h_k/\beta$ for the integer
+$h_k=C_{2k}+u_k-U_k$. Its conjugate $-\beta h_k$
+lies in $(-2\beta,1)$, proving $h_k\in\{0,1\}$.
+Next
+\[
+ C_{2k+2}=h_k+m/\beta,\qquad m=v_k+V_k-a h_k,
+ \qquad -\beta<h_k-\beta m<\beta+1 .
+\]
+If $h_k=0$, then $m\ge0$ and the inequalities force
+$m=0$. If $h_k=1$ the only possibilities are zero and
+one. The latter gives $C_{2k+2}'=1-\beta$, so
+$y_{2k+2}(t)\ge\beta-1$ and $r_{2k+2}(t)<1/\beta$.
+This contradicts $C_{2k+2}=1+1/\beta$ by the first
+formula for the lift. This proves the induction and
+\eqref{ccost:fold-form}. Conversely these relations give
+the zero sum above by telescoping, since
+$1+a\beta-\beta^2=0$. Legality gives the greedy words.
+
+If $v_{k-1}>0$ or $u_k=0,\ h_k=1$, the equations force
+$h_{k-1}=1$. If $v_{k-1}=0,\ h_{k-1}=1$, then
+$V_{k-1}=a$ forces $U_k=0$ by legality in the reversed
+indexing. Thus $u_k=0,\ h_k=1$, proving
+\eqref{ccost:fold-transition}. In particular every nonzero
+input pair fixes the new state independently of the
+incoming state. At the top nonzero pair $(u_k,v_{k-1})$
+of an integer $v$, we have $h_k=0$ and $U_k>0$,
+all $U_l$ for $l>k$ and $V_l$ for $l\ge k$ being zero.
+For $k>0$ this gives the lowest digit at $-2k$.
+If the highest digit has index zero, $1\le v\le a$
+is a single digit. This proves \eqref{ccost:fold-depth}.
+\end{proof}
+

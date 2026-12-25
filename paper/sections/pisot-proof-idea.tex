@@ -1,0 +1,116 @@
+\subsection{Outline of the proofs}
+\label{main:pisot-mechanism}
+
+The cancellation in Theorem~\ref{master:C} is local, although the digits
+of a polynomial input are strongly dependent. Choose a window of width
+$W$, put $Q=\beta^W$, and write $Z$ for its digit sum. On the compact
+digit-state space $\mathcal S$ of Appendix~\ref{app:pisot}, with its
+normalized Haar measure, the function kept after the other windows are
+removed has the form
+\[
+        F(x)=\prod_{j<r}\mathrm e(\theta_j Z(x+c_j)),\qquad c_0=0.
+\]
+The offsets $c_j$ may be dependent. The local theorem assumes that each
+offset other than $c_0$ has a law with small Fourier coefficients, and
+that the directions are independent given the data. Under these tests,
+Theorem~\ref{c:cube} gives the inequality behind the scalar proof:
+\begin{equation}\label{main:pisot-cube}
+ \mathbb E\left|\int_{\mathcal S}
+   \prod_{\omega\in\{0,1\}^J}
+       \mathcal C^{|\omega|}F(x+\omega\cdot y)\,dx\right|
+       \ll Q^{-c\|D_\beta\theta_0\|_{\T}^2}.
+\end{equation}
+Here $\mathcal C$ is complex conjugation, and $r,J$ are fixed before $Q$
+grows.
+
+A finite carry changes only a bounded neighborhood of its position. At a
+positive proportion of separated positions, marker words allow this
+change with everything outside fixed. For an offset other than $c_0$ the
+same increment appears at every vertex of the cube and cancels. For $c_0$
+the alternating increment belongs to a finite list that generates the
+ideal $D_\beta\Z$ (Lemma~\ref{c:carry-ideal}). Averaging these commuting
+changes produces a product of cosine factors. This also identifies the
+obstruction: frequencies invisible to every carry survive and are
+evaluated in the main term of Section~\ref{main:pisot-resonances}.
+
+\paragraph{The other windows.}
+Upper windows are removed by Lemma~\ref{c:upper-tree}. It uses exact
+real-linear transitions between the reading coordinates and an adaptive
+sequence of Cauchy--Schwarz steps, in which each return law is chosen
+from earlier information. For a copied configuration, the last nonzero
+copy bit identifies the direction that supplies its Fourier law, and all
+later probability kernels are integrated out first. Lower windows are
+removed by Lemma~\ref{c:pisot-lower-elimination}: small directions near
+their return sets leave their words unchanged, by marker charts and
+explicit boundary strips, and the base coordinate can then be replaced by
+Haar measure. Only the cube for the window of $c_0$ needs a contraction
+specific to the digits.
+
+\paragraph{Arithmetic sampling.}
+Polynomial inputs realize these operations on one positive measure
+(Proposition~\ref{c:arithmetic-sampling}). There are four tests: no
+resonance at the upper roots, an affine model on every enlarged argument,
+nonzero lower slope arrays, and the laws of the original offsets. A
+normalized product of tents makes the lower derivative rows small and
+leaves the highest row of each group free; this reserved row supplies the
+direction laws. The same translation argument serves Pisot, Ostrowski and
+paired quadratic inputs, with the parameters of
+Table~\ref{c:row-parameter-table}. Translation is applied to the whole
+weighted product, which keeps it positive and keeps the domination of the
+offset laws under later restrictions.
+
+Choose $j_*$ maximizing $\|D_\beta\theta_j\|_{\T}$ before constructing
+the arithmetic data, and use it as the index $0$ in
+\eqref{main:pisot-cube}. For the local scale $N$ of
+Proposition~\ref{c:arithmetic-sampling}, put
+$\Theta=\max_j\|D_\beta\theta_j\|_{\T}^2$. For some fixed $\sigma>0$, the
+bounds have the form
+\begin{align*}
+ \sup_J\left|\sum_{y\in J}f(m_1y)\right|
+       &\ll YN^{-\sigma\Theta},\\
+ \sum_{m_1,m_2}\sup_J
+ \left|\sum_{y\in J}f(m_1y)\overline{f(m_2y)}\right|
+       &\ll M^2YN^{-\sigma\Theta}.
+\end{align*}
+Every box has $N\ge X^{b\zeta_2/2}$, with fixed $b,\zeta_2>0$ chosen
+before the local parameters. As in the proof of
+Theorem~\ref{c:pisot-character}, take $U_{\rm ar}=X^b$ and
+$E=X^{-b\zeta_2\sigma\Theta/8}$. Then $U_{\rm ar}\le X^{1/4}$,
+$E\ge X^{-1/4}$, and
+\[
+        N^{-\sigma\Theta}
+           \le X^{-b\zeta_2\sigma\Theta/2}\le E^2\le E,
+\]
+so Proposition~\ref{a:weight-transfer} applies with one $E$ for all
+boxes, including its squared Type II input. The transfer keeps the
+uniformity in intervals, progressions, polynomial twists and shifts.
+
+\paragraph{Finite automata.}
+For automata the cosine contraction is replaced by a contraction of
+finite permutation matrices. Images of minimal size of the transition
+maps get frames, and local changes generate a normal subgroup $K$ of a
+finite permutation group (Lemmas~\ref{c:frame-quotient}
+and~\ref{c:contact-edges}). On the complement of the $K$-invariant part
+the window argument has a uniform gap (Theorem~\ref{c:matrix-cube}). The
+$K$-invariant part is a finite table of the word length and the algebraic
+value, and it is evaluated explicitly. In the prime theorem, the ordinary
+progression means calibrate this table. The comparison is made at each
+fixed window size with an error uniform in the shifts, and only then
+does the window size grow; no rate for the progression means is needed.
+This is why the limit in \eqref{eq:main-pisot-prime-constant} needs its
+own Cauchy argument.
+
+\paragraph{The preperiod.}
+For (V) a second window below the radix point is needed.
+Lemma~\ref{c:negative-window} checks the slope arrays across the two
+sides. A grid coordinate and a frozen real index recover the exact
+remainder and every digit down to the entry depth, however deep it is;
+the number of changes of the frozen index is bounded by the variation of
+the input, independently of its size. The positive and negative machines
+are projected separately, and their remaining output is a finite table of
+the central cover and the negative terminal coordinate. Separate boundary
+estimates suffice to smooth this table, and every resulting mode, constant
+or not, enters the polynomial-twist theorem, which is uniform in the
+coefficients. For quadratic units, reflection and the folding transition
+of Lemma~\ref{ccost:fold} give an automaton on the positive word that
+reads the complete expansion.

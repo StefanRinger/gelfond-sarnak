@@ -1,0 +1,356 @@
+import GelfondSarnak.PisotNumeration.CSmp4RepI
+
+/-!
+# The Type I statement
+
+Paper, Proposition `c:arithmetic-sampling`, Type I: parameters, thresholds, short intervals
+and the assembly of `csmp4_typeI_long`.
+-/
+
+set_option autoImplicit false
+
+noncomputable section
+
+namespace GelfondSarnak.PisotNumeration
+
+open GelfondSarnak.Pisot GelfondSarnak.Arithmetic Finset MeasureTheory
+
+variable {β : ℝ} [Fact (IsIntegral ℤ β)]
+
+set_option maxHeartbeats 4000000 in
+open Classical in
+/-- Paper: c:arithmetic-sampling, Type I boxes. -/
+theorem csmp4_typeI (hP : IsPisot β) (hd : 2 ≤ dimP β) (hcode : CTorCodeStatement β)
+    (hwin : CTorWindowStatement β) (c : Fld β) (hc : 0 < (c : ℝ)) (P : Polynomial ℚ)
+    (hPI : IntegerValued P) (hP1 : 1 ≤ P.natDegree) (hlead : 0 < P.leadingCoeff)
+    (S : Finset ℕ) (hS : S.Nonempty) (hS1 : P.natDegree = 1 → S.card = 1) (k : ℕ)
+    {bexp υ Lstar : ℝ} (hυ : 0 < υ ∧ υ ≤ 1 / 10) (hL : 2 + 1 / csampNu β < Lstar)
+    (hb0 : 0 < bexp) (hb4 : bexp ≤ 1 / 4)
+    (hbζ : 4000 * (P.natDegree : ℝ) * bexp ≤ csmp3Zeta1 β P.natDegree)
+    (hdυ : (dimP β : ℝ) * υ ≤ 1 / 100)
+    (hLs : 2 * (P.natDegree : ℝ) ≤ Lstar * csmp3Zeta1 β P.natDegree) :
+    ∃ ε₁ : ℝ, 0 < ε₁ ∧ ∀ ε : ℝ, 0 < ε → ε < ε₁ →
+    ∃ Cerr cerr X₀ : ℝ, 0 ≤ Cerr ∧ 0 < cerr ∧ 1 ≤ X₀ ∧ ∀ X : ℝ, X₀ ≤ X →
+    ∀ (b : ℕ → ℕ) (θ : ℕ → ℝ) (Q₀ : Polynomial ℝ), Q₀.natDegree ≤ k → ∀ jstar : Fin S.card,
+    ∀ m₁ : ℕ, 1 ≤ m₁ → (m₁ : ℝ) ≤ X ^ (2 * bexp) → ∀ J : SummationInterval (X / m₁),
+      CCharLocalRep c (ccharShape β P.natDegree hP1 1 (Or.inl rfl) S.card jstar υ Lstar 1 2 1 1
+          hυ hL)
+        ε ((X / m₁) ^ csmp3Zeta1 β P.natDegree) k θ (ccharEnum S) (X / m₁)
+        (fun y => ccharF β c P S b θ Q₀ (m₁ * y)) J.indices (Cerr * (X / m₁) ^ (-cerr)) := by
+  have hβ : 1 < β := hP.2.1
+  have hβ0 : 0 < β := by linarith
+  have hc0 : c ≠ 0 := by rintro rfl; simp at hc
+  obtain ⟨hζ0, hζK5, hζK11, hK2⟩ := csmp4_K0_facts hP hd P.natDegree
+  have hτ0 := csmp3Tau_pos P.natDegree
+  have hτ1 := csmp3Tau_le hP1
+  set s := P.natDegree with hs_def
+  set ζ := csmp3Zeta1 β s with hζ_def
+  set τ := csmp3Tau s with hτ_def
+  set K0 : ℝ := (csmp3K0 β s : ℝ) with hK0_def
+  set d := dimP β with hd_def
+  have hζτ : ζ ≤ τ := le_trans (le_mul_of_one_le_right hζ0.le (by linarith)) hζK5
+  have hs1 : (1 : ℝ) ≤ s := by exact_mod_cast hP1
+  -- polynomial data
+  have hBp := csmp4Bp_pos P
+  have has := csmp4_A_pos hlead
+  obtain ⟨Ca, hCa⟩ := csmp4_A_abs_le P
+  obtain ⟨x₀, hx₀, hRmono⟩ := csmp4_polyR_mono hP1 hBp has
+  obtain ⟨CR, hCR0, hCR⟩ := csmp4_polyR_le s (csmp4A P) hBp
+  set JS : ℝ := (S.max' hS : ℝ) + 1 with hJS_def
+  have hJS1 : 1 ≤ JS := by have := Nat.cast_nonneg (α := ℝ) (S.max' hS); linarith
+  have hjjJ : ∀ j, (ccharEnum S j : ℝ) ≤ JS := fun j => by
+    have h1 := S.le_max' _ (csmp4_ccharEnum_mem S j)
+    have : (ccharEnum S j : ℝ) ≤ (S.max' hS : ℝ) := by exact_mod_cast h1
+    linarith
+  -- constants
+  obtain ⟨δsp, hδsp, hsp⟩ := exists_spacing hP
+  obtain ⟨cw, Cw, hcw, W₀, hwin'⟩ := csmp4_window hwin
+  have hη0 : 0 < ζ / 4 := by positivity
+  have hη1 : ζ / 4 ≤ 1 := by linarith
+  obtain ⟨κ, L₀, cξ, Cξ, hκ, hcξ, hCξ, hcell⟩ := csmp4_cell_count (β := β) hP1 hη0 hη1
+  obtain ⟨ε₀, hε₀, hbox⟩ := csmp4_typeI_box hP hd c hc0 hP1 (csmp4Bp P) hBp (Ca := Ca) hJS1
+  set κ' := min κ 1 with hκ'
+  have hκ'0 : 0 < κ' := lt_min hκ one_pos
+  have hd0 : (0 : ℝ) ≤ d := Nat.cast_nonneg _
+  have hA10 : (0 : ℝ) ≤ csampA1 β := Nat.cast_nonneg _
+  refine ⟨min (min ε₀ (1 / 100)) (min (1 / (10 * ((csampA1 β : ℝ) + 1)))
+      (min (1 / (2 * ((csampF2 β : ℝ) + 1))) (min (κ' / (20 * ((d : ℝ) + 1)))
+        (1 / (1000 * ((d : ℝ) + 1)))))), by positivity, fun ε hε hεε₁ => ?_⟩
+  simp only [lt_min_iff] at hεε₁
+  obtain ⟨⟨hεε₀, hε1⟩, hεA', hεF', hεκ', hεd'⟩ := hεε₁
+  have hεA : ε * (10 * ((csampA1 β : ℝ) + 1)) ≤ 1 := by
+    rw [lt_div_iff₀ (by positivity)] at hεA'; linarith
+  have hεF : ε * csampF2 β ≤ 1 / 2 := by
+    rw [lt_div_iff₀ (by positivity)] at hεF'
+    linarith
+  have hζ1 : ζ ≤ 1 := by linarith
+  have hεκ : 10 * ε * d * ζ ≤ κ' / 2 := by
+    rw [lt_div_iff₀ (by positivity)] at hεκ'
+    have h1 : ε * d * ζ ≤ ε * d := mul_le_of_le_one_right (by positivity) hζ1
+    linarith
+  have hεd : 10 * ε * d * ζ ≤ ζ / 100 := by
+    rw [lt_div_iff₀ (by positivity)] at hεd'
+    have h2 : ε * (1000 * ((d : ℝ) + 1)) * ζ ≤ 1 * ζ :=
+      mul_le_mul_of_nonneg_right hεd'.le hζ0.le
+    linarith [mul_nonneg hε.le hζ0.le]
+  -- scale facts
+  obtain ⟨Cbox, Y₀b, hCbox, hY₀b, hbox'⟩ := hbox ε hε hεε₀.le ζ hζ0 le_rfl
+  obtain ⟨N₁, hN₁, hDT⟩ := csmp4_DT_le hP hd c hε hεF hε1.le (csmp4Bp P)
+  obtain ⟨N₂, hN₂, hr0⟩ := csmp4_window_r0 hP hε hεA
+  obtain ⟨N₃, hN₃, hcs⟩ := cloc_scale hP hε 2 (by norm_num)
+  obtain ⟨N₄, hN₄, hpf⟩ := csmp3_pow_facts hP hε W₀
+  obtain ⟨N₅, hN₅, hsc⟩ := csmp3_scale hP hε 0
+  set Nthr := max (max N₁ N₂) (max N₃ (max N₄ N₅)) with hNthr_def
+  have hNthr1 : 1 ≤ Nthr := le_trans hN₁ (le_trans (le_max_left _ _) (le_max_left _ _))
+  -- constants of the error
+  set lc0 : ℝ := (csmp4A P s : ℝ) / (csmp4Bp P * (c : ℝ)) with hlc0_def
+  have hlc0 : 0 < lc0 := by
+    have : (0 : ℝ) < csmp4A P s := by exact_mod_cast has
+    have : (0 : ℝ) < csmp4Bp P := by exact_mod_cast hBp
+    positivity
+  have hLs0 : 0 < Lstar := by
+    have : 0 < Lstar * ζ := by linarith
+    exact pos_of_mul_pos_left this hζ0.le
+  set Cw' := |Cw| with hCw'
+  set Ccnt : ℝ := Lstar * (2 / ε) + 1 with hCcnt
+  set C2 : ℝ := 2 * (S.card : ℝ) * Ccnt * 64 ^ d * Cw' * (2 * β ^ cw + 2 ^ (d + 1)) with hC2
+  set CG : ℝ := 2 * CR * 5 ^ s / (c : ℝ) with hCG
+  set C3 : ℝ := 3 * (S.card : ℝ) * ((CG + 1 + δsp) / δsp) with hC3
+  have hC2 : 0 ≤ C2 := by positivity
+  have hCG0 : 0 ≤ CG := by positivity
+  have hC3 : 0 ≤ C3 := by positivity
+  set cerr : ℝ := min (min (2 * ζ) (ζ * ε * cw)) (min (κ' / 2) (1 / 2)) with hcerr
+  have hcerr0 : 0 < cerr := by positivity
+  set Y₀ : ℝ := max (max (max Y₀b (Nthr ^ (1 / ζ))) (max (x₀ + 1) JS))
+    (max (max L₀ 9) (max ((16 * lc0 * Cξ) ^ (1 / (ζ / 4)))
+      ((2 ^ d / (lc0 * cξ)) ^ (1 / (ζ / 4))))) with hY₀_def
+  have hY₀1 : 1 ≤ Y₀ := le_trans hY₀b (le_trans (le_max_left _ _)
+    (le_trans (le_max_left _ _) (le_max_left _ _)))
+  refine ⟨Cbox + 2 * C2 + C3 + 3, cerr, Y₀ ^ 2, by positivity, hcerr0, one_le_pow₀ hY₀1,
+    fun X hX b θ Q₀ hQ₀ jstar m₁ hm₁ hm₁X J => ?_⟩
+  have hm₁r : (1 : ℝ) ≤ m₁ := by exact_mod_cast hm₁
+  have hX1 : 1 ≤ X := le_trans (one_le_pow₀ hY₀1) hX
+  have hX0 : 0 < X := lt_of_lt_of_le one_pos hX1
+  have hlogX : 0 ≤ Real.logb β X := Real.logb_nonneg hβ hX1
+  suffices key : ∀ Y : ℝ, Y = X / m₁ → ∀ Jf : Finset ℕ, Set.OrdConnected (Jf : Set ℕ) →
+      (∀ n ∈ Jf, Y ≤ n) → (∀ n ∈ Jf, (n : ℝ) < 2 * Y) →
+      CCharLocalRep c (ccharShape β s hP1 1 (Or.inl rfl) S.card jstar υ Lstar 1 2 1 1 hυ hL)
+        ε (Y ^ ζ) k θ (ccharEnum S) Y (fun y => ccharF β c P S b θ Q₀ (m₁ * y)) Jf
+        ((Cbox + 2 * C2 + C3 + 3) * Y ^ (-cerr)) by
+    exact key _ rfl J.indices J.orderConnected J.lower J.upper
+  intro Y hYdef Jf hJo hJl hJu
+  -- the scale `Y`
+  have hm₁0 : (0 : ℝ) < m₁ := lt_of_lt_of_le one_pos hm₁r
+  have hXY : X = m₁ * Y := by rw [hYdef]; field_simp
+  have hYX12 : X ^ (1 / 2 : ℝ) ≤ Y := by
+    have h1 : X / X ^ (2 * bexp) ≤ Y := by
+      rw [hYdef]; exact div_le_div_of_nonneg_left hX0.le hm₁0 hm₁X
+    have h2 : X / X ^ (2 * bexp) = X ^ (1 - 2 * bexp) := by
+      rw [Real.rpow_sub hX0, Real.rpow_one]
+    have h3 : X ^ (1 / 2 : ℝ) ≤ X ^ (1 - 2 * bexp) :=
+      Real.rpow_le_rpow_of_exponent_le hX1 (by linarith only [hb4])
+    rw [h2] at h1; exact h3.trans h1
+  have hY₀Y : Y₀ ≤ Y := by
+    refine le_trans ?_ hYX12
+    refine csmp4_le_rpow_of (by linarith only [hY₀1]) (by norm_num) ?_
+    rw [show (1 : ℝ) / (1 / 2) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
+    exact hX
+  have hY1 : 1 ≤ Y := le_trans hY₀1 hY₀Y
+  have hY0 : 0 < Y := lt_of_lt_of_le one_pos hY1
+  have hXY2 : X ≤ Y ^ 2 := by
+    have h1 : (X ^ (1 / 2 : ℝ)) ^ 2 = X := by
+      rw [← Real.rpow_mul_natCast hX0.le]; norm_num
+    have h2 : (X ^ (1 / 2 : ℝ)) ^ 2 ≤ Y ^ 2 :=
+      pow_le_pow_left₀ (Real.rpow_nonneg hX0.le _) hYX12 2
+    rw [h1] at h2; exact h2
+  have hYX : Y ≤ X := by rw [hXY]; exact le_mul_of_one_le_left hY0.le hm₁r
+  have hYge : ∀ T : ℝ, T ≤ Y₀ → T ≤ Y := fun T hT => le_trans hT hY₀Y
+  have hYb : Y₀b ≤ Y := hYge _ (le_trans (le_max_left _ _) (le_trans (le_max_left _ _)
+    (le_max_left _ _)))
+  have hYN : Nthr ^ (1 / ζ) ≤ Y := hYge _ (le_trans (le_max_right _ _) (le_trans
+    (le_max_left _ _) (le_max_left _ _)))
+  have hYx₀ : x₀ + 1 ≤ Y := hYge _ (le_trans (le_max_left _ _) (le_trans (le_max_right _ _)
+    (le_max_left _ _)))
+  have hYJS : JS ≤ Y := hYge _ (le_trans (le_max_right _ _) (le_trans (le_max_right _ _)
+    (le_max_left _ _)))
+  have hYL₀ : L₀ ≤ Y := hYge _ (le_trans (le_max_left _ _) (le_trans (le_max_left _ _)
+    (le_max_right _ _)))
+  have hY9 : 9 ≤ Y := hYge _ (le_trans (le_max_right _ _) (le_trans (le_max_left _ _)
+    (le_max_right _ _)))
+  have hYb1 : (16 * lc0 * Cξ) ^ (1 / (ζ / 4)) ≤ Y := hYge _ (le_trans (le_max_left _ _)
+    (le_trans (le_max_right _ _) (le_max_right _ _)))
+  have hYb2 : (2 ^ d / (lc0 * cξ)) ^ (1 / (ζ / 4)) ≤ Y := hYge _ (le_trans (le_max_right _ _)
+    (le_trans (le_max_right _ _) (le_max_right _ _)))
+  -- the scale `N = Y^ζ`
+  have hNthr : Nthr ≤ Y ^ ζ := csmp4_le_rpow_of (by linarith only [hNthr1]) hζ0 hYN
+  have hNi : ∀ T : ℝ, T ≤ Nthr → T ≤ Y ^ ζ := fun T hT => le_trans hT hNthr
+  obtain ⟨hT1, hTN, hDstN, -, -⟩ := hDT _ (hNi _ (le_trans (le_max_left _ _)
+    (le_max_left _ _)))
+  obtain ⟨hA1H, hW0, hr₀⟩ := hr0 _ (hNi _ (le_trans (le_max_right _ _) (le_max_left _ _)))
+  obtain ⟨hN1, hW1, hWle, -, hQ2, hQN, hNQ, hlogQlo, hlogQ⟩ := hcs _ (hNi _ (le_trans
+    (le_max_left _ _) (le_max_right _ _)))
+  obtain ⟨hW₀, -, hNHW, -⟩ := hpf _ (hNi _ (le_trans (le_max_left _ _) (le_trans
+    (le_max_right _ _) (le_max_right _ _))))
+  obtain ⟨-, -, -, -, -, hHWlt, -⟩ := hsc _ (hNi _ (le_trans (le_max_right _ _) (le_trans
+    (le_max_right _ _) (le_max_right _ _))))
+  -- the error exponents
+  have hYc : ∀ a : ℝ, cerr ≤ a → Y ^ (-a) ≤ Y ^ (-cerr) := fun a ha =>
+    csmp4_rpow_le_rpow_neg hY1 ha
+  have hcerr_half : cerr ≤ 1 / 2 := le_trans (min_le_right _ _) (min_le_right _ _)
+  have hYh : Y ^ (-(1 / 2 : ℝ)) ≤ Y ^ (-cerr) := hYc _ hcerr_half
+  have hYpos : 0 ≤ Y ^ (-cerr) := Real.rpow_nonneg hY0.le _
+  have hG : ∀ n, ‖(fun y => ccharF β c P S b θ Q₀ (m₁ * y)) n‖ ≤ 1 := fun n =>
+    le_of_eq (by simp only [ccharF, eR_eq_e, norm_e])
+  -- short intervals
+  have hshort : (Jf.card : ℝ) ≤ (Y ^ ζ) ^ (K0 ^ 11) + 1 →
+      CCharLocalRep c (ccharShape β s hP1 1 (Or.inl rfl) S.card jstar υ Lstar 1 2 1 1 hυ hL)
+        ε (Y ^ ζ) k θ (ccharEnum S) Y (fun y => ccharF β c P S b θ Q₀ (m₁ * y)) Jf
+        ((Cbox + 2 * C2 + C3 + 3) * Y ^ (-cerr)) := fun hcard =>
+    csmp4_typeI_short c P hP1 S k hυ hL jstar b θ Q₀ m₁ rfl hY1 (by linarith only [hQ2]) Jf
+      hcard hζ0.le (by linarith only [hζK11, hτ1]) (by linarith only [hCbox, hC2, hC3])
+      hcerr_half
+  by_cases hne : Jf.Nonempty
+  swap
+  · apply hshort
+    rw [Finset.not_nonempty_iff_eq_empty.mp hne, Finset.card_empty, Nat.cast_zero]
+    have : 0 ≤ (Y ^ ζ) ^ (K0 ^ 11) := Real.rpow_nonneg (Real.rpow_nonneg hY0.le _) _
+    linarith only [this]
+  obtain ⟨Anat, L, hAY, hLY, hAL, hJcard, hsub, hdiff⟩ := csmp4_Jbox Jf hJo hJl hJu hne
+  by_cases hlong : (Y ^ ζ) ^ (K0 ^ 11) ≤ L
+  swap
+  · apply hshort
+    have : (Jf.card : ℝ) ≤ L + 1 := by exact_mod_cast hJcard
+    linarith only [this, not_le.mp hlong]
+  -- the long box
+  have hY0' : (0 : ℝ) ≤ Y := hY0.le
+  have hA₀ : Y / 2 ≤ ((Anat : ℤ) : ℝ) := by push_cast; linarith only [hAY, hY0]
+  have hDst1 : 1 ≤ csmp4Bp P * (calgL0 c * calgNβ β ^ csampM0 β ε (Y ^ ζ)) :=
+    Nat.mul_pos hBp (Nat.mul_pos (calgL0_pos c) (pow_pos (calgNβ_pos hβ0.ne') _))
+  have hms : (m₁ : ℝ) ^ s ≤ (Y ^ ζ) ^ (1 / 1000 : ℝ) := by
+    have h1 : (m₁ : ℝ) ^ s ≤ (X ^ (2 * bexp)) ^ s := pow_le_pow_left₀ (Nat.cast_nonneg _) hm₁X s
+    have h2 : (X ^ (2 * bexp)) ^ s = X ^ (2 * bexp * s) := by
+      rw [← Real.rpow_mul_natCast hX0.le]
+    have h3 : X ^ (2 * bexp * s) ≤ X ^ ((1 / 2 : ℝ) * (ζ / 1000)) :=
+      Real.rpow_le_rpow_of_exponent_le hX1 (by linarith only [hbζ])
+    have h4 : X ^ ((1 / 2 : ℝ) * (ζ / 1000)) = (X ^ (1 / 2 : ℝ)) ^ (ζ / 1000) :=
+      Real.rpow_mul hX0.le _ _
+    have h5 : (X ^ (1 / 2 : ℝ)) ^ (ζ / 1000) ≤ Y ^ (ζ / 1000) :=
+      Real.rpow_le_rpow (Real.rpow_nonneg hX0.le _) hYX12 (by positivity)
+    have h6 : (Y ^ ζ) ^ (1 / 1000 : ℝ) = Y ^ (ζ / 1000) := by
+      rw [← Real.rpow_mul hY0.le]; ring_nf
+    rw [h6]; rw [h2] at h1; rw [h4] at h3; exact h1.trans (h3.trans h5)
+  obtain ⟨bad, -, htr, hYnn, hw, hPLH⟩ := hbox' Y hYb
+    (ccharShape β s hP1 1 (Or.inl rfl) S.card jstar υ Lstar 1 2 1 1 hυ hL) rfl rfl
+    (fun h => hS1 h) hdυ (show (2 : ℝ) ≤ 2 from le_rfl) (show (1 : ℝ) ≤ 1 from le_rfl)
+    (show (2 : ℝ) ≤ 2 from le_rfl) (show (1 : ℝ) ≤ 1 from le_rfl)
+    (show (1 : ℝ) ≤ 1 from le_rfl)
+    (csmp4PPI P hP1 hlead S jstar υ Lstar hυ hL b m₁ hm₁ _ hDst1) rfl rfl
+    (fun l hl => hCa l hl) hjjJ (csmp4_ccharEnum_injective S) (csmp4_hint hPI) has
+    (fun i => by show (1 : ℤ) ≤ m₁; exact_mod_cast hm₁)
+    (fun i => by
+      show |((m₁ : ℤ) : ℝ)| ^ s ≤ _
+      rw [Int.cast_natCast, abs_of_nonneg (Nat.cast_nonneg _)]; exact hms)
+    (Anat : ℤ) L hA₀ hlong hLY
+  obtain ⟨read, cellBad, hvol, hread⟩ := hwin' ε (Y ^ ζ) hW₀
+  have hvol' : volume (⋃ g ∈ cellBad, ctorCell ⌈csampQ β ε (Y ^ ζ) ^ (10 : ℕ)⌉₊ g) ≤
+      ENNReal.ofReal (|Cw| * csampQ β ε (Y ^ ζ) ^ (-cw)) :=
+    hvol.trans (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (le_abs_self Cw)
+      (Real.rpow_nonneg (by linarith only [hQ2]) _)))
+  -- the logarithmic window facts
+  have hlogN : Real.logb β (Y ^ ζ) = ζ * Real.logb β Y := Real.logb_rpow_eq_mul_logb_of_pos hY0
+  have hlogY0 : 0 ≤ Real.logb β Y := Real.logb_nonneg hβ hY1
+  have hlogYX : Real.logb β Y ≤ Real.logb β X := Real.logb_le_logb_of_le hβ hY0 hYX
+  have hlogX2 : Real.logb β X ≤ 2 * Real.logb β Y := by
+    have h1 := Real.logb_le_logb_of_le hβ hX0 hXY2
+    rw [Real.logb_pow] at h1; push_cast at h1; exact h1
+  have hHW : (((csampH β ε (Y ^ ζ) + 1) * csampW β ε (Y ^ ζ) : ℕ) : ℝ) ≤
+      ((s : ℝ) - 1 / 100) * Real.logb β X := by
+    have e1 : (((csampH β ε (Y ^ ζ) + 1) * csampW β ε (Y ^ ζ) : ℕ) : ℝ) =
+        (csampH β ε (Y ^ ζ) : ℝ) * csampW β ε (Y ^ ζ) + csampW β ε (Y ^ ζ) := by
+      push_cast; ring
+    rw [e1]
+    have h0 : (1 + 2 * ε) * ζ ≤ 2 * ζ := mul_le_mul_of_nonneg_right
+      (by linarith only [hε1]) hζ0.le
+    have h1 : ((1 + 2 * ε) * ζ) * Real.logb β Y ≤ ((s : ℝ) - 1 / 100) * Real.logb β Y :=
+      mul_le_mul_of_nonneg_right (by linarith only [h0, hζτ, hτ1, hs1]) hlogY0
+    have h2 : ((s : ℝ) - 1 / 100) * Real.logb β Y ≤ ((s : ℝ) - 1 / 100) * Real.logb β X :=
+      mul_le_mul_of_nonneg_left hlogYX (by linarith only [hs1])
+    rw [hlogN] at hHWlt hWle
+    linarith only [hHWlt, hWle, h1, h2]
+  have hUW : ((s : ℝ) - 1 / 100) * Real.logb β X ≤
+      ((csampUpperCount β Lstar ε (Y ^ ζ) * csampW β ε (Y ^ ζ) : ℕ) : ℝ) := by
+    have hW0r : (0 : ℝ) < csampW β ε (Y ^ ζ) := by exact_mod_cast hW1
+    have hU : Lstar * Real.logb (csampQ β ε (Y ^ ζ)) (Y ^ ζ) ≤
+        (csampUpperCount β Lstar ε (Y ^ ζ) : ℝ) := Nat.le_ceil _
+    rw [csmp3_logb_Q hP hW1, hlogN] at hU
+    have e1 : ((csampUpperCount β Lstar ε (Y ^ ζ) * csampW β ε (Y ^ ζ) : ℕ) : ℝ) =
+        (csampUpperCount β Lstar ε (Y ^ ζ) : ℝ) * csampW β ε (Y ^ ζ) := by push_cast; ring
+    rw [e1]
+    have h1 : Lstar * (ζ * Real.logb β Y / csampW β ε (Y ^ ζ)) * csampW β ε (Y ^ ζ) =
+        Lstar * ζ * Real.logb β Y := by field_simp
+    have h2 := mul_le_mul_of_nonneg_right hU hW0r.le
+    have h3 : 2 * (s : ℝ) * Real.logb β Y ≤ Lstar * ζ * Real.logb β Y :=
+      mul_le_mul_of_nonneg_right hLs hlogY0
+    have h4 : (s : ℝ) * Real.logb β X ≤ s * (2 * Real.logb β Y) :=
+      mul_le_mul_of_nonneg_left hlogX2 (by linarith only [hs1])
+    linarith only [h1, h2, h3, h4, hlogX]
+  have hcnt : ((clocUpperCount (ccharShape β s hP1 1 (Or.inl rfl) S.card jstar υ Lstar 1 2 1 1
+      hυ hL) ε (Y ^ ζ) : ℕ) : ℝ) ≤ Lstar * (2 / ε) + 1 := by
+    have h1 : clocUpperCount (ccharShape β s hP1 1 (Or.inl rfl) S.card jstar υ Lstar 1 2 1 1
+        hυ hL) ε (Y ^ ζ) ≤ csampUpperCount β Lstar ε (Y ^ ζ) := Nat.sub_le _ _
+    have h1' : ((clocUpperCount (ccharShape β s hP1 1 (Or.inl rfl) S.card jstar υ Lstar 1 2 1 1
+        hυ hL) ε (Y ^ ζ) : ℕ) : ℝ) ≤ (csampUpperCount β Lstar ε (Y ^ ζ) : ℝ) := by
+      exact_mod_cast h1
+    have hlq0 : 0 ≤ Lstar * Real.logb (csampQ β ε (Y ^ ζ)) (Y ^ ζ) :=
+      mul_nonneg hLs0.le (le_trans (by positivity) hlogQlo)
+    have h2 := Nat.ceil_lt_add_one hlq0
+    have h3 : Lstar * Real.logb (csampQ β ε (Y ^ ζ)) (Y ^ ζ) ≤ Lstar * (2 / ε) :=
+      mul_le_mul_of_nonneg_left hlogQ hLs0.le
+    have h4 : (csampUpperCount β Lstar ε (Y ^ ζ) : ℝ) =
+        (⌈Lstar * Real.logb (csampQ β ε (Y ^ ζ)) (Y ^ ζ)⌉₊ : ℝ) := rfl
+    linarith only [h1', h2, h3, h4]
+  have hbig1 : 8 * (2 * ((csmp4A P s : ℝ) / (csmp4Bp P * (c : ℝ)))) * Cξ ≤ Y ^ (ζ / 4) := by
+    have h := csmp4_le_rpow_of (mul_nonneg (mul_nonneg (by norm_num) hlc0.le) hCξ.le)
+      (by positivity) hYb1
+    have e : 8 * (2 * ((csmp4A P s : ℝ) / (csmp4Bp P * (c : ℝ)))) * Cξ = 16 * lc0 * Cξ := by
+      rw [hlc0_def]; ring
+    rw [e]; exact h
+  have hbig2 : 1 ≤ (csmp4A P s : ℝ) / (csmp4Bp P * (c : ℝ)) / 2 ^ d * cξ * Y ^ (ζ / 4) := by
+    have h := csmp4_le_rpow_of (div_nonneg (by positivity) (mul_pos hlc0 hcξ).le)
+      (by positivity) hYb2
+    have hp : 0 < lc0 / 2 ^ d * cξ := mul_pos (div_pos hlc0 (by positivity)) hcξ
+    have e : (csmp4A P s : ℝ) / (csmp4Bp P * (c : ℝ)) = lc0 := rfl
+    rw [e]
+    calc (1 : ℝ) = lc0 / 2 ^ d * cξ * (2 ^ d / (lc0 * cξ)) := by
+          field_simp
+      _ ≤ _ := mul_le_mul_of_nonneg_left h hp.le
+  have hwmY : 3 * (Y ^ ζ) ^ (3 : ℝ) * Y ^ (2 * τ) ≤ Y := by
+    have h3 : (3 : ℝ) ≤ Y ^ (1 / 2 : ℝ) := csmp4_le_rpow_of (by norm_num) (by norm_num) (by
+      rw [show (1 : ℝ) / (1 / 2) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
+      linarith only [hY9])
+    have h1 : (Y ^ ζ) ^ (3 : ℝ) * Y ^ (2 * τ) = Y ^ (3 * ζ + 2 * τ) := by
+      rw [← Real.rpow_mul hY0.le, ← Real.rpow_add hY0]; ring_nf
+    have h2 : Y ^ (3 * ζ + 2 * τ) ≤ Y ^ (1 / 2 : ℝ) :=
+      Real.rpow_le_rpow_of_exponent_le hY1 (by linarith only [hζτ, hτ1])
+    have h4 : Y ^ (1 / 2 : ℝ) * Y ^ (1 / 2 : ℝ) = Y := by
+      rw [← Real.rpow_add hY0]; norm_num
+    have h5 : 0 ≤ Y ^ (1 / 2 : ℝ) := Real.rpow_nonneg hY0.le _
+    calc 3 * (Y ^ ζ) ^ (3 : ℝ) * Y ^ (2 * τ) = 3 * Y ^ (3 * ζ + 2 * τ) := by rw [mul_assoc, h1]
+      _ ≤ 3 * Y ^ (1 / 2 : ℝ) := by linarith only [h2]
+      _ ≤ Y ^ (1 / 2 : ℝ) * Y ^ (1 / 2 : ℝ) := mul_le_mul_of_nonneg_right h3 h5
+      _ = Y := h4
+  have hrep := csmp4_typeI_long hP hcode c hc P hPI hP1 hlead S k hυ hL jstar b θ Q₀ hQ₀ m₁ hm₁
+    (X := X) (Y := Y) (N := Y ^ ζ) rfl hε hε1.le hXY hY1 hXY2 Jf Anat L hAY hLY hAL hsub hdiff
+    hDst1 bad htr hYnn hw hPLH (abs_nonneg Cw) hcw read cellBad hvol' hread hκ hcξ hCξ hcell
+    hδsp hsp hRmono (by linarith only [hYx₀]) hCR0 hCR hjjJ hYJS hT1 hTN hDstN hA1H hW0 hr₀
+    hQ2 hQN hNQ hNHW hHW hUW hcnt hYL₀ hbig1 hbig2 hwmY hζ0 (by linarith only [hζτ, hτ1])
+    hζK5 hτ1 hεd hεκ hms
+  refine csmp4_rep_mono hrep ?_
+  exact csmp4_final_I hY1 rfl hCbox hC2 hC3 (le_trans (min_le_left _ _) (min_le_left _ _))
+    (le_trans (min_le_left _ _) (min_le_right _ _))
+    (le_trans (min_le_right _ _) (min_le_left _ _)) hcerr_half
+
+
+
+
+end GelfondSarnak.PisotNumeration

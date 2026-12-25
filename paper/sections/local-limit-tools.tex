@@ -1,0 +1,196 @@
+\subsection{From a finite model to a point probability}
+\label{a:local-tools}
+
+A point probability requires three estimates at different
+scales. A finite chain identifies the mean and variance and controls
+high moments. Comparison of selected inner digits transfers those
+moments to integer or prime inputs. A large-frequency bound then
+makes Fourier inversion local near the resonances. The hypotheses of
+these three steps are stated separately below, so they can be checked
+for each reading without repeating any analytic argument.
+
+The central comparison keeps a selector: in one application it is a
+complex resonance character, in another an indicator of a residue
+class. Its average can be zero. The inversion consequently works with
+the original subprobability masses throughout. The arithmetic work
+is concentrated in proving the moment comparisons and the full-torus
+bound; Appendix~\ref{cllt:appendix} supplies those checks for the
+Pisot, Ostrowski, block, mixed and complete golden-ratio models.
+
+\begin{lemma}[One finite Markov estimate]\label{a:markov-moments}
+Let a finite directed graph with nonempty vertex set have edge
+probabilities $p(e)>0$ with row sums one, and suppose that its vertex transition matrix $P$ is primitive.
+Give each edge $e:i\to j$ a fixed real reward $g(e)$. With stationary
+row $\pi$, define
+\[
+ a_i=\sum_{e:i\to j}p(e)g(e),\qquad
+ \mu=\pi a,\qquad (I-P)h=a-\mu\mathbf1,\quad \pi h=0,
+\]
+\begin{equation}\label{a:markov-variance}
+ v=\sum_i\pi_i\sum_{e:i\to j}p(e)
+                 \big(g(e)-\mu+h_j-h_i\big)^2.
+\end{equation}
+For $Z_n=\sum_{k=1}^n(g(e_k)-\mu)$ there are constants $C\ge1$,
+$0<\rho<1$ and a fixed complex neighborhood of zero such that,
+uniformly over all initial probability rows,
+\begin{align}
+ \E|Z_n|^{2r}&\le4(Cn)^r r! \qquad(n,r\ge1),
+                                      \label{a:markov-even}\\
+ \E\exp(zZ_n)&=(1+O(|z|))
+       \exp\big(n(vz^2/2+O(|z|^3))\big)+O(|z|\rho^n).
+                                      \label{a:markov-mgf}
+\end{align}
+The constants depend only on the finite graph and rewards. The variance
+$v$ vanishes exactly when $g(e)-\mu=h_i-h_j$ on every edge.
+\end{lemma}
+\begin{proof}
+Primitivity makes $I-P$ invertible on the $\pi$-mean-zero subspace.
+Writing $X_k$ for the vertex after edge $k$ gives
+\[
+ Z_n=h_{X_0}-h_{X_n}+
+       \sum_{k=1}^n\big(g(e_k)-\mu+h_{X_k}-h_{X_{k-1}}\big).
+\]
+The last summands are bounded martingale differences. If their absolute
+values and the endpoint term are at most $A\ge1$, conditional convexity
+bounds their real exponential moments by
+$\cosh(Az)\le\exp(A^2z^2/2)$. Successive conditioning gives the tail
+$2\exp(-u^2/(2nA^2))$ for their sum. Integrating this tail and including
+the bounded endpoint term proves \eqref{a:markov-even}, for example
+with $C=16A^2$.
+
+Let $P(z)_{ij}=\sum_{e:i\to j}p(e)\exp(z(g(e)-\mu))$.
+Its simple eigenvalue $\lambda(z)$ through one and its spectral
+projection are analytic near zero. All other eigenvalues lie in a
+fixed disc of radius $\rho<\inf|\lambda(z)|$ after shrinking that
+neighborhood. The resolvent formula for the remaining powers gives
+an error $O(|z|\rho^n)$: that part annihilates $\mathbf1$ at $z=0$.
+The projection factor for any initial probability row is $1+O(|z|)$,
+uniformly since there are finitely many starting vertices.
+Differentiating the eigenvector equation with normalization $\pi b(z)=1$
+gives $\lambda'(0)=0$ and $b'(0)=h$. Consequently
+\[
+ \lambda''(0)=\sum_i\pi_i\sum_{e:i\to j}p(e)
+           \big((g(e)-\mu)^2+2(g(e)-\mu)h_j\big)=v.
+\]
+For the last equality expand \eqref{a:markov-variance}, use stationarity
+and $(I-P)h=a-\mu\mathbf1$. Thus
+$\log\lambda(z)=vz^2/2+O(|z|^3)$, proving
+\eqref{a:markov-mgf}. Positivity of every $\pi_i p(e)$ proves the
+last assertion directly from \eqref{a:markov-variance}.
+\end{proof}
+
+\begin{lemma}[Central comparison with a selector]
+\label{a:central-comparison}
+Let $X,Y$ be real random variables on possibly different probability
+spaces, let $|\chi|\le1$ on the space of $X$, and let $|a|\le1$.
+Let $r\ge1$ be an integer and $|\E\chi-a|\le\Delta_0$. Suppose
+\[
+ |\E(\chi X^j)-a\E Y^j|\le\Delta_j\quad(1\le j<2r),\qquad
+ \E|Y|^{2r}\le M_{2r},\qquad
+ |\E X^{2r}-\E Y^{2r}|\le\Delta_{2r}.
+\]
+Then, for every real $t$,
+\begin{equation}\label{a:central-error}
+ \big|\E(\chi\e(tX))-a\E\e(tY)\big|
+ \le\Delta_0+\sum_{j=1}^{2r-1}\frac{(2\pi|t|)^j\Delta_j}{j!}
+       +\frac{(2\pi|t|)^{2r}}{(2r)!}
+                              (2M_{2r}+\Delta_{2r}).
+\end{equation}
+In particular, fix $K,M,C,c>0$ and let $L\to\infty$.
+Suppose $M_{2r}\le4(CL)^r r!$. For any sufficiently large fixed
+$C_1$, assume that the moment errors through $2r=2\lceil C_1\log L\rceil$
+obey either
+\[
+ \Delta_j\le(CL)^j\exp(-c(\log L)^3)
+ \quad\hbox{or}\quad
+ \Delta_j\le L^{j/2}
+       \exp\big(-c(\log L)^2/\log\log L\big).
+\]
+The same alternative must hold for the unweighted even moment.
+Uniformly for $|t|\le T=K\sqrt{\log L/L}$, the left side of
+\eqref{a:central-error} is $O(\Delta_0+|t|L^{-M})$.
+When $a=\E\chi$ one takes $\Delta_0=0$.
+For a fixed-dimensional vector the statement applies to each direction
+$X=\sum_i b_iX_i$, $Y=\sum_i b_iY_i$, $|b_i|\le1$, provided all
+displayed hypotheses hold uniformly in that direction.
+\end{lemma}
+\begin{proof}
+Use the Taylor polynomial of $\exp(2\pi\mathrm itx)$ through degree
+$2r-1$. Its integral remainder on the imaginary axis is bounded by
+$(2\pi|tx|)^{2r}/(2r)!$. The constant term costs at most $\Delta_0$. Apply the
+moment comparisons to the other polynomial terms, use $|\chi|,|a|\le1$
+on the two remainders, and use the unweighted even moment for $X$.
+This proves \eqref{a:central-error}, also when $a=0$.
+
+For the stated consequence choose $r=\lceil C_1\log L\rceil$, where
+$C_1$ depends on $K,M,C$ and is large enough that
+$(4\pi^2 eCK^2/C_1)^r\le L^{-M-3}$.
+The model remainder is at most
+$8(4\pi^2 eCLT^2/r)^r(|t|/T)^{2r}$, hence is
+$O(|t|L^{-M})$. In the first error regime the finite Taylor sum,
+after taking out $|t|$, has size
+$\exp(O((\log L)^2)-c(\log L)^3)$. In the second it is bounded
+by $O(\sqrt L)\exp(2\pi T\sqrt L-c(\log L)^2/\log\log L)$.
+Both are smaller than every fixed negative power of $L$; the even
+moment error has the same bound. The chosen $C_1$ is fixed before $L$ grows. This proves the consequence and its uniform
+directional version.
+\end{proof}
+
+\begin{lemma}[Local inversion on a fixed lattice]\label{a:lattice-inversion}
+Fix a dimension $d\ge1$ and integers $D_1,\ldots,D_d\ge1$.
+Let $\nu$ be a positive measure of mass at most one on an integer-valued
+vector $S\in\Z^d$. For a residue vector $r$ modulo the $D_i$, let
+$\nu_r=\mathbf1_{S\equiv r}\nu$ and $\rho_r=\nu_r(1)$.
+Suppose $L\ge3$, $m\in\R^d$, and a positive definite real symmetric
+matrix $\Sigma$ satisfies $c_0L I\le\Sigma\le C_0L I$.
+Fix $A,B,c>0$. On
+$\mathcal F=\prod_i[-1/(2D_i),1/(2D_i)]$ suppose, uniformly in $r$,
+\[
+ |\widehat\nu_r(t)|\le A L^B\exp(-cL\|t\|_\infty^2),
+ \qquad \widehat\nu_r(t)=\int\e(t\cdot S)\,d\nu_r.
+\]
+Fix $M>0$ and take $K$ sufficiently large in terms of these fixed data.
+Put $T=K\sqrt{\log L/L}$. Suppose $w,\delta\ge0$ and, for
+$\|t\|_\infty\le T$,
+\[
+ \widehat\nu_r(t)=\rho_r\e(t\cdot m)
+             \exp(-2\pi^2t^T\Sigma t)
+                        +O\big(A(w\|t\|_\infty+\delta)\big).
+\]
+Then uniformly for every $k\in\Z^d$,
+\begin{equation}\label{a:lattice-law}
+ \nu(S=k)=\frac{(\prod_iD_i)\rho_{[k]}}
+                  {(2\pi)^{d/2}\sqrt{\det\Sigma}}
+       \exp\!\left(-\tfrac12(k-m)^T\Sigma^{-1}(k-m)\right)
+       +O\big(wT^{d+1}+\delta T^d+L^{-M}\big).
+\end{equation}
+The constants are independent of $m,k,\rho_r$. In particular the
+formula includes empty residue classes without division by their mass.
+\end{lemma}
+\begin{proof}
+On the support of $\nu_{[k]}$, each $S_i-k_i$ is a multiple of $D_i$.
+Orthogonality on the indicated interval therefore gives the exact identity
+\[
+ \nu(S=k)=(\prod_iD_i)
+             \int_{\mathcal F}\widehat\nu_{[k]}(t)\e(-t\cdot k)\,dt.
+\]
+For all sufficiently large $L$ the central cube lies in $\mathcal F$.
+Outside it the first bound contributes $O(L^{B-cK^2})$; choose
+$cK^2>M+B+1$. The integrated central error is
+$O(wT^{d+1}+\delta T^d)$, by the volume of that cube.
+The bound $\Sigma\ge c_0LI$ permits extending its Gaussian integral
+to $\R^d$ at cost $O(L^{-M})$ after increasing $K$.
+The Gaussian Fourier transform then gives \eqref{a:lattice-law}.
+Boundedly many smaller values of $L$ are covered by increasing the
+constant. All estimates used the original masses, which proves the
+claimed uniformity.
+\end{proof}
+
+To check the off-center hypothesis one may instead use, on the full torus,
+\[
+ |\widehat\nu(t)|\le AL^B\exp(-cL\max_i\|D_it_i\|_{\T}^2).
+\]
+Finite Fourier expansion of $\mathbf1_{S\equiv r}$ has absolute
+coefficient mass one and preserves these distances. On $\mathcal F$
+they are at least $\|t\|_\infty$, giving the required bound for
+every $\nu_r$.

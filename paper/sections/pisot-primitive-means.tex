@@ -1,0 +1,89 @@
+The prime-limit formula requires ordinary means on fixed
+arithmetic progressions. The following finite-state argument supplies
+them for primitive substitution words, including word morphisms that
+erase letters.
+
+\begin{lemma}[Primitive progression means]\label{c:primitive-means}
+
+Let $\tau$ be a primitive substitution and let
+$\pi:\mathcal A^*\to\mathcal B^*$ be a word morphism,
+possibly erasing letters, which is not empty on every letter.
+For any one-sided point $v$ of the substitution subshift, put $w=\pi(v)$.
+Then $w$ is infinite. Every fixed cylinder applied to $T^nw$ has an
+ordinary mean on every fixed arithmetic progression. These averages
+have a uniform Cauchy property over the orbit closure, with the
+progression class adjusted under a shift. The limit need not be
+constant over the orbit closure.
+\end{lemma}
+\begin{proof}
+A nongrowing primitive system has one letter and periodic nonempty
+output. Otherwise pass to a power, still denoted by $\tau$, whose
+images contain every letter, have length at least two, and with
+$\tau(a_0)$ beginning in $a_0$. Its fixed point $v_*$ has the original
+language; put $w_*=\pi(v_*)$. Choose $c$ with $\pi(c)\ne\varnothing$.
+At a fixed height every substitution image contains $c$, so gaps
+between its occurrences are bounded by twice the maximum image length,
+in every point with this language. Hence every $\pi(v)$ is infinite.
+Each of its finite factors lies in $\pi(u)$ for a finite input factor
+$u$, which occurs in $v_*$. The output factor, including its offset
+inside the first nonempty image, therefore occurs in $w_*$. Thus
+$\pi(v)$ belongs to the orbit closure of $w_*$.
+
+Fix $D_1$. The incidence matrix acts on the finite vector
+$(|\pi\tau^m(a)|\bmod D_1)_a$. Choose $m_0,p$ so this vector is
+constant for $m_j=m_0+jp$, with all $W_j(a)=\pi\tau^{m_j}(a)$
+nonempty. Write $L_j(a)=|W_j(a)|$. For each occurrence
+$\tau^p(a)=ubu'$, the residue
+$\ell(u)=|\pi\tau^{m_j}(u)|\bmod D_1$ is independent of $j$;
+these are output lengths, so any earlier erasures are included.
+Moreover $\min L_{j+1}\ge2\min L_j$.
+
+On pairs $(a,r)$ draw the edge
+$(a,r)\to(b,r+\ell(u))$. A letter path back after this edge makes
+a loop with some residue increment; repeating that loop at most
+$D_1$ times returns to its source residue. Every edge consequently
+stays in one strongly connected component. Each component contains
+$(a_0,r)$ for some $r$, with a one-step loop from the initial $a_0$
+in $\tau^p(a_0)$. There is therefore a common length $q$ joining
+every ordered pair in each component.
+
+For a real cylinder $F$ of width $h_0$, let $u_j(a,r)$ be the sum of
+$F$ over starts $i+r\equiv0\pmod {D_1}$ whose entire cylinder lies
+in $W_j(a)$, divided by $L_j(a)$. Concatenation gives
+\[
+ u_{j+1}=P_ju_j+e_j,\qquad
+ \|e_j\|_\infty\ll_F(\min L_j)^{-1},
+\]
+where an occurrence edge has stochastic weight $L_j(b)/L_{j+1}(a)$.
+Each of the boundedly many output junctions omits at most $h_0-1$
+starts, also after erasure, since the blocks $W_j(b)$ are nonempty.
+Thus the errors are summable. With $H=\max_a|\tau^p(a)|$,
+\[
+ \min L_j\ge\max L_{j-1},\qquad
+ \max L_j\le H\max L_{j-1},\qquad
+ \max L_{j+1}\le H\max L_j.
+\]
+Every edge weight is consequently at least $H^{-2}$ after a harmless
+initial stage. Each $q$-step product has uniformly positive entries
+within each component. Subtracting a common mass in one column
+contracts the range by a fixed factor below one. Summable errors
+then force the range of $u_j$ on each component to zero. The maxima
+and minima have the same limit: adding or subtracting the remaining
+error tail makes them monotone. Apply this to real and imaginary
+parts for complex $F$.
+
+Fix a progression class in $w_*$. Every block in its $W_j$
+decomposition has a residue-labeled state in the same component:
+it occurs in some $\pi\tau^{m_j+kp}(a_0)$, and its occurrence path
+starts at the fixed root residue and records exactly its output
+starting residue. In an arbitrary interval the two incomplete end
+blocks cost $O(\max L_j)$; junctions cost $O_F(1)$ per block, of
+which there are at most the interval length divided by $\min L_j$.
+First let the interval length tend to infinity at fixed $j$, then
+let $j\to\infty$. This proves convergence uniformly in its origin.
+Multiply by $D_1$ to normalize by the number of progression terms.
+The finitely many origin residues give the uniform Cauchy property
+over all shifts. Since each finite average is continuous, this
+property passes to their closure, which contains every $\pi(v)$
+and its orbit closure by the initial language argument.
+\end{proof}

@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.pyc
+paper/*.aux
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.synctex.gz
+paper/.paper_build/
+lean/.lake/
+lean/.mathlib-cache/
+lean/.local-verification/

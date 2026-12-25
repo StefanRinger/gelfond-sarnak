@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the paper when using these results or their formalization."
+title: "Gelfond's problem for polynomials and Sarnak's conjecture for morphic sequences"
+authors:
+  - family-names: Ringer
+    given-names: Stefan
+repository-code: "https://github.com/StefanRinger/gelfond-sarnak"
+url: "https://github.com/StefanRinger/gelfond-sarnak"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+preferred-citation:
+  type: article
+  title: "Gelfond's problem for polynomials and Sarnak's conjecture for morphic sequences"
+  authors:
+    - family-names: Ringer
+      given-names: Stefan
+  year: 2026
+  url: "https://hexagonmath.org/abs/2612.02705"
+  notes: "Preprint, Hexagon 2612.02705, with an accompanying Lean 4 formalization."

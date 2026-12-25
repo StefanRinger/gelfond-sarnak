@@ -1,0 +1,71 @@
+Let $w=(w_0,\ldots,w_{q-1})$ be real digit weights with $w_0=0$. Define
+\begin{equation}\label{b:def-digit-weights}
+ f_w\left(\sum_{a\ge0}d_aq^a\right)=\sum_{a\ge0}w_{d_a},
+ \qquad \chi_w(n)=\e(f_w(n)).
+\end{equation}
+Set $w_q=w_1$. The carry defect of $w$ and its contraction parameter are
+\begin{equation}\label{b:mb-defect}
+ \begin{split}
+ D(w)&=\max_{1\le v<q}\|w_{v+1}-w_v-w_1\|,\\
+ \Gamma(w)&=\max_{1\le v<q}\bigl(2-|1+\e(w_{v+1}-w_v-w_1)|\bigr)
+          =2-2\cos(\pi D(w))\ge4D(w)^2.
+ \end{split}
+\end{equation}
+We call $w$ active if $D(w)>0$. The defect vanishes exactly when
+$\chi_w$ is a linear character. If it is zero, successive addition gives
+$w_v\equiv vw_1\pmod1$ for $1\le v\le q$; thus $(q-1)w_1\in\Z$ and
+$\chi_w(n)=\e(w_1n)$. Conversely, a linear character has zero defect.
+For scalar weights $w_v=v\theta$ one has $D(w)=\|(q-1)\theta\|$.
+
+\begin{lemma}[Dependent bases]\label{b:mb-class}
+Let the distinct bases in one multiplicative dependence class be
+$u^{k_1},\ldots,u^{k_r}$, where $u\ge2$, and put
+$L=\operatorname{lcm}(k_1,\ldots,k_r)$ and $q=u^L$.
+For real frequencies $\theta_k$, with zero frequencies at missing
+$k\mid L$, define
+\[
+             w_v=\sum_{k\mid L}\theta_k s_{u^k}(v)
+                         \qquad(0\le v<q).
+\]
+Then, for every nonnegative integer $n$,
+\begin{equation}\label{b:mb-blockidentity}
+       \prod_{k\mid L}\e(\theta_k s_{u^k}(n))=\chi_w(n),
+ \qquad
+       \max_{k\mid L}\|(u^k-1)\theta_k\|\le C_q D(w)
+\end{equation}
+with a constant depending only on the fixed bases. In particular the
+combined weight is active if and only if at least one original frequency
+is active in its own base.
+\end{lemma}
+\begin{proof}
+Writing $n=\sum_a d_aq^a$ breaks its base-$u$ expansion into blocks of
+$L$ places. Since $k\mid L$, these boundaries are also boundaries for
+base-$u^k$ digits, and
+$s_{u^k}(n)=\sum_a s_{u^k}(d_a)$. This proves the identity.
+
+For $1\le h\le L$ the explicit single-digit values, with the convention
+$w_q=w_1$ for $h=L$, give
+\begin{equation}\label{b:mb-divisoridentity}
+ w_{u^h}-u w_{u^{h-1}}
+          =\sum_{\substack{k\mid L\\k\mid h}}(1-u^k)\theta_k.
+\end{equation}
+Successive addition in
+\eqref{b:mb-defect} gives $\|w_v-vw_1\|\le qD(w)$ for $1\le v\le q$.
+Consequently the left side of \eqref{b:mb-divisoridentity} has distance
+$O_q(D(w))$ from the integers. Induct on $h$, subtracting the terms
+at proper divisors, to obtain the second assertion of
+\eqref{b:mb-blockidentity}. If all the original defects vanish, each
+original character is linear in $n$, and so is their product. This proves
+the last assertion.
+\end{proof}
+
+Every finite list of integer bases splits into such classes. Represent a
+base by its vector of prime exponents; proportional vectors form a
+class, and division by their common primitive integer vector gives $u$.
+The representatives $u^L$ of distinct classes are pairwise
+multiplicatively independent. If a position does not occur in one of the
+bases, insert the frequency zero there before applying
+Lemma~\ref{b:mb-class}. For arbitrary digit weights in dependent bases the
+same blocking gives $w_v=\sum_k f_{w^{(k)}}(v)$ and the product identity.
+The gain is then measured by the defect of the combined weight; the lower
+bound by the original defects is special to scalar weights.

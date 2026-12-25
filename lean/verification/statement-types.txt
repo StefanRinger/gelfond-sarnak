@@ -1,0 +1,2899 @@
+Public statement types
+
+GelfondSarnak/PaperAudit.lean:12:0: GelfondSarnak.Paper.masterA : GelfondSarnak.ArithmeticTools.MasterAStatement
+
+GelfondSarnak/PaperAudit.lean:15:0: GelfondSarnak.Paper.masterB : (∀ (data : GelfondSarnak.Targets.MainData), GelfondSarnak.Targets.MainConclusion data) ∧
+  ∀ (bases : GelfondSarnak.Targets.DistinctBases) (modulus : Fin bases.count → ℕ),
+    (∀ (i : Fin bases.count), 2 ≤ modulus i) →
+      (∀ (i : Fin bases.count), (modulus i).Coprime (bases.base i - 1)) →
+        ∀ (α : ℚ),
+          0 < α →
+            ∀ (β : ℝ),
+              ∃ eta C N₀,
+                0 < eta ∧
+                  0 < C ∧
+                    2 ≤ N₀ ∧
+                      ∀ (N : ℕ),
+                        N₀ ≤ N →
+                          ∀ (word : (i : Fin bases.count) → ZMod (modulus i)),
+                            |↑{n ∈ Finset.Icc 1 N |
+                                          GelfondSarnak.Targets.nonnegativeArgument (fun x => ↑α * x + β) n ∧
+                                            ∀ (i : Fin bases.count),
+                                              ↑(GelfondSarnak.Targets.floorDigitSum (bases.base i) (fun x => ↑α * x + β)
+                                                    n) =
+                                                word i}.card -
+                                    ↑N * ∏ i, (↑(modulus i))⁻¹| ≤
+                                C * (↑N).rpow (1 - eta) ∧
+                              |↑{n ∈ Finset.Icc 1 N |
+                                          Nat.Prime n ∧
+                                            GelfondSarnak.Targets.nonnegativeArgument (fun x => ↑α * x + β) n ∧
+                                              ∀ (i : Fin bases.count),
+                                                ↑(GelfondSarnak.Targets.floorDigitSum (bases.base i)
+                                                      (fun x => ↑α * x + β) n) =
+                                                  word i}.card -
+                                    ↑(GelfondSarnak.Targets.primeCount N) * ∏ i, (↑(modulus i))⁻¹| ≤
+                                C * (↑N).rpow (1 - eta) / Real.log ↑N
+
+GelfondSarnak/PaperAudit.lean:18:0: GelfondSarnak.Paper.dependentBases : (∀ {u L : ℕ},
+    2 ≤ u →
+      0 < L →
+        ∀ (θ : ℕ → ℝ) (n : ℕ),
+          ∏ k ∈ L.divisors, GelfondSarnak.e (θ k * ↑(GelfondSarnak.digitSum (u ^ k) n)) =
+            GelfondSarnak.digitCharacter (u ^ L) (GelfondSarnak.combinedWeight u L θ) n) ∧
+  (∀ {u L k : ℕ},
+      2 ≤ u →
+        0 < L →
+          ∀ (θ : ℕ → ℝ),
+            k ∈ L.divisors →
+              GelfondSarnak.circleNorm ((↑u ^ k - 1) * θ k) ≤
+                GelfondSarnak.mergingConstant u L *
+                  GelfondSarnak.digitDefect (u ^ L) (GelfondSarnak.combinedWeight u L θ)) ∧
+    ∀ {u L : ℕ},
+      2 ≤ u →
+        0 < L →
+          ∀ (θ : ℕ → ℝ),
+            0 < GelfondSarnak.carryDefect (u ^ L) (GelfondSarnak.combinedWeight u L θ) ↔
+              ∃ k ∈ L.divisors, 0 < GelfondSarnak.circleNorm ((↑u ^ k - 1) * θ k)
+
+GelfondSarnak/PaperAudit.lean:21:0: GelfondSarnak.Paper.digitalEstimate : (∀ (data : GelfondSarnak.Targets.GlobalData)
+    (input : GelfondSarnak.Targets.AdmissibleInput), GelfondSarnak.Targets.GlobalConclusion data input) ∧
+  ∀ (data : GelfondSarnak.Targets.GlobalData) (degree : ℕ),
+    2 ≤ degree →
+      ∀ (leadingLower coefficientPower : ℝ),
+        0 < leadingLower →
+          0 < coefficientPower →
+            GelfondSarnak.Targets.CoefficientUniformConclusion data degree leadingLower coefficientPower
+
+GelfondSarnak/PaperAudit.lean:24:0: GelfondSarnak.Paper.allModuli : ∀ (data : GelfondSarnak.Targets.AllModuliData),
+  GelfondSarnak.Targets.AllModuliConclusion data
+
+GelfondSarnak/PaperAudit.lean:27:0: GelfondSarnak.Paper.digitSumNormality : ∀ (input : GelfondSarnak.Targets.AdmissibleInput) (q m : ℕ) (hq : 2 ≤ q)
+  (hm : 2 ≤ m),
+  (GelfondSarnak.Targets.WordNormal (GelfondSarnak.Transfer.digitResidueSequence input.eval q m) ↔ m.Coprime (q - 1)) ∧
+    (GelfondSarnak.Targets.PrimeWordNormal (GelfondSarnak.Transfer.digitResidueSequence input.eval q m) ↔
+        m.Coprime (q - 1)) ∧
+      ∀ (hcop : m.Coprime (q - 1)) (length : ℕ) (hlength : 1 ≤ length),
+        GelfondSarnak.Targets.MainConclusion
+          ((GelfondSarnak.Targets.singleMainData input q m hq hm hcop).withWordLength length hlength)
+
+GelfondSarnak/PaperAudit.lean:30:0: GelfondSarnak.Paper.fewWords : ∀ (modulus degree length : ℕ) [inst : NeZero modulus],
+  2 ≤ modulus →
+    1 ≤ length →
+      (GelfondSarnak.Transfer.polynomialResidueWordFinset modulus degree length).card ≤
+        (7 * modulus * length * (length + 1) ^ degree) ^ (degree + 1)
+
+GelfondSarnak/PaperAudit.lean:33:0: GelfondSarnak.Paper.growingModuli : GelfondSarnak.Supplements.GrowingModuliStatement
+
+GelfondSarnak/PaperAudit.lean:36:0: GelfondSarnak.Paper.rudinShapiro : (∀ (input : GelfondSarnak.Targets.AdmissibleInput) (length : ℕ),
+    ∃ eta C threshold,
+      0 < eta ∧
+        0 < C ∧
+          2 ≤ threshold ∧
+            ∀ (N : ℕ),
+              threshold ≤ N →
+                ∀ (word : Fin length → Bool),
+                  |↑(GelfondSarnak.Automata.RudinShapiro.wordCount input word N Bool.false) - ↑N * (2 ^ length)⁻¹| ≤
+                      C * ↑N ^ (1 - eta) ∧
+                    |↑(GelfondSarnak.Automata.RudinShapiro.wordCount input word N Bool.true) -
+                          ↑(GelfondSarnak.Targets.primeCount N) * (2 ^ length)⁻¹| ≤
+                      C * ↑N ^ (1 - eta) / Real.log ↑N) ∧
+  ∀ (input : GelfondSarnak.Targets.AdmissibleInput) (length : ℕ) (word : Fin length → Bool),
+    Filter.Tendsto (fun N => ↑(GelfondSarnak.Automata.RudinShapiro.wordCount input word N Bool.false) / ↑N) Filter.atTop
+        (nhds (2 ^ length)⁻¹) ∧
+      Filter.Tendsto
+        (fun N =>
+          ↑(GelfondSarnak.Automata.RudinShapiro.wordCount input word N Bool.true) /
+            ↑(GelfondSarnak.Targets.primeCount N))
+        Filter.atTop (nhds (2 ^ length)⁻¹)
+
+GelfondSarnak/PaperAudit.lean:39:0: @GelfondSarnak.Paper.digitLocalLimit : ∀ {q : ℕ} (hq : 2 ≤ q) (P : Polynomial ℝ),
+  2 ≤ P.natDegree →
+    0 < P.leadingCoeff →
+      GelfondSarnak.LocalLimit.IsIntValuedOnNat P →
+        ∀ (d : ℕ),
+          1 ≤ d →
+            ∀ (aProg : ℤ) (primeStarts : Bool),
+              ∃ K,
+                0 < K ∧
+                  ∀ᶠ (N : ℕ) in Filter.atTop,
+                    ∀ (k : ℤ),
+                      |GelfondSarnak.LocalLimit.originalDigitSumCount q P N primeStarts d aProg k -
+                            (↑q - 1) *
+                                  GelfondSarnak.LocalLimit.originalResonanceCount P N primeStarts d aProg (q - 1) k /
+                                √(2 * Real.pi * GelfondSarnak.LocalLimit.varQ q *
+                                    GelfondSarnak.LocalLimit.lltLength q P.natDegree N) *
+                              Real.exp
+                                (-(↑k -
+                                        GelfondSarnak.LocalLimit.muQ q *
+                                          GelfondSarnak.LocalLimit.lltLength q P.natDegree N) ^
+                                      2 /
+                                  (2 * GelfondSarnak.LocalLimit.varQ q *
+                                    GelfondSarnak.LocalLimit.lltLength q P.natDegree N))| ≤
+                        K * ↑(GelfondSarnak.Targets.mainBaseline N primeStarts) *
+                            Real.log (GelfondSarnak.LocalLimit.lltLength q P.natDegree N) ^ 4 /
+                          GelfondSarnak.LocalLimit.lltLength q P.natDegree N
+
+GelfondSarnak/PaperAudit.lean:42:0: @GelfondSarnak.Paper.automaticOrbit : ∀ {t : ℕ} (pres : Fin t → GelfondSarnak.AutomaticOrbits.AutPres)
+  (P : Polynomial ℚ),
+  GelfondSarnak.PisotNumeration.IntegerValued P →
+    (∀ (n : ℕ), 1 ≤ n → 0 ≤ Polynomial.eval (↑n) P) →
+      ∀ (w : GelfondSarnak.Targets.ArithmeticWeight),
+        w = GelfondSarnak.Targets.ArithmeticWeight.moebius ∨ w = GelfondSarnak.Targets.ArithmeticWeight.liouville →
+          ∀ (f : (ℕ → Fin t → ℂ) → ℂ),
+            ContinuousOn f
+                (GelfondSarnak.AutomaticOrbits.tupleOrbClosure (GelfondSarnak.AutomaticOrbits.tupleSeq pres)) →
+              ∀ (ε : ℝ),
+                0 < ε →
+                  ∃ X₀,
+                    ∀ (X : ℝ),
+                      X₀ ≤ X →
+                        ∀
+                          x ∈
+                            GelfondSarnak.AutomaticOrbits.tupleOrbClosure (GelfondSarnak.AutomaticOrbits.tupleSeq pres),
+                          ∀ (m₁ m₂ : ℕ),
+                            1 ≤ m₁ →
+                              ↑m₂ ≤ X →
+                                ‖∑ n ∈ Finset.Icc m₁ m₂,
+                                      ↑(w.value n) *
+                                        f fun i => x ((GelfondSarnak.PisotNumeration.intEval P n).toNat + i)‖ ≤
+                                  ε * X
+
+GelfondSarnak/PaperAudit.lean:45:0: @GelfondSarnak.Paper.automaticRate : ∀ {t : ℕ} (pres : Fin t → GelfondSarnak.AutomaticOrbits.AutPres)
+  (P : Polynomial ℚ),
+  GelfondSarnak.PisotNumeration.IntegerValued P →
+    (∀ (n : ℕ), 1 ≤ n → 0 ≤ Polynomial.eval (↑n) P) →
+      ∃ κ η C,
+        0 < κ ∧
+          0 < η ∧
+            0 < C ∧
+              ∀ (X : ℝ),
+                2 ≤ X →
+                  ∀ (f : (ℕ → Fin t → ℂ) → ℂ) (M ω : ℝ),
+                    (∀ x ∈ GelfondSarnak.AutomaticOrbits.tupleOrbClosure (GelfondSarnak.AutomaticOrbits.tupleSeq pres),
+                        ‖f x‖ ≤ M) →
+                      (∀
+                          x ∈
+                            GelfondSarnak.AutomaticOrbits.tupleOrbClosure (GelfondSarnak.AutomaticOrbits.tupleSeq pres),
+                          ∀
+                            y ∈
+                              GelfondSarnak.AutomaticOrbits.tupleOrbClosure
+                                (GelfondSarnak.AutomaticOrbits.tupleSeq pres),
+                            (∀ j < ⌊X ^ κ⌋₊, x j = y j) → ‖f x - f y‖ ≤ ω) →
+                        ∀
+                          x ∈
+                            GelfondSarnak.AutomaticOrbits.tupleOrbClosure (GelfondSarnak.AutomaticOrbits.tupleSeq pres),
+                          ∀ (w : GelfondSarnak.Targets.ArithmeticWeight),
+                            w = GelfondSarnak.Targets.ArithmeticWeight.moebius ∨
+                                w = GelfondSarnak.Targets.ArithmeticWeight.liouville →
+                              ∀ (m₁ m₂ : ℕ),
+                                1 ≤ m₁ →
+                                  ↑m₂ ≤ X →
+                                    ‖∑ n ∈ Finset.Icc m₁ m₂,
+                                          ↑(w.value n) *
+                                            f fun i => x ((GelfondSarnak.PisotNumeration.intEval P n).toNat + i)‖ ≤
+                                      C * M * X ^ (1 - η) + X * ω
+
+GelfondSarnak/PaperAudit.lean:48:0: GelfondSarnak.Paper.automaticPrime : GelfondSarnak.AutomaticOrbits.AutomaticPrimeStatement ∧
+  GelfondSarnak.AutomaticOrbits.AutPrimitiveCylMeansStatement
+
+GelfondSarnak/PaperAudit.lean:51:0: GelfondSarnak.Paper.automaticPrimeRate : GelfondSarnak.AutomaticOrbits.AutomaticPrimeRateStatement
+
+GelfondSarnak/PaperAudit.lean:54:0: GelfondSarnak.Paper.aperiodicOrbit : (∀ (t : ℕ) (pres : Fin t → GelfondSarnak.AutomaticOrbits.AutPres)
+    (P : Polynomial ℚ),
+    GelfondSarnak.PisotNumeration.IntegerValued P →
+      (∀ (n : ℕ), 1 ≤ n → 0 ≤ Polynomial.eval (↑n) P) →
+        ∀ (u : ℕ → ℂ),
+          GelfondSarnak.Morphic.CoprimeMultiplicative u →
+            GelfondSarnak.Morphic.ProgressionAperiodic u →
+              ∀ (f : (ℕ → Fin t → ℂ) → ℂ),
+                ContinuousOn f
+                    (GelfondSarnak.AutomaticOrbits.tupleOrbClosure (GelfondSarnak.AutomaticOrbits.tupleSeq pres)) →
+                  ∀ (ε : ℝ),
+                    0 < ε →
+                      ∃ X₀,
+                        ∀ (X : ℝ),
+                          X₀ ≤ X →
+                            ∀
+                              x ∈
+                                GelfondSarnak.AutomaticOrbits.tupleOrbClosure
+                                  (GelfondSarnak.AutomaticOrbits.tupleSeq pres),
+                              ∀ (m₁ m₂ : ℕ),
+                                1 ≤ m₁ →
+                                  ↑m₂ ≤ X →
+                                    ‖∑ n ∈ Finset.Icc m₁ m₂,
+                                          u n * f fun i => x ((GelfondSarnak.PisotNumeration.intEval P n).toNat + i)‖ ≤
+                                      ε * X) ∧
+  ∀ (q : ℕ),
+    2 ≤ q →
+      ∀ (g : ℕ → ℂ),
+        GelfondSarnak.Morphic.BoundedSeq g →
+          GelfondSarnak.AutomaticOrbits.StronglyQMultiplicative q g → GelfondSarnak.PisotNumeration.CXStmtOrbQual g
+
+GelfondSarnak/PaperAudit.lean:57:0: @GelfondSarnak.Paper.admissibleDensities : ∀ {A : Type u_1} {S : Type u_2} [Finite S] {q : ℕ},
+  2 ≤ q →
+    ∀ (start : S) (step : S → ℕ → S) (out : S → A) (a : ℕ → A),
+      ((∀ (n : ℕ), a n = out (List.foldl step start (q.digits n))) ∨
+          ∀ (n : ℕ), a n = out (List.foldl step start (q.digits n).reverse)) →
+        ∀ (α : A) {scale c : ℝ},
+          0 < scale →
+            1 < c →
+              (∀ (z : ℤ), c ≠ ↑z) →
+                (∃ d,
+                    Filter.Tendsto (fun x => (∑ n ∈ Finset.Icc 1 ⌊x⌋₊ with a n = α, 1 / ↑n) / Real.log x) Filter.atTop
+                        (nhds d) ∧
+                      Filter.Tendsto
+                          (fun x => (∑ ℓ ∈ Finset.Icc 1 ⌊x⌋₊ with a ⌊scale * ↑ℓ ^ c⌋₊ = α, 1 / ↑ℓ) / Real.log x)
+                          Filter.atTop (nhds d) ∧
+                        Filter.Tendsto
+                          (fun x =>
+                            (∑ ℓ ∈ Finset.Icc 1 ⌊x⌋₊ with a ⌊scale * ↑(Nat.nth Nat.Prime (ℓ - 1)) ^ c⌋₊ = α, 1 / ↑ℓ) /
+                              Real.log x)
+                          Filter.atTop (nhds d)) ∧
+                  (∀ (d : ℝ),
+                      Filter.Tendsto (fun x => ↑{ℓ ∈ Finset.Icc 1 ⌊x⌋₊ | a ⌊scale * ↑ℓ ^ c⌋₊ = α}.card / x) Filter.atTop
+                          (nhds d) ↔
+                        Filter.Tendsto (fun x => ↑{n ∈ Finset.Icc 1 ⌊x⌋₊ | a n = α}.card / x) Filter.atTop (nhds d)) ∧
+                    (∀ (d : ℝ),
+                        (Filter.Tendsto
+                              (fun x =>
+                                ↑{ℓ ∈ Finset.Icc 1 ⌊x⌋₊ | a ⌊scale * ↑(Nat.nth Nat.Prime (ℓ - 1)) ^ c⌋₊ = α}.card / x)
+                              Filter.atTop (nhds d) ↔
+                            Filter.Tendsto (fun x => ↑{n ∈ Finset.Icc 1 ⌊x⌋₊ | a n = α}.card / x) Filter.atTop
+                              (nhds d)) ∧
+                          (Filter.Tendsto
+                              (fun x =>
+                                ↑{p ∈ Finset.Icc 1 ⌊x⌋₊ | Nat.Prime p ∧ a ⌊scale * ↑p ^ c⌋₊ = α}.card /
+                                  ↑⌊x⌋₊.primeCounting)
+                              Filter.atTop (nhds d) ↔
+                            Filter.Tendsto (fun x => ↑{n ∈ Finset.Icc 1 ⌊x⌋₊ | a n = α}.card / x) Filter.atTop
+                              (nhds d))) ∧
+                      Filter.Tendsto
+                          (fun N =>
+                            (↑{n ∈ Finset.Icc 1 N | a ⌊scale * ↑n ^ c⌋₊ = α}.card -
+                                1 / (c * scale ^ (1 / c)) *
+                                  ∑ m ∈ Finset.Icc 1 ⌊scale * ↑N ^ c⌋₊ with a m = α, ↑m ^ (1 / c - 1)) /
+                              ↑N)
+                          Filter.atTop (nhds 0) ∧
+                        Filter.Tendsto
+                          (fun N =>
+                            (↑{p ∈ Finset.Icc 1 N | Nat.Prime p ∧ a ⌊scale * ↑p ^ c⌋₊ = α}.card -
+                                ↑N.primeCounting / ↑N *
+                                  (1 / (c * scale ^ (1 / c)) *
+                                    ∑ m ∈ Finset.Icc 1 ⌊scale * ↑N ^ c⌋₊ with a m = α, ↑m ^ (1 / c - 1))) /
+                              ↑N.primeCounting)
+                          Filter.atTop (nhds 0)
+
+GelfondSarnak/PaperAudit.lean:60:0: GelfondSarnak.Paper.masterC : GelfondSarnak.MainTheorems.PaperPisot.MasterCPaperStatement
+
+GelfondSarnak/PaperAudit.lean:63:0: GelfondSarnak.Paper.multinacciDigits : GelfondSarnak.LocalLaws.CMultinacciStatement
+
+GelfondSarnak/PaperAudit.lean:66:0: GelfondSarnak.Paper.markovMoments : GelfondSarnak.LocalLaws.MarkovMomentsNonemptyStatement
+
+GelfondSarnak/PaperAudit.lean:69:0: GelfondSarnak.Paper.centralComparison : GelfondSarnak.LocalLaws.CentralComparisonStatement ∧
+  GelfondSarnak.LocalLaws.CentralComparisonConsequenceStatement ∧
+    GelfondSarnak.LocalLaws.CentralComparisonDirectionalStatement
+
+GelfondSarnak/PaperAudit.lean:72:0: GelfondSarnak.Paper.latticeInversion : GelfondSarnak.LocalLaws.LatticeInversionStatement
+
+GelfondSarnak/PaperAudit.lean:75:0: GelfondSarnak.Paper.primitiveProgressionMeans : GelfondSarnak.PisotNumeration.PrimitiveProgressionMeans
+
+GelfondSarnak/PaperAudit.lean:78:0: GelfondSarnak.Paper.traceAddress : GelfondSarnak.PisotOrbits.CTraceAddressStatement ∧
+  GelfondSarnak.PisotOrbits.CTraceAddressMorphicStatement ∧ GelfondSarnak.PisotOrbits.CTraceCriterionBoundStatement
+
+GelfondSarnak/PaperAudit.lean:81:0: GelfondSarnak.Paper.masterD : GelfondSarnak.MorphicSystems.MasterDStatement
+
+GelfondSarnak/PaperAudit.lean:84:0: GelfondSarnak.Paper.blockOrthogonality : GelfondSarnak.MorphicSystems.BlockStatement
+
+GelfondSarnak/PaperAudit.lean:87:0: GelfondSarnak.Paper.moebiusLiouville : GelfondSarnak.MorphicSystems.MobiusStatement
+
+GelfondSarnak/PaperAudit.lean:90:0: GelfondSarnak.Paper.movingWindows : GelfondSarnak.MorphicSystems.MovingWindowsStatement
+
+GelfondSarnak/PaperAudit.lean:93:0: GelfondSarnak.Paper.momoModels : GelfondSarnak.UniqueErgodicModels.UniquelyErgodicModelsStatement
+
+GelfondSarnak/PaperAudit.lean:96:0: GelfondSarnak.Paper.erasure : GelfondSarnak.MorphicSystems.ErasureStatement
+
+GelfondSarnak/PaperAudit.lean:99:0: GelfondSarnak.Paper.cylinderRecoding : GelfondSarnak.MorphicSystems.CylinderRecodingFullStatement
+
+GelfondSarnak/PaperAudit.lean:102:0: GelfondSarnak.Paper.spectralTransport : GelfondSarnak.MorphicSystems.SpectralTransportFullStatement
+
+GelfondSarnak/PaperAudit.lean:105:0: GelfondSarnak.Paper.masterE : (∀ (σ : GelfondSarnak.Spectral.Substitution (Fin 2)),
+    GelfondSarnak.Spectral.IsPrimitive σ →
+      ∀ (b : ℕ) (π : GelfondSarnak.Spectral.WordOutput 2 b),
+        GelfondSarnak.Spectral.NontrivialOutput π →
+          (∀ (μ : MeasureTheory.Measure (ℤ → Fin b)),
+              MeasureTheory.IsProbabilityMeasure μ →
+                μ (GelfondSarnak.Spectral.outputSpaceTwo σ π)ᶜ = 0 →
+                  MeasureTheory.MeasurePreserving GelfondSarnak.Spectral.shiftTwo μ μ →
+                    GelfondSarnak.Spectral.HasPurelySingularSpectrum GelfondSarnak.Spectral.shiftTwo μ) ∧
+            ∀ (μ : MeasureTheory.Measure (ℕ → Fin b)),
+              MeasureTheory.IsProbabilityMeasure μ →
+                μ (GelfondSarnak.Spectral.outputSpaceOne σ π)ᶜ = 0 →
+                  MeasureTheory.MeasurePreserving GelfondSarnak.Spectral.shiftOne μ μ →
+                    GelfondSarnak.Spectral.HasPurelySingularSpectrum GelfondSarnak.Spectral.shiftOne μ) ∧
+  ∀ (d : ℕ) (σ : GelfondSarnak.Spectral.Substitution (Fin d)) (θ : ℝ),
+    GelfondSarnak.Spectral.IsPrimitive σ →
+      GelfondSarnak.Spectral.IsPositivePerronValue σ θ →
+        d = 2 ∨ GelfondSarnak.Spectral.IrreducibleIncidence σ ∧ GelfondSarnak.Spectral.PisotIncidence σ θ →
+          GelfondSarnak.Spectral.SubstitutionSpectralConclusion σ θ ∧
+            ∀ (b : ℕ) (π : GelfondSarnak.Spectral.WordOutput d b),
+              GelfondSarnak.Spectral.NontrivialOutput π →
+                (∃ W, GelfondSarnak.SharpMaximal.SharpMomentConclusion W) ∧
+                  GelfondSarnak.SpectralWords.EffectiveSavingsConclusion σ θ π
+
+GelfondSarnak/PaperAudit.lean:108:0: @GelfondSarnak.Paper.orderedLists : ∀ {Ω : Type u_1} [inst : Fintype Ω] {m : ℕ},
+  0 < m →
+    ∀ (p : GelfondSarnak.FiniteLaw Ω) (U V : Ω → ℝ) (u v : Fin m → ℝ),
+      GelfondSarnak.Spectral.HasUniformListLaw p U u →
+        GelfondSarnak.Spectral.HasUniformListLaw p V v →
+          (0 ≤ p.real fun ω => U ω + V ω) → (↑m)⁻¹ ≤ p.real fun ω => if 0 ≤ U ω + V ω then 1 else 0
+
+GelfondSarnak/PaperAudit.lean:111:0: GelfondSarnak.Paper.degreeObstruction : GelfondSarnak.SpectralWords.DegreeStatement
+
+GelfondSarnak/PaperAudit.lean:114:0: @GelfondSarnak.Paper.zeroTest : ∀ {d : ℕ} (σ : GelfondSarnak.Spectral.Substitution (Fin d)) (θ : ℝ),
+  GelfondSarnak.Spectral.IsPositivePerronValue σ θ →
+    GelfondSarnak.Spectral.IrreducibleIncidence σ →
+      2 ≤ |(GelfondSarnak.Spectral.rationalIncidence σ).det| →
+        GelfondSarnak.Spectral.HyperbolicIncidence σ ∧ GelfondSarnak.Spectral.PeriodTest σ θ 1 0
+
+GelfondSarnak/PaperAudit.lean:117:0: GelfondSarnak.Paper.irreducibleNonunit : GelfondSarnak.SpectralWords.IrreducibleNonunitStatement
+
+GelfondSarnak/PaperAudit.lean:120:0: @GelfondSarnak.Paper.factorDecomposition : ∀ {d b : ℕ} {σ : GelfondSarnak.Spectral.Substitution (Fin d)}
+  {π : GelfondSarnak.Spectral.WordOutput d b} {q m : ℕ},
+  GelfondSarnak.Spectral.IsPrimitive σ →
+    (∀ (c : Fin d), (σ c).length ≤ q) →
+      (∀ (c : Fin d), (π c).length ≤ m) →
+        ∀ {H K : ℕ},
+          (∀ (c : Fin d), H < (GelfondSarnak.Spectral.outputWord σ π K c).length) →
+            ∀ {V : List (Fin b)},
+              V ∈ GelfondSarnak.Spectral.outputLanguage σ π →
+                V.length = H →
+                  ∃ T S P,
+                    S.length ≤ m ∧
+                      P.length ≤ m ∧
+                        (∀ p ∈ T, p.1 < K) ∧
+                          (∀ (j : ℕ), (List.filter (fun p => Decidable.decide (p.1 = j)) T).length ≤ 2 * q) ∧
+                            V = S ++ List.flatMap (fun p => GelfondSarnak.Spectral.outputWord σ π p.1 p.2) T ++ P
+
+GelfondSarnak/PaperAudit.lean:123:0: GelfondSarnak.Paper.wordTransfer : GelfondSarnak.SpectralWords.WordTransferStatement
+
+GelfondSarnak/PaperAudit.lean:126:0: GelfondSarnak.Paper.maximalSecondSharp : GelfondSarnak.SharpMaximal.MaximalSecondSharpCorollaryStatement
+
+GelfondSarnak/PaperAudit.lean:129:0: GelfondSarnak.Paper.commonCarrier : GelfondSarnak.SpectralWords.CarrierStatement
+
+GelfondSarnak/PaperAudit.lean:132:0: @GelfondSarnak.Paper.tent : ∀ {r : ℝ},
+  0 < r →
+    r ≤ 1 / 2 →
+      (∀ (n : ℤ),
+          fourierCoeff (fun x => ↑(GelfondSarnak.Fourier.circleTent r x)) n =
+            ↑(GelfondSarnak.Fourier.tentCoefficient r n)) ∧
+        (∀ (n : ℤ), 0 ≤ GelfondSarnak.Fourier.tentCoefficient r n) ∧
+          GelfondSarnak.Fourier.tentCoefficient r 0 = r ∧
+            HasSum (GelfondSarnak.Fourier.tentCoefficient r) 1 ∧
+              ∀ (H : ℕ),
+                1 ≤ H →
+                  ∀ (T : Finset ℤ),
+                    (∀ n ∈ T, ↑H < |n|) → ∑ n ∈ T, GelfondSarnak.Fourier.tentCoefficient r n ≤ 2 / (r * ↑H)
+
+GelfondSarnak/PaperAudit.lean:135:0: GelfondSarnak.Paper.readoutSmoothing : GelfondSarnak.LocalLaws.ReadoutSmoothingStatement ∧
+  GelfondSarnak.LocalLaws.ReadoutProductStatement
+
+GelfondSarnak/PaperAudit.lean:138:0: GelfondSarnak.Paper.gridStability : (∀ {Q L B s : ℕ},
+    4 ≤ Q →
+      0 < B →
+        Q ^ 6 * B ≤ L →
+          1 ≤ s →
+            ∀ (c v : ℝ) (g : Polynomial ℝ),
+              g.natDegree ≤ s →
+                ∀ {σ : ℝ},
+                  1 / ↑Q ≤ σ →
+                    σ ≤ 1 →
+                      ∀ (b : ℤ),
+                        |↑b| ≤ ↑B →
+                          GelfondSarnak.circleNorm (↑b * v) ≤ σ / ↑Q →
+                            (∀ y ∈ Set.Icc (-↑B) (↑L + ↑B), |Polynomial.eval y g| ≤ 1 / ↑Q ^ 10) →
+                              ↑(GelfondSarnak.Stability.polynomialWindowChanges Q
+                                        (GelfondSarnak.Stability.perturbedAffine c v g) b (Finset.Ico 0 ↑L)).card /
+                                  ↑L ≤
+                                80 * (↑s + 1) * σ) ∧
+  ∀ {Q L B s : ℕ},
+    4 ≤ Q →
+      0 < B →
+        Q ^ 6 * B ≤ L →
+          1 ≤ s →
+            ∀ (c v r : ℝ) (g : Polynomial ℝ),
+              g.natDegree ≤ s →
+                ∀ {σ : ℝ},
+                  1 / ↑Q ≤ σ →
+                    σ ≤ 1 →
+                      ∀ (b : ℤ),
+                        |↑b| ≤ ↑B →
+                          GelfondSarnak.circleNorm (↑b * v) ≤ σ / ↑Q →
+                            (∀ y ∈ Set.Icc (-↑B + r) (↑L + ↑B + r), |Polynomial.eval y g| ≤ 1 / ↑Q ^ 10) →
+                              ↑{y ∈ Finset.Ico 0 ↑L |
+                                        GelfondSarnak.windowReadout Q
+                                            (Polynomial.eval (↑y + r) (GelfondSarnak.Stability.perturbedAffine c v g)) ≠
+                                          GelfondSarnak.windowReadout Q
+                                            (Polynomial.eval (↑(y + b) + r)
+                                              (GelfondSarnak.Stability.perturbedAffine c v g))}.card /
+                                  ↑L ≤
+                                80 * (↑s + 1) * σ
+
+GelfondSarnak/PaperAudit.lean:141:0: GelfondSarnak.Paper.divisorMoments : ∀ (r : ℕ),
+  1 ≤ r →
+    ∀ (Z : ℝ),
+      2 ≤ Z →
+        ∑ n ∈ Finset.Icc 1 ⌊Z⌋₊, ↑(GelfondSarnak.Arithmetic.divisorCount r n) / ↑n ≤ (1 + Real.log Z) ^ r ∧
+          ∑ n ∈ Finset.Icc 1 ⌊Z⌋₊, ↑(GelfondSarnak.Arithmetic.divisorCount r n) ^ 2 ≤
+              Z * (1 + Real.log Z) ^ (r ^ 2 - 1) ∧
+            ∑ n ∈ Finset.Icc 1 ⌊Z⌋₊, ↑(GelfondSarnak.Arithmetic.divisorCount 2 n) ^ 2 ≤ 8 * Z * Real.log (2 * Z) ^ 3
+
+GelfondSarnak/PaperAudit.lean:144:0: GelfondSarnak.Paper.primeBounds : ∃ c C,
+  0 < c ∧
+    0 < C ∧
+      ∀ (N : ℕ),
+        3 ≤ N →
+          c * ↑N / Real.log ↑N ≤ ↑(GelfondSarnak.Targets.primeCount N) ∧
+            ↑(GelfondSarnak.Targets.primeCount N) ≤ C * ↑N / Real.log ↑N
+
+GelfondSarnak/PaperAudit.lean:147:0: GelfondSarnak.Paper.l2Bilinear : ∀ (f : ℕ → ℂ) (I : Set ℕ) (C M Y E : ℝ),
+  0 < C →
+    1 ≤ M →
+      1 ≤ Y →
+        0 ≤ E →
+          ∀ (a b : ℕ → ℂ),
+            (∀ (m : ℕ), ‖a m‖ ≤ 1) →
+              ∑ m₁ ∈ Finset.Ico ⌈M⌉₊ ⌈2 * M⌉₊,
+                    ∑ m₂ ∈ Finset.Ico ⌈M⌉₊ ⌈2 * M⌉₊,
+                      ‖∑ n ∈ Finset.Ico ⌈Y⌉₊ ⌈2 * Y⌉₊ with m₁ * n ∈ I ∧ m₂ * n ∈ I,
+                          f (m₁ * n) * (starRingEnd ℂ) (f (m₂ * n))‖ ≤
+                  C * M ^ 2 * Y * E ^ 2 →
+                ‖∑ m ∈ Finset.Ico ⌈M⌉₊ ⌈2 * M⌉₊, ∑ n ∈ Finset.Ico ⌈Y⌉₊ ⌈2 * Y⌉₊ with m * n ∈ I, a m * b n * f (m * n)‖ ≤
+                  √C * M * √Y * E * √(∑ n ∈ Finset.Ico ⌈Y⌉₊ ⌈2 * Y⌉₊, ‖b n‖ ^ 2)
+
+GelfondSarnak/PaperAudit.lean:150:0: GelfondSarnak.Paper.weightTransfer : (∀ {X U E C : ℝ} {f : ℕ → ℂ},
+    3 ≤ X →
+      1 ≤ U →
+        U ≤ X ^ (1 / 4) →
+          X ^ (-1 / 4) ≤ E →
+            E ≤ 1 →
+              1 ≤ C →
+                (∀ (n : ℕ), ‖f n‖ ≤ 1) →
+                  GelfondSarnak.Arithmetic.TypeIEstimate X U E C f →
+                    GelfondSarnak.Arithmetic.TypeIIEstimate X U E C f →
+                      GelfondSarnak.Arithmetic.WeightTransferConclusion X E C f) ∧
+  ∀ {X U E C : ℝ} {f : ℕ → ℂ},
+    3 ≤ X →
+      1 ≤ U →
+        U ≤ X ^ (1 / 4) →
+          X ^ (-1 / 4) ≤ E →
+            E ≤ 1 →
+              1 ≤ C →
+                (∀ (n : ℕ), ‖f n‖ ≤ 1) →
+                  (∀ (θ : ℝ), GelfondSarnak.Arithmetic.TypeIEstimate X U E C fun n => f n * GelfondSarnak.e (θ * ↑n)) →
+                    (∀ (θ : ℝ),
+                        GelfondSarnak.Arithmetic.TypeIIEstimate X U E C fun n => f n * GelfondSarnak.e (θ * ↑n)) →
+                      ∀ (interval : GelfondSarnak.Arithmetic.SummationInterval X) (d : ℕ) [NeZero d] (a : ZMod d),
+                        ‖GelfondSarnak.Arithmetic.progressionWeightedIntervalSum f interval
+                                GelfondSarnak.Targets.ArithmeticWeight.unit d a‖ ≤
+                            C * X * E ∧
+                          ∀ (weight : GelfondSarnak.Targets.ArithmeticWeight),
+                            weight ≠ GelfondSarnak.Targets.ArithmeticWeight.unit →
+                              ‖GelfondSarnak.Arithmetic.progressionWeightedIntervalSum f interval weight d a‖ ≤
+                                204800 * C * X * E * Real.log (2 * X) ^ 6
+
+GelfondSarnak/PaperAudit.lean:153:0: GelfondSarnak.Paper.weylInverse : ∀ (d : ℕ) (delta Y eta : ℝ),
+  0 < delta →
+    delta ≤ 1 / 8 →
+      (delta ^ GelfondSarnak.inverseExponent d)⁻¹ ≤ Y →
+        0 ≤ eta →
+          eta ≤ delta ^ GelfondSarnak.inverseExponent d →
+            ∀ (P : Polynomial ℝ),
+              P.natDegree ≤ d →
+                ∀ (A : Finset ℤ),
+                  delta * Y ≤ ↑A.card →
+                    (∀ n ∈ A, 0 ≤ ↑n ∧ ↑n ≤ 2 * Y) →
+                      (∀ n ∈ A, GelfondSarnak.circleNorm (Polynomial.eval (↑n) P) ≤ eta) →
+                        ∃ q,
+                          1 ≤ q ∧
+                            ↑q ≤ (delta ^ GelfondSarnak.inverseExponent d)⁻¹ ∧
+                              ∀ i ≤ d,
+                                GelfondSarnak.circleNorm (↑q * P.coeff i) ≤
+                                  eta * (delta ^ GelfondSarnak.inverseExponent d)⁻¹ / Y ^ i
+
+GelfondSarnak/PaperAudit.lean:156:0: GelfondSarnak.Paper.rationalApproximationSum : ∃ C,
+  0 < C ∧
+    ∀ (a : ℤ) (r : ℕ),
+      2 ≤ r →
+        a.natAbs.Coprime r →
+          ∀ (α : ℝ),
+            |α - ↑a / ↑r| ≤ 1 / ↑r ^ 2 →
+              ∀ (Y Z : ℝ),
+                1 ≤ Y →
+                  1 ≤ Z →
+                    ∑ v ∈ Finset.Icc 0 ⌊Z⌋₊, GelfondSarnak.GRH.linearMinorKernel Y (α * ↑v) ≤
+                      C * (Z / ↑r + 1) * (Y + ↑r * Real.log (2 * ↑r))
+
+GelfondSarnak/PaperAudit.lean:159:0: GelfondSarnak.Paper.weylLog : GelfondSarnak.ArithmeticTools.ClassicalWeylLogStatement
+
+GelfondSarnak/PaperAudit.lean:162:0: GelfondSarnak.Paper.primeMinorLeading : GelfondSarnak.ArithmeticTools.ClassicalPrimeMinorLeadingStatement
+
+GelfondSarnak/PaperAudit.lean:165:0: GelfondSarnak.Paper.grhProgression : GelfondSarnak.GRH.ProgressionEstimate
+
+GelfondSarnak/PaperAudit.lean:168:0: GelfondSarnak.Paper.primeTransfer : ∀ (Ps : Finset ℕ),
+  (∀ p ∈ Ps, Nat.Prime p) →
+    ∀ {N : ℕ},
+      1 ≤ N →
+        ∀ {C : ℝ},
+          1 ≤ C →
+            ∀ {b : ℕ → ℂ},
+              GelfondSarnak.Morphic.CoprimeMultiplicative b →
+                (∀ (n : ℕ), ‖b n‖ ≤ C) →
+                  ∀ {w : ℕ → ℂ},
+                    (∀ n ∉ Finset.Icc 1 N, w n = 0) →
+                      GelfondSarnak.Morphic.primeV Ps * ‖(↑N)⁻¹ * ∑ n ∈ Finset.Icc 1 N, b n * w n‖ ≤
+                        C * GelfondSarnak.Morphic.ptA N w *
+                              √(GelfondSarnak.Morphic.primeV Ps +
+                                  (↑Ps.card ^ 2 + 2 * ↑Ps.card * GelfondSarnak.Morphic.primeV Ps) / ↑N) +
+                            (C + C ^ 2) * GelfondSarnak.Morphic.ptR Ps N w +
+                          C ^ 2 * √(GelfondSarnak.Morphic.ptD Ps N w + 2 * GelfondSarnak.Morphic.ptE Ps N w)
+
+GelfondSarnak/PaperAudit.lean:171:0: @GelfondSarnak.Paper.katai : ∀ {ι : Type u_1} (b : ℕ → ι → ℕ → ℂ),
+  (∀ (N : ℕ) (i : ι), ∀ n ∈ Finset.Icc 1 N, ‖b N i n‖ ≤ 1) →
+    ∀ (p₀ : ℕ),
+      (∀ (p p' : ℕ),
+          Nat.Prime p →
+            Nat.Prime p' →
+              p₀ < p →
+                p₀ < p' →
+                  p ≠ p' →
+                    ∀ (ε : ℝ),
+                      0 < ε →
+                        ∀ᶠ (N : ℕ) in Filter.atTop,
+                          ∀ (i : ι),
+                            ‖∑ m ∈ Finset.Icc 1 (N / Max.max p p'), b N i (p * m) * (starRingEnd ℂ) (b N i (p' * m))‖ ≤
+                              ε * ↑N) →
+        ∀ {u : ℕ → ℂ},
+          GelfondSarnak.Morphic.CoprimeMultiplicative u →
+            GelfondSarnak.Morphic.BoundedSeq u →
+              ∀ (ε : ℝ), 0 < ε → ∀ᶠ (N : ℕ) in Filter.atTop, ∀ (i : ι), ‖∑ n ∈ Finset.Icc 1 N, u n * b N i n‖ ≤ ε * ↑N
+
+GelfondSarnak/PaperAudit.lean:174:0: GelfondSarnak.Paper.linearMinor : GelfondSarnak.ArithmeticTools.LinearMinorStatement
+
+GelfondSarnak/PaperAudit.lean:177:0: GelfondSarnak.Paper.polynomialTwist : ∀ (degree : ℕ), GelfondSarnak.GRH.PolynomialTwistEstimate degree
+
+GelfondSarnak/PaperAudit.lean:180:0: GelfondSarnak.Paper.pairTransfer : GelfondSarnak.PisotOrbits.CPairTransferStatement ∧
+  GelfondSarnak.PisotOrbits.CPairTransferSufficientStatement
+
+GelfondSarnak/PaperAudit.lean:183:0: GelfondSarnak.Paper.aperiodicPhase : (∀ {u : ℕ → ℂ},
+    GelfondSarnak.Morphic.CoprimeMultiplicative u →
+      GelfondSarnak.Morphic.ProgressionAperiodic u →
+        ∀ (Q : Polynomial ℝ) (ε : ℝ),
+          0 < ε →
+            ∀ᶠ (N : ℕ) in Filter.atTop,
+              ∀ (a b : ℕ),
+                1 ≤ a →
+                  b ≤ N →
+                    ‖∑ n ∈ Finset.Icc a b, u n * GelfondSarnak.PisotNumeration.eR (Polynomial.eval (↑n) Q)‖ ≤ ε * ↑N) ∧
+  ∀ {u : ℕ → ℂ},
+    GelfondSarnak.Morphic.CoprimeMultiplicative u →
+      GelfondSarnak.Morphic.ProgressionAperiodic u →
+        ∀ (Q : Polynomial ℝ) (q : ℕ),
+          1 ≤ q →
+            ∀ (r : ℤ) (ε : ℝ),
+              0 < ε →
+                ∀ᶠ (N : ℕ) in Filter.atTop,
+                  ∀ (c : ℝ) (a b : ℕ),
+                    1 ≤ a →
+                      b ≤ N →
+                        ‖∑ n ∈ Finset.Icc a b with ↑n ≡ r [ZMOD ↑q],
+                              u n * GelfondSarnak.PisotNumeration.eR (Polynomial.eval (↑n) Q + c)‖ ≤
+                          ε * ↑N
+
+GelfondSarnak/PaperAudit.lean:186:0: GelfondSarnak.Paper.quadraticFold : GelfondSarnak.PisotOrbits.CFoldFormStatement ∧
+  GelfondSarnak.PisotOrbits.CFoldConverseStatement ∧
+    GelfondSarnak.PisotOrbits.CFoldTransitionStatement ∧ GelfondSarnak.PisotOrbits.CFoldDepthStatement
+
+GelfondSarnak/PaperAudit.lean:189:0: GelfondSarnak.Paper.localWindow : ∀ (shape : GelfondSarnak.Targets.LocalShape)
+  (fixed : GelfondSarnak.Targets.LocalFixed shape), GelfondSarnak.Targets.LocalConclusion shape fixed
+
+GelfondSarnak/PaperAudit.lean:192:0: @GelfondSarnak.Paper.upperDraw : ∀ {m k B s Q : ℕ},
+  0 < B →
+    4 ≤ Q →
+      ∀ (U : ℝ),
+        1 ≤ U →
+          ∀ (c : Fin m → ℝ) (alpha : Fin m → Fin k → ℕ),
+            (∀ (j : Fin m), ∑ i, alpha j i ≤ s - 1) →
+              ∃ law,
+                (∀ (p p' : Fin B),
+                    0 < law.weight p →
+                      0 < law.weight p' →
+                        ∀ (z : Fin k → ℤ),
+                          (∀ (i : Fin k), |↑(z i)| ≤ U) →
+                            GelfondSarnak.circleNorm ((↑↑p - ↑↑p') * GelfondSarnak.Drawing.listedPolynomial c alpha z) ≤
+                              2 * ↑m / ↑Q ^ 2) ∧
+                  ∀ (H : Fin B → ℂ),
+                    ‖law.complex H‖ ≤
+                      (GelfondSarnak.Drawing.upperRadius Q U (s - 1) ^ m)⁻¹ * GelfondSarnak.Drawing.linearPeak H
+
+GelfondSarnak/PaperAudit.lean:195:0: @GelfondSarnak.Paper.lowerDraw : ∀ {Q W : ℕ},
+  4 ≤ Q →
+    ∀ {A v v₀ σ : ℝ},
+      50 ≤ A →
+        ↑Q ^ (-1 / 10) ≤ σ →
+          σ ≤ 1 →
+            ↑Q ^ (A + 50) ≤ ↑W →
+              GelfondSarnak.Drawing.SlopeNonresonance Q A v₀ 30 →
+                GelfondSarnak.Drawing.LowerSlopeAlternative Q A v v₀ →
+                  ∃ law,
+                    (∀ (p p' : Fin W),
+                        law.weight p ≠ 0 → law.weight p' ≠ 0 → GelfondSarnak.circleNorm ((↑↑p - ↑↑p') * v) ≤ σ / ↑Q) ∧
+                      (∀ (I : GelfondSarnak.ArcSet),
+                          I.length = σ / ↑Q →
+                            (law.real fun p => if GelfondSarnak.Drawing.slopeSample v₀ p ∈ I.carrier then 1 else 0) ≤
+                              24 / ↑Q) ∧
+                        (∀ (I : GelfondSarnak.ArcSet),
+                            I.length = σ / ↑Q →
+                              ((law.prod law).real fun pp => if ↑((↑↑pp.1 - ↑↑pp.2) * v₀) ∈ I.carrier then 1 else 0) ≤
+                                24 / ↑Q) ∧
+                          ∀ (T : ℕ),
+                            W ≤ T →
+                              ∀ (I : GelfondSarnak.ArcSet),
+                                |((↑T)⁻¹ * ∑ t, if GelfondSarnak.Drawing.slopeSample v₀ t ∈ I.carrier then 1 else 0) -
+                                      I.length| ≤
+                                  3 / ↑Q ^ 15
+
+GelfondSarnak/PaperAudit.lean:198:0: GelfondSarnak.Paper.randomOffsets : (∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {n s q Q : ℕ}
+    (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (E : Set Ω) (hq : 2 ≤ q),
+    0 < Q →
+      ∀ (k : ℕ),
+        q ^ k ∣ Q →
+          ∀ (w : Fin s → ℕ → ℝ),
+            (∀ (j : Fin s), w j 0 = 0) →
+              ∀ (j₀ : Fin s),
+                0 < GelfondSarnak.carryDefect q (w j₀) →
+                  ∀ (c : Ω → Fin s → ℝ),
+                    (∀ (j : Fin s), Measurable fun x => c x j) →
+                      (∀ (x : Ω), c x j₀ = 0) →
+                        ∀ (C : ℝ),
+                          1 ≤ C →
+                            (∀ (j : Fin s),
+                                j ≠ j₀ →
+                                  GelfondSarnak.OriginalMarginalBound μ E
+                                    (fun x => GelfondSarnak.windowResiduesModulo ⋯ Q (c x) j) C) →
+                              0 < GelfondSarnak.carrySavingExponent (n + 1) s q (w j₀) ∧
+                                ∫ (x : Ω) in E,
+                                    GelfondSarnak.haarWindowCorrelation MeasureTheory.MeasureSpace.volume
+                                      (AddMonoidHom.id UnitAddCircle) q Q w (c x) n ∂μ ≤
+                                  C * Real.exp (3 * GelfondSarnak.carryRate (n + 1) s q (w j₀) / 8) *
+                                    (↑q ^ k) ^ (-GelfondSarnak.carrySavingExponent (n + 1) s q (w j₀))) ∧
+  (∀ {Ω : Type u_2} [inst : MeasurableSpace Ω] {n s q Q : ℕ} [inst_1 : NeZero Q] (μ : MeasureTheory.Measure Ω)
+      [MeasureTheory.IsProbabilityMeasure μ] (E : Set Ω) (hq : 2 ≤ q) (k : ℕ),
+      q ^ k ∣ Q →
+        ∀ (w : Fin s → ℕ → ℝ),
+          (∀ (j : Fin s), w j 0 = 0) →
+            ∀ (j₀ : Fin s),
+              0 < GelfondSarnak.carryDefect q (w j₀) →
+                ∀ (c : Ω → Fin s → ℝ),
+                  (∀ (j : Fin s), Measurable fun x => c x j) →
+                    (∀ (x : Ω), c x j₀ = 0) →
+                      ∀ (C : ℝ),
+                        1 ≤ C →
+                          (∀ (j : Fin s),
+                              j ≠ j₀ →
+                                GelfondSarnak.OriginalMarginalBound μ E
+                                  (fun x => GelfondSarnak.windowResiduesModulo ⋯ Q (c x) j) C) →
+                            0 < GelfondSarnak.carrySavingExponent (n + 1) s q (w j₀) ∧
+                              ∫ (x : Ω) in E,
+                                  GelfondSarnak.haarWindowCorrelation (GelfondSarnak.gridHaarMeasure Q) ZMod.toAddCircle
+                                    q Q w (c x) n ∂μ ≤
+                                C * Real.exp (3 * GelfondSarnak.carryRate (n + 1) s q (w j₀) / 8) *
+                                  (↑q ^ k) ^ (-GelfondSarnak.carrySavingExponent (n + 1) s q (w j₀))) ∧
+    ∀ {Ω : Type u_3} [inst : MeasurableSpace Ω] {s Q Q₀ : ℕ} (μ : MeasureTheory.Measure Ω)
+      [MeasureTheory.IsProbabilityMeasure μ] (E : Set Ω) (hQ₀ : 0 < Q₀),
+      Q₀ ∣ Q →
+        ∀ (c : Ω → Fin s → ℝ) (j : Fin s) (C : ℝ),
+          0 ≤ C →
+            (∀ (I : GelfondSarnak.CircleArc),
+                μ.real (E ∩ {x | I.contains (↑(Q / Q₀) * c x j)}) ≤ C * (I.length + 1 / ↑Q₀ ^ 3)) →
+              GelfondSarnak.OriginalMarginalBound μ E (fun x => GelfondSarnak.windowResiduesModulo hQ₀ Q (c x) j)
+                (2 * C)
+
+GelfondSarnak/PaperAudit.lean:201:0: GelfondSarnak.Paper.upperTests : (∀ {ι : Type u_1} [inst : Fintype ι] (q : ι → ℕ),
+    (∀ (i : ι), 2 ≤ q i) →
+      ∀ (star : ι),
+        (∀ (i : ι), i ≠ star → ¬GelfondSarnak.MultiplicativelyDependent (q i) (q star)) →
+          ∀ {s p : ℕ},
+            2 ≤ s →
+              Nat.Prime p →
+                p ∣ q star →
+                  ∀ {A : ℝ},
+                    0 < A →
+                      ∀ᶠ (N : ℝ) in Filter.atTop,
+                        ∀ (k : ι → ℕ) (epsilon : ℝ),
+                          (∀ (i : ι), 0 < k i) →
+                            epsilon ≤ 1 / 1000 →
+                              (∀ (i : ι), ↑(q i ^ k i) ≤ N ^ epsilon) →
+                                ∀ (i : ι) (h : ℕ) (coefficient : ℝ) (u v : ℤ),
+                                  GelfondSarnak.TestGeometry.ceilingHeight (q i ^ k i) N
+                                        (GelfondSarnak.TestGeometry.bottomExponent star s
+                                          (GelfondSarnak.TestGeometry.testRho s
+                                            (GelfondSarnak.TestGeometry.primeProportion (q star) p))
+                                          (GelfondSarnak.TestGeometry.testAlpha s
+                                            (GelfondSarnak.TestGeometry.primeProportion (q star) p))
+                                          (1 / 10) i) ≤
+                                      h →
+                                    A ≤ coefficient →
+                                      coefficient ≤
+                                          N ^
+                                            (GelfondSarnak.TestGeometry.testAlpha s
+                                                (GelfondSarnak.TestGeometry.primeProportion (q star) p) /
+                                              1000) →
+                                        v ≠ 0 →
+                                          |↑u| ≤
+                                              N ^
+                                                GelfondSarnak.TestGeometry.testNu s
+                                                  (GelfondSarnak.TestGeometry.primeProportion (q star) p)
+                                                  (GelfondSarnak.TestGeometry.baseSeparation q star) →
+                                            |↑v| ≤
+                                                N ^
+                                                  GelfondSarnak.TestGeometry.testNu s
+                                                    (GelfondSarnak.TestGeometry.primeProportion (q star) p)
+                                                    (GelfondSarnak.TestGeometry.baseSeparation q star) →
+                                              N ^ (-(1 / 2)) ≤
+                                                GelfondSarnak.circleNorm
+                                                  (coefficient *
+                                                      ↑(p ^
+                                                            GelfondSarnak.TestGeometry.primeScaleHeight p N
+                                                              (GelfondSarnak.TestGeometry.testRho s
+                                                                (GelfondSarnak.TestGeometry.primeProportion (q star)
+                                                                  p))) ^
+                                                        s *
+                                                    (↑u / ↑((q i ^ k i) ^ h) +
+                                                      ↑v /
+                                                        ↑(GelfondSarnak.TestGeometry.selectedTargetModulus (q star)
+                                                            (k star) N
+                                                            (GelfondSarnak.TestGeometry.testAlpha s
+                                                              (GelfondSarnak.TestGeometry.primeProportion (q star) p))
+                                                            (1 / 10))))) ∧
+  (∀ {ι : Type u_2} {κ : Type u_3} [inst : Fintype ι] [inst_1 : Fintype κ] (q : ι → ℕ),
+      (∀ (i : ι), 2 ≤ q i) →
+        ∀ (star : ι),
+          (∀ (i : ι), i ≠ star → ¬GelfondSarnak.MultiplicativelyDependent (q i) (q star)) →
+            ∀ {s p : ℕ},
+              2 ≤ s →
+                Nat.Prime p →
+                  p ∣ q star →
+                    ∀ {A : ℝ},
+                      0 < A →
+                        ∀ {epsilon length : ℝ},
+                          0 < epsilon →
+                            epsilon ≤ 1 / 1000 →
+                              epsilon ≤
+                                  GelfondSarnak.TestGeometry.testOmega s
+                                      (GelfondSarnak.TestGeometry.primeProportion (q star) p)
+                                      (GelfondSarnak.TestGeometry.baseSeparation q star) ^
+                                    4 →
+                                0 ≤ length →
+                                  ∀ᶠ (N : ℝ) in Filter.atTop,
+                                    (∀ (i : ι),
+                                        GelfondSarnak.TestGeometry.ceilingHeight
+                                            (q i ^ GelfondSarnak.TestGeometry.actualRadixExponents q star N epsilon i) N
+                                            length ≤
+                                          GelfondSarnak.TestGeometry.retainedHeightCap epsilon length) ∧
+                                      ∀ (outer : GelfondSarnak.FiniteLaw κ) (first : κ → ℝ) (origin : ℤ) (L : ℕ)
+                                        (hL : 0 < L),
+                                        N ^ (5000 * GelfondSarnak.TestGeometry.modulusConstant (Fintype.card ι) s) ≤
+                                            ↑L →
+                                          ((outer.prod (GelfondSarnak.FiniteLaw.uniform (Fin L))).real fun z =>
+                                              if
+                                                  GelfondSarnak.TestGeometry.upperFailure
+                                                    (GelfondSarnak.TestGeometry.paperUpperSystem q
+                                                      (GelfondSarnak.TestGeometry.actualRadixExponents q star N epsilon)
+                                                      star s p N A)
+                                                    (GelfondSarnak.TestGeometry.retainedHeightCap epsilon length)
+                                                    (N ^
+                                                      GelfondSarnak.TestGeometry.testNu s
+                                                        (GelfondSarnak.TestGeometry.primeProportion (q star) p)
+                                                        (GelfondSarnak.TestGeometry.baseSeparation q star))
+                                                    (N ^ (-(1 / 2))) (first z.1) ↑(origin + ↑↑z.2) then
+                                                1
+                                              else 0) ≤
+                                            126 * ↑(Fintype.card ι) *
+                                                ↑(GelfondSarnak.TestGeometry.retainedHeightCap epsilon length + 1) *
+                                              N ^
+                                                (-3 *
+                                                  GelfondSarnak.TestGeometry.testNu s
+                                                    (GelfondSarnak.TestGeometry.primeProportion (q star) p)
+                                                    (GelfondSarnak.TestGeometry.baseSeparation q star))) ∧
+    ∀ {ι : Type u_4} [inst : Fintype ι] (q : ι → ℕ) (star : ι) (s p : ℕ) (N A epsilon length : ℝ),
+      0 ≤ N →
+        (∀ (i : ι),
+            GelfondSarnak.TestGeometry.ceilingHeight
+                (q i ^ GelfondSarnak.TestGeometry.actualRadixExponents q star N epsilon i) N length ≤
+              GelfondSarnak.TestGeometry.retainedHeightCap epsilon length) →
+          ∀ (first second : ℝ),
+            ¬GelfondSarnak.TestGeometry.upperFailure
+                  (GelfondSarnak.TestGeometry.paperUpperSystem q
+                    (GelfondSarnak.TestGeometry.actualRadixExponents q star N epsilon) star s p N A)
+                  (GelfondSarnak.TestGeometry.retainedHeightCap epsilon length)
+                  (N ^
+                    GelfondSarnak.TestGeometry.testNu s (GelfondSarnak.TestGeometry.primeProportion (q star) p)
+                      (GelfondSarnak.TestGeometry.baseSeparation q star))
+                  (N ^ (-(1 / 2))) first second →
+              ∀ (referenceGroup : Bool) (i : ι) (h : ℕ),
+                (GelfondSarnak.TestGeometry.paperUpperSystem q
+                          (GelfondSarnak.TestGeometry.actualRadixExponents q star N epsilon) star s p N A).lowerHeight
+                      i ≤
+                    h →
+                  h ≤
+                      GelfondSarnak.TestGeometry.ceilingHeight
+                        (q i ^ GelfondSarnak.TestGeometry.actualRadixExponents q star N epsilon i) N length →
+                    ∀ (u v : ℤ),
+                      v ≠ 0 →
+                        |↑u| ≤
+                            N ^
+                              GelfondSarnak.TestGeometry.testNu s
+                                (GelfondSarnak.TestGeometry.primeProportion (q star) p)
+                                (GelfondSarnak.TestGeometry.baseSeparation q star) →
+                          |↑v| ≤
+                              N ^
+                                GelfondSarnak.TestGeometry.testNu s
+                                  (GelfondSarnak.TestGeometry.primeProportion (q star) p)
+                                  (GelfondSarnak.TestGeometry.baseSeparation q star) →
+                            N ^ (-(1 / 2)) ≤
+                              GelfondSarnak.circleNorm
+                                (GelfondSarnak.TestGeometry.typeIIRootPhase s
+                                  (p ^
+                                    GelfondSarnak.TestGeometry.primeScaleHeight p N
+                                      (GelfondSarnak.TestGeometry.testRho s
+                                        (GelfondSarnak.TestGeometry.primeProportion (q star) p)))
+                                  ((q i ^ GelfondSarnak.TestGeometry.actualRadixExponents q star N epsilon i) ^ h)
+                                  (GelfondSarnak.TestGeometry.selectedTargetModulus (q star)
+                                    (GelfondSarnak.TestGeometry.actualRadixExponents q star N epsilon star) N
+                                    (GelfondSarnak.TestGeometry.testAlpha s
+                                      (GelfondSarnak.TestGeometry.primeProportion (q star) p))
+                                    (GelfondSarnak.TestGeometry.degreeConstant s))
+                                  A referenceGroup u v first second)
+
+GelfondSarnak/PaperAudit.lean:204:0: GelfondSarnak.Paper.nearIntegerCounting : (∀ {c : ℝ},
+    c ∉ Set.range Int.cast →
+      ∀ (s r : ℕ),
+        1 ≤ s →
+          s ≤ r →
+            2 ≤ r →
+              ∀ᶠ (Y : ℝ) in Filter.atTop,
+                ∀ (amplitude : Fin s → ℝ) (sample : Finset ℤ) (W tau : ℝ),
+                  (↑sample).OrdConnected →
+                    0 < tau →
+                      tau < GelfondSarnak.PowerTransfer.largeDerivativeKappa r / 100 →
+                        Y ^ (-(tau / 3)) ≤ W →
+                          W ≤ Y ^ (r - 1) →
+                            (∀ (index : Fin s), |amplitude index| ≤ W) →
+                              (∃ index, |amplitude index| = W) →
+                                (∀ n ∈ sample, ↑n / Y ∈ Set.Icc 1 3) →
+                                  ↑{n ∈ sample |
+                                            GelfondSarnak.circleNorm
+                                                (GelfondSarnak.PowerTransfer.scaledFinitePowerJet c amplitude Y 0 ↑n) ≤
+                                              Y ^ (-tau)}.card /
+                                      Y ≤
+                                    GelfondSarnak.PowerTransfer.finitePowerCountConstant c s r *
+                                      Y ^ (-(tau / (4 * ↑r)))) ∧
+  (∀ {c scale epsilon rhoUpper gain : ℝ},
+      1 < c →
+        c ∉ Set.range Int.cast →
+          0 < scale →
+            epsilon < 1 →
+              0 < gain →
+                ∀ (r : ℕ),
+                  2 ≤ r →
+                    ⌊c⌋₊ + 1 ≤ r →
+                      c * rhoUpper < ↑r - 1 →
+                        c - ↑(⌊c⌋₊ + 1) + epsilon * ↑(⌊c⌋₊ + 1) + gain < 0 →
+                          ∀ᶠ (Y : ℝ) in Filter.atTop,
+                            ∀ (X rho multiplier position : ℝ) (sample : Finset ℤ) (tau : ℝ),
+                              X = Y ^ rho →
+                                1 ≤ rho →
+                                  rho ≤ rhoUpper →
+                                    0 < multiplier →
+                                      1 / 4 ≤ GelfondSarnak.PowerTransfer.normalizedPowerMultiplier X Y multiplier →
+                                        GelfondSarnak.PowerTransfer.normalizedPowerMultiplier X Y multiplier ≤ 4 →
+                                          |position| ≤ X ^ epsilon →
+                                            (↑sample).OrdConnected →
+                                              (∀ n ∈ sample, ↑n / Y ∈ Set.Icc 1 3) →
+                                                0 < tau →
+                                                  tau < GelfondSarnak.PowerTransfer.largeDerivativeKappa r / 100 →
+                                                    tau ≤ gain →
+                                                      ↑{n ∈ sample |
+                                                                GelfondSarnak.circleNorm
+                                                                    (scale * (multiplier * ↑n + position) ^ c) ≤
+                                                                  Y ^ (-tau)}.card /
+                                                          Y ≤
+                                                        GelfondSarnak.PowerTransfer.originalShiftedPowerCountConstant c
+                                                            r *
+                                                          Y ^ (-(tau / (4 * ↑r)))) ∧
+    ∀ {c scale epsilon eta rhoUpper gain tau : ℝ},
+      1 < c →
+        c ∉ Set.range Int.cast →
+          0 < scale →
+            0 ≤ epsilon →
+              epsilon < 1 →
+                eta < c - 1 →
+                  0 < gain →
+                    ∀ (r : ℕ),
+                      2 ≤ r →
+                        ⌊c⌋₊ ≤ r →
+                          (c - 1 + epsilon) * rhoUpper < ↑r - 1 →
+                            c - ↑(⌊c⌋₊ + 1) + epsilon * ↑(⌊c⌋₊ + 1) + gain < 0 →
+                              0 < tau →
+                                tau ≤
+                                    Min.min gain
+                                      (Min.min (GelfondSarnak.PowerTransfer.largeDerivativeKappa r)
+                                        (Min.min (1 / 16) ((c - 1 - eta) / 16))) →
+                                  ∀ᶠ (Y : ℝ) in Filter.atTop,
+                                    ∀ (X rho multiplier : ℝ) (position reference Q D : ℕ) (A : ℤ) (L : ℕ)
+                                      (I : GelfondSarnak.CircleArc),
+                                      X = Y ^ rho →
+                                        1 ≤ rho →
+                                          rho ≤ rhoUpper →
+                                            0 < multiplier →
+                                              1 / 4 ≤
+                                                  GelfondSarnak.PowerTransfer.normalizedPowerMultiplier X Y multiplier →
+                                                GelfondSarnak.PowerTransfer.normalizedPowerMultiplier X Y multiplier ≤
+                                                    4 →
+                                                  ↑position ≤ X ^ epsilon →
+                                                    ↑reference ≤ X ^ epsilon →
+                                                      position ≠ reference →
+                                                        1 ≤ Q →
+                                                          ↑Q ^ D ≤ X ^ eta →
+                                                            Y ≤ ↑A →
+                                                              ↑A + ↑L ≤ 3 * Y →
+                                                                ↑{p |
+                                                                          I.contains
+                                                                            (GelfondSarnak.PowerTransfer.originalRetainedPowerPhase
+                                                                              c scale multiplier (↑Q ^ D) position
+                                                                              reference ↑(A + ↑↑p))}.card /
+                                                                    Y ≤
+                                                                  ↑L / Y * I.length +
+                                                                    GelfondSarnak.PowerTransfer.powerRetainedArcConstant
+                                                                        c scale r *
+                                                                      Y ^ (-tau)
+
+GelfondSarnak/PaperAudit.lean:207:0: GelfondSarnak.Paper.windowTransfer : GelfondSarnak.Targets.WindowTransfer GelfondSarnak.Targets.allInputs
+
+GelfondSarnak/PaperAudit.lean:210:0: GelfondSarnak.Paper.powerPhaseSingle : GelfondSarnak.Supplements.PowerPhaseSingleStatement
+
+GelfondSarnak/PaperAudit.lean:213:0: GelfondSarnak.Paper.powerPhaseCylinders : GelfondSarnak.Supplements.PowerCylindersCorollaryStatement
+
+GelfondSarnak/PaperAudit.lean:216:0: @GelfondSarnak.Paper.rationalModes : ∀ {q : ℕ},
+  2 ≤ q →
+    ∀ (P : Polynomial ℝ),
+      2 ≤ P.natDegree →
+        0 < P.leadingCoeff →
+          GelfondSarnak.LocalLimit.IsIntValuedOnNat P →
+            ∀ (d M : ℕ),
+              1 ≤ d →
+                1 ≤ M →
+                  d ∣ M →
+                    ∀ (aProg : ℤ) (primeStarts : Bool),
+                      ∃ c,
+                        0 < c ∧
+                          ∀ᶠ (N : ℕ) in Filter.atTop,
+                            ∀ (r : ZMod M) (a : ℤ) (D : ℕ),
+                              1 ≤ D →
+                                a.natAbs.Coprime D →
+                                  2 ^ (↑(GelfondSarnak.LocalLimit.lltWidth q P.natDegree N) / 2) ≤ ↑D →
+                                    ↑D ≤
+                                        ↑q ^
+                                          (GelfondSarnak.LocalLimit.lltLength q P.natDegree N -
+                                              ↑(GelfondSarnak.LocalLimit.lltWidth q P.natDegree N) +
+                                            1) →
+                                      ‖∑ n ∈ Finset.Icc 1 N with ↑n = r,
+                                            ↑(GelfondSarnak.LocalLimit.originalLocalLimitWeight P N primeStarts d aProg
+                                                  n) *
+                                              GelfondSarnak.e (↑a * Polynomial.eval (↑n) P / ↑D)‖ ≤
+                                        2 * Real.exp (-c * ↑(GelfondSarnak.LocalLimit.lltWidth q P.natDegree N))
+
+GelfondSarnak/PaperAudit.lean:219:0: @GelfondSarnak.Paper.selectedDigits : ∀ {q : ℕ},
+  2 ≤ q →
+    ∀ (P : Polynomial ℝ),
+      2 ≤ P.natDegree →
+        0 < P.leadingCoeff →
+          GelfondSarnak.LocalLimit.IsIntValuedOnNat P →
+            ∀ (d M : ℕ),
+              1 ≤ d →
+                1 ≤ M →
+                  d ∣ M →
+                    ∀ (aProg : ℤ) (primeStarts : Bool),
+                      ∃ c,
+                        0 < c ∧
+                          ∀ᶠ (N : ℕ) in Filter.atTop,
+                            ∀ (r : ZMod M),
+                              ∀ S ⊆ GelfondSarnak.LocalLimit.lltDigitWindow q P.natDegree N,
+                                ↑S.card ≤ Real.log (GelfondSarnak.LocalLimit.lltLength q P.natDegree N) ^ 2 →
+                                  ∀ (b : ℕ → Fin q),
+                                    |(GelfondSarnak.LocalLimit.lltClassExpectR P N primeStarts d M aProg r fun n =>
+                                            ∏ j ∈ S,
+                                              if GelfondSarnak.LocalLimit.polyDigit q P j n = ↑(b j) then 1 else 0) -
+                                          GelfondSarnak.LocalLimit.lltClassMass P N primeStarts d M aProg r *
+                                            (↑q)⁻¹ ^ S.card| ≤
+                                      Real.exp (-c * ↑(GelfondSarnak.LocalLimit.lltWidth q P.natDegree N))
+
+GelfondSarnak/PaperAudit.lean:222:0: @GelfondSarnak.Paper.nearZero : ∀ {q : ℕ},
+  2 ≤ q →
+    ∀ (P : Polynomial ℝ),
+      2 ≤ P.natDegree →
+        0 < P.leadingCoeff →
+          GelfondSarnak.LocalLimit.IsIntValuedOnNat P →
+            ∀ (d M : ℕ),
+              1 ≤ d →
+                1 ≤ M →
+                  d ∣ M →
+                    ∀ (aProg : ℤ) (primeStarts : Bool) {C₁ : ℝ},
+                      0 < C₁ →
+                        ∃ C,
+                          0 < C ∧
+                            ∀ᶠ (N : ℕ) in Filter.atTop,
+                              ∀ (r : ZMod M) (t : ℝ),
+                                |t| ≤ GelfondSarnak.LocalLimit.lltNearZeroWidth q P.natDegree N C₁ →
+                                  ‖(GelfondSarnak.LocalLimit.lltClassExpect P N primeStarts d M aProg r fun n =>
+                                          GelfondSarnak.e
+                                            (t *
+                                              ↑(GelfondSarnak.Targets.floorDigitSum q (fun x => Polynomial.eval x P)
+                                                  n))) -
+                                        ↑(GelfondSarnak.LocalLimit.lltClassMass P N primeStarts d M aProg r) *
+                                            GelfondSarnak.e
+                                              (t * GelfondSarnak.LocalLimit.muQ q *
+                                                GelfondSarnak.LocalLimit.lltLength q P.natDegree N) *
+                                          Complex.exp
+                                            ↑(-(2 * Real.pi ^ 2 * GelfondSarnak.LocalLimit.varQ q * t ^ 2 *
+                                                  GelfondSarnak.LocalLimit.lltLength q P.natDegree N))‖ ≤
+                                    C *
+                                      (|t| * ↑(GelfondSarnak.LocalLimit.lltWidth q P.natDegree N) +
+                                        GelfondSarnak.LocalLimit.lltLength q P.natDegree N ^ (-3))
+
+GelfondSarnak/PaperAudit.lean:225:0: GelfondSarnak.Paper.twoSlopes : GelfondSarnak.ArithmeticTools.TwoSlopesStatement
+
+GelfondSarnak/PaperAudit.lean:228:0: @GelfondSarnak.Paper.finiteWindow : ∀ {q s : ℕ} {S : Fin s → Type u_1} [inst : (j : Fin s) → Fintype (S j)]
+  [inst_1 : (j : Fin s) → DecidableEq (S j)] {M : (j : Fin s) → GelfondSarnak.Automata.Automaton q (S j)}
+  (frames : (j : Fin s) → GelfondSarnak.Automata.ResetFrame (M j)) (hq : 2 ≤ q) (selected : Fin s) (n : ℕ),
+  ∃ saving constant,
+    0 < saving ∧
+      0 < constant ∧
+        ∀ (Group : Type u_2) [inst_2 : AddCommGroup Group] [inst_3 : MeasurableSpace Group] [MeasurableAdd Group]
+          [MeasurableAdd₂ Group] (Ω : Type u_3) [inst_6 : MeasurableSpace Ω] (measure : MeasureTheory.Measure Group)
+          [MeasureTheory.IsProbabilityMeasure measure] [measure.IsAddLeftInvariant] (μ : MeasureTheory.Measure Ω)
+          [MeasureTheory.IsProbabilityMeasure μ] (E : Set Ω) (centered : Fin s → Bool),
+          centered selected = Bool.true →
+            ∀ (parity : Fin s → ℕ) (incoming outgoing : (j : Fin s) → GelfondSarnak.Automata.Automaton.ImageState),
+              (∀ (j : Fin s), ∃ word, (M j).image Finset.univ word = (↑(incoming j)).1) →
+                ∀ (length : ℕ) (embedding : Group →+ UnitAddCircle),
+                  Measurable ⇑embedding →
+                    ∀ (offset : Ω → Fin s → ℝ),
+                      (∀ (x : Ω), offset x selected = 0) →
+                        ∀ (shift : Fin (q ^ length) → Group),
+                          (∀ (u : Fin (q ^ length)), embedding (shift u) = ↑(↑↑u / ↑(q ^ length))) →
+                            (∀ (j : Fin s),
+                                j ≠ selected → Measurable fun x => GelfondSarnak.windowOffsetResidues ⋯ (offset x) j) →
+                              ∀ (C : ℝ),
+                                (∀ (j : Fin s),
+                                    j ≠ selected →
+                                      GelfondSarnak.OriginalMarginalBound μ E
+                                        (fun x => GelfondSarnak.windowOffsetResidues ⋯ (offset x) j) C) →
+                                  ∫ (x : Ω) in E,
+                                      GelfondSarnak.Automata.functionWindowCorrelation measure
+                                        (GelfondSarnak.Automata.haarCellProduct embedding (q ^ length)
+                                          (fun j =>
+                                            (frames j).windowEntryTable hq (centered j) (parity j) (incoming j)
+                                              (outgoing j) length)
+                                          (offset x))
+                                        n ∂μ ≤
+                                    Max.max 1 C * constant * (↑q ^ length) ^ (-saving)
+
+GelfondSarnak/PaperAudit.lean:231:0: GelfondSarnak.Paper.automaticComparison : (∀ {q s : ℕ} {S : Fin s → Type u_1} [inst : (j : Fin s) → Fintype (S j)]
+    [inst_1 : (j : Fin s) → DecidableEq (S j)] {M : (j : Fin s) → GelfondSarnak.Automata.Automaton q (S j)}
+    (frames : (j : Fin s) → GelfondSarnak.Automata.ResetFrame (M j)) (hq : 2 ≤ q)
+    (input : GelfondSarnak.Targets.AdmissibleInput) (position : Fin s → ℕ),
+    Function.Injective position →
+      ∀ (output : (j : Fin s) → S j → ℂ),
+        (∀ (j : Fin s) (state : S j), ‖output j state‖ ≤ 1) →
+          (∀ (j : Fin s) (state : S j), output j ((M j).step ⟨0, ⋯⟩ state) = output j state) →
+            ∀ (twistDegree : ℕ),
+              GelfondSarnak.Automata.AutomaticComparisonConclusion
+                (GelfondSarnak.Automata.automaticComparisonSequence frames hq input position output) twistDegree) ∧
+  ∀ {q : ℕ} {S A : Type} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype A]
+    {M : GelfondSarnak.Automata.Automaton q S} (F : GelfondSarnak.Automata.ResetFrame M) (hq : 2 ≤ q)
+    (input : GelfondSarnak.Targets.AdmissibleInput) (output : S → A),
+    (∀ (s : S), output (M.step ⟨0, ⋯⟩ s) = output s) →
+      ∀ {length : ℕ} (word : Fin length → A),
+        ∃ eta C threshold,
+          0 < eta ∧
+            0 < C ∧
+              2 ≤ threshold ∧
+                ∀ (N : ℕ),
+                  threshold ≤ N →
+                    ∀ (primeStarts : Bool),
+                      ‖↑(GelfondSarnak.Automata.automaticWordCount hq input output word N primeStarts) -
+                            ∑ n ∈ Finset.Icc 1 N with
+                              (primeStarts = Bool.true → Nat.Prime n) ∧
+                                GelfondSarnak.Automata.automaticWordDefined input length n,
+                              ∏ j,
+                                ↑((F.paddedWordLaw hq ⟨0, ⋯⟩ output
+                                        (GelfondSarnak.Automata.lsdDigits hq ⌊input.eval ↑(n + ↑j)⌋.toNat)).mass
+                                    (word j))‖ ≤
+                        C * (↑N).rpow (1 - eta) / if primeStarts = Bool.true then Real.log ↑N else 1
+
+GelfondSarnak/PaperAudit.lean:234:0: @GelfondSarnak.Paper.automaticProgressions : ∀ {q : ℕ} {S : Type u_1} {A : Type u_2} [inst : Fintype S]
+  [inst_1 : DecidableEq S] [inst_2 : Fintype A] {M : GelfondSarnak.Automata.Automaton q S}
+  (F : GelfondSarnak.Automata.ResetFrame M) (hq : 2 ≤ q) (output : S → A) (test : A → ℂ),
+  (∀ (a : A), ‖test a‖ ≤ 1) →
+    (∀ (s : S), output (M.step ⟨0, ⋯⟩ s) = output s) →
+      ∃ saving constant,
+        0 < saving ∧
+          0 < constant ∧
+            ∀ (digitLength start step length : ℕ),
+              0 < step →
+                (∀ n < length, start + step * n < q ^ digitLength) →
+                  ‖∑ n ∈ Finset.range length,
+                        (test (M.lsdOutput hq output (start + step * n)) -
+                          (F.paddedWordLaw hq ⟨0, ⋯⟩ output
+                                (GelfondSarnak.Automata.lsdDigits hq (start + step * n))).expectation
+                            test)‖ ≤
+                    constant * (↑q ^ digitLength) ^ (1 - saving)
+
+GelfondSarnak/PaperAudit.lean:237:0: GelfondSarnak.Paper.automaticNormality : GelfondSarnak.AutomaticOrbits.AutomaticNormalityStatement
+
+GelfondSarnak/PaperAudit.lean:240:0: @GelfondSarnak.Paper.admissibleAbsorb : ∀ {q : ℕ} {S : Type} [inst : Fintype S] [inst_1 : DecidableEq S]
+  {M : GelfondSarnak.Automata.Automaton q S} (F : GelfondSarnak.Automata.ResetFrame M) (w p s : List (Fin q)),
+  M.image Finset.univ (w ++ (p ++ (F.word ++ s))) = M.image F.base s
+
+GelfondSarnak/PaperAudit.lean:243:0: GelfondSarnak.Paper.digitCells : (∀ {q : ℕ} {S A : Type} [inst : Fintype S] [inst_1 : DecidableEq S]
+    [inst_2 : Fintype A] {M : GelfondSarnak.Automata.Automaton q S} (F : GelfondSarnak.Automata.ResetFrame M)
+    (hq : 2 ≤ q) (output : S → A),
+    (∀ (s : S), output (M.step ⟨0, ⋯⟩ s) = output s) →
+      ∀ (letter : A) {L B W y : ℕ},
+        L ≤ W →
+          B ≤ W →
+            y < q ^ W →
+              M.MinimalImage
+                  (M.image Finset.univ (GelfondSarnak.Automata.fixedLSDWord ⋯ L (y % (F.incrementOrder hq * q ^ L)))) →
+                M.MinimalImage (M.image Finset.univ (GelfondSarnak.Automata.fixedLSDWord ⋯ B (y / q ^ (W - B)))) →
+                  GelfondSarnak.AutomaticOrbits.Densities.structuredMass F hq output letter y =
+                    GelfondSarnak.AutomaticOrbits.Densities.cellMass F hq output letter L B W (y / q ^ (W - B))
+                      (y % (F.incrementOrder hq * q ^ L))) ∧
+  ∀ {q : ℕ} {S : Type} [inst : Fintype S] [inst_1 : DecidableEq S] (M : GelfondSarnak.Automata.Automaton q S)
+    (hq : 2 ≤ q),
+    Filter.Tendsto
+      (fun L =>
+        ↑{d ∈ Finset.range (q ^ L) |
+                ¬M.MinimalImage (M.image Finset.univ (GelfondSarnak.Automata.fixedLSDWord ⋯ L d))}.card /
+          ↑q ^ L)
+      Filter.atTop (nhds 0)
+
+GelfondSarnak/PaperAudit.lean:246:0: GelfondSarnak.Paper.regularSamplings : (∀ {scale c : ℝ},
+    0 < scale →
+      1 < c →
+        (∀ (z : ℤ), c ≠ ↑z) →
+          GelfondSarnak.AutomaticOrbits.Densities.IsRegularSampling
+            (GelfondSarnak.AutomaticOrbits.Densities.powerValue scale c fun n => 0 < n)
+            (fun b => Nat.count (fun n => 0 < n) (GelfondSarnak.AutomaticOrbits.Densities.powerCut scale c b)) c⁻¹) ∧
+  (∀ {scale c : ℝ},
+      0 < scale →
+        1 < c →
+          (∀ (z : ℤ), c ≠ ↑z) →
+            GelfondSarnak.AutomaticOrbits.Densities.IsRegularSampling
+              (GelfondSarnak.AutomaticOrbits.Densities.powerValue scale c Nat.Prime)
+              (fun b => Nat.count Nat.Prime (GelfondSarnak.AutomaticOrbits.Densities.powerCut scale c b)) c⁻¹) ∧
+    (∀ {q : ℕ} {S A : Type} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype A]
+        (M : GelfondSarnak.Automata.Automaton q S) (hq : 2 ≤ q) (output : S → A),
+        (∀ (s : S), output (M.step ⟨0, ⋯⟩ s) = output s) →
+          ∀ (letter : A) {scale c : ℝ},
+            0 < scale →
+              1 < c →
+                (∀ (z : ℤ), c ≠ ↑z) →
+                  Filter.Tendsto
+                    (fun N =>
+                      (∑ n ∈ Finset.range N,
+                          GelfondSarnak.AutomaticOrbits.Densities.letterDefect M hq output letter
+                            (GelfondSarnak.AutomaticOrbits.Densities.powerValue scale c (fun n => 0 < n) n)) /
+                        ↑N)
+                    Filter.atTop (nhds 0)) ∧
+      (∀ {q : ℕ} {S A : Type} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype A]
+          (M : GelfondSarnak.Automata.Automaton q S) (hq : 2 ≤ q) (output : S → A),
+          (∀ (s : S), output (M.step ⟨0, ⋯⟩ s) = output s) →
+            ∀ (letter : A) {scale c : ℝ},
+              0 < scale →
+                1 < c →
+                  (∀ (z : ℤ), c ≠ ↑z) →
+                    Filter.Tendsto
+                      (fun N =>
+                        (∑ n ∈ Finset.range N,
+                            GelfondSarnak.AutomaticOrbits.Densities.letterDefect M hq output letter
+                              (GelfondSarnak.AutomaticOrbits.Densities.powerValue scale c Nat.Prime n)) /
+                          ↑N)
+                      Filter.atTop (nhds 0)) ∧
+        ∀ {q : ℕ} {S A : Type} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype A]
+          (M : GelfondSarnak.Automata.Automaton q S) (hq : 2 ≤ q) (output : S → A),
+          (∀ (s : S), output (M.step ⟨0, ⋯⟩ s) = output s) →
+            ∀ (letter : A),
+              Filter.Tendsto
+                (fun N =>
+                  (∑ n ∈ Finset.range N, GelfondSarnak.AutomaticOrbits.Densities.letterDefect M hq output letter n) /
+                    ↑N)
+                Filter.atTop (nhds 0)
+
+GelfondSarnak/PaperAudit.lean:249:0: GelfondSarnak.Paper.meanTransfer : (∀ {q D : ℕ},
+    2 ≤ q →
+      ∀ {V : ℕ → ℝ},
+        (∀ (y : ℕ), 0 ≤ V y ∧ V y ≤ 1) →
+          GelfondSarnak.AutomaticOrbits.Densities.DigitCellApproximable q D V →
+            ∀ {y Q : ℕ → ℕ} {γ : ℝ},
+              GelfondSarnak.AutomaticOrbits.Densities.IsRegularSampling y Q γ →
+                0 < γ →
+                  γ ≤ 1 →
+                    Filter.Tendsto
+                      (fun Y =>
+                        (∑ n ∈ Finset.range (Q Y), V (y n)) / ↑(Q Y) -
+                          (∑ j ∈ Finset.range Y, V j * GelfondSarnak.AutomaticOrbits.Densities.powerWeight γ j) /
+                            ↑Y ^ γ)
+                      Filter.atTop (nhds 0)) ∧
+  ∀ {q : ℕ} {S A : Type} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype A]
+    {M : GelfondSarnak.Automata.Automaton q S} (F : GelfondSarnak.Automata.ResetFrame M) (hq : 2 ≤ q) (output : S → A),
+    (∀ (s : S), output (M.step ⟨0, ⋯⟩ s) = output s) →
+      ∀ (letter : A),
+        GelfondSarnak.AutomaticOrbits.Densities.DigitCellApproximable q (F.zeroOrder hq)
+          (GelfondSarnak.AutomaticOrbits.Densities.structuredMass F hq output letter)
+
+GelfondSarnak/PaperAudit.lean:252:0: @GelfondSarnak.Paper.weightedMeans : ∀ {V : ℕ → ℝ} {γ d : ℝ},
+  0 < γ →
+    γ ≤ 1 →
+      (Filter.Tendsto (fun N => (∑ n ∈ Finset.range N, V n) / ↑N) Filter.atTop (nhds d) ↔
+        Filter.Tendsto
+          (fun N => (∑ n ∈ Finset.range N, V n * GelfondSarnak.AutomaticOrbits.Densities.powerWeight γ n) / ↑N ^ γ)
+          Filter.atTop (nhds d))
+
+GelfondSarnak/PaperAudit.lean:255:0: @GelfondSarnak.Paper.primitiveMeans : ∀ {q : ℕ} {S : Type u_1} [Fintype S] (M : GelfondSarnak.Automata.Automaton q S)
+  (hM : M.PrimitivePresentation) (o : S → ℂ) (R : ℕ),
+  0 < R → ∀ (r : ZMod R), GelfondSarnak.Automata.HasProgressionMean (M.msdOutput ⋯ o) R r
+
+GelfondSarnak/PaperAudit.lean:258:0: @GelfondSarnak.Paper.cellSubstitution : ∀ {t : ℕ} {q : Fin t → ℕ} (hq : ∀ (a : Fin t), 2 ≤ q a) {S : Fin t → Type}
+  [inst : (a : Fin t) → Fintype (S a)] [inst_1 : (a : Fin t) → DecidableEq (S a)]
+  {M : (a : Fin t) → GelfondSarnak.Automata.Automaton (q a) (S a)}
+  (F : (a : Fin t) → GelfondSarnak.Automata.ResetFrame (M a)) {shape : GelfondSarnak.Targets.LocalShape}
+  (fixed : GelfondSarnak.Targets.LocalFixed shape) (c : Fin t),
+  shape.base fixed.reference.2.fst = q c →
+    ∃ gain constant,
+      0 < gain ∧
+        0 < constant ∧
+          ∀ᶠ (N : ℝ) in Filter.atTop,
+            ∀ (grid : GelfondSarnak.Targets.LocalGrid fixed (GelfondSarnak.Parameters.localEpsilon fixed) N)
+              (table : GelfondSarnak.Local.OriginalWindowIndex shape → ℕ → ℂ),
+              (∀ j ∈ GelfondSarnak.Local.originalFullWindows fixed (GelfondSarnak.Parameters.localEpsilon fixed) N,
+                  ∀
+                    v <
+                      GelfondSarnak.Targets.localBaseRadix fixed (GelfondSarnak.Parameters.localEpsilon fixed) N
+                        j.fst.2.fst,
+                    ‖table j v‖ ≤ 1) →
+                (∀ label ∈ fixed.retained,
+                    ∃ incoming outgoing centered,
+                      (M c).HasImageHistory incoming ∧
+                        (label = fixed.reference → centered = Bool.true) ∧
+                          ∀ (value : ℕ),
+                            table ⟨label, grid.retainedHeight⟩ value =
+                              (F c).windowEntryTable ⋯ centered 0 incoming outgoing
+                                (GelfondSarnak.Automata.automaticWindowLength fixed (q c) N) value) →
+                  ∀ (count : ℕ) (data : GelfondSarnak.Targets.LocalData shape count),
+                    GelfondSarnak.Targets.LocalHypotheses grid data →
+                      ∀ (amplitude : Fin count → ℂ),
+                        (∀ (i : Fin count), ‖amplitude i‖ ≤ 1) →
+                          GelfondSarnak.Local.originalCellContractionQuantity fixed
+                              (GelfondSarnak.Parameters.localEpsilon fixed) N table data amplitude ≤
+                            constant *
+                              ↑(GelfondSarnak.Targets.localRadix fixed (GelfondSarnak.Parameters.localEpsilon fixed)
+                                    N) ^
+                                (-gain)
+
+GelfondSarnak/PaperAudit.lean:261:0: GelfondSarnak.Paper.translatedComparison : GelfondSarnak.AutomaticOrbits.ZOneComparisonStatement
+
+GelfondSarnak/PaperAudit.lean:264:0: GelfondSarnak.Paper.primePowerRoots : ∀ (F : Polynomial ℤ),
+  1 ≤ F.natDegree →
+    ∀ (p v : ℕ), Nat.Prime p → Nat.card { r // ∃ n, ↑n = r ∧ ↑p ^ v ∣ Polynomial.eval n F } ≤ F.natDegree
+
+GelfondSarnak/PaperAudit.lean:267:0: GelfondSarnak.Paper.lowPullback : ∀ (polynomial : Polynomial ℚ),
+  GelfondSarnak.Automata.IntegerValuedOnPositive polynomial →
+    1 ≤ polynomial.natDegree →
+      ∀ (base : ℕ),
+        2 ≤ base →
+          ∀ (targetSaving : ℝ),
+            0 < targetSaving →
+              ∃ denominator,
+                0 < denominator ∧
+                  ∃ saving constant,
+                    0 < saving ∧
+                      0 < constant ∧
+                        ∀ (length : ℕ) (targetConstant : ℝ),
+                          0 ≤ targetConstant →
+                            ∀ (shift : ℤ) (target : ZMod (base ^ length) → Prop),
+                              ↑(Nat.card { value // target value }) ≤
+                                  targetConstant * ↑base ^ ((1 - targetSaving) * ↑length) →
+                                Function.Periodic
+                                    (fun n =>
+                                      target
+                                        ↑(GelfondSarnak.Automata.rationalPolynomialIntegerValue polynomial (n + 1) +
+                                            shift))
+                                    (denominator * base ^ length) ∧
+                                  ↑{n ∈ Finset.Icc 1 (denominator * base ^ length) |
+                                              target
+                                                ↑(GelfondSarnak.Automata.rationalPolynomialIntegerValue polynomial n +
+                                                    shift)}.card /
+                                        ↑(denominator * base ^ length) ≤
+                                      constant * (targetConstant + 1) * (↑base ^ length) ^ (-saving) ∧
+                                    ∀ (N : ℕ),
+                                      ↑{n ∈ Finset.Icc 1 N |
+                                              target
+                                                ↑(GelfondSarnak.Automata.rationalPolynomialIntegerValue polynomial n +
+                                                    shift)}.card ≤
+                                        constant * (targetConstant + 1) * ↑N * (↑base ^ length) ^ (-saving) +
+                                          2 * ↑base ^ length
+
+GelfondSarnak/PaperAudit.lean:270:0: GelfondSarnak.Paper.highCount : GelfondSarnak.AutomaticOrbits.ZOneHighStatement
+
+GelfondSarnak/PaperAudit.lean:273:0: GelfondSarnak.Paper.integerConversion : GelfondSarnak.AutomaticOrbits.IntegerConversionStatement
+
+GelfondSarnak/PaperAudit.lean:276:0: GelfondSarnak.Paper.longCylinder : GelfondSarnak.AutomaticOrbits.ZOneCylinderStatement
+
+GelfondSarnak/PaperAudit.lean:279:0: GelfondSarnak.Paper.strongMultiplicative : GelfondSarnak.AutomaticOrbits.ZOneOneAStatement
+
+GelfondSarnak/PaperAudit.lean:282:0: GelfondSarnak.Paper.fixedDilation : GelfondSarnak.AutomaticOrbits.FixedDilationCorrelationStatement
+
+GelfondSarnak/PaperAudit.lean:285:0: GelfondSarnak.Paper.rationalAffine : ∀ (bases : GelfondSarnak.Targets.DistinctBases) (modulus : Fin bases.count → ℕ),
+  (∀ (i : Fin bases.count), 2 ≤ modulus i) →
+    (∀ (i : Fin bases.count), (modulus i).Coprime (bases.base i - 1)) →
+      ∀ (α : ℚ),
+        0 < α →
+          ∀ (β : ℝ),
+            ∃ eta C N₀,
+              0 < eta ∧
+                0 < C ∧
+                  2 ≤ N₀ ∧
+                    ∀ (N : ℕ),
+                      N₀ ≤ N →
+                        ∀ (word : (i : Fin bases.count) → ZMod (modulus i)),
+                          |↑{n ∈ Finset.Icc 1 N |
+                                        GelfondSarnak.Targets.nonnegativeArgument (fun x => ↑α * x + β) n ∧
+                                          ∀ (i : Fin bases.count),
+                                            ↑(GelfondSarnak.Targets.floorDigitSum (bases.base i) (fun x => ↑α * x + β)
+                                                  n) =
+                                              word i}.card -
+                                  ↑N * ∏ i, (↑(modulus i))⁻¹| ≤
+                              C * (↑N).rpow (1 - eta) ∧
+                            |↑{n ∈ Finset.Icc 1 N |
+                                        Nat.Prime n ∧
+                                          GelfondSarnak.Targets.nonnegativeArgument (fun x => ↑α * x + β) n ∧
+                                            ∀ (i : Fin bases.count),
+                                              ↑(GelfondSarnak.Targets.floorDigitSum (bases.base i) (fun x => ↑α * x + β)
+                                                    n) =
+                                                word i}.card -
+                                  ↑(GelfondSarnak.Targets.primeCount N) * ∏ i, (↑(modulus i))⁻¹| ≤
+                              C * (↑N).rpow (1 - eta) / Real.log ↑N
+
+GelfondSarnak/PaperAudit.lean:288:0: @GelfondSarnak.Paper.capReset : ∀ {β : ℝ},
+  GelfondSarnak.Pisot.IsPisot β →
+    (GelfondSarnak.Pisot.caps β).Finite ∧
+      (∃ cmin ∈ GelfondSarnak.Pisot.caps β, 0 < cmin ∧ ∀ c ∈ GelfondSarnak.Pisot.caps β, cmin ≤ c) ∧
+        (∀ c ∈ GelfondSarnak.Pisot.caps β,
+            GelfondSarnak.Pisot.capAfter β c (List.replicate (GelfondSarnak.Pisot.g0 β) 0) = 1) ∧
+          (∀ (w : List ℕ),
+              GelfondSarnak.Pisot.Legal β w →
+                ∀ (s : ℝ),
+                  0 ≤ s →
+                    s < 1 →
+                      ((∀ (k : ℕ) (hk : k < w.length), GelfondSarnak.Pisot.dg β s k = w.get ⟨k, hk⟩) ↔
+                        GelfondSarnak.Pisot.hornerR β w / β ^ w.length ≤ s ∧
+                          s < (GelfondSarnak.Pisot.hornerR β w + GelfondSarnak.Pisot.capAfter β 1 w) / β ^ w.length)) ∧
+            (∀ cmin ∈ GelfondSarnak.Pisot.caps β,
+                (∀ c ∈ GelfondSarnak.Pisot.caps β, cmin ≤ c) →
+                  ∀ (w : List ℕ),
+                    GelfondSarnak.Pisot.Legal β w →
+                      cmin / β ^ w.length ≤ GelfondSarnak.Pisot.capAfter β 1 w / β ^ w.length ∧
+                        GelfondSarnak.Pisot.capAfter β 1 w / β ^ w.length ≤ 1 / β ^ w.length) ∧
+              (∀ c ∈ GelfondSarnak.Pisot.caps β,
+                  ∀ (u w : List ℕ),
+                    GelfondSarnak.Pisot.LegalFrom β c u →
+                      GelfondSarnak.Pisot.Legal β w →
+                        GelfondSarnak.Pisot.LegalFrom β c (u ++ List.replicate (GelfondSarnak.Pisot.g0 β) 0 ++ w)) ∧
+                ∀ (xs : List ℝ),
+                  (∀ x ∈ xs, GelfondSarnak.Pisot.FinExp β x) →
+                    ∃ η > 0,
+                      ∀ (t : ℝ), GelfondSarnak.Pisot.FinExp β t → t < η → ∀ x ∈ xs, GelfondSarnak.Pisot.FinExp β (x + t)
+
+GelfondSarnak/PaperAudit.lean:291:0: @GelfondSarnak.Paper.simultaneousFiniteness : ∀ {β : ℝ},
+  GelfondSarnak.Pisot.IsPisot β →
+    ∀ (zs : List ℝ),
+      (∀ z ∈ zs, z ∈ GelfondSarnak.Pisot.ZInv β ∧ 0 ≤ z) →
+        ∀ (ε : ℝ),
+          0 < ε → ∃ t, 0 < t ∧ t < ε ∧ GelfondSarnak.Pisot.FinExp β t ∧ ∀ z ∈ zs, GelfondSarnak.Pisot.FinExp β (z + t)
+
+GelfondSarnak/PaperAudit.lean:294:0: GelfondSarnak.Paper.solenoidCode : ∀ (β : ℝ) [inst : Fact (IsIntegral ℤ β)],
+  GelfondSarnak.Pisot.IsPisot β →
+    GelfondSarnak.PisotNumeration.CTorCodeStatement β ∧
+      ∀ (n : ℕ) (q : GelfondSarnak.PisotNumeration.CTorV β), (GelfondSarnak.PisotNumeration.ccubeWords n q).Nonempty
+
+GelfondSarnak/PaperAudit.lean:297:0: GelfondSarnak.Paper.torusMarker : ∀ (β : ℝ) [inst : Fact (IsIntegral ℤ β)],
+  GelfondSarnak.Pisot.IsPisot β → GelfondSarnak.PisotNumeration.CTorMarkerStatement β
+
+GelfondSarnak/PaperAudit.lean:300:0: GelfondSarnak.Paper.separatedTrials : ∀ (β : ℝ) [inst : Fact (IsIntegral ℤ β)],
+  GelfondSarnak.Pisot.IsPisot β →
+    GelfondSarnak.PisotNumeration.CTorTrialsExact β ∧
+      GelfondSarnak.PisotNumeration.CTorTrialsApprox β ∧
+        GelfondSarnak.PisotNumeration.CTorTrialsPositive β ∧ GelfondSarnak.PisotNumeration.CTorTrialsBad β
+
+GelfondSarnak/PaperAudit.lean:303:0: GelfondSarnak.Paper.windowReading : ∀ (β : ℝ) [inst : Fact (IsIntegral ℤ β)],
+  GelfondSarnak.Pisot.IsPisot β → GelfondSarnak.PisotNumeration.CTorWindowStatement β
+
+GelfondSarnak/PaperAudit.lean:306:0: GelfondSarnak.Paper.carryIdeal : ∀ (β : ℝ), GelfondSarnak.Pisot.IsPisot β → GelfondSarnak.PisotNumeration.CCarryIdeal β
+
+GelfondSarnak/PaperAudit.lean:309:0: GelfondSarnak.Paper.pisotCube : ∀ (β : ℝ) [inst : Fact (IsIntegral ℤ β)],
+  GelfondSarnak.Pisot.IsPisot β → (∀ (m : ℤ), β ≠ ↑m) → GelfondSarnak.PisotNumeration.CCubeStatement β
+
+GelfondSarnak/PaperAudit.lean:312:0: @GelfondSarnak.Paper.frameQuotient : ∀ {q : ℕ} {β : ℝ} {Q : Type} [inst : Fintype Q] [inst_1 : DecidableEq Q]
+  {N : GelfondSarnak.Automata.Automaton q Q} (F : GelfondSarnak.Pisot.PisotFrame N β),
+  GelfondSarnak.Pisot.IsPisot β →
+    ⌊β⌋₊ < q →
+      ∃ A₀ Ξ,
+        (∀ x ∈ GelfondSarnak.Pisot.ZInv β, ∀ y ∈ GelfondSarnak.Pisot.ZInv β, Ξ (x + y) = Ξ x * Ξ y) ∧
+          (∀ x ∈ GelfondSarnak.Pisot.ZInv β, Ξ (β * x) = A₀⁻¹ * Ξ x * A₀) ∧
+            (∀ (U : Finset Q),
+                GelfondSarnak.Pisot.MinImage N β U →
+                  ∀ (w : List (Fin q)),
+                    GelfondSarnak.Pisot.LegalLF β w →
+                      GelfondSarnak.Pisot.Padded β w → F.cls U w = A₀ ^ w.length * Ξ (GelfondSarnak.Pisot.valLF β w)) ∧
+              ∀ x ∈ ℤ[β], Ξ (↑(orderOf (Ξ 1)) * x) = 1
+
+GelfondSarnak/PaperAudit.lean:315:0: GelfondSarnak.Paper.frameProjection : (∀ {β : ℝ} {Q : Type} [inst : Fintype Q] [inst_1 : DecidableEq Q]
+    {Nm : GelfondSarnak.Automata.Automaton (⌊β⌋₊ + 1) Q},
+    GelfondSarnak.Pisot.IsPisot β →
+      ∀ (Fr : GelfondSarnak.Pisot.PisotFrame Nm β) {wl wh : List (GelfondSarnak.Pisot.Dig β)},
+        GelfondSarnak.Pisot.LegalLF β (wl ++ wh) →
+          GelfondSarnak.Pisot.Padded β (wl ++ wh) →
+            (Nm.image Finset.univ wl).card = Fr.V0.card →
+              ∀ (tab : Q → ℂ) {x : Q},
+                x ∈ Nm.image Finset.univ wl →
+                  ∑ u' ∈ Nm.image Finset.univ wl,
+                      ↑(GelfondSarnak.PisotNumeration.cmatCorr Fr u' x) * tab (Nm.run wh u') =
+                    Fr.orbitAvg (Nm.image Finset.univ (wl ++ wh)) tab (Nm.run wh x)) ∧
+  (∀ {β : ℝ} {Q : Type} [inst : Fintype Q] [inst_1 : DecidableEq Q] {Nm : GelfondSarnak.Automata.Automaton (⌊β⌋₊ + 1) Q}
+      (F : GelfondSarnak.Pisot.PisotFrame Nm β) (E : GelfondSarnak.PisotNumeration.CMatEntry Q)
+      (w : List (GelfondSarnak.Pisot.Dig β)), |GelfondSarnak.PisotNumeration.cmatEntryVal F E w| ≤ 1) ∧
+    ∀ {q : ℕ} {β : ℝ} {Q : Type} [inst : Fintype Q] [inst_1 : DecidableEq Q] {N : GelfondSarnak.Automata.Automaton q Q}
+      (F : GelfondSarnak.Pisot.PisotFrame N β),
+      GelfondSarnak.Pisot.IsPisot β →
+        ∀ {p w : List (Fin q)},
+          GelfondSarnak.Pisot.LegalLF β (p ++ F.z ++ w) →
+            GelfondSarnak.Pisot.Padded β w →
+              ∀ (T : Q → ℂ) (s : Q),
+                F.orbitAvg (N.image Finset.univ (p ++ F.z ++ w)) T (N.run (p ++ F.z ++ w) s) =
+                  F.orbitVal (N.image F.V0 w) T (F.cls F.V0 w) ⟨N.run (p ++ F.z) s, ⋯⟩
+
+GelfondSarnak/PaperAudit.lean:318:0: @GelfondSarnak.Paper.contactEdges : ∀ {β : ℝ} {Q : Type} [inst : Fintype Q] [inst_1 : DecidableEq Q]
+  {Nm : GelfondSarnak.Automata.Automaton (⌊β⌋₊ + 1) Q} (F : GelfondSarnak.Pisot.PisotFrame Nm β)
+  [Fact (IsIntegral ℤ β)],
+  GelfondSarnak.Pisot.IsPisot β →
+    ∃ Ds,
+      (∀ δ ∈ Ds, 0 ≤ ↑δ ∧ ∃ M, β ^ M * ↑δ ∈ ℤ[β]) ∧
+        ∀ (η : ℝ),
+          0 < η →
+            ∃ ne ≤ Nat.card (Equiv.Perm ↥F.V0),
+              ∃ m Y A δ,
+                (∀ (e : Fin ne) (a b : Bool), (Y e a b).length = m e) ∧
+                  (∀ (e : Fin ne) (a b : Bool), GelfondSarnak.Pisot.FullLegal β (Y e a b)) ∧
+                    (∀ (e : Fin ne), δ e ∈ Ds ∧ 0 < ↑(δ e)) ∧
+                      (∀ (e : Fin ne), 0 < A e ∧ A e < η * β ^ m e ∧ A e ∈ ℤ[β]) ∧
+                        (∀ (e : Fin ne) (a b : Bool),
+                            GelfondSarnak.Pisot.valLF β (Y e a b) =
+                              (GelfondSarnak.Pisot.valLF β (Y e Bool.false Bool.false) +
+                                  if a = Bool.true then A e else 0) +
+                                if b = Bool.true then β ^ m e * ↑(δ e) else 0) ∧
+                          F.frameK ≤ Subgroup.closure (Set.range fun e => F.certGen (Y e))
+
+GelfondSarnak/PaperAudit.lean:321:0: GelfondSarnak.Paper.matrixCube : ∀ (β : ℝ) [inst : Fact (IsIntegral ℤ β)],
+  GelfondSarnak.Pisot.IsPisot β → (∀ (m : ℤ), β ≠ ↑m) → GelfondSarnak.PisotNumeration.CMatCubeStatement β
+
+GelfondSarnak/PaperAudit.lean:324:0: @GelfondSarnak.Paper.quotientLift : ∀ {β : ℝ} [inst : Fact (IsIntegral ℤ β)],
+  GelfondSarnak.Pisot.IsPisot β →
+    ∃ J₀ t v ε,
+      0 < J₀ ∧
+        0 < v ∧
+          0 < ε ∧
+            (∀ c ∈ GelfondSarnak.Pisot.caps β, 2 * v < c) ∧
+              (∀ (D₀ : ℕ),
+                  0 < D₀ →
+                    ∀ (x : ℝ),
+                      0 ≤ x →
+                        ∀ (h R : ℕ),
+                          J₀ ≤ h →
+                            h ≤ R →
+                              ∀ (m c : Fin (GelfondSarnak.Pisot.dimP β) → ℤ),
+                                (∀ (k : Fin (GelfondSarnak.Pisot.dimP β)),
+                                    |(↑D₀ •
+                                                GelfondSarnak.Pisot.Amul^[R - h]
+                                                  (GelfondSarnak.Pisot.physPoint β (-(x / (↑D₀ * β ^ R))) + fun k =>
+                                                    ↑(m k)))
+                                              k -
+                                            GelfondSarnak.Pisot.physPoint β (-(t + v / β ^ J₀)) k -
+                                          ↑(c k)| <
+                                      ε) →
+                                  (∃ u n z,
+                                      GelfondSarnak.Pisot.ofCoords β u =
+                                          GelfondSarnak.Pisot.hornerK β (GelfondSarnak.Pisot.highDigits β x (h - J₀)) ∧
+                                        GelfondSarnak.Pisot.phys β z = -GelfondSarnak.Pisot.rh β x (h - J₀) ∧
+                                          (∀ (σ : GelfondSarnak.Pisot.Emb β),
+                                              σ ≠ GelfondSarnak.Pisot.realEmb β →
+                                                GelfondSarnak.Pisot.conjF β σ z =
+                                                  σ
+                                                    (GelfondSarnak.Pisot.hornerK β
+                                                      (GelfondSarnak.Pisot.highDigits β x (h - J₀)))) ∧
+                                            ∀ (k : Fin (GelfondSarnak.Pisot.dimP β)),
+                                              ↑(u k) =
+                                                z k -
+                                                    ↑D₀ *
+                                                      GelfondSarnak.Pisot.Amul^[R - (h - J₀)]
+                                                        (GelfondSarnak.Pisot.physPoint β (-(x / (↑D₀ * β ^ R))) +
+                                                          fun k => ↑(m k))
+                                                        k +
+                                                  ↑D₀ * ↑(n k)) ∧
+                                    (∃ z ∈ ℤ[β],
+                                        GelfondSarnak.Pisot.Yh β x (h - J₀) =
+                                          β ^ J₀ * (t - ∑ k, ↑(c k) * β ^ ↑k) + ↑D₀ * z) ∧
+                                      GelfondSarnak.Pisot.rh β x (h - J₀) =
+                                          -(β ^ J₀ *
+                                              (GelfondSarnak.Pisot.phys β
+                                                  (↑D₀ •
+                                                      GelfondSarnak.Pisot.Amul^[R - h]
+                                                        (GelfondSarnak.Pisot.physPoint β (-(x / (↑D₀ * β ^ R))) +
+                                                          fun k => ↑(m k)) -
+                                                    fun k => ↑(c k)) +
+                                                t)) ∧
+                                        v / 2 < GelfondSarnak.Pisot.rh β x (h - J₀) ∧
+                                          GelfondSarnak.Pisot.rh β x (h - J₀) < 2 * v) ∧
+                ∀ (q : ℕ) (Q : Type) [inst_1 : Fintype Q] [inst_2 : DecidableEq Q]
+                  (N : GelfondSarnak.Automata.Automaton q Q) (F : GelfondSarnak.Pisot.PisotFrame N β),
+                  ⌊β⌋₊ < q →
+                    ∀ (hq : 0 < q) (x : ℝ),
+                      0 ≤ x →
+                        ∀ (h R : ℕ),
+                          J₀ ≤ h →
+                            h ≤ R →
+                              ∀ (m c : Fin (GelfondSarnak.Pisot.dimP β) → ℤ),
+                                (∀ (k : Fin (GelfondSarnak.Pisot.dimP β)),
+                                    |(↑(F.D0 hq) •
+                                                GelfondSarnak.Pisot.Amul^[R - h]
+                                                  (GelfondSarnak.Pisot.physPoint β (-(x / (↑(F.D0 hq) * β ^ R))) +
+                                                    fun k => ↑(m k)))
+                                              k -
+                                            GelfondSarnak.Pisot.physPoint β (-(t + v / β ^ J₀)) k -
+                                          ↑(c k)| <
+                                      ε) →
+                                  F.xi hq (GelfondSarnak.Pisot.Yh β x (h - J₀)) =
+                                    F.xi hq (β ^ J₀ * (t - ∑ k, ↑(c k) * β ^ ↑k))
+
+GelfondSarnak/PaperAudit.lean:327:0: GelfondSarnak.Paper.finiteTail : ∀ (β : ℝ) [inst : Fact (IsIntegral ℤ β)],
+  GelfondSarnak.Pisot.IsPisot β →
+    (∀ (m : ℤ), β ≠ ↑m) →
+      ∀ (c : GelfondSarnak.Pisot.Fld β),
+        0 < ↑c →
+          ∀ (S : Type) [inst_1 : Fintype S] [inst_2 : DecidableEq S] (M : GelfondSarnak.Automata.Automaton (⌊β⌋₊ + 1) S)
+            (o : S → ℂ),
+            M.step 0 M.initial = M.initial →
+              ∀ (Fr : GelfondSarnak.Pisot.PisotFrame (GelfondSarnak.Pisot.lowFirst M) β) (h₀ : ℕ) (Φ : (Fin h₀ → ℂ) → ℂ)
+                (s D₁ : ℕ),
+                ∃ B t₀ w₁,
+                  0 < B.ε ∧
+                    t₀ ∈ GelfondSarnak.Pisot.ZInv β ∧
+                      ∀ (w : ℕ),
+                        w₁ ≤ w →
+                          ∀ (v : ℕ),
+                            GelfondSarnak.PisotNumeration.cTermLowSuccess β B
+                                (GelfondSarnak.PisotNumeration.cTermRho Fr) (↑c) (Fr.D0 ⋯) s w ↑v →
+                              ∀ (W : ℕ),
+                                GelfondSarnak.PisotNumeration.cfcmpTop β (S → S) (↑v / ↑c)
+                                      (GelfondSarnak.PisotNumeration.cTermL β s w) ≤
+                                    W →
+                                  GelfondSarnak.PisotNumeration.cfcmpOrb c Fr
+                                      (GelfondSarnak.PisotNumeration.cfOrbRule M o Φ)
+                                      (GelfondSarnak.PisotNumeration.cfOrbTau h₀) D₁
+                                      (GelfondSarnak.PisotNumeration.cTermL β s w) ↑v =
+                                    { Fr := Fr, B := B, t₀ := t₀, c := ↑c, s := s, h₀ := h₀ }.table
+                                      (GelfondSarnak.Pisot.cylTable M o Φ)
+                                      (GelfondSarnak.PisotNumeration.cTermImage Fr s w W (↑v / ↑c)) W w
+                                      (GelfondSarnak.PisotNumeration.cTermPt β (↑c) (Fr.D0 ⋯)
+                                        (GelfondSarnak.PisotNumeration.cTermR β s w) ↑v)
+
+GelfondSarnak/PaperAudit.lean:330:0: GelfondSarnak.Paper.markerFailure : ∀ (β : ℝ) [inst : Fact (IsIntegral ℤ β)],
+  GelfondSarnak.Pisot.IsPisot β →
+    (∀ (m : ℤ), β ≠ ↑m) →
+      ∀ (c : ℝ),
+        (∃ x, ↑x = c) →
+          0 < c →
+            ∀ (P : Polynomial ℚ),
+              GelfondSarnak.PisotNumeration.IntegerValued P →
+                1 ≤ P.natDegree →
+                  0 < P.leadingCoeff →
+                    ∀ (S : Type) [inst_1 : Fintype S] [inst_2 : DecidableEq S]
+                      (M : GelfondSarnak.Automata.Automaton (⌊β⌋₊ + 1) S)
+                      (Fr : GelfondSarnak.Pisot.PisotFrame (GelfondSarnak.Pisot.lowFirst M) β)
+                      (B : GelfondSarnak.PisotNumeration.CTermBox β),
+                      0 < B.ε →
+                        ∀ (D : ℕ),
+                          0 < D →
+                            ∃ c₀ c₁ C,
+                              0 < c₀ ∧
+                                0 < c₁ ∧
+                                  ∃ w₀,
+                                    ∀ (w : ℕ),
+                                      w₀ ≤ w →
+                                        (∀ (X : ℝ),
+                                            1 ≤ X →
+                                              β ^ w ≤
+                                                  X ^
+                                                    (1 /
+                                                      (100 *
+                                                        (↑(GelfondSarnak.PisotNumeration.cTermA3 β P.natDegree) + 1))) →
+                                                ∀ (b : ℕ),
+                                                  ↑{n ∈ Finset.Icc 1 ⌊2 * X⌋₊ |
+                                                          ¬GelfondSarnak.PisotNumeration.cTermLowSuccess β B
+                                                              (GelfondSarnak.PisotNumeration.cTermRho Fr) c D
+                                                              P.natDegree w
+                                                              ↑(GelfondSarnak.PisotNumeration.intEval P n + ↑b)}.card ≤
+                                                    C * X * (β ^ w) ^ (-c₀)) ∧
+                                          (∀ (η : ℝ),
+                                              0 < η →
+                                                ∃ X₀,
+                                                  ∀ (X : ℝ),
+                                                    X₀ ≤ X →
+                                                      ∀ (b : ℕ),
+                                                        ∑ n ∈ Finset.Icc 1 ⌊2 * X⌋₊ with
+                                                            ¬GelfondSarnak.PisotNumeration.cTermLowSuccess β B
+                                                                (GelfondSarnak.PisotNumeration.cTermRho Fr) c D
+                                                                P.natDegree w
+                                                                ↑(GelfondSarnak.PisotNumeration.intEval P n + ↑b),
+                                                            ArithmeticFunction.vonMangoldt n ≤
+                                                          (C * (β ^ w) ^ (-c₀) + η) * X) ∧
+                                            ∀ (X : ℝ),
+                                              1 ≤ X →
+                                                β ^ w ≤
+                                                    X ^
+                                                      (1 /
+                                                        (100 *
+                                                          (↑(GelfondSarnak.PisotNumeration.cTermA3 β P.natDegree) +
+                                                            1))) →
+                                                  ∀ (b W₁ : ℕ),
+                                                    (∀ n ∈ Finset.Ico ⌈X⌉₊ ⌈2 * X⌉₊,
+                                                        GelfondSarnak.Pisot.topPlace β
+                                                            (↑(GelfondSarnak.PisotNumeration.intEval P n + ↑b) / c) ≤
+                                                          W₁) →
+                                                      ∃ m a E,
+                                                        ↑m ≤ C * β ^ w ∧
+                                                          Monotone a ∧
+                                                            a 0 ≤ ⌈X⌉₊ ∧
+                                                              ⌈2 * X⌉₊ ≤ a m ∧
+                                                                ↑E.card ≤ C * (X * (β ^ w) ^ (-c₁) + β ^ w) ∧
+                                                                  ∀ i < m,
+                                                                    ∀ n ∈ Finset.Ico (a i) (a (i + 1)),
+                                                                      ∀ n' ∈ Finset.Ico (a i) (a (i + 1)),
+                                                                        n ∈ Finset.Ico ⌈X⌉₊ ⌈2 * X⌉₊ →
+                                                                          n' ∈ Finset.Ico ⌈X⌉₊ ⌈2 * X⌉₊ → ⋯
+
+GelfondSarnak/PaperAudit.lean:333:0: GelfondSarnak.Paper.rayTori : GelfondSarnak.PisotNumeration.CTermRayTori
+
+GelfondSarnak/PaperAudit.lean:336:0: GelfondSarnak.Paper.tableModes : GelfondSarnak.PisotNumeration.CTermTableModes
+
+GelfondSarnak/PaperAudit.lean:339:0: GelfondSarnak.Paper.upperTree : GelfondSarnak.PisotNumeration.UpperTreeStatement
+
+GelfondSarnak/PaperAudit.lean:342:0: GelfondSarnak.Paper.smallCoefficients : GelfondSarnak.PisotNumeration.CSmallCoefficientsStatement
+
+GelfondSarnak/PaperAudit.lean:345:0: GelfondSarnak.Paper.pisotSeparation : (∀ (β : ℝ) [inst : Fact (IsIntegral ℤ β)],
+    GelfondSarnak.Pisot.IsPisot β →
+      2 ≤ GelfondSarnak.Pisot.dimP β →
+        ∀ (c : GelfondSarnak.Pisot.Fld β), c ≠ 0 → GelfondSarnak.PisotNumeration.CSepStatement β c) ∧
+  (∀ {β : ℝ} [inst : Fact (IsIntegral ℤ β)],
+      GelfondSarnak.Pisot.IsPisot β →
+        2 ≤ GelfondSarnak.Pisot.dimP β →
+          ∀ {ε : ℝ},
+            0 < ε →
+              ∃ N₀,
+                ∀ (N : ℝ),
+                  N₀ ≤ N →
+                    ∀ r ∈ GelfondSarnak.PisotNumeration.cnegNegSet β ε N,
+                      ∀ (k : Fin (GelfondSarnak.Pisot.dimP β) → ℤ),
+                        k ≠ 0 →
+                          ‖k‖ ≤ GelfondSarnak.PisotNumeration.csampQ β ε N ^ (200 * GelfondSarnak.Pisot.dimP β) →
+                            Matrix.vecMul k
+                                (GelfondSarnak.PisotNumeration.cnegW β (GelfondSarnak.PisotNumeration.csampM0 β ε N)
+                                  (r * GelfondSarnak.PisotNumeration.csampW β ε N -
+                                    GelfondSarnak.PisotNumeration.csampU0 β ε N)) ≠
+                              0) ∧
+    GelfondSarnak.PisotNumeration.CNegSepTwoStatement ∧
+      ∀ {β : ℝ} [inst : Fact (IsIntegral ℤ β)],
+        GelfondSarnak.Pisot.IsPisot β →
+          2 ≤ GelfondSarnak.Pisot.dimP β →
+            ∀ {ε : ℝ},
+              0 < ε →
+                ε * (↑(GelfondSarnak.PisotNumeration.csampF1 β) + 7) ≤ 1 →
+                  ∃ N₀,
+                    ∀ (N : ℝ),
+                      N₀ ≤ N →
+                        ∀ (j b : ℕ),
+                          j ≤ GelfondSarnak.PisotNumeration.cnegHm β ε N * GelfondSarnak.PisotNumeration.csampW β ε N →
+                            b ≤ GelfondSarnak.PisotNumeration.csampM0 β ε N →
+                              ∀ (k' : Fin (GelfondSarnak.Pisot.dimP β - 1) → ℤ)
+                                (k ℓ : Fin (GelfondSarnak.Pisot.dimP β) → ℤ),
+                                ‖k'‖ ≤
+                                    GelfondSarnak.PisotNumeration.csampQ β ε N ^
+                                      GelfondSarnak.PisotNumeration.csampF1 β →
+                                  ‖k‖ ≤
+                                      GelfondSarnak.PisotNumeration.csampQ β ε N ^
+                                        GelfondSarnak.PisotNumeration.csampF1 β →
+                                    ‖ℓ‖ ≤
+                                        GelfondSarnak.PisotNumeration.csampQ β ε N ^
+                                          GelfondSarnak.PisotNumeration.csampF1 β →
+                                      ‖↑(GelfondSarnak.PisotNumeration.calgNβ β) ^
+                                                  (GelfondSarnak.PisotNumeration.csampM0 β ε N -
+                                                    GelfondSarnak.PisotNumeration.csampB0 β ε N) •
+                                                k' +
+                                              Matrix.vecMul k
+                                                (GelfondSarnak.PisotNumeration.cnegW β
+                                                  (GelfondSarnak.PisotNumeration.csampM0 β ε N) j) +
+                                            Matrix.vecMul ℓ
+                                              (GelfondSarnak.PisotNumeration.calgW 1
+                                                (GelfondSarnak.PisotNumeration.csampM0 β ε N) b)‖ ≤
+                                        N ^ (10 * GelfondSarnak.PisotNumeration.csampA1 β)
+
+GelfondSarnak/PaperAudit.lean:348:0: GelfondSarnak.Paper.pisotLowerElimination : (∀ (β : ℝ) [inst : Fact (IsIntegral ℤ β)],
+    GelfondSarnak.Pisot.IsPisot β → (∀ (n : ℤ), ↑n ≠ β) → GelfondSarnak.PisotNumeration.CLocLowerElimStatement β) ∧
+  (∀ (β : ℝ) [inst : Fact (IsIntegral ℤ β)],
+      GelfondSarnak.Pisot.IsPisot β → (∀ (m : ℤ), β ≠ ↑m) → GelfondSarnak.PisotNumeration.CFLocLowerElimStatement β) ∧
+    (∀ (β : ℝ) [inst : Fact (IsIntegral ℤ β)],
+        GelfondSarnak.Pisot.IsPisot β → (∀ (n : ℤ), ↑n ≠ β) → GelfondSarnak.PisotNumeration.CNegLowerElimStatement β) ∧
+      ∀ (β : ℝ) [inst : Fact (IsIntegral ℤ β)],
+        GelfondSarnak.Pisot.IsPisot β → (∀ (m : ℤ), β ≠ ↑m) → GelfondSarnak.PisotNumeration.CXFnwPLowerElimStatement β
+
+GelfondSarnak/PaperAudit.lean:351:0: GelfondSarnak.Paper.pisotLocal : (∀ (β : ℝ) [inst : Fact (IsIntegral ℤ β)],
+    GelfondSarnak.Pisot.IsPisot β → (∀ (n : ℤ), ↑n ≠ β) → GelfondSarnak.PisotNumeration.CLocLocalStatement β) ∧
+  (∀ (β : ℝ) [inst : Fact (IsIntegral ℤ β)],
+      GelfondSarnak.Pisot.IsPisot β → (∀ (m : ℤ), β ≠ ↑m) → GelfondSarnak.PisotNumeration.CFLocStatement β) ∧
+    (∀ (β : ℝ) [inst : Fact (IsIntegral ℤ β)],
+        GelfondSarnak.Pisot.IsPisot β → (∀ (n : ℤ), ↑n ≠ β) → GelfondSarnak.PisotNumeration.CNegLocalStatement β) ∧
+      ∀ (β : ℝ) [inst : Fact (IsIntegral ℤ β)],
+        GelfondSarnak.Pisot.IsPisot β → (∀ (m : ℤ), β ≠ ↑m) → GelfondSarnak.PisotNumeration.CXFcmPosLocalStatement β
+
+GelfondSarnak/PaperAudit.lean:354:0: GelfondSarnak.Paper.preperiodEntry : (∀ {β : ℝ} [inst : Fact (IsIntegral ℤ β)],
+    GelfondSarnak.Pisot.IsPisot β →
+      2 ≤ GelfondSarnak.Pisot.dimP β →
+        ∀ (v : ℕ), GelfondSarnak.PisotNumeration.CXFscPer β (GelfondSarnak.PisotNumeration.ccharEntryState β ↑v)) ∧
+  (∀ {β : ℝ} {v k : ℕ},
+      k < GelfondSarnak.PisotNumeration.ccharEntryIndex β ↑v →
+        ¬GelfondSarnak.PisotNumeration.CXFscPer β (GelfondSarnak.PisotNumeration.ccharRemNeg β (↑v) k)) ∧
+    (∀ {β : ℝ} [inst : Fact (IsIntegral ℤ β)],
+        GelfondSarnak.Pisot.IsPisot β →
+          2 ≤ GelfondSarnak.Pisot.dimP β →
+            ∀ (v : ℕ), GelfondSarnak.PisotNumeration.ccharEntryState β ↑v ∈ GelfondSarnak.PisotNumeration.cxfscESet β) ∧
+      (∀ {β : ℝ} [inst : Fact (IsIntegral ℤ β)],
+          GelfondSarnak.Pisot.IsPisot β →
+            2 ≤ GelfondSarnak.Pisot.dimP β → (GelfondSarnak.PisotNumeration.cxfscESet β).Finite) ∧
+        (∀ {β : ℝ} [inst : Fact (IsIntegral ℤ β)],
+            GelfondSarnak.Pisot.IsPisot β →
+              2 ≤ GelfondSarnak.Pisot.dimP β →
+                ∀ (v : ℕ),
+                  GelfondSarnak.PisotNumeration.csampRho β ^ (GelfondSarnak.PisotNumeration.ccharEntryIndex β ↑v + 1) *
+                      ↑v ≤
+                    2 * (↑⌊β⌋₊ / (1 - GelfondSarnak.PisotNumeration.csampRho β))) ∧
+          (∀ {β : ℝ} [hβF : Fact (IsIntegral ℤ β)],
+              GelfondSarnak.Pisot.IsPisot β →
+                2 ≤ GelfondSarnak.Pisot.dimP β →
+                  ∀ {v : ℤ},
+                    0 ≤ v →
+                      ∀ {J : ℕ},
+                        2 * (↑⌊β⌋₊ / (1 - GelfondSarnak.PisotNumeration.csampRho β)) <
+                            GelfondSarnak.PisotNumeration.csampRho β ^ J * ↑v →
+                          J ≤ GelfondSarnak.PisotNumeration.ccharEntryIndex β ↑v) ∧
+            (∀ {β : ℝ} [hβF : Fact (IsIntegral ℤ β)],
+                GelfondSarnak.Pisot.IsPisot β →
+                  2 ≤ GelfondSarnak.Pisot.dimP β →
+                    ∀ {v : ℤ},
+                      0 ≤ v →
+                        ∃ j p,
+                          0 < p ∧
+                            (GelfondSarnak.Pisot.betaMap β)^[p] (GelfondSarnak.PisotNumeration.ccharRemNeg β (↑v) j) =
+                              GelfondSarnak.PisotNumeration.ccharRemNeg β (↑v) j) ∧
+              ∀ {β : ℝ} [hβF : Fact (IsIntegral ℤ β)],
+                1 < β →
+                  ∀ {v : ℤ},
+                    0 ≤ v →
+                      ∀ (σ : GelfondSarnak.Pisot.Emb β),
+                        ‖σ (GelfondSarnak.Pisot.gen β)‖ < 1 →
+                          ∀ (j : ℕ),
+                            ‖σ (GelfondSarnak.PisotNumeration.cnegSRemE v j) - ↑v * σ (GelfondSarnak.Pisot.gen β) ^ j‖ ≤
+                              ↑⌊β⌋₊ / (1 - ‖σ (GelfondSarnak.Pisot.gen β)‖)
+
+GelfondSarnak/PaperAudit.lean:357:0: GelfondSarnak.Paper.arithmeticSampling : (∀ (β : ℝ) [inst : Fact (IsIntegral ℤ β)],
+    GelfondSarnak.Pisot.IsPisot β → (∀ (n : ℤ), ↑n ≠ β) → GelfondSarnak.PisotNumeration.CArithSamplingStatement β) ∧
+  ∀ (β : ℝ) [inst : Fact (IsIntegral ℤ β)],
+    GelfondSarnak.Pisot.IsPisot β →
+      (∀ (n : ℤ), ↑n ≠ β) →
+        3 ≤ GelfondSarnak.Pisot.dimP β ∨ 1 < GelfondSarnak.PisotNumeration.calgNβ β →
+          GelfondSarnak.PisotNumeration.CNegSamplingStatement β
+
+GelfondSarnak/PaperAudit.lean:360:0: GelfondSarnak.Paper.pisotCharacter : GelfondSarnak.PisotOrbits.MasterCRowOneStatement ∧
+  GelfondSarnak.MainTheorems.PaperPisot.CPisotCharacterCaseBStatement
+
+GelfondSarnak/PaperAudit.lean:363:0: GelfondSarnak.Paper.preperiodResidue : GelfondSarnak.MainTheorems.PaperPisot.CPreperiodResiduePaperStatement
+
+GelfondSarnak/PaperAudit.lean:366:0: GelfondSarnak.Paper.pisotResonance : GelfondSarnak.PisotResidues.CPisotResonanceStatement
+
+GelfondSarnak/PaperAudit.lean:369:0: @GelfondSarnak.Paper.rankReading : ∀ {β : ℝ} [inst : Fact (IsIntegral ℤ β)],
+  GelfondSarnak.Pisot.IsPisot β →
+    ∀ (mu : ℝ → ℕ),
+      (∀ y ∈ GelfondSarnak.Pisot.caps β, 0 < mu y) →
+        ∀ (bstar : ℝ → ℕ → ℤ) (c : GelfondSarnak.Pisot.Fld β),
+          0 < ↑c →
+            GelfondSarnak.PisotNumeration.CRankTrace β mu c →
+              ∃ B t₀,
+                0 < B.ε ∧
+                  t₀ ∈ GelfondSarnak.Pisot.ZInv β ∧
+                    GelfondSarnak.PisotResidues.ResTorusReading
+                        (GelfondSarnak.PisotResidues.rankReading β mu bstar (↑c) B t₀) ∧
+                      (∀ (M₁ : ℕ),
+                          0 < M₁ →
+                            ∀ (s w : ℕ) (j : ℤ) (x : Fin (GelfondSarnak.Pisot.dimP β) → ℝ)
+                              (z : Fin (GelfondSarnak.Pisot.dimP β) → ℤ),
+                              GelfondSarnak.PisotResidues.rankShiftRead β mu bstar (↑c) B t₀ M₁ s w j
+                                  (x + fun k => ↑(z k)) =
+                                GelfondSarnak.PisotResidues.rankShiftRead β mu bstar (↑c) B t₀ M₁ s w j x) ∧
+                        (∀ (s : ℕ),
+                            ∃ w₀,
+                              ∀ (w : ℕ),
+                                w₀ ≤ w →
+                                  ∀ (v : ℕ),
+                                    (GelfondSarnak.PisotResidues.resMarkers β B
+                                          (GelfondSarnak.PisotNumeration.resonanceD β) s w
+                                          (GelfondSarnak.PisotNumeration.cTermPt β (↑c)
+                                            (GelfondSarnak.PisotNumeration.resonanceD β)
+                                            (GelfondSarnak.PisotNumeration.cTermR β s w) ↑v)).Nonempty →
+                                      GelfondSarnak.PisotResidues.rankReadZ β mu bstar (↑c) B t₀ s w
+                                          (GelfondSarnak.PisotNumeration.cTermPt β (↑c)
+                                            (GelfondSarnak.PisotNumeration.resonanceD β)
+                                            (GelfondSarnak.PisotNumeration.cTermR β s w) ↑v) =
+                                        ↑(GelfondSarnak.PisotNumeration.crankScore β mu bstar ↑v)) ∧
+                          ∀ (J : ℕ),
+                            ∃ w₀,
+                              ∀ (s w : ℕ),
+                                w₀ ≤ w →
+                                  ∀ (M₁ : ℕ),
+                                    0 < M₁ →
+                                      ∀ (v : ℕ),
+                                        (∀ (l : ℕ),
+                                            GelfondSarnak.PisotNumeration.cTermA3 β s * w ≤ l →
+                                              l + B.J₀ ≤ GelfondSarnak.PisotNumeration.cTermR β s w →
+                                                GelfondSarnak.PisotNumeration.cTermMarkerTest B M₁
+                                                    (GelfondSarnak.PisotNumeration.cTermR β s w) l
+                                                    (GelfondSarnak.PisotNumeration.cTermPt β (↑c) M₁
+                                                      (GelfondSarnak.PisotNumeration.cTermR β s w) ↑v) →
+                                                  GelfondSarnak.PisotResidues.RankMarkerLift B t₀ M₁
+                                                      (GelfondSarnak.PisotNumeration.cTermR β s w) l
+                                                      (GelfondSarnak.PisotNumeration.cTermPt β (↑c) M₁
+                                                        (GelfondSarnak.PisotNumeration.cTermR β s w) ↑v)
+                                                      (↑v / ↑c) ∧
+                                                    GelfondSarnak.PisotResidues.RankTranslateReading mu bstar c J v l) ∧
+                                          ((GelfondSarnak.PisotResidues.resMarkers β B M₁ s w
+                                                (GelfondSarnak.PisotNumeration.cTermPt β (↑c) M₁
+                                                  (GelfondSarnak.PisotNumeration.cTermR β s w) ↑v)).Nonempty →
+                                            ∀ (j : ℤ),
+                                              |j| ≤ ↑J →
+                                                0 ≤ ↑v + j →
+                                                  GelfondSarnak.PisotNumeration.crankScore β mu bstar (↑v + j) -
+                                                        ↑(GelfondSarnak.PisotNumeration.pisotScore β ↑c ↑v) =
+                                                      GelfondSarnak.PisotResidues.rankShiftRead β mu bstar (↑c) B t₀ M₁
+                                                        s w j
+                                                        (GelfondSarnak.PisotNumeration.cTermPt β (↑c) M₁
+                                                          (GelfondSarnak.PisotNumeration.cTermR β s w) ↑v) ∧
+                                                    GelfondSarnak.PisotNumeration.crankScore β mu bstar (↑v + j) -
+                                                        GelfondSarnak.PisotNumeration.crankScore β mu bstar ↑v =
+                                                      GelfondSarnak.PisotResidues.rankShiftRead β mu bstar (↑c) B t₀ M₁
+                                                          s w j
+                                                          (GelfondSarnak.PisotNumeration.cTermPt β (↑c) M₁
+                                                            (GelfondSarnak.PisotNumeration.cTermR β s w) ↑v) -
+                                                        GelfondSarnak.PisotResidues.rankShiftRead β mu bstar (↑c) B t₀
+                                                          M₁ s w 0
+                                                          (GelfondSarnak.PisotNumeration.cTermPt β (↑c) M₁
+                                                            (GelfondSarnak.PisotNumeration.cTermR β s w) ↑v))
+
+GelfondSarnak/PaperAudit.lean:372:0: GelfondSarnak.Paper.rankCharacter : GelfondSarnak.PisotOrbits.CRankCharacterStatement ∧
+  GelfondSarnak.PisotResidues.CRankResidueWordStatement
+
+GelfondSarnak/PaperAudit.lean:375:0: GelfondSarnak.Paper.rankResonance : GelfondSarnak.PisotResidues.CRankResonanceStatement
+
+GelfondSarnak/PaperAudit.lean:378:0: GelfondSarnak.Paper.ostrowskiDetection : GelfondSarnak.PisotNumeration.COst.COstDetection ∧
+  GelfondSarnak.PisotNumeration.COst.COstExpansion
+
+GelfondSarnak/PaperAudit.lean:381:0: GelfondSarnak.Paper.ostrowskiCube : GelfondSarnak.PisotNumeration.COst.COstCubeStmt
+
+GelfondSarnak/PaperAudit.lean:384:0: GelfondSarnak.Paper.ostrowskiDirections : GelfondSarnak.PisotNumeration.COst.COstDirectionsStmt
+
+GelfondSarnak/PaperAudit.lean:387:0: GelfondSarnak.Paper.ostrowskiLocal : GelfondSarnak.PisotNumeration.COst.COstLocalStatement ∧
+  GelfondSarnak.PisotNumeration.COst.COstLowerBoundStatement
+
+GelfondSarnak/PaperAudit.lean:390:0: GelfondSarnak.Paper.ostrowskiSampling : GelfondSarnak.PisotNumeration.COst.COstSamplingStatement
+
+GelfondSarnak/PaperAudit.lean:393:0: GelfondSarnak.Paper.ostrowskiCharacter : GelfondSarnak.PisotNumeration.COstCharacterStatement
+
+GelfondSarnak/PaperAudit.lean:396:0: GelfondSarnak.Paper.ostrowskiResonance : GelfondSarnak.PisotResidues.COstResonanceFullStatement
+
+GelfondSarnak/PaperAudit.lean:399:0: GelfondSarnak.Paper.residueOrbits : GelfondSarnak.PisotResidues.CResidueOrbitsStatement
+
+GelfondSarnak/PaperAudit.lean:402:0: GelfondSarnak.Paper.finiteStateComparison : ∀ (β : ℝ) [Fact (IsIntegral ℤ β)],
+  GelfondSarnak.Pisot.IsPisot β →
+    (∀ (m : ℤ), β ≠ ↑m) →
+      GelfondSarnak.PisotNumeration.CFCmpStatement β ∧ GelfondSarnak.PisotNumeration.CFCmpQualStatement β
+
+GelfondSarnak/PaperAudit.lean:405:0: GelfondSarnak.Paper.finiteStateOrbit : GelfondSarnak.PisotNumeration.CXStmtDigitsTwo ∧
+  GelfondSarnak.PisotNumeration.CXStmtRankTwo ∧ GelfondSarnak.PisotNumeration.CXStmtAddrTwo
+
+GelfondSarnak/PaperAudit.lean:408:0: GelfondSarnak.Paper.finiteStatePrimes : GelfondSarnak.PisotNumeration.CXStmtDigitsThreeUnif ∧
+  GelfondSarnak.PisotNumeration.CXStmtRankThreeUnif ∧
+    GelfondSarnak.PisotNumeration.CXStmtAddrThreeUnif ∧
+      GelfondSarnak.PisotOrbits.CFinStatePrimesModulusStatement ∧
+        GelfondSarnak.PisotOrbits.CFinStatePrimesModulusLiteralStatement ∧
+          GelfondSarnak.PisotOrbits.CFinStatePrimesModulusRankStatement ∧
+            GelfondSarnak.PisotOrbits.CFinStatePrimesModulusAddrStatement
+
+GelfondSarnak/PaperAudit.lean:411:0: GelfondSarnak.Paper.quadraticFiniteness : GelfondSarnak.PisotOrbits.CQuadFinitenessNegStatement ∧
+  GelfondSarnak.PisotOrbits.CQuadFinitenessPosStatement ∧
+    GelfondSarnak.PisotNumeration.CQuadTileLegalityStatement ∧
+      GelfondSarnak.PisotNumeration.CQuadTileTilingStatement ∧
+        GelfondSarnak.PisotNumeration.CQuadTileCodingStatement ∧
+          GelfondSarnak.PisotNumeration.CQuadTileRefinementStatement ∧
+            GelfondSarnak.PisotNumeration.CQuadTileProjectionStatement
+
+GelfondSarnak/PaperAudit.lean:414:0: GelfondSarnak.Paper.quadraticReflection : (∀ (q : GelfondSarnak.PisotNumeration.CQuadData) (v l : ℤ),
+    q.pt (-l) ↑v - -↑q.σ ^ l • (q.pt l ↑v).swap ∈ q.lattice) ∧
+  (∀ (q : GelfondSarnak.PisotNumeration.CQuadData),
+      q.σ = 1 →
+        ∀ (v : ℕ) (i : ℤ),
+          GelfondSarnak.PisotNumeration.cqDig q.β (↑v) (-i) = GelfondSarnak.PisotNumeration.cqDig q.β (↑v) i) ∧
+    (∀ (q : GelfondSarnak.PisotNumeration.CQuadData),
+        q.σ = 1 →
+          ∀ (v : ℕ),
+            GelfondSarnak.PisotNumeration.cquadS q.β ↑v =
+              2 * GelfondSarnak.PisotNumeration.cquadZ q.β ↑v - ↑(GelfondSarnak.Pisot.digitAt q.β (↑v) 0)) ∧
+      (∀ (q : GelfondSarnak.PisotNumeration.CQuadData),
+          q.σ = 1 →
+            ∀ (v : ℕ) (h : ℤ),
+              GelfondSarnak.PisotNumeration.cqDig q.β (↑v) h ≠ 0 →
+                (∀ (i : ℤ), h < i → GelfondSarnak.PisotNumeration.cqDig q.β (↑v) i = 0) →
+                  GelfondSarnak.PisotNumeration.cqDig q.β (↑v) (-h) ≠ 0 ∧
+                    ∀ i < -h, GelfondSarnak.PisotNumeration.cqDig q.β (↑v) i = 0) ∧
+        ∀ (q : GelfondSarnak.PisotNumeration.CQuadData) (v : ℕ),
+          ↑(GelfondSarnak.PisotNumeration.cquadD q) ∣ GelfondSarnak.PisotNumeration.cquadS q.β ↑v - ↑v
+
+GelfondSarnak/PaperAudit.lean:417:0: GelfondSarnak.Paper.quadraticCube : ∀ (q : GelfondSarnak.PisotNumeration.CQuadData),
+  q.σ = -1 → GelfondSarnak.PisotNumeration.CQNegCubeStatement q
+
+GelfondSarnak/PaperAudit.lean:420:0: GelfondSarnak.Paper.quadraticLocal : ∀ (q : GelfondSarnak.PisotNumeration.CQuadData),
+  q.σ = -1 → GelfondSarnak.PisotNumeration.CQuadLocalStatement q.β
+
+GelfondSarnak/PaperAudit.lean:423:0: GelfondSarnak.Paper.quadraticSampling : ∀ (q : GelfondSarnak.PisotNumeration.CQuadData),
+  q.σ = -1 → GelfondSarnak.PisotNumeration.CQuadSamplingStatement q.β
+
+GelfondSarnak/PaperAudit.lean:426:0: GelfondSarnak.Paper.quadraticCharacter : GelfondSarnak.PisotOrbits.CQuadCharacterUncondStatement ∧
+  GelfondSarnak.PisotResidues.CQuadResidueWordStatement ∧
+    GelfondSarnak.MainTheorems.PaperPisot.CQuadInputLawStatement ∧
+      GelfondSarnak.MainTheorems.PaperPisot.CQuadUniformLawStatement
+
+GelfondSarnak/PaperAudit.lean:429:0: GelfondSarnak.Paper.negativeWindow : (∀ (β : ℝ) [inst : Fact (IsIntegral ℤ β)],
+    GelfondSarnak.Pisot.IsPisot β → (∀ (m : ℤ), β ≠ ↑m) → GelfondSarnak.PisotNumeration.CXFnwLowerElimStatement β) ∧
+  (∀ (β : ℝ) [inst : Fact (IsIntegral ℤ β)],
+      GelfondSarnak.Pisot.IsPisot β → (∀ (m : ℤ), β ≠ ↑m) → GelfondSarnak.PisotNumeration.CXFnwLocalStatement β) ∧
+    GelfondSarnak.PisotNumeration.CXFnwSepOppStatement ∧
+      ∀ (β : ℝ) [inst : Fact (IsIntegral ℤ β)],
+        GelfondSarnak.Pisot.IsPisot β →
+          (∀ (m : ℤ), β ≠ ↑m) →
+            3 ≤ GelfondSarnak.Pisot.dimP β ∨ 1 < GelfondSarnak.PisotNumeration.calgNβ β →
+              GelfondSarnak.PisotNumeration.CXFcmSampStatement β GelfondSarnak.PisotNumeration.cxfcmRepN
+
+GelfondSarnak/PaperAudit.lean:432:0: GelfondSarnak.Paper.fullShiftCoding : GelfondSarnak.PisotNumeration.CXFscLengthStatement ∧
+  GelfondSarnak.PisotNumeration.CXFscShiftCodingStatement
+
+GelfondSarnak/PaperAudit.lean:435:0: GelfondSarnak.Paper.fullAutomata : GelfondSarnak.PisotNumeration.CXStmtPreTwo ∧
+  GelfondSarnak.PisotNumeration.CXStmtTwoSidedPre
+
+GelfondSarnak/PaperAudit.lean:438:0: GelfondSarnak.Paper.ostrowskiAutomata : GelfondSarnak.PisotNumeration.CXStmtOstTwo ∧
+  GelfondSarnak.PisotNumeration.CXStmtOstThreeUnif
+
+GelfondSarnak/PaperAudit.lean:441:0: GelfondSarnak.Paper.pisotMorphic : GelfondSarnak.PisotOrbits.CPisotMorphicOrbitStatement ∧
+  GelfondSarnak.PisotOrbits.CPisotMorphicPrimeStatement ∧
+    GelfondSarnak.PisotOrbits.CPisotMorphicSpectralStatement ∧
+      GelfondSarnak.PisotOrbits.CPisotMorphicIrreducibleStatement
+
+GelfondSarnak/PaperAudit.lean:444:0: GelfondSarnak.Paper.zeckendorfPrimeLetters : GelfondSarnak.PisotResidues.CZeckendorfPrimeLettersStatement
+
+GelfondSarnak/PaperAudit.lean:447:0: GelfondSarnak.Paper.quadraticResonance : GelfondSarnak.PisotResidues.CQuadResonanceStatement
+
+GelfondSarnak/PaperAudit.lean:450:0: GelfondSarnak.Paper.pisotLocalLimit : GelfondSarnak.LocalLaws.PlltStatement ∧
+  GelfondSarnak.LocalLaws.PlltResonanceReplacementStatement
+
+GelfondSarnak/PaperAudit.lean:453:0: GelfondSarnak.Paper.multinacciLocalLimit : GelfondSarnak.LocalLaws.CLLTMultinacciStatement
+
+GelfondSarnak/PaperAudit.lean:456:0: GelfondSarnak.Paper.ostrowskiLocalLimit : GelfondSarnak.LocalLaws.OstLocalLimitStatement
+
+GelfondSarnak/PaperAudit.lean:459:0: GelfondSarnak.Paper.ostrowskiWordMoments : GelfondSarnak.LocalLaws.OstWordMomentsStatement
+
+GelfondSarnak/PaperAudit.lean:462:0: GelfondSarnak.Paper.fibonacciCells : GelfondSarnak.LocalLaws.FibCellsStatement
+
+GelfondSarnak/PaperAudit.lean:465:0: GelfondSarnak.Paper.fibonacciLocalization : GelfondSarnak.LocalLaws.FibLocalizationStatement
+
+GelfondSarnak/PaperAudit.lean:468:0: GelfondSarnak.Paper.finiteExpansions : GelfondSarnak.LocalLaws.FibColorsExpansion ∧
+  ∀ {w w' : ℤ → ℕ},
+    GelfondSarnak.LocalLaws.FibFinWord w →
+      GelfondSarnak.LocalLaws.FibFinWord w' →
+        GelfondSarnak.LocalLaws.fibPhys w = GelfondSarnak.LocalLaws.fibPhys w' → w = w'
+
+GelfondSarnak/PaperAudit.lean:471:0: GelfondSarnak.Paper.fibonacciBlockAveraging : GelfondSarnak.LocalLaws.FibBlockAveragingStatement
+
+GelfondSarnak/PaperAudit.lean:474:0: GelfondSarnak.Paper.blockScores : GelfondSarnak.LocalLaws.BlockResultStatement
+
+GelfondSarnak/PaperAudit.lean:477:0: GelfondSarnak.Paper.blockCube : GelfondSarnak.LocalLaws.BlockCubeStatement
+
+GelfondSarnak/PaperAudit.lean:480:0: GelfondSarnak.Paper.quadraticPolynomialModes : GelfondSarnak.LocalLaws.BlockModesStatement
+
+GelfondSarnak/PaperAudit.lean:483:0: GelfondSarnak.Paper.selectedBlocks : GelfondSarnak.LocalLaws.BlockSelectedStatement
+
+GelfondSarnak/PaperAudit.lean:486:0: GelfondSarnak.Paper.blockCentral : GelfondSarnak.LocalLaws.BlockCentralStatement
+
+GelfondSarnak/PaperAudit.lean:489:0: GelfondSarnak.Paper.jointLocalLimit : GelfondSarnak.LocalLaws.MixedJointLLTStatement
+
+GelfondSarnak/PaperAudit.lean:492:0: GelfondSarnak.Paper.mixedCharacterBounds : GelfondSarnak.LocalLaws.MixedJointLargeStatement ∧
+  GelfondSarnak.LocalLaws.MixedJointLargeSingleStatement
+
+GelfondSarnak/PaperAudit.lean:495:0: GelfondSarnak.Paper.mixedJointWords : GelfondSarnak.LocalLaws.MixedJointWordsStatement
+
+GelfondSarnak/PaperAudit.lean:498:0: GelfondSarnak.Paper.nearCancellation : GelfondSarnak.LocalLaws.MixedSparseStatement
+
+GelfondSarnak/PaperAudit.lean:501:0: GelfondSarnak.Paper.arithmeticModes : GelfondSarnak.LocalLaws.MixedArithmeticModesStatement
+
+GelfondSarnak/PaperAudit.lean:504:0: GelfondSarnak.Paper.mixedMoments : GelfondSarnak.LocalLaws.MixedMomentsStatement
+
+GelfondSarnak/PaperAudit.lean:507:0: GelfondSarnak.Paper.bergmanDigits : GelfondSarnak.LocalLaws.BergmanTheoremStatement ∧
+  GelfondSarnak.LocalLaws.BergmanOrbitBStatement
+
+GelfondSarnak/PaperAudit.lean:510:0: GelfondSarnak.Paper.bergmanSync : GelfondSarnak.LocalLaws.BergmanSyncStatement
+
+GelfondSarnak/PaperAudit.lean:513:0: GelfondSarnak.Paper.bergmanCompare : GelfondSarnak.LocalLaws.BergmanCompareStatement
+
+GelfondSarnak/PaperAudit.lean:516:0: @GelfondSarnak.Paper.dominantComponent : ∀ {D : GelfondSarnak.Morphic.MorphicPresentation},
+  D.Decorated →
+    ∀ (ν : MeasureTheory.Measure D.OrbitClosure) [MeasureTheory.IsProbabilityMeasure ν],
+      Ergodic D.orbitShift ν →
+        ∀ (a₀ : D.Letter),
+          0 < D.letterMass ν a₀ →
+            (∀ (c : D.Letter), D.StrictPred c a₀ → D.letterMass ν c = 0) →
+              D.Active a₀ a₀ ∧
+                ∃ Λ,
+                  1 ≤ Λ ∧
+                    GelfondSarnak.MainTheorems.MorphicSpectral.PerronValue D a₀ Λ ∧
+                      (∀ (c : D.Letter),
+                          D.StrictPred a₀ c →
+                            D.Active c c →
+                              ∀ (Λ' : ℝ), GelfondSarnak.MainTheorems.MorphicSpectral.PerronValue D c Λ' → Λ' < Λ) ∧
+                        (Λ = 1 → D.subst a₀ = [a₀] ∧ ∀ (c : D.Letter), D.Active a₀ c → c = a₀)
+
+GelfondSarnak/PaperAudit.lean:519:0: @GelfondSarnak.Paper.boundedComponents : ∀ {D : GelfondSarnak.Morphic.MorphicPresentation},
+  D.Decorated →
+    (∀ (ν : MeasureTheory.Measure D.OrbitClosure) [MeasureTheory.IsProbabilityMeasure ν],
+        Ergodic D.orbitShift ν →
+          ∀ (g : D.Letter),
+            D.Growing g →
+              0 < D.letterMass ν g →
+                ∃ a₀,
+                  0 < D.letterMass ν a₀ ∧
+                    (∀ (c : D.Letter), D.StrictPred c a₀ → D.letterMass ν c = 0) ∧ ∃ Λ, D.ComponentPerron a₀ Λ) ∧
+      ∃ S,
+        S.Finite ∧
+          ∀ (ν : MeasureTheory.Measure D.OrbitClosure),
+            MeasureTheory.IsProbabilityMeasure ν →
+              Ergodic D.orbitShift ν →
+                (∀ (g : D.Letter), D.Growing g → D.letterMass ν g = 0) →
+                  ν ∈ S ∧ ∃ p, 1 ≤ p ∧ ∀ᵐ (x : D.OrbitClosure) ∂ν, D.orbitShift^[p] x = x
+
+GelfondSarnak/PaperAudit.lean:522:0: @GelfondSarnak.Paper.tileFrequencies : ∀ {D : GelfondSarnak.Morphic.MorphicPresentation},
+  D.Decorated →
+    (∃ S,
+        S.Finite ∧
+          ∀ (μ : MeasureTheory.Measure D.OrbitClosure),
+            MeasureTheory.IsProbabilityMeasure μ → Ergodic D.orbitShift μ → μ ∈ S) ∧
+      ∀ (ν : MeasureTheory.Measure D.OrbitClosure) [MeasureTheory.IsProbabilityMeasure ν],
+        Ergodic D.orbitShift ν →
+          ∀ (a₀ : D.Letter),
+            D.Growing a₀ →
+              0 < D.letterMass ν a₀ →
+                (∀ (c : D.Letter), D.StrictPred c a₀ → D.letterMass ν c = 0) →
+                  ∃ Λ r ℓ,
+                    1 < Λ ∧
+                      (∀ (c : D.Letter), D.Active a₀ c → 0 < r c ∧ 0 < ℓ c) ∧
+                        (∀ (c : D.Letter), ¬D.Active a₀ c → r c = 0 ∧ ℓ c = 0) ∧
+                          (∀ (b : D.Letter), D.Active a₀ b → ∑ c, ↑(D.incidence b c) * r c = Λ * r b) ∧
+                            (∀ (c : D.Letter), D.Active a₀ c → ∑ b, ℓ b * ↑(D.incidence b c) = Λ * ℓ c) ∧
+                              (∀ (a : D.Letter),
+                                  D.Active a₀ a →
+                                    Filter.Tendsto (fun m => ↑(D.tile m a).length / Λ ^ m) Filter.atTop (nhds (r a))) ∧
+                                ∑ a, ℓ a * r a = 1 ∧
+                                  (∀ (K : ℕ) (f : (Fin K → ℂ) → ℝ) (ε : ℝ),
+                                      0 < ε →
+                                        ∀ᶠ (m : ℕ) in Filter.atTop,
+                                          ∀ (a : D.Letter),
+                                            D.Active a₀ a →
+                                              |GelfondSarnak.Morphic.MorphicPresentation.windowSum K f (D.tile m a) /
+                                                      ↑(D.tile m a).length -
+                                                    ∫ (x : D.OrbitClosure), f fun i => ↑x ↑i ∂ν| ≤
+                                                ε) ∧
+                                    ∀ (m : ℕ) (a : D.Letter),
+                                      D.Active a₀ a →
+                                        ∀ (K : ℕ),
+                                          1 ≤ K →
+                                            ∀ (f : (Fin K → ℂ) → ℝ),
+                                              (∀ (v : Fin K → ℂ), 0 ≤ f v) →
+                                                ℓ a * (Λ ^ m)⁻¹ *
+                                                    GelfondSarnak.Morphic.MorphicPresentation.windowSum K f
+                                                      (D.tile m a) ≤
+                                                  ∫ (x : D.OrbitClosure), f fun i => ↑x ↑i ∂ν
+
+GelfondSarnak/PaperAudit.lean:525:0: @GelfondSarnak.Paper.tileCentres : ∀ {D : GelfondSarnak.Morphic.MorphicPresentation},
+  D.Decorated →
+    ∀ (ν : MeasureTheory.Measure D.OrbitClosure) [MeasureTheory.IsProbabilityMeasure ν],
+      Ergodic D.orbitShift ν →
+        (∀ (a₀ : D.Letter),
+            0 < D.letterMass ν a₀ →
+              (∀ (c : D.Letter), D.StrictPred c a₀ → D.letterMass ν c = 0) →
+                ∀ (Λ : ℝ),
+                  D.ComponentPerron a₀ Λ →
+                    ∃ cm,
+                      0 < cm ∧
+                        (∀ (m : ℕ) (c : D.Letter), D.Active a₀ c → cm * Λ ^ m ≤ ↑(D.tile m c).length) ∧
+                          ∀ (γ : ℝ),
+                            0 < γ →
+                              ∀ (ε : ℝ),
+                                0 < ε →
+                                  ∀ᶠ (m : ℕ) in Filter.atTop,
+                                    ν.real (D.centreEvent a₀ m ⌊γ * Λ ^ m⌋₊ (D.tileMax a₀ m))ᶜ ≤ 2 * γ / cm + ε) ∧
+          ∃ E,
+            ∀ (f : D.OrbitClosure → ℂ) (ζ : ℂ),
+              MeasureTheory.MemLp f 2 ν →
+                (∃ q, 1 ≤ q ∧ ζ ^ q = 1) →
+                  (∀ᵐ (x : D.OrbitClosure) ∂ν, f (D.orbitShift x) = ζ * f x) →
+                    ¬f =ᵐ[ν] 0 → ∀ (p : ℕ), Nat.Prime p → p ∣ orderOf ζ → p ∈ E
+
+GelfondSarnak/PaperAudit.lean:528:0: GelfondSarnak.Paper.sameComponent : ∀ (P : GelfondSarnak.Morphic.MorphicPresentation)
+  (ν : MeasureTheory.Measure P.OrbitClosure) [MeasureTheory.IsProbabilityMeasure ν] (hν : Ergodic P.orbitShift ν)
+  (D : ℕ),
+  1 ≤ D →
+    ∃ p₀,
+      ∀ (p q : ℕ),
+        Nat.Prime p →
+          Nat.Prime q →
+            p ≠ q →
+              p₀ < p →
+                p₀ < q →
+                  ∀ (τ : MeasureTheory.Measure (P.OrbitClosure × P.OrbitClosure))
+                    [MeasureTheory.IsProbabilityMeasure τ],
+                    MeasureTheory.MeasurePreserving (Prod.map P.orbitShift^[D * p] P.orbitShift^[D * q]) τ τ →
+                      (MeasureTheory.Measure.map Prod.fst τ).AbsolutelyContinuous ν →
+                        (MeasureTheory.Measure.map Prod.snd τ).AbsolutelyContinuous ν →
+                          ∀ (F G : P.OrbitClosure → ℂ) (hF : MeasureTheory.MemLp F 2 ν),
+                            MeasureTheory.MemLp G 2 ν →
+                              GelfondSarnak.Morphic.HasACSpectrum (GelfondSarnak.Morphic.koopman ⋯)
+                                  (MeasureTheory.MemLp.toLp F hF) →
+                                ∫ (z : P.OrbitClosure × P.OrbitClosure), F z.1 * (starRingEnd ℂ) (G z.2) ∂τ = 0
+
+GelfondSarnak/PaperAudit.lean:531:0: @GelfondSarnak.Paper.returnSpace : ∀ {D : GelfondSarnak.Morphic.MorphicPresentation},
+  D.Decorated →
+    ∀ (a₀ : D.Letter),
+      (∀ V ∈ D.returnSpace a₀, Matrix.vecMul V D.incidenceQ ∈ D.returnSpace a₀) ∧
+        (∀ (a b : D.Letter),
+            D.Active a₀ a →
+              D.Active a₀ b →
+                ∀ (s₁ s₂ : List D.Letter),
+                  D.Legal a₀ (a :: s₁ ++ [b]) →
+                    D.Legal a₀ (a :: s₂ ++ [b]) → D.wordRow (a :: s₁) - D.wordRow (a :: s₂) ∈ D.returnSpace a₀) ∧
+          ∃ S,
+            ∀ (k : ℕ) (a b b' : D.Letter) (i i' : ℕ),
+              D.Active a₀ a →
+                D.Active a₀ b →
+                  D.Active a₀ b' →
+                    (D.letterIter k a)[i]? = Option.some b →
+                      (D.letterIter k a)[i']? = Option.some b' →
+                        ∃ Q ∈ S, (fun c => ↑(D.prefixRow k a i' c) - ↑(D.prefixRow k a i c)) - Q ∈ D.returnSpace a₀
+
+GelfondSarnak/PaperAudit.lean:534:0: GelfondSarnak.Paper.translationConfigurations : GelfondSarnak.Morphic.TranslationConfigurations
+
+GelfondSarnak/PaperAudit.lean:537:0: @GelfondSarnak.Paper.prefixGraphs : ∀ {D : GelfondSarnak.Morphic.MorphicPresentation},
+  D.Decorated →
+    ∀ {a₀ : D.Letter},
+      D.Active a₀ a₀ →
+        ∀ {Λ ρ : ℝ} {r : D.Letter → ℝ} {n : ℕ} {ζ : Fin n → ℂ} {v : Fin n → D.Letter → ℂ},
+          D.PerronVec a₀ Λ r →
+            D.ReturnSpectralData a₀ Λ ρ ζ v →
+              1 < ρ →
+                (∀ (a : D.Letter), (GelfondSarnak.MainTheorems.MorphicSpectral.prefixCuts D a₀ Λ r a).Countable) ∧
+                  ∃ C,
+                    ∀ (a : D.Letter),
+                      D.Active a₀ a →
+                        ∀ z ∈ GelfondSarnak.Morphic.orbitZ ζ,
+                          (∀ (x : ℝ),
+                              0 ≤ x →
+                                x < r a →
+                                  Filter.Tendsto (fun k => D.nval a₀ Λ r ρ ζ v k a z x) Filter.atTop
+                                      (nhds (D.graphF a₀ Λ r ρ ζ v a z x)) ∧
+                                    |D.graphF a₀ Λ r ρ ζ v a z x| ≤ C ∧
+                                      ∀ (k : ℕ),
+                                        |D.nval a₀ Λ r ρ ζ v k a z x - D.graphF a₀ Λ r ρ ζ v a z x| ≤ C * (ρ ^ k)⁻¹) ∧
+                            (∀ (x : ℝ),
+                                0 ≤ x →
+                                  x < r a →
+                                    x ∉ GelfondSarnak.MainTheorems.MorphicSpectral.prefixCuts D a₀ Λ r a →
+                                      ContinuousAt (D.graphF a₀ Λ r ρ ζ v a z) x) ∧
+                              (∀ (l i : ℕ) (b : D.Letter),
+                                  (D.letterIter l a)[i]? = Option.some b →
+                                    D.Active a₀ b →
+                                      ∀ (y y' : ℝ),
+                                        0 ≤ y →
+                                          y < r b →
+                                            0 ≤ y' →
+                                              y' < r b →
+                                                D.graphF a₀ Λ r ρ ζ v a z
+                                                      ((D.rowVal (D.prefixRow l a i) r + y) / Λ ^ l) -
+                                                    D.graphF a₀ Λ r ρ ζ v a z
+                                                      ((D.rowVal (D.prefixRow l a i) r + y') / Λ ^ l) =
+                                                  (ρ ^ l)⁻¹ *
+                                                    (D.graphF a₀ Λ r ρ ζ v b (GelfondSarnak.Morphic.rotZ ζ (-↑l) z) y -
+                                                      D.graphF a₀ Λ r ρ ζ v b (GelfondSarnak.Morphic.rotZ ζ (-↑l) z)
+                                                        y')) ∧
+                                ∀ (l i₁ i₂ : ℕ) (b : D.Letter),
+                                  (D.letterIter l a)[i₁]? = Option.some b →
+                                    (D.letterIter l a)[i₂]? = Option.some b →
+                                      D.Active a₀ b →
+                                        ∀ (y : ℝ),
+                                          0 ≤ y →
+                                            y < r b →
+                                              D.graphF a₀ Λ r ρ ζ v a z
+                                                    ((D.rowVal (D.prefixRow l a i₂) r + y) / Λ ^ l) -
+                                                  D.graphF a₀ Λ r ρ ζ v a z
+                                                    ((D.rowVal (D.prefixRow l a i₁) r + y) / Λ ^ l) =
+                                                (ρ ^ l)⁻¹ *
+                                                  ∑ c,
+                                                    (↑(D.prefixRow l a i₂ c) - ↑(D.prefixRow l a i₁ c)) *
+                                                      GelfondSarnak.Morphic.gCol v
+                                                        (GelfondSarnak.Morphic.rotZ ζ (-↑l) z) c
+
+GelfondSarnak/PaperAudit.lean:540:0: GelfondSarnak.Paper.localModulus : GelfondSarnak.Morphic.LocalModulus
+
+GelfondSarnak/PaperAudit.lean:543:0: @GelfondSarnak.Paper.neutralDiameters : ∀ {D : GelfondSarnak.Morphic.MorphicPresentation},
+  D.Decorated →
+    ∀ (ν : MeasureTheory.Measure D.OrbitClosure) [MeasureTheory.IsProbabilityMeasure ν],
+      Ergodic D.orbitShift ν →
+        ∀ (a₀ : D.Letter),
+          D.Growing a₀ →
+            0 < D.letterMass ν a₀ →
+              (∀ (c : D.Letter), D.StrictPred c a₀ → D.letterMass ν c = 0) →
+                ∀ (Λ : ℝ),
+                  D.ComponentPerron a₀ Λ →
+                    ∀ (n : ℕ) (ζ : Fin n → ℂ) (v : Fin n → D.Letter → ℂ),
+                      D.ReturnSpectralData a₀ Λ 1 ζ v →
+                        ∃ c C₁,
+                          0 < c ∧
+                            (∀ᶠ (k : ℕ) in Filter.atTop,
+                                ∀ z ∈ GelfondSarnak.Morphic.orbitZ ζ, c * ↑k ≤ D.neutralDiam a₀ k ζ v z) ∧
+                              ∀ (k : ℕ),
+                                ∀ z ∈ GelfondSarnak.Morphic.orbitZ ζ,
+                                  D.neutralDiam a₀ k ζ v z ≤ C₁ * ↑k ∧
+                                    (∀ z' ∈ GelfondSarnak.Morphic.orbitZ ζ,
+                                        |D.neutralDiam a₀ k ζ v z - D.neutralDiam a₀ k ζ v z'| ≤ C₁ * ↑k * ‖z - z'‖) ∧
+                                      ∀ (L : ℕ),
+                                        1 ≤ L →
+                                          L ≤ k → D.neutralDiam a₀ k ζ v z ≤ D.neutralDiam a₀ (k - L) ζ v z + C₁ * ↑L
+
+GelfondSarnak/PaperAudit.lean:546:0: GelfondSarnak.Paper.neutralMultidepth : GelfondSarnak.Morphic.NeutralMultidepth
+
+GelfondSarnak/PaperAudit.lean:549:0: GelfondSarnak.Paper.activeGaps : ∀ (D : GelfondSarnak.Morphic.MorphicPresentation),
+  D.Decorated →
+    ∀ (ν : MeasureTheory.Measure D.OrbitClosure),
+      MeasureTheory.IsProbabilityMeasure ν →
+        Ergodic D.orbitShift ν →
+          ∀ {a₀ : D.Letter},
+            D.Growing a₀ →
+              0 < D.letterMass ν a₀ →
+                (∀ (c : D.Letter), D.StrictPred c a₀ → D.letterMass ν c = 0) →
+                  ∀ {Λ : ℝ},
+                    D.ComponentPerron a₀ Λ →
+                      GelfondSarnak.Morphic.IsPisot Λ →
+                        ∀ {i0 : ℕ},
+                          D.ReturnAnnihilates a₀
+                              (Polynomial.X ^ i0 * Polynomial.map (Algebra.algebraMap ℤ ℚ) (minpoly ℤ Λ)) →
+                            ∃ K,
+                              ∀ (a b : D.Letter) (s : List D.Letter),
+                                D.Active a₀ a →
+                                  D.Active a₀ b → (∀ x ∈ s, ¬D.Active a₀ x) → D.Legal a₀ (a :: s ++ [b]) → s.length ≤ K
+
+GelfondSarnak/PaperAudit.lean:552:0: GelfondSarnak.Paper.returnRecoding : GelfondSarnak.Morphic.ReturnRecoding
+
+GelfondSarnak/PaperAudit.lean:555:0: GelfondSarnak.Paper.integralPair : GelfondSarnak.Morphic.IntegralPair
+
+GelfondSarnak/PaperAudit.lean:558:0: GelfondSarnak.Paper.pisotPair : ∀ (P : GelfondSarnak.Morphic.MorphicPresentation),
+  P.Nonerasing →
+    P.Primitive →
+      ∀ (β : ℝ),
+        GelfondSarnak.Morphic.IsPisot β →
+          (∀ (n : ℤ), ↑n ≠ β) →
+            P.PerronRoot β →
+              ∀ (i₀ : ℕ),
+                P.LengthRelation (minpoly ℤ β) i₀ →
+                  ∀ (ν : MeasureTheory.Measure P.OrbitClosure) [inst : MeasureTheory.IsProbabilityMeasure ν]
+                    (hν : MeasureTheory.MeasurePreserving P.orbitShift ν ν),
+                    ∃ p₀,
+                      ∀ (D : ℕ),
+                        1 ≤ D →
+                          ∀ (p q : ℕ),
+                            Nat.Prime p →
+                              Nat.Prime q →
+                                p ≠ q →
+                                  p₀ < p →
+                                    p₀ < q →
+                                      (∀ (τ : MeasureTheory.Measure (P.OrbitClosure × P.OrbitClosure))
+                                          [MeasureTheory.IsProbabilityMeasure τ],
+                                          MeasureTheory.MeasurePreserving
+                                              (Prod.map P.orbitShift^[D * p] P.orbitShift^[D * q]) τ τ →
+                                            ∀ (F G : P.OrbitClosure → ℂ) (hF : MeasureTheory.MemLp F 2 ν)
+                                              (hG : MeasureTheory.MemLp G 2 ν),
+                                              ∫ (z : P.OrbitClosure × P.OrbitClosure),
+                                                  F z.1 * (starRingEnd ℂ) (G z.2) ∂τ =
+                                                ∫ (z : P.OrbitClosure × P.OrbitClosure),
+                                                  ↑↑((GelfondSarnak.Morphic.ppProjection
+                                                              (GelfondSarnak.Morphic.koopman hν))
+                                                            (MeasureTheory.MemLp.toLp F hF))
+                                                      z.1 *
+                                                    (starRingEnd ℂ)
+                                                      (↑↑((GelfondSarnak.Morphic.ppProjection
+                                                                (GelfondSarnak.Morphic.koopman hν))
+                                                              (MeasureTheory.MemLp.toLp G hG))
+                                                        z.2) ∂τ) ∧
+                                        ∀ (F G : C(P.OrbitClosure, ℂ)) (ε : ℝ),
+                                          0 < ε →
+                                            ∀ᶠ (N : ℕ) in Filter.atTop,
+                                              ∀ (x y : P.OrbitClosure),
+                                                ‖(↑N)⁻¹ *
+                                                      ∑ n ∈ Finset.range N,
+                                                        F (P.orbitShift^[D * p * n] x) *
+                                                          (starRingEnd ℂ) (G (P.orbitShift^[D * q * n] y))‖ ≤
+                                                  ↑D * √(↑p * ↑q) *
+                                                        ‖(GelfondSarnak.Morphic.ppProjection
+                                                              (GelfondSarnak.Morphic.koopman hν))
+                                                            ((ContinuousMap.toLp 2 ν ℂ) F)‖ *
+                                                      ‖(GelfondSarnak.Morphic.ppProjection
+                                                            (GelfondSarnak.Morphic.koopman hν))
+                                                          ((ContinuousMap.toLp 2 ν ℂ) G)‖ +
+                                                    ε
+
+GelfondSarnak/PaperAudit.lean:561:0: GelfondSarnak.Paper.pisotTrial : GelfondSarnak.Pisot.PisotTrial
+
+GelfondSarnak/PaperAudit.lean:564:0: @GelfondSarnak.Paper.lowBoundary : ∀ {β : ℝ},
+  GelfondSarnak.Morphic.IsPisot β →
+    (∀ (n : ℤ), ↑n ≠ β) →
+      ∀ {a : ℕ},
+        0 < a →
+          ∀ (Dc : Finset ℝ) {η : ℝ},
+            0 < η →
+              ∃ ε,
+                0 < ε ∧
+                  ∃ N₀,
+                    ∀ (N : ℕ),
+                      N₀ ≤ N →
+                        ∀ (b : ℕ),
+                          ↑{n ∈ Finset.range N | ∃ d ∈ Dc, |GelfondSarnak.Pisot.rh β (↑(a * n + b)) 0 - d| < ε}.card ≤
+                            η * ↑N
+
+GelfondSarnak/PaperAudit.lean:567:0: GelfondSarnak.Paper.pisotIntegerChange : GelfondSarnak.Pisot.PisotIntegerChange
+
+GelfondSarnak/PaperAudit.lean:570:0: GelfondSarnak.Paper.acTransfer : GelfondSarnak.Morphic.ACTransfer ∧
+  ∀ (P : GelfondSarnak.Morphic.MorphicPresentation) {Y : Type} [inst : TopologicalSpace Y]
+    [TopologicalSpace.MetrizableSpace Y] [SecondCountableTopology Y] [inst_3 : MeasurableSpace Y] [BorelSpace Y]
+    (S : Y → Y) (φ : C(P.OrbitClosure, Y)),
+    Function.Surjective ⇑φ →
+      (∀ (x : P.OrbitClosure), φ (P.orbitShift x) = S (φ x)) →
+        ∀ (D : ℕ),
+          1 ≤ D →
+            ∀ (N lo hi : ℕ → ℕ) (y : ℕ → ℕ → Y × ℂ) (b : ℕ → ℕ → ℂ),
+              Filter.Tendsto N Filter.atTop Filter.atTop →
+                (∀ (j : ℕ), 1 ≤ lo j) →
+                  (∀ (j : ℕ), hi j ≤ N j) →
+                    (∃ c, 0 < c ∧ ∀ᶠ (j : ℕ) in Filter.atTop, c * ↑(N j) ≤ ↑(Finset.Icc (lo j) (hi j)).card) →
+                      (∃ C, ∀ (j n : ℕ), ‖b j n‖ ≤ C) →
+                        (∀ (j : ℕ), GelfondSarnak.Morphic.CoprimeMultiplicative (b j)) →
+                          Filter.Tendsto
+                              (fun j =>
+                                ↑{n ∈ Finset.Icc 1 (N j) | y j (n + 1) ≠ (S^[D] (y j n).1, (y j n).2)}.card / ↑(N j))
+                              Filter.atTop (nhds 0) →
+                            (Set.range fun p => (y p.1 p.2).2).Finite →
+                              ∀ (ζ : MeasureTheory.Measure ((Y × ℂ) × GelfondSarnak.Morphic.Seq2))
+                                [MeasureTheory.IsProbabilityMeasure ζ],
+                                (∀ (f : BoundedContinuousFunction ((Y × ℂ) × GelfondSarnak.Morphic.Seq2) ℂ),
+                                    Filter.Tendsto
+                                      (fun j =>
+                                        (↑(Finset.Icc (lo j) (hi j)).card)⁻¹ *
+                                          ∑ n ∈ Finset.Icc (lo j) (hi j),
+                                            f (y j n, GelfondSarnak.Morphic.weightPoint (b j) n))
+                                      Filter.atTop (nhds (∫ (z : (Y × ℂ) × GelfondSarnak.Morphic.Seq2), f z ∂ζ))) →
+                                  ∀
+                                    (hR :
+                                      MeasureTheory.MeasurePreserving (fun p => (S^[D] p.1, p.2))
+                                        (MeasureTheory.Measure.map Prod.fst ζ) (MeasureTheory.Measure.map Prod.fst ζ))
+                                    (F : Y × ℂ → ℂ)
+                                    (hF : MeasureTheory.MemLp F 2 (MeasureTheory.Measure.map Prod.fst ζ)),
+                                    GelfondSarnak.Morphic.HasACSpectrum (GelfondSarnak.Morphic.koopman hR)
+                                        (MeasureTheory.MemLp.toLp F hF) →
+                                      ∫ (z : (Y × ℂ) × GelfondSarnak.Morphic.Seq2), F z.1 * (starRingEnd ℂ) (z.2 0) ∂ζ =
+                                        0
+
+GelfondSarnak/PaperAudit.lean:573:0: GelfondSarnak.Paper.multiplesMarginal : GelfondSarnak.Morphic.MultiplesMarginal
+
+GelfondSarnak/PaperAudit.lean:576:0: GelfondSarnak.Paper.weightSpectrum : ∀ (N lo hi : ℕ → ℕ) (u : ℕ → ℕ → ℂ),
+  Filter.Tendsto N Filter.atTop Filter.atTop →
+    (∀ (j : ℕ), 1 ≤ lo j) →
+      (∀ (j : ℕ), hi j ≤ N j) →
+        (∃ c, 0 < c ∧ ∀ᶠ (j : ℕ) in Filter.atTop, c * ↑(N j) ≤ ↑(Finset.Icc (lo j) (hi j)).card) →
+          (∃ C, ∀ (j n : ℕ), ‖u j n‖ ≤ C) →
+            (∀ (j : ℕ), GelfondSarnak.Morphic.CoprimeMultiplicative (u j)) →
+              ∀ (η : MeasureTheory.Measure GelfondSarnak.Morphic.Seq2),
+                GelfondSarnak.Morphic.IsWeightLimit lo hi u η →
+                  ∀ (hS : MeasureTheory.MeasurePreserving GelfondSarnak.Morphic.shift2 η η)
+                    (hB : MeasureTheory.MemLp GelfondSarnak.Morphic.coord0 2 η),
+                    ∃ σac σr,
+                      GelfondSarnak.Morphic.IsSpectralMeasure (GelfondSarnak.Morphic.koopman hS)
+                          (MeasureTheory.MemLp.toLp GelfondSarnak.Morphic.coord0 hB) (σac + σr) ∧
+                        σac.AbsolutelyContinuous MeasureTheory.MeasureSpace.volume ∧
+                          σr GelfondSarnak.Morphic.rationalPointsᶜ = 0
+
+GelfondSarnak/PaperAudit.lean:579:0: @GelfondSarnak.Paper.shortProjected : ∀ {N : ℕ → ℕ} {u : ℕ → ℕ → ℂ} {t : ℕ → ℝ} {τ : ℝ} {a : ℕ → ℂ},
+  GelfondSarnak.MainTheorems.MorphicSpectral.CommonModel N u t τ a →
+    (∃ C,
+        0 < C ∧
+          ∀ (ψ : ℕ → ℕ) (c' : ℝ) (ξ : MeasureTheory.Measure GelfondSarnak.Morphic.ModelPt),
+            GelfondSarnak.MainTheorems.MorphicSpectral.IsModelMeasure N u t ψ c' ξ →
+              ∀ (hS : MeasureTheory.MeasurePreserving GelfondSarnak.Morphic.modelShift ξ ξ)
+                (hA : MeasureTheory.MemLp GelfondSarnak.Morphic.modelA 2 ξ) (Q : ℕ) (G : Fin Q → ℂ) (P : Finset ℕ),
+                1 ≤ Q →
+                  (∀ (r : Fin Q), ‖G r‖ ≤ 1) →
+                    (∀ p ∈ P, Nat.Prime p) →
+                      ∀ (θ α : ℝ) (H : ℕ),
+                        2 ≤ H →
+                          ∫ (ω : GelfondSarnak.Morphic.ModelPt),
+                              ‖GelfondSarnak.Morphic.shortAvg H α
+                                    (fun ω =>
+                                      GelfondSarnak.MainTheorems.MorphicSpectral.periodicTwist Q G P θ ω *
+                                        GelfondSarnak.Morphic.projCoordFun ξ hS hA ω)
+                                    ω‖ ^
+                                2 ∂ξ ≤
+                            ↑Q ^ 2 * (C * Real.log ↑H ^ (-(1 / 100)))) ∧
+      ∃ C,
+        0 < C ∧
+          ∀ (ψ : ℕ → ℕ) (c' : ℝ) (ξ : MeasureTheory.Measure GelfondSarnak.Morphic.ModelPt),
+            GelfondSarnak.MainTheorems.MorphicSpectral.IsModelMeasure N u t ψ c' ξ →
+              MeasureTheory.MeasurePreserving GelfondSarnak.Morphic.modelShift ξ ξ →
+                ∀ (P : Finset ℕ),
+                  (∀ p ∈ P, Nat.Prime p) →
+                    ∀ (θ : ℝ) (Q : ℕ) (g : ℕ → ℂ),
+                      1 ≤ Q →
+                        GelfondSarnak.Morphic.IsCharLike g →
+                          (∀ (n : ℕ), 1 ≤ n → g (n + Q) = g n) →
+                            ∀ (H : ℕ),
+                              2 ≤ H →
+                                ∃ φ,
+                                  (∃ K, LipschitzWith K φ) ∧
+                                    (∃ B, ∀ (x : ℝ), ‖φ x‖ ≤ B) ∧
+                                      MeasureTheory.MemLp (fun ω => φ ω.1) 2 ξ ∧
+                                        ∫ (ω : GelfondSarnak.Morphic.ModelPt),
+                                            ‖GelfondSarnak.Morphic.shortAvg H 0
+                                                    (fun ω =>
+                                                      GelfondSarnak.MainTheorems.MorphicSpectral.periodicTwist Q
+                                                          (fun s => g (↑s + Q)) P θ ω *
+                                                        GelfondSarnak.Morphic.modelA ω)
+                                                    ω -
+                                                  φ ω.1‖ ^
+                                              2 ∂ξ ≤
+                                          C / √(Real.log ↑H)
+
+GelfondSarnak/PaperAudit.lean:582:0: @GelfondSarnak.Paper.shortArcs : ∀ {N : ℕ → ℕ} {u : ℕ → ℕ → ℂ} {t : ℕ → ℝ} {τ : ℝ} {a : ℕ → ℂ},
+  GelfondSarnak.MainTheorems.MorphicSpectral.CommonModel N u t τ a →
+    ∃ C,
+      0 < C ∧
+        ∀ (ψ : ℕ → ℕ) (c' : ℝ) (ξ : MeasureTheory.Measure GelfondSarnak.Morphic.ModelPt),
+          GelfondSarnak.MainTheorems.MorphicSpectral.IsModelMeasure N u t ψ c' ξ →
+            ∀ (hS : MeasureTheory.MeasurePreserving GelfondSarnak.Morphic.modelShift ξ ξ)
+              (hA : MeasureTheory.MemLp GelfondSarnak.Morphic.modelA 2 ξ) (m : ℕ) (c : Fin m → ℂ) (Q : Fin m → ℕ)
+              (G : (i : Fin m) → Fin (Q i) → ℂ) (P : Fin m → Finset ℕ) (θ : Fin m → ℝ),
+              (∀ (i : Fin m), 1 ≤ Q i) →
+                (∀ (i : Fin m) (r : Fin (Q i)), ‖G i r‖ ≤ 1) →
+                  (∀ (i : Fin m), ∀ p ∈ P i, Nat.Prime p) →
+                    ∀ (V : ↥(MeasureTheory.Lp ℂ 2 ξ)),
+                      ((↑↑V =ᵐ[ξ] fun ω =>
+                            ∑ i,
+                              c i *
+                                (GelfondSarnak.MainTheorems.MorphicSpectral.periodicTwist (Q i) (G i) (P i) (θ i) ω *
+                                  GelfondSarnak.Morphic.projCoordFun ξ hS hA ω)) ∨
+                          ↑↑V =ᵐ[ξ] fun ω =>
+                            (starRingEnd ℂ)
+                              (∑ i,
+                                c i *
+                                  (GelfondSarnak.MainTheorems.MorphicSpectral.periodicTwist (Q i) (G i) (P i) (θ i) ω *
+                                    GelfondSarnak.Morphic.projCoordFun ξ hS hA ω))) →
+                        ∀ (σ : MeasureTheory.Measure GelfondSarnak.Morphic.Circle1),
+                          GelfondSarnak.Morphic.IsSpectralMeasure (GelfondSarnak.Morphic.koopman hS) V σ →
+                            ∀ (M : ℝ),
+                              3 ≤ M →
+                                ∀ (x : ℝ),
+                                  σ (GelfondSarnak.Morphic.arc x (1 / M)) ≤
+                                    ENNReal.ofReal (C * (∑ i, ‖c i‖ * ↑(Q i)) ^ 2 * Real.log M ^ (-(1 / 100)))
+
+GelfondSarnak/PaperAudit.lean:585:0: GelfondSarnak.Paper.projectedFlatness : GelfondSarnak.Morphic.ProjectedFlatnessAtHeight
+
+GelfondSarnak/PaperAudit.lean:588:0: GelfondSarnak.Paper.heightProjection : (∀ (N : ℕ → ℕ) (u : ℕ → ℕ → ℂ) (t : ℕ → ℝ) (τ : ℝ) (a : ℕ → ℂ),
+    GelfondSarnak.MainTheorems.MorphicSpectral.CommonModel N u t τ a →
+      ∀ (ψ : ℕ → ℕ) (c' : ℝ) (ξ : MeasureTheory.Measure GelfondSarnak.Morphic.ModelPt),
+        GelfondSarnak.MainTheorems.MorphicSpectral.IsModelMeasure N u t ψ c' ξ →
+          ∀ (hS : MeasureTheory.MeasurePreserving GelfondSarnak.Morphic.modelShift ξ ξ)
+            (hA : MeasureTheory.MemLp GelfondSarnak.Morphic.modelA 2 ξ),
+            (GelfondSarnak.Morphic.rationalProjection (GelfondSarnak.Morphic.koopman hS))
+                (MeasureTheory.MemLp.toLp GelfondSarnak.Morphic.modelA hA) ∈
+              GelfondSarnak.MainTheorems.MorphicSpectral.heightResidueSpace ξ) ∧
+  GelfondSarnak.Morphic.TwistNonzero ∧ GelfondSarnak.Morphic.TwistZero ∧ GelfondSarnak.Morphic.HeightProjectionJoint
+
+GelfondSarnak/PaperAudit.lean:591:0: GelfondSarnak.Paper.logPhase : (∀ (P : GelfondSarnak.Morphic.MorphicPresentation) (D : ℕ),
+    1 ≤ D →
+      ∀ (b : ℕ → ℂ) (q : ℕ),
+        1 ≤ q →
+          (∀ (n : ℕ), b (n + q) = b n) →
+            ∀ (N : ℕ → ℕ) (t : ℕ → ℝ),
+              Filter.Tendsto N Filter.atTop Filter.atTop →
+                Filter.Tendsto (fun j => |t j|) Filter.atTop Filter.atTop →
+                  Filter.Tendsto (fun j => |t j| / ↑(N j)) Filter.atTop (nhds 0) →
+                    (∀ (F : C(P.OrbitClosure, ℂ)) (ε : ℝ),
+                        0 < ε →
+                          ∀ᶠ (j : ℕ) in Filter.atTop,
+                            ∀ (y : P.OrbitClosure) (s a c : ℕ),
+                              1 ≤ a →
+                                c ≤ N j →
+                                  ‖∑ n ∈ Finset.Icc a c,
+                                        Complex.exp (↑(t j * Real.log ↑n) * Complex.I) * b n *
+                                          F (P.orbitShift^[D * n + s] y)‖ ≤
+                                    ε * ↑(N j)) ∧
+                      ∀ (Y : Type) [inst : TopologicalSpace Y] (S : Y → Y) (φ : C(P.OrbitClosure, Y)),
+                        Function.Surjective ⇑φ →
+                          (∀ (x : P.OrbitClosure), φ (P.orbitShift x) = S (φ x)) →
+                            ∀ (G : C(Y, ℂ)) (ε : ℝ),
+                              0 < ε →
+                                ∀ᶠ (j : ℕ) in Filter.atTop,
+                                  ∀ (y : Y) (s a c : ℕ),
+                                    1 ≤ a →
+                                      c ≤ N j →
+                                        ‖∑ n ∈ Finset.Icc a c,
+                                              Complex.exp (↑(t j * Real.log ↑n) * Complex.I) * b n *
+                                                G (S^[D * n + s] y)‖ ≤
+                                          ε * ↑(N j)) ∧
+  (∀ (P : GelfondSarnak.Morphic.MorphicPresentation) (D : ℕ),
+      1 ≤ D →
+        ∀ (b : ℕ → ℂ) (q : ℕ),
+          1 ≤ q →
+            (∀ (n : ℕ), b (n + q) = b n) →
+              ∀ (N : ℕ → ℕ) (t : ℕ → ℝ),
+                Filter.Tendsto N Filter.atTop Filter.atTop →
+                  Filter.Tendsto (fun j => |t j|) Filter.atTop Filter.atTop →
+                    Filter.Tendsto (fun j => |t j| / ↑(N j)) Filter.atTop (nhds 0) →
+                      ∀ (F : C(GelfondSarnak.MorphicSystems.TwoSided P, ℂ)) (ε : ℝ),
+                        0 < ε →
+                          ∀ᶠ (j : ℕ) in Filter.atTop,
+                            ∀ (x : GelfondSarnak.MorphicSystems.TwoSided P) (s : ℤ) (a c : ℕ),
+                              1 ≤ a →
+                                c ≤ N j →
+                                  ‖∑ n ∈ Finset.Icc a c,
+                                        Complex.exp (↑(t j * Real.log ↑n) * Complex.I) * b n *
+                                          F (GelfondSarnak.MorphicSystems.twoShift P (↑(D * n) + s) x)‖ ≤
+                                    ε * ↑(N j)) ∧
+    ∀ (P : GelfondSarnak.Morphic.MorphicPresentation) (D : ℕ),
+      1 ≤ D →
+        ∀ (b : ℕ → ℂ) (q : ℕ),
+          1 ≤ q →
+            (∀ (n : ℕ), b (n + q) = b n) →
+              ∀ (N : ℕ → ℕ) (t : ℕ → ℝ),
+                Filter.Tendsto N Filter.atTop Filter.atTop →
+                  Filter.Tendsto (fun j => |t j|) Filter.atTop Filter.atTop →
+                    Filter.Tendsto (fun j => |t j| / ↑(N j)) Filter.atTop (nhds 0) →
+                      ∀ {Y : Type u_1} [inst : TopologicalSpace Y] (S : Y → Y)
+                        (φ : C(GelfondSarnak.MorphicSystems.TwoSided P, Y)),
+                        Function.Surjective ⇑φ →
+                          (∀ (x : GelfondSarnak.MorphicSystems.TwoSided P),
+                              φ (GelfondSarnak.MorphicSystems.twoShift P 1 x) = S (φ x)) →
+                            ∀ (F : C(Y, ℂ)) (ε : ℝ),
+                              0 < ε →
+                                ∀ᶠ (j : ℕ) in Filter.atTop,
+                                  ∀ (y : Y) (s a c : ℕ),
+                                    1 ≤ a →
+                                      c ≤ N j →
+                                        ‖∑ n ∈ Finset.Icc a c,
+                                              Complex.exp (↑(t j * Real.log ↑n) * Complex.I) * b n *
+                                                F (S^[D * n + s] y)‖ ≤
+                                          ε * ↑(N j)
+
+GelfondSarnak/PaperAudit.lean:594:0: GelfondSarnak.Paper.logFactors : GelfondSarnak.Morphic.LogFactors
+
+GelfondSarnak/PaperAudit.lean:597:0: GelfondSarnak.Paper.orderedPhaseLists : ∀ (P : GelfondSarnak.Morphic.MorphicPresentation),
+  P.Nonerasing →
+    P.OccurrenceClosed →
+      P.OneBounded →
+        ∀ (v : List P.Letter),
+          (∀ c ∈ v, P.IsPolyLetter c) →
+            ∀ (δ : ℝ),
+              0 < δ →
+                δ < 1 →
+                  ∀ (N : ℕ → ℕ) (t : ℕ → ℝ),
+                    GelfondSarnak.Morphic.ScaleSeq N t →
+                      ∀ (η : ℝ),
+                        0 < η →
+                          (∃ R,
+                              ∀ᶠ (j : ℕ) in Filter.atTop,
+                                ∀ (m : ℕ),
+                                  (R * (↑(N j) / |t j|) ≤ ↑(P.incList v 0 m).length →
+                                      GelfondSarnak.Morphic.PhaseBound (t j) δ (↑(N j)) (η * ↑(P.incList v 0 m).length)
+                                        (P.incList v 0 m)) ∧
+                                    (R * (↑(N j) / |t j|) ≤ ↑(P.decList v 0 m).length →
+                                      GelfondSarnak.Morphic.PhaseBound (t j) δ (↑(N j)) (η * ↑(P.decList v 0 m).length)
+                                        (P.decList v 0 m))) ∧
+                            ∀ (ε : ℝ),
+                              0 < ε →
+                                ∀ᶠ (j : ℕ) in Filter.atTop,
+                                  ∀ (b m : ℕ),
+                                    (ε * ↑(N j) ≤ ↑(P.incList v b m).length →
+                                        GelfondSarnak.Morphic.PhaseBound (t j) δ (↑(N j))
+                                          (η * ↑(P.incList v b m).length) (P.incList v b m)) ∧
+                                      (ε * ↑(N j) ≤ ↑(P.decList v b m).length →
+                                        GelfondSarnak.Morphic.PhaseBound (t j) δ (↑(N j))
+                                          (η * ↑(P.decList v b m).length) (P.decList v b m))
+
+GelfondSarnak/PaperAudit.lean:600:0: GelfondSarnak.Paper.polynomialPhase : ∀ (P : GelfondSarnak.Morphic.MorphicPresentation),
+  P.Nonerasing →
+    P.OccurrenceClosed →
+      P.OneBounded →
+        ∀ (v : List P.Letter),
+          (∀ c ∈ v, P.IsPolyLetter c) →
+            ∀ (δ : ℝ),
+              0 < δ →
+                δ < 1 →
+                  ∀ (N : ℕ → ℕ) (t : ℕ → ℝ),
+                    GelfondSarnak.Morphic.ScaleSeq N t →
+                      ∀ (ε : ℝ),
+                        0 < ε →
+                          (∃ R,
+                              ∀ᶠ (j : ℕ) in Filter.atTop,
+                                ∀ (i : ℕ),
+                                  R * (↑(N j) / |t j|) ≤ ↑(P.tileW i v).length →
+                                    GelfondSarnak.Morphic.PhaseBound (t j) δ (↑(N j)) (ε * ↑(P.tileW i v).length)
+                                      (P.tileW i v)) ∧
+                            ∀ᶠ (j : ℕ) in Filter.atTop,
+                              ∀ (i p h : ℕ),
+                                GelfondSarnak.Morphic.PhaseBound (t j) δ (↑(N j)) (ε * ↑(N j))
+                                  (List.take h (List.drop p (P.tileW i v)))
+
+GelfondSarnak/PaperAudit.lean:603:0: GelfondSarnak.Paper.exponentialPhase : GelfondSarnak.Morphic.ExponentialPhase
+
+GelfondSarnak/PaperAudit.lean:606:0: GelfondSarnak.Paper.rationalPairing : GelfondSarnak.Morphic.RationalPairing
+
+GelfondSarnak/PaperAudit.lean:609:0: @GelfondSarnak.Paper.pisotSubstitutions : ∀ {d : ℕ} (σ : GelfondSarnak.Spectral.Substitution (Fin d)) (θ : ℝ),
+  GelfondSarnak.Spectral.IsPrimitive σ →
+    GelfondSarnak.Spectral.IsPositivePerronValue σ θ →
+      GelfondSarnak.Spectral.IrreducibleIncidence σ →
+        GelfondSarnak.Spectral.PisotIncidence σ θ →
+          GelfondSarnak.Spectral.SubstitutionSpectralConclusion σ θ ∧
+            ∀ (b : ℕ) (π : GelfondSarnak.Spectral.WordOutput d b),
+              GelfondSarnak.Spectral.NontrivialOutput π →
+                (∀ (μ : MeasureTheory.Measure (ℤ → Fin b)),
+                    MeasureTheory.IsProbabilityMeasure μ →
+                      μ (GelfondSarnak.Spectral.outputSpaceTwo σ π)ᶜ = 0 →
+                        MeasureTheory.MeasurePreserving GelfondSarnak.Spectral.shiftTwo μ μ →
+                          GelfondSarnak.Spectral.HasPurelySingularSpectrum GelfondSarnak.Spectral.shiftTwo μ) ∧
+                  (∀ (μ : MeasureTheory.Measure (ℕ → Fin b)),
+                      MeasureTheory.IsProbabilityMeasure μ →
+                        μ (GelfondSarnak.Spectral.outputSpaceOne σ π)ᶜ = 0 →
+                          MeasureTheory.MeasurePreserving GelfondSarnak.Spectral.shiftOne μ μ →
+                            GelfondSarnak.Spectral.HasPurelySingularSpectrum GelfondSarnak.Spectral.shiftOne μ) ∧
+                    (∃ W, GelfondSarnak.SharpMaximal.SharpMomentConclusion W) ∧
+                      GelfondSarnak.SpectralWords.EffectiveSavingsConclusion σ θ π
+
+GelfondSarnak/PaperAudit.lean:612:0: GelfondSarnak.Paper.binarySubstitutions : ∀ (σ : GelfondSarnak.Spectral.Substitution (Fin 2)) (θ : ℝ),
+  GelfondSarnak.Spectral.IsPrimitive σ →
+    GelfondSarnak.Spectral.IsPositivePerronValue σ θ → GelfondSarnak.Spectral.BinarySpectralConclusion σ θ
+
+GelfondSarnak/PaperAudit.lean:615:0: @GelfondSarnak.Paper.periodTest : ∀ {d : ℕ},
+  2 ≤ d →
+    ∀ (σ : GelfondSarnak.Spectral.Substitution (Fin d)) (θ : ℝ),
+      GelfondSarnak.Spectral.IsPrimitive σ →
+        GelfondSarnak.Spectral.IsPositivePerronValue σ θ →
+          GelfondSarnak.Spectral.IrreducibleIncidence σ →
+            GelfondSarnak.Spectral.HyperbolicIncidence σ →
+              ∀ (q : ℕ),
+                1 ≤ q →
+                  ∀ (z : Fin d → GelfondSarnak.Spectral.FrequencyCircle),
+                    (GelfondSarnak.Spectral.incidenceTorusAction σ)^[q] z = z →
+                      GelfondSarnak.Spectral.PeriodTest σ θ q z → GelfondSarnak.Spectral.FiniteGap σ θ
+
+GelfondSarnak/PaperAudit.lean:618:0: @GelfondSarnak.Paper.expandingBlock : ∀ {E : Type u_1} {V : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℂ E] [CompleteSpace E] [inst_3 : NormedAddCommGroup V] [inst_4 : InnerProductSpace ℂ V]
+  (X : Submodule ℂ E) [inst_5 : FiniteDimensional ℂ ↥X] (L : E →L[ℂ] E) (κ : ℝ),
+  0 < κ →
+    κ < 1 / 6 →
+      (∀ x ∈ X, (1 + 3 * κ) * ‖x‖ ≤ ‖X.starProjection (L x)‖) →
+        (∀ y ∈ Xᗮ, ‖X.starProjection (L y)‖ ≤ κ * ‖y‖) →
+          (∀ x ∈ X, ‖L x - X.starProjection (L x)‖ ≤ κ * ‖x‖) →
+            (∀ y ∈ Xᗮ, ‖L y - X.starProjection (L y)‖ ≤ (1 - 3 * κ) * ‖y‖) →
+              ∀ {ι : Type u_3} (e : HilbertBasis ι ℂ V) (I : V →L[ℂ] E),
+                (Summable fun j => ‖I (e j)‖ ^ 2) →
+                  ∀ (O : E →L[ℂ] V),
+                    ¬∃ c, 0 < c ∧ ∀ (n : ℕ), 1 ≤ n → HasSum (fun j => ‖O ((L ^ n) (I (e j)))‖ ^ 2) (c ^ 2)
+
+GelfondSarnak/PaperAudit.lean:621:0: @GelfondSarnak.Paper.spectralRadii : ∀ {d : ℕ} (σ : GelfondSarnak.Spectral.Substitution (Fin d)),
+  |(GelfondSarnak.Spectral.rationalIncidence σ).det| = 1 →
+    1 ≤ d →
+      ∀ (ℓ : ℕ) [inst : Fact (Nat.Prime ℓ)] [inst_1 : NeZero ℓ] (j : ℕ),
+        (∀ (i : Fin d), (GelfondSarnak.Spectral.iterateSubstitution σ j i).length < ℓ) →
+          ∃ a,
+            a ≠ 0 ∧
+              ∃ Q,
+                1 ≤ Q ∧
+                  (GelfondSarnak.Spectral.incidenceTorusAction σ)^[j * Q] (GelfondSarnak.Spectral.witPoint a) =
+                      GelfondSarnak.Spectral.witPoint a ∧
+                    ∀
+                      ν ∈
+                        spectrum ℂ
+                          (GelfondSarnak.Spectral.additiveFourierProduct σ (j * Q) (GelfondSarnak.Spectral.witPoint a)),
+                      ‖ν‖ ^ 2 ≤ (1 + 2 * ∑ i, ↑(GelfondSarnak.Spectral.iterateSubstitution σ j i).length) ^ Q
+
+GelfondSarnak/PaperAudit.lean:624:0: @GelfondSarnak.Paper.pisotFiniteGap : ∀ {d : ℕ} (σ : GelfondSarnak.Spectral.Substitution (Fin d)) (θ : ℝ),
+  GelfondSarnak.Spectral.IsPrimitive σ →
+    GelfondSarnak.Spectral.IsPositivePerronValue σ θ →
+      GelfondSarnak.Spectral.IrreducibleIncidence σ →
+        GelfondSarnak.Spectral.PisotIncidence σ θ → GelfondSarnak.Spectral.FiniteGap σ θ
+
+GelfondSarnak/PaperAudit.lean:627:0: @GelfondSarnak.Paper.torusAmplification : GelfondSarnak.SpectralWords.TorusAmplificationStatement
+
+GelfondSarnak/PaperAudit.lean:630:0: @GelfondSarnak.Paper.outputLine : GelfondSarnak.SpectralWords.LineStatement
+
+GelfondSarnak/PaperAudit.lean:633:0: GelfondSarnak.Paper.maximalStrict : GelfondSarnak.SpectralWords.MaximalStrictStatement
+
+GelfondSarnak/PaperAudit.lean:636:0: @GelfondSarnak.Paper.scalarStrictness : ∀ {d : ℕ} (M : Matrix (Fin d) (Fin d) ℤ),
+  GelfondSarnak.Spectral.IsExpandingIntegerMatrix M →
+    ∀ (D : C(Fin d → GelfondSarnak.Spectral.FrequencyCircle, ℂ))
+      (h₀ : C(Fin d → GelfondSarnak.Spectral.FrequencyCircle, ℝ)),
+      (Function.support (GelfondSarnak.Spectral.torusFourierCoeff ⇑D)).Finite →
+        (Function.support
+              (GelfondSarnak.Spectral.torusFourierCoeff
+                ⇑((ContinuousLinearMap.compLeftContinuous ℝ (Fin d → GelfondSarnak.Spectral.FrequencyCircle)
+                      Complex.ofRealCLM)
+                    h₀))).Finite →
+          (∀ (x : Fin d → GelfondSarnak.Spectral.FrequencyCircle), 0 ≤ h₀ x) →
+            h₀ ≠ 0 →
+              ∀ (growth C B : ℝ),
+                1 < growth →
+                  (∀ (n : ℕ),
+                      1 ≤ n →
+                        ∫ (x : Fin d → GelfondSarnak.Spectral.FrequencyCircle),
+                            GelfondSarnak.Spectral.scalarOrbitWeight (⇑(GelfondSarnak.Spectral.integerTorusHom M)) (⇑D)
+                              (⇑h₀) n x ∂GelfondSarnak.Spectral.letterTorusHaar d ≤
+                          C * growth ^ n) →
+                    (∀ (k : Fin d → ℤ),
+                        GelfondSarnak.Spectral.realFrequency k ∈
+                            Set.extremePoints ℝ (GelfondSarnak.Spectral.torusNewtonPolytope D) →
+                          ‖GelfondSarnak.Spectral.torusFourierCoeff (⇑D) k‖ ≤ B) →
+                      B ^ 2 < growth →
+                        GelfondSarnak.Spectral.extendedLogMean (GelfondSarnak.Spectral.letterTorusHaar d) ⇑D <
+                          ↑(Real.log growth / 2)
+
+GelfondSarnak/PaperAudit.lean:639:0: @GelfondSarnak.Paper.uniformFibres : ∀ {m : ℕ} {Y : Type u_1} [inst : TopologicalSpace Y] [CompactSpace Y] (Λ : ℝ)
+  (Γ : Finset (Fin m → ℤ)) (c : (Fin m → ℤ) → Y → ℂ),
+  (∀ k ∈ Γ, Continuous (c k)) →
+    (∀ (y : Y),
+        (GelfondSarnak.Spectral.extendedLogMean (GelfondSarnak.Spectral.letterTorusHaar m) fun x =>
+            ∑ k ∈ Γ, c k y * (GelfondSarnak.Spectral.torusPhase k) x) <
+          ↑(Real.log Λ / 2)) →
+      ∃ J,
+        1 ≤ J ∧
+          ∃ γ,
+            0 < γ ∧
+              ∀ (y : Y),
+                ∫ (x : Fin m → GelfondSarnak.Spectral.FrequencyCircle),
+                    Real.log
+                      (Max.max ‖∑ k ∈ Γ, c k y * (GelfondSarnak.Spectral.torusPhase k) x‖
+                        (Real.exp (-↑J))) ∂GelfondSarnak.Spectral.letterTorusHaar m ≤
+                  Real.log Λ / 2 - 3 * γ
+
+GelfondSarnak/PaperAudit.lean:642:0: @GelfondSarnak.Paper.effectiveSavings : ∀ {d b : ℕ} (σ : GelfondSarnak.Spectral.Substitution (Fin d)) (θ : ℝ),
+  GelfondSarnak.Spectral.IsPrimitive σ →
+    GelfondSarnak.Spectral.IsPositivePerronValue σ θ →
+      GelfondSarnak.Spectral.IrreducibleIncidence σ ∧ GelfondSarnak.Spectral.PisotIncidence σ θ ∨ d = 2 →
+        ∀ (π : GelfondSarnak.Spectral.WordOutput d b),
+          GelfondSarnak.Spectral.NontrivialOutput π →
+            (∃ (h : GelfondSarnak.Spectral.EffTerminates σ GelfondSarnak.Spectral.EffBase.torus),
+                GelfondSarnak.Spectral.effCheck σ GelfondSarnak.Spectral.EffBase.torus
+                      (GelfondSarnak.Spectral.effRun σ GelfondSarnak.Spectral.EffBase.torus h) =
+                    Bool.true ∧
+                  0 < (GelfondSarnak.Spectral.effRun σ GelfondSarnak.Spectral.EffBase.torus h).momentSaving ∧
+                    GelfondSarnak.Spectral.EffBase.Products σ θ
+                        (↑(GelfondSarnak.Spectral.EffCert.const σ
+                            (GelfondSarnak.Spectral.effRun σ GelfondSarnak.Spectral.EffBase.torus h)))
+                        (↑(GelfondSarnak.Spectral.effRun σ GelfondSarnak.Spectral.EffBase.torus h).rate)
+                        (↑(GelfondSarnak.Spectral.effRun σ GelfondSarnak.Spectral.EffBase.torus h).gamma)
+                        GelfondSarnak.Spectral.EffBase.torus ∧
+                      GelfondSarnak.Spectral.EffBase.MomentBound σ θ
+                        (↑(GelfondSarnak.Spectral.EffCert.momentConst σ
+                            (GelfondSarnak.Spectral.effRun σ GelfondSarnak.Spectral.EffBase.torus h)))
+                        (↑(GelfondSarnak.Spectral.effRun σ GelfondSarnak.Spectral.EffBase.torus h).momentSaving)
+                        GelfondSarnak.Spectral.EffBase.torus) ∧
+              (∃ (h : GelfondSarnak.Spectral.EffWordTerminates σ π),
+                  GelfondSarnak.Spectral.effWordCheck σ π (GelfondSarnak.Spectral.effWordRun σ π h) = Bool.true ∧
+                    0 < (GelfondSarnak.Spectral.effWord σ π (GelfondSarnak.Spectral.effWordRun σ π h)).epsilon ∧
+                      0 < (GelfondSarnak.Spectral.effWord σ π (GelfondSarnak.Spectral.effWordRun σ π h)).delta ∧
+                        GelfondSarnak.Spectral.EffWordBound σ θ π
+                          (GelfondSarnak.Spectral.effWord σ π (GelfondSarnak.Spectral.effWordRun σ π h))) ∧
+                ∀ (u : Fin d → ℕ),
+                  (∀ (i : Fin d), 0 < u i) →
+                    ∃ (h : GelfondSarnak.Spectral.EffTerminates σ (GelfondSarnak.Spectral.EffBase.line u)),
+                      GelfondSarnak.Spectral.effCheck σ (GelfondSarnak.Spectral.EffBase.line u)
+                            (GelfondSarnak.Spectral.effRun σ (GelfondSarnak.Spectral.EffBase.line u) h) =
+                          Bool.true ∧
+                        0 < (GelfondSarnak.Spectral.effRun σ (GelfondSarnak.Spectral.EffBase.line u) h).momentSaving ∧
+                          GelfondSarnak.Spectral.EffBase.Products σ θ
+                              (↑(GelfondSarnak.Spectral.EffCert.const σ
+                                  (GelfondSarnak.Spectral.effRun σ (GelfondSarnak.Spectral.EffBase.line u) h)))
+                              (↑(GelfondSarnak.Spectral.effRun σ (GelfondSarnak.Spectral.EffBase.line u) h).rate)
+                              (↑(GelfondSarnak.Spectral.effRun σ (GelfondSarnak.Spectral.EffBase.line u) h).gamma)
+                              (GelfondSarnak.Spectral.EffBase.line u) ∧
+                            GelfondSarnak.Spectral.EffBase.MomentBound σ θ
+                              (↑(GelfondSarnak.Spectral.EffCert.momentConst σ
+                                  (GelfondSarnak.Spectral.effRun σ (GelfondSarnak.Spectral.EffBase.line u) h)))
+                              (↑(GelfondSarnak.Spectral.effRun σ (GelfondSarnak.Spectral.EffBase.line u)
+                                    h).momentSaving)
+                              (GelfondSarnak.Spectral.EffBase.line u)
+
+GelfondSarnak/PaperAudit.lean:645:0: GelfondSarnak.Paper.ostrowskiPeriodConstants : GelfondSarnak.LocalLaws.OstPeriodConstantsStatement
+
+GelfondSarnak/PaperAudit.lean:648:0: GelfondSarnak.Paper.ostrowskiProblemFive : GelfondSarnak.LocalLaws.OstProblemFiveStatement
+
+GelfondSarnak/PaperAudit.lean:651:0: GelfondSarnak.Paper.blockOneDigit : GelfondSarnak.LocalLaws.BlockOneDigitStatement
+
+GelfondSarnak/PaperAudit.lean:654:0: GelfondSarnak.Paper.blockSpanExamples : GelfondSarnak.LocalLaws.BlockSpanExamplesStatement
+
+GelfondSarnak/PaperAudit.lean:657:0: GelfondSarnak.Paper.bergmanPerronRoot : GelfondSarnak.LocalLaws.BgModelRootStatement
